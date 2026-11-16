@@ -1,0 +1,81 @@
+name: Carnet
+options:
+  bundleIdPrefix: dev.zencronic
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+packages:
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    # 12.19.3 is the last release with HybridModel (Apple's on-device model through Firebase AI Logic).
+    exactVersion: 12.19.3
+targets:
+  Carnet:
+    type: application
+    platform: iOS
+    sources:
+      - path: Carnet
+        excludes:
+          - GoogleService-Info.plist
+      - path: Carnet/GoogleService-Info.plist
+        optional: true
+        buildPhase: resources
+      - path: ../lexicon/data/lexicon-fr.json
+        buildPhase: resources
+      - path: ../eval/killtest/sentences.json
+        buildPhase: resources
+    dependencies:
+      - package: Firebase
+        product: FirebaseCore
+      - package: Firebase
+        product: FirebaseAILogic
+      - package: Firebase
+        product: FirebaseAppCheck
+      - package: Firebase
+        product: FirebasePerformance
+    info:
+      path: Carnet/Info.plist
+      properties:
+        CFBundleDisplayName: Carnet
+        CFBundleShortVersionString: "0.1.0"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        ITSAppUsesNonExemptEncryption: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.zencronic.carnet
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        OTHER_LDFLAGS: -ObjC
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: false
+        ENABLE_USER_SCRIPT_SANDBOXING: true
+  CarnetTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: CarnetTests
+    dependencies:
+      - target: Carnet
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: true
+        SWIFT_VERSION: "6.0"
+schemes:
+  Carnet:
+    build:
+      targets:
+        Carnet: all
+        CarnetTests: [test]
+    run:
+      config: Debug
+      environmentVariables:
+        AppCheckDebugToken: $(APP_CHECK_DEBUG_TOKEN)
+    test:
+      config: Debug
+      targets:
+        - CarnetTests

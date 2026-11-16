@@ -41,7 +41,25 @@ Pending. Measured on 20 learner-style sentences with 25 planted errors. Every go
 
 ## Run it
 
-Pending.
+**iOS** (Xcode 26.6, an Apple Intelligence iPhone on iOS 26):
+
+1. Create a Firebase project with Firebase AI Logic (Gemini Developer API) and an iOS app with bundle id `dev.zencronic.carnet`, then save its `GoogleService-Info.plist` to `ios/Carnet/` (ignored by git).
+2. `open ios/Carnet.xcodeproj` (the project is generated from `ios/project.yml` with XcodeGen), pick your team under Signing & Capabilities, and run on the phone.
+3. Debug builds use the App Check debug provider: register the token the app prints, or set `AppCheckDebugToken` in the scheme's environment.
+
+**Lexicon and eval** (Node 22.18 or later, no dependencies):
+
+```bash
+npm test                    # lexicon and scorer tests
+npm run eval:check-gold     # confirm every gold fact against the lexicon
+npm run eval:score -- eval/results/simulator-2026-11-16/b-verb-table-tool.json
+```
+
+**Web**: see `web/README.md`.
+
+## Why firebase-ios-sdk 12.19.3
+
+Carnet pins firebase-ios-sdk 12.19.3 because it is the last release where Firebase AI Logic itself runs Apple's on-device Foundation Models model and falls back to Gemini in the cloud (`HybridModel`). Version 13 removed that path, and its Foundation Models integration (cloud Gemini only) needs Xcode 27 and iOS 27.
 
 ## Data and licences
 

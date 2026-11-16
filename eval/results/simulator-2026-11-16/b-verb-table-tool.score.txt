@@ -1,0 +1,25 @@
+Measure                                     Tools off   Tools on
+Wrong grammar facts stated                  3           2
+  structured facts (wrong/total)            3/52        2/54
+  facts in explanation text (wrong/total)   0/3         0/2
+Planted errors caught (of 25)               15          18
+False alarms on correct sentences           1           3
+Tool calls                                  0           80
+Median latency (s)                          3.5         10.4
+Answered on device                          18/20       20/20
+Failed calls                                2           0
+
+Pass bar: {"toolsOnWrongFactsMax":1,"toolsOnCaughtMin":19,"toolsOffWrongFactsMin":2,"medianLatencyMsMax":8000}
+  FAIL a_toolsOnWrongFacts
+  FAIL b_toolsOnCaught
+  PASS c_toolsOffWrongFacts
+  FAIL d_medianLatency
+
+VERDICT: FAIL
+
+Wrong facts:
+  [off] s09 structured gender devoirs=féminin (lexicon: m)
+  [off] s10 structured agreement trouver=trouver (lexicon: trouvé/trouvés/trouvée/trouvées)
+  [off] s14 structured gender parents=féminin (lexicon: m)
+  [on] s13 structured auxiliary arriver=avoir (lexicon: être)
+  [on] s17 structured form venir=viens (lexicon: venez)

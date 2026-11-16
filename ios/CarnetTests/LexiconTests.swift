@@ -1,0 +1,50 @@
+import Testing
+@testable import Carnet
+
+@Suite("Lexicon and fact checks")
+struct LexiconTests {
+  let lex = Lexicon.shared
+
+  @Test func nounGender() {
+    #expect(lex.lookupNoun("problème")?.gender == "m")
+    #expect(lex.lookupNoun("la maison")?.gender == "f")
+    #expect(lex.lookupNoun("voitures")?.lemma == "voiture")
+    #expect(lex.lookupNoun("zzzz") == nil)
+  }
+
+  @Test func auxiliaries() {
+    #expect(lex.auxiliary(of: "aller") == "être")
+    #expect(lex.auxiliary(of: "manger") == "avoir")
+    #expect(lex.auxiliary(of: "se lever") == "être")
+  }
+
+  @Test func conjugation() {
+    #expect(lex.conjugate("faire", tense: .present, person: 5)?.form == "faites")
+    #expect(lex.conjugate("lire", tense: .conditionnel, person: 1)?.form == "lirais")
+    #expect(lex.conjugate("aller", tense: .passeCompose, person: 1)?.form == "suis allé")
+    #expect(lex.conjugate("manger", tense: .passeCompose, person: 3)?.form == "a mangé")
+  }
+
+  @Test func agreement() {
+    #expect(Lexicon.agree(participle: "allé", auxiliary: "être", feminine: true, plural: true) == "allées")
+    #expect(Lexicon.agree(participle: "pris", auxiliary: "être", feminine: false, plural: true) == "pris")
+    #expect(Lexicon.agree(participle: "mangé", auxiliary: "avoir", feminine: true, plural: false) == "mangé")
+  }
+
+  @Test func conjugateToolReturnsTheWholeTable() {
+    let t = ConjugateTool.table(for: "aller", lexicon: lex)
+    #expect(t.contains("auxiliaire être"))
+    #expect(t.contains("présent: je vais"))
+    #expect(t.contains("allées"))
+    #expect(ConjugateTool.table(for: "diser", lexicon: lex).contains("not in the dictionary"))
+  }
+
+  @Test func verifierFlagsWrongFacts() {
+    let wrong = GrammarFact(kind: "gender", word: "problème", value: "féminin", tense: "", person: 0)
+    #expect(FactVerifier.verify(wrong) == .corrected("masculin"))
+    let right = GrammarFact(kind: "auxiliary", word: "aller", value: "être", tense: "", person: 0)
+    #expect(FactVerifier.verify(right) == .confirmed)
+    let form = GrammarFact(kind: "form", word: "faire", value: "vous faisez", tense: "present", person: 5)
+    #expect(FactVerifier.verify(form) == .corrected("faites"))
+  }
+}

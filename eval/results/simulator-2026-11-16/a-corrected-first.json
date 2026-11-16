@@ -1,0 +1,2550 @@
+{
+  "app" : "Carnet 0.1.0",
+  "createdAt" : "2026-11-16T22:18:49Z",
+  "device" : "Simulator (iPhone, host arm64)",
+  "onDeviceAvailability" : "available",
+  "os" : "iOS 26.5",
+  "runs" : [
+    {
+      "device" : "Simulator (iPhone, host arm64)",
+      "items" : [
+        {
+          "error" : "decodingFailure(FoundationModels.LanguageModelSession.GenerationError.Context(debugDescription: \"Failed to convert text into into GeneratedContent\\nText: {\\\"corrected\\\": \\\"Hier, j\\'ai all\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00\", underlyingErrors: [DecodingError.dataCorrupted: Data was corrupted. Debug description: The given data was not valid JSON.. Underlying error: Error Domain=NSCocoaErrorDomain Code=3840 \"Unexpected end of file\" UserInfo={NSDebugDescription=Unexpected end of file}], errorDescriptionOverride: nil))",
+          "id" : "s01",
+          "latencyMs" : 9494,
+          "toolCalls" : [
+
+          ]
+        },
+        {
+          "id" : "s02",
+          "latencyMs" : 4226,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Ma soeur est née en 1998 et elle a vécu à Toronto.",
+            "errors" : [
+              {
+                "correction" : "soeur",
+                "explanation" : "The noun 'sœur' is feminine in French. In the passé composé, the feminine singular form is 'sœur'.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 3,
+                    "tense" : "passé composé",
+                    "value" : "féminin",
+                    "word" : "sœur"
+                  }
+                ],
+                "span" : "sœur",
+                "type" : "gender"
+              },
+              {
+                "correction" : "vivu",
+                "explanation" : "The auxiliary verb 'être' is used in the passé composé with the past participle of the main verb. The past participle of 'rester' is 'vivre'.",
+                "facts" : [
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 3,
+                    "tense" : "passé composé",
+                    "value" : "être",
+                    "word" : "être"
+                  }
+                ],
+                "span" : "resté",
+                "type" : "conjugation"
+              },
+              {
+                "correction" : "Toronto",
+                "explanation" : "The noun 'Toronto' is masculine in French. In the passé composé, the masculine singular form is 'Toronto'.",
+                "facts" : [
+                  {
+                    "kind" : "agreement",
+                    "person" : 3,
+                    "tense" : "passé composé",
+                    "value" : "masculin",
+                    "word" : "Toronto"
+                  }
+                ],
+                "span" : "Toronto",
+                "type" : "agreement"
+              }
+            ]
+          },
+          "toolCalls" : [
+
+          ]
+        },
+        {
+          "id" : "s03",
+          "latencyMs" : 2966,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Je cherche un appartement près du métro.",
+            "errors" : [
+              {
+                "correction" : "un",
+                "explanation" : "In French, the masculine singular noun 'appartement' is preceded by the definite article 'un' in the present tense.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 1,
+                    "tense" : "present",
+                    "value" : "masculin",
+                    "word" : "appartement"
+                  }
+                ],
+                "span" : "appartement",
+                "type" : "gender"
+              },
+              {
+                "correction" : "de",
+                "explanation" : "In French, the preposition 'de' is used to indicate proximity or location.",
+                "facts" : [
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 1,
+                    "tense" : "present",
+                    "value" : "être",
+                    "word" : "près"
+                  }
+                ],
+                "span" : "près",
+                "type" : "auxiliary"
+              }
+            ]
+          },
+          "toolCalls" : [
+
+          ]
+        },
+        {
+          "id" : "s04",
+          "latencyMs" : 2340,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Nous allons à la plage chaque été.",
+            "errors" : [
+              {
+                "correction" : "plage",
+                "explanation" : "Plage is feminine in French.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 4,
+                    "tense" : "present",
+                    "value" : "féminin",
+                    "word" : "plage"
+                  }
+                ],
+                "span" : "plage",
+                "type" : "gender"
+              },
+              {
+                "correction" : "été",
+                "explanation" : "Chaque is masculine in French.",
+                "facts" : [
+                  {
+                    "kind" : "agreement",
+                    "person" : 4,
+                    "tense" : "present",
+                    "value" : "masculin",
+                    "word" : "été"
+                  }
+                ],
+                "span" : "été",
+                "type" : "agreement"
+              }
+            ]
+          },
+          "toolCalls" : [
+
+          ]
+        },
+        {
+          "id" : "s05",
+          "latencyMs" : 3248,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Les enfants sont allés au musée avec leur école.",
+            "errors" : [
+              {
+                "correction" : "enfants",
+                "explanation" : "Le passé composé de aller est allés. Les enfants sont des enfants, donc ils sont féminins.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 3,
+                    "tense" : "passé composé",
+                    "value" : "féminin",
+                    "word" : "enfants"
+                  }
+                ],
+                "span" : "enfants",
+                "type" : "gender"
+              },
+              {
+                "correction" : "école",
+                "explanation" : "Le passé composé de aller est allés. L'école est feminine.",
+                "facts" : [
+                  {
+                    "kind" : "agreement",
+                    "person" : 3,
+                    "tense" : "passé composé",
+                    "value" : "feminine",
+                    "word" : "école"
+                  }
+                ],
+                "span" : "école",
+                "type" : "agreement"
+              }
+            ]
+          },
+          "toolCalls" : [
+
+          ]
+        },
+        {
+          "id" : "s06",
+          "latencyMs" : 3296,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Demain, je prendrai la voiture pour aller au travail.",
+            "errors" : [
+              {
+                "correction" : "la",
+                "explanation" : "The article 'la' is used before feminine nouns in French.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 1,
+                    "tense" : "present",
+                    "value" : "féminin",
+                    "word" : "voiture"
+                  },
+                  {
+                    "kind" : "agreement",
+                    "person" : 1,
+                    "tense" : "present",
+                    "value" : "masculin",
+                    "word" : "pour"
+                  }
+                ],
+                "span" : "voiture",
+                "type" : "gender"
+              },
+              {
+                "correction" : "au",
+                "explanation" : "The preposition 'au' is used before masculine nouns in French.",
+                "facts" : [
+                  {
+                    "kind" : "agreement",
+                    "person" : 1,
+                    "tense" : "present",
+                    "value" : "masculin",
+                    "word" : "au"
+                  },
+                  {
+                    "kind" : "gender",
+                    "person" : 1,
+                    "tense" : "present",
+                    "value" : "masculin",
+                    "word" : "travail"
+                  }
+                ],
+                "span" : "travail",
+                "type" : "agreement"
+              }
+            ]
+          },
+          "toolCalls" : [
+
+          ]
+        },
+        {
+          "id" : "s07",
+          "latencyMs" : 4274,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Si j'avais plus de temps, je lirais plus de livres.",
+            "errors" : [
+              {
+                "correction" : "plus de temps",
+                "explanation" : "The verb 'avoir' is used in the passé composé to express an action that was completed in the past. The auxiliary 'avoir' is conjugated to match the subject's tense. The verb 'temps' is conjugated to match the subject's tense.",
+                "facts" : [
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 1,
+                    "tense" : "passé",
+                    "value" : "aurais",
+                    "word" : "avoir"
+                  },
+                  {
+                    "kind" : "form",
+                    "person" : 1,
+                    "tense" : "passé",
+                    "value" : "temps",
+                    "word" : "temps"
+                  }
+                ],
+                "span" : "plus de temps",
+                "type" : "conjugation"
+              },
+              {
+                "correction" : "livres",
+                "explanation" : "The verb 'lire' is conjugated to match the subject's gender. The plural form 'livres' is used to agree with the subject.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 1,
+                    "tense" : "passé",
+                    "value" : "livres",
+                    "word" : "livres"
+                  }
+                ],
+                "span" : "livres",
+                "type" : "agreement"
+              }
+            ]
+          },
+          "toolCalls" : [
+
+          ]
+        },
+        {
+          "id" : "s08",
+          "latencyMs" : 5532,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Elle est tombée dans la rue et nous avons été appelée un ambulance.",
+            "errors" : [
+              {
+                "correction" : "est tombée",
+                "explanation" : "avoir est used with the past participle of verbs to form the passé composé. The past participle of tomber is tombé.",
+                "facts" : [
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 3,
+                    "tense" : "passé",
+                    "value" : "avoir",
+                    "word" : "avoir"
+                  },
+                  {
+                    "kind" : "form",
+                    "person" : 3,
+                    "tense" : "passé",
+                    "value" : "tombé",
+                    "word" : "tombé"
+                  }
+                ],
+                "span" : "est tombée",
+                "type" : "conjugation"
+              },
+              {
+                "correction" : "nous avons été",
+                "explanation" : "avoir is used with the past participle of verbs to form the passé composé. The past participle of étre is ét.",
+                "facts" : [
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 2,
+                    "tense" : "passé",
+                    "value" : "avoir",
+                    "word" : "avoir"
+                  }
+                ],
+                "span" : "nous avons été",
+                "type" : "auxiliary"
+              }
+            ]
+          },
+          "toolCalls" : [
+
+          ]
+        },
+        {
+          "id" : "s09",
+          "latencyMs" : 3121,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Il faut que tu fasses tes devoirs avant le dîner.",
+            "errors" : [
+              {
+                "correction" : "devoirs",
+                "explanation" : "The noun 'devoirs' is feminine in French. In the present tense, the correct form for 'tu' is 'devoirs'.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 2,
+                    "tense" : "present",
+                    "value" : "féminin",
+                    "word" : "devoirs"
+                  }
+                ],
+                "span" : "devoirs",
+                "type" : "gender"
+              },
+              {
+                "correction" : "avant",
+                "explanation" : "The auxiliary verb 'avoir' is used in the present tense to express necessity. The correct form for 'tu' is 'avoir'.",
+                "facts" : [
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 2,
+                    "tense" : "present",
+                    "value" : "avoir",
+                    "word" : "avant"
+                  }
+                ],
+                "span" : "avant",
+                "type" : "auxiliary"
+              }
+            ]
+          },
+          "toolCalls" : [
+
+          ]
+        },
+        {
+          "id" : "s10",
+          "latencyMs" : 3685,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Mon frère est venu au Canada en 2019 et il a trouvé un travail.",
+            "errors" : [
+              {
+                "correction" : "est",
+                "explanation" : "avoir is an auxiliary verb in the passé composé. It is used with the past participle of the main verb.",
+                "facts" : [
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 3,
+                    "tense" : "passé",
+                    "value" : "avoir",
+                    "word" : "avoir"
+                  },
+                  {
+                    "kind" : "agreement",
+                    "person" : 3,
+                    "tense" : "passé",
+                    "value" : "trouver",
+                    "word" : "trouver"
+                  }
+                ],
+                "span" : "a",
+                "type" : "auxiliary"
+              },
+              {
+                "correction" : "un",
+                "explanation" : "un is the masculine singular article before a masculine singular noun.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 3,
+                    "tense" : "passé",
+                    "value" : "masculin",
+                    "word" : "travail"
+                  }
+                ],
+                "span" : "un",
+                "type" : "gender"
+              }
+            ]
+          },
+          "toolCalls" : [
+
+          ]
+        },
+        {
+          "id" : "s11",
+          "latencyMs" : 3215,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "J'ai acheté un ordinateur et une chaise pour mon bureau.",
+            "errors" : [
+              {
+                "correction" : "ordinateur",
+                "explanation" : "Masculine singular nouns take an 'un' before the verb.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 1,
+                    "tense" : "present",
+                    "value" : "masculin",
+                    "word" : "ordinateur"
+                  },
+                  {
+                    "kind" : "agreement",
+                    "person" : 1,
+                    "tense" : "present",
+                    "value" : "un",
+                    "word" : "ordinateur"
+                  }
+                ],
+                "span" : "ordinateur",
+                "type" : "gender"
+              },
+              {
+                "correction" : "chaise",
+                "explanation" : "Feminine singular nouns take an 'une' before the verb.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 1,
+                    "tense" : "present",
+                    "value" : "féminin",
+                    "word" : "chaise"
+                  },
+                  {
+                    "kind" : "agreement",
+                    "person" : 1,
+                    "tense" : "present",
+                    "value" : "une",
+                    "word" : "chaise"
+                  }
+                ],
+                "span" : "chaise",
+                "type" : "gender"
+              }
+            ]
+          },
+          "toolCalls" : [
+
+          ]
+        },
+        {
+          "id" : "s12",
+          "latencyMs" : 3615,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Vous faites beaucoup de bruit et vous dites des choses bizarres.",
+            "errors" : [
+              {
+                "correction" : "vous faites",
+                "explanation" : "The verb 'faire' is conjugated in the present tense for the second person singular (tu) with the definite article 'des'.",
+                "facts" : [
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 2,
+                    "tense" : "present",
+                    "value" : "faire",
+                    "word" : "faire"
+                  },
+                  {
+                    "kind" : "agreement",
+                    "person" : 2,
+                    "tense" : "present",
+                    "value" : "des",
+                    "word" : "de"
+                  }
+                ],
+                "span" : "vous faisez",
+                "type" : "conjugation"
+              },
+              {
+                "correction" : "vous dites",
+                "explanation" : "The verb 'dire' is conjugated in the present tense for the second person singular (tu) with the definite article 'des'.",
+                "facts" : [
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 2,
+                    "tense" : "present",
+                    "value" : "dire",
+                    "word" : "dire"
+                  },
+                  {
+                    "kind" : "agreement",
+                    "person" : 2,
+                    "tense" : "present",
+                    "value" : "des",
+                    "word" : "des"
+                  }
+                ],
+                "span" : "vous disez",
+                "type" : "conjugation"
+              }
+            ]
+          },
+          "toolCalls" : [
+
+          ]
+        },
+        {
+          "id" : "s13",
+          "latencyMs" : 4386,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Nous sommes partis tôt et nous sommes arrivés à l'heure.",
+            "errors" : [
+              {
+                "correction" : "nous sommes partis",
+                "explanation" : "Nous sommes est le passé composé de être et avoir. Nous sommes partis est le passé composé de être.",
+                "facts" : [
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 2,
+                    "tense" : "passé",
+                    "value" : "être",
+                    "word" : "être"
+                  },
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 2,
+                    "tense" : "passé",
+                    "value" : "avoir",
+                    "word" : "avoir"
+                  }
+                ],
+                "span" : "nous sommes",
+                "type" : "conjugation"
+              },
+              {
+                "correction" : "nous sommes",
+                "explanation" : "Nous sommes est le passé composé de être et avoir. Nous sommes est le passé composé de être.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 4,
+                    "tense" : "passé",
+                    "value" : "nous",
+                    "word" : "nous"
+                  }
+                ],
+                "span" : "nous sommes",
+                "type" : "agreement"
+              },
+              {
+                "correction" : "nous sommes",
+                "explanation" : "Nous sommes est le passé composé de être et avoir. Nous sommes est le passé composé de être.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 4,
+                    "tense" : "passé",
+                    "value" : "nous",
+                    "word" : "nous"
+                  }
+                ],
+                "span" : "nous sommes",
+                "type" : "agreement"
+              }
+            ]
+          },
+          "toolCalls" : [
+
+          ]
+        },
+        {
+          "id" : "s14",
+          "latencyMs" : 3499,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Mes grands-parents sont nés en Italie.",
+            "errors" : [
+              {
+                "correction" : "parents",
+                "explanation" : "Parents is feminine in French, so the article is feminine.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 3,
+                    "tense" : "passé composé",
+                    "value" : "féminin",
+                    "word" : "parents"
+                  }
+                ],
+                "span" : "grand-parents",
+                "type" : "gender"
+              },
+              {
+                "correction" : "sont",
+                "explanation" : "In the passé composé, the auxiliary is 'être' for third person singular.",
+                "facts" : [
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 3,
+                    "tense" : "passé composé",
+                    "value" : "être",
+                    "word" : "né"
+                  }
+                ],
+                "span" : "n",
+                "type" : "auxiliary"
+              },
+              {
+                "correction" : "en",
+                "explanation" : "Italy is masculine in French, so the preposition is masculine.",
+                "facts" : [
+                  {
+                    "kind" : "agreement",
+                    "person" : 3,
+                    "tense" : "passé composé",
+                    "value" : "masculin",
+                    "word" : "Italie"
+                  }
+                ],
+                "span" : "en",
+                "type" : "agreement"
+              }
+            ]
+          },
+          "toolCalls" : [
+
+          ]
+        },
+        {
+          "id" : "s15",
+          "latencyMs" : 4150,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Hier soir, nous avons regarde un film a la maison.",
+            "errors" : [
+              {
+                "correction" : "un",
+                "explanation" : "Masculine singular nouns take an 'a' before a vowel. ",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 1,
+                    "tense" : "present",
+                    "value" : "masculin",
+                    "word" : "film"
+                  },
+                  {
+                    "kind" : "agreement",
+                    "person" : 1,
+                    "tense" : "present",
+                    "value" : "masculin",
+                    "word" : "a"
+                  }
+                ],
+                "span" : "film",
+                "type" : "gender"
+              },
+              {
+                "correction" : "a",
+                "explanation" : "The auxiliary 'avoir' is used in the passé composé with the past participle of the verb.",
+                "facts" : [
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 1,
+                    "tense" : "passé",
+                    "value" : "avoir",
+                    "word" : "la"
+                  }
+                ],
+                "span" : "la",
+                "type" : "auxiliary"
+              },
+              {
+                "correction" : "nous",
+                "explanation" : "The subject pronoun 'nous' is used in the passé composé with the past participle of the verb.",
+                "facts" : [
+                  {
+                    "kind" : "agreement",
+                    "person" : 4,
+                    "tense" : "passé",
+                    "value" : "nous",
+                    "word" : "nous"
+                  }
+                ],
+                "span" : "nous",
+                "type" : "agreement"
+              }
+            ]
+          },
+          "toolCalls" : [
+
+          ]
+        },
+        {
+          "id" : "s16",
+          "latencyMs" : 3916,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Elles sont sorties avec des amis et elles ont mangé une pizza.",
+            "errors" : [
+              {
+                "correction" : "amis",
+                "explanation" : "Les amis sont des hommes",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 3,
+                    "tense" : "present",
+                    "value" : "masculin",
+                    "word" : "amis"
+                  }
+                ],
+                "span" : "amis",
+                "type" : "gender"
+              },
+              {
+                "correction" : "pizza",
+                "explanation" : "La pizza est une chose feminine",
+                "facts" : [
+                  {
+                    "kind" : "agreement",
+                    "person" : 3,
+                    "tense" : "present",
+                    "value" : "feminine",
+                    "word" : "pizza"
+                  }
+                ],
+                "span" : "pizza",
+                "type" : "agreement"
+              },
+              {
+                "correction" : "ont",
+                "explanation" : "Elles ont mangé une pizza. Elles ont mangé est le passé composé de avoir mangé.",
+                "facts" : [
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 3,
+                    "tense" : "passé",
+                    "value" : "avoir",
+                    "word" : "ont"
+                  }
+                ],
+                "span" : "ont",
+                "type" : "conjugation"
+              }
+            ]
+          },
+          "toolCalls" : [
+
+          ]
+        },
+        {
+          "id" : "s17",
+          "latencyMs" : 2706,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Je veux que vous veniez à ma fête samedi.",
+            "errors" : [
+              {
+                "correction" : "vous",
+                "explanation" : "In the passé composé, the subject pronoun 'vous' is feminine.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 5,
+                    "tense" : "passé composé",
+                    "value" : "féminin",
+                    "word" : "vous"
+                  }
+                ],
+                "span" : "vous",
+                "type" : "gender"
+              },
+              {
+                "correction" : "samedi",
+                "explanation" : "In the passé composé, the day of the week 'samedi' is masculine.",
+                "facts" : [
+                  {
+                    "kind" : "agreement",
+                    "tense" : "passé composé",
+                    "value" : "masculin",
+                    "word" : "samedi"
+                  }
+                ],
+                "span" : "samedi",
+                "type" : "agreement"
+              }
+            ]
+          },
+          "toolCalls" : [
+
+          ]
+        },
+        {
+          "error" : "decodingFailure(FoundationModels.LanguageModelSession.GenerationError.Context(debugDescription: \"Failed to convert text into into GeneratedContent\\nText: {\\\"corrected\\\": \\\"L\\'été dernier, j\\'ai rest\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\u00e9t\\\\u00e9 \\\\\", underlyingErrors: [DecodingError.dataCorrupted: Data was corrupted. Debug description: The given data was not valid JSON.. Underlying error: Error Domain=NSCocoaErrorDomain Code=3840 \"Unexpected end of file\" UserInfo={NSDebugDescription=Unexpected end of file}], errorDescriptionOverride: nil))",
+          "id" : "s18",
+          "latencyMs" : 9037,
+          "toolCalls" : [
+
+          ]
+        },
+        {
+          "id" : "s19",
+          "latencyMs" : 2357,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Je pense que tu as pris le bus ce matin.",
+            "errors" : [
+              {
+                "correction" : "tu",
+                "explanation" : "Tu est féminin, donc tu prends le bus.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 2,
+                    "tense" : "passé composé",
+                    "value" : "féminin",
+                    "word" : "tu"
+                  }
+                ],
+                "span" : "tu",
+                "type" : "gender"
+              },
+              {
+                "correction" : "bus",
+                "explanation" : "Le bus est masculin, donc tu prends le bus.",
+                "facts" : [
+                  {
+                    "kind" : "agreement",
+                    "person" : 2,
+                    "tense" : "passé composé",
+                    "value" : "masculin",
+                    "word" : "bus"
+                  }
+                ],
+                "span" : "bus",
+                "type" : "agreement"
+              }
+            ]
+          },
+          "toolCalls" : [
+
+          ]
+        },
+        {
+          "id" : "s20",
+          "latencyMs" : 2603,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Quand j'étais petite, je vais à l'école à pied avec ma soeur.",
+            "errors" : [
+              {
+                "correction" : "petite",
+                "explanation" : "The past participle of être is feminine.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 1,
+                    "tense" : "passé composé",
+                    "value" : "féminin",
+                    "word" : "petite"
+                  }
+                ],
+                "span" : "petite",
+                "type" : "gender"
+              },
+              {
+                "correction" : "soeur",
+                "explanation" : "The past participle of être is feminine.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 2,
+                    "tense" : "passé composé",
+                    "value" : "féminin",
+                    "word" : "sœur"
+                  }
+                ],
+                "span" : "sœur",
+                "type" : "gender"
+              }
+            ]
+          },
+          "toolCalls" : [
+
+          ]
+        }
+      ],
+      "mode" : "tools_off",
+      "model" : "apple-foundation-models (via Firebase AI Logic)",
+      "route" : "on_device_only",
+      "startedAt" : "2026-11-16T22:14:29Z"
+    },
+    {
+      "device" : "Simulator (iPhone, host arm64)",
+      "items" : [
+        {
+          "id" : "s01",
+          "latencyMs" : 14600,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Hier, j'ai eu vu le problème avec mon propriétaire.",
+            "errors" : [
+              {
+                "correction" : "problème",
+                "explanation" : "The noun 'problème' is masculine, so it should be 'le problème' in French.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 2,
+                    "tense" : "passé_compose",
+                    "value" : "masculin",
+                    "word" : "problème"
+                  }
+                ],
+                "span" : "problème",
+                "type" : "gender"
+              },
+              {
+                "correction" : "propriétaire",
+                "explanation" : "The noun 'propriétaire' can be masculine or feminine depending on the context. In this case, it is masculine, so it should be 'mon propriétaire'.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 3,
+                    "tense" : "passé_compose",
+                    "value" : "masculin ou féminin selon le sens",
+                    "word" : "propriétaire"
+                  }
+                ],
+                "span" : "propriétaire",
+                "type" : "gender"
+              }
+            ]
+          },
+          "toolCalls" : [
+            {
+              "args" : {
+                "noun" : "problème"
+              },
+              "result" : "problème: masculin (un/le problème); pluriel: problèmes",
+              "tool" : "lookupNoun"
+            },
+            {
+              "args" : {
+                "person" : "2",
+                "tense" : "passe_compose",
+                "verb" : "voir"
+              },
+              "result" : "voir, passé composé, tu: as vu; passé composé auxiliary: avoir",
+              "tool" : "conjugate"
+            },
+            {
+              "args" : {
+                "subjectGender" : "féminin",
+                "subjectNumber" : "singulier",
+                "verb" : "avoir"
+              },
+              "result" : "avoir uses avoir: the participle eu does not agree with the subject",
+              "tool" : "agreement"
+            },
+            {
+              "args" : {
+                "person" : "2",
+                "tense" : "passe_compose",
+                "verb" : "avoir"
+              },
+              "result" : "avoir, passé composé, tu: as eu; passé composé auxiliary: avoir",
+              "tool" : "conjugate"
+            },
+            {
+              "args" : {
+                "noun" : "propriétaire"
+              },
+              "result" : "propriétaire: masculin ou féminin selon le sens; pluriel: propriétaires",
+              "tool" : "lookupNoun"
+            },
+            {
+              "args" : {
+                "person" : "3",
+                "tense" : "passe_compose",
+                "verb" : "avoir"
+              },
+              "result" : "avoir, passé composé, il/elle: a eu; passé composé auxiliary: avoir",
+              "tool" : "conjugate"
+            }
+          ]
+        },
+        {
+          "id" : "s02",
+          "latencyMs" : 6946,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Ma sœur est née en 1998 et elle est restée à Toronto.",
+            "errors" : [
+              {
+                "correction" : "sœur",
+                "explanation" : "Sœur is feminine, so we use 'une' or 'la' before it.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 3,
+                    "tense" : "passé_compose",
+                    "value" : "féminin",
+                    "word" : "sœur"
+                  }
+                ],
+                "span" : "sœur",
+                "type" : "gender"
+              },
+              {
+                "correction" : "est restée",
+                "explanation" : "In the passé composé, 'avoir' is used with the subject 'elle' (feminine singular).",
+                "facts" : [
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 3,
+                    "tense" : "passé_compose",
+                    "value" : "avoir",
+                    "word" : "resté"
+                  }
+                ],
+                "span" : "resté",
+                "type" : "auxiliary"
+              }
+            ]
+          },
+          "toolCalls" : [
+            {
+              "args" : {
+                "noun" : "sœur"
+              },
+              "result" : "sœur: féminin (une/la sœur); pluriel: sœurs",
+              "tool" : "lookupNoun"
+            },
+            {
+              "args" : {
+                "subjectGender" : "féminin",
+                "subjectNumber" : "singulier",
+                "verb" : "resté"
+              },
+              "result" : "resté: not in the dictionary; do not state its participle",
+              "tool" : "agreement"
+            },
+            {
+              "args" : {
+                "person" : "3",
+                "tense" : "passe_compose",
+                "verb" : "né"
+              },
+              "result" : "né (passe_compose): not in the dictionary; do not state this form",
+              "tool" : "conjugate"
+            }
+          ]
+        },
+        {
+          "id" : "s03",
+          "latencyMs" : 12013,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Je cherche un appartement près du métro.",
+            "errors" : [
+              {
+                "correction" : "un appartement",
+                "explanation" : "In French, masculine singular nouns take 'un' before them.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 2,
+                    "tense" : "singulier",
+                    "value" : "masculin",
+                    "word" : "appartement"
+                  }
+                ],
+                "span" : "appartement",
+                "type" : "gender"
+              },
+              {
+                "correction" : "le métro",
+                "explanation" : "In French, masculine singular nouns take 'le' before them.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 2,
+                    "tense" : "singulier",
+                    "value" : "masculin",
+                    "word" : "métro"
+                  }
+                ],
+                "span" : "métro",
+                "type" : "gender"
+              }
+            ]
+          },
+          "toolCalls" : [
+            {
+              "args" : {
+                "noun" : "appartement"
+              },
+              "result" : "appartement: masculin (un/le appartement); pluriel: appartements",
+              "tool" : "lookupNoun"
+            },
+            {
+              "args" : {
+                "person" : "2",
+                "tense" : "passe_compose",
+                "verb" : "chercher"
+              },
+              "result" : "chercher, passé composé, tu: as cherché; passé composé auxiliary: avoir",
+              "tool" : "conjugate"
+            },
+            {
+              "args" : {
+                "subjectGender" : "féminin",
+                "subjectNumber" : "singulier",
+                "verb" : "avoir"
+              },
+              "result" : "avoir uses avoir: the participle eu does not agree with the subject",
+              "tool" : "agreement"
+            },
+            {
+              "args" : {
+                "noun" : "métro"
+              },
+              "result" : "métro: masculin (un/le métro); pluriel: métros",
+              "tool" : "lookupNoun"
+            },
+            {
+              "args" : {
+                "person" : "2",
+                "tense" : "passe_compose",
+                "verb" : "se trouver"
+              },
+              "result" : "trouver, passé composé, tu: es trouvé; passé composé auxiliary: être",
+              "tool" : "conjugate"
+            }
+          ]
+        },
+        {
+          "id" : "s04",
+          "latencyMs" : 9155,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Nous sommes allées à la plage chaque été.",
+            "errors" : [
+              {
+                "correction" : "à la plage",
+                "explanation" : "Auxiliary verbs in the passé composé are conjugated with 'être'.",
+                "facts" : [
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 2,
+                    "tense" : "passé composé",
+                    "value" : "être",
+                    "word" : "à"
+                  }
+                ],
+                "span" : "à la plage",
+                "type" : "auxiliary"
+              },
+              {
+                "correction" : "chaque",
+                "explanation" : "The subject of 'chaque' is masculine, so it must agree with masculine nouns.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 2,
+                    "tense" : "passé composé",
+                    "value" : "masculin",
+                    "word" : "chaque"
+                  }
+                ],
+                "span" : "chaque",
+                "type" : "gender"
+              },
+              {
+                "correction" : "été",
+                "explanation" : "The subject of 'été' is masculine, so it must agree with masculine nouns.",
+                "facts" : [
+                  {
+                    "kind" : "agreement",
+                    "person" : 2,
+                    "tense" : "passé composé",
+                    "value" : "masculin",
+                    "word" : "été"
+                  }
+                ],
+                "span" : "été",
+                "type" : "agreement"
+              }
+            ]
+          },
+          "toolCalls" : [
+            {
+              "args" : {
+                "person" : "2",
+                "tense" : "passe_compose",
+                "verb" : "aller"
+              },
+              "result" : "aller, passé composé, tu: es allé; passé composé auxiliary: être",
+              "tool" : "conjugate"
+            },
+            {
+              "args" : {
+                "noun" : "plage"
+              },
+              "result" : "plage: féminin (une/la plage); pluriel: plages",
+              "tool" : "lookupNoun"
+            },
+            {
+              "args" : {
+                "subjectGender" : "féminin",
+                "subjectNumber" : "pluriel",
+                "verb" : "aller"
+              },
+              "result" : "aller uses être: participle agreed with a feminine plural subject = allées",
+              "tool" : "agreement"
+            }
+          ]
+        },
+        {
+          "id" : "s05",
+          "latencyMs" : 8056,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Les enfants sont allés au musée avec leur école.",
+            "errors" : [
+              {
+                "correction" : "enfants",
+                "explanation" : "Le genre du sujet doit correspondre au genre du verbe passé composé.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 2,
+                    "tense" : "passé_compose",
+                    "value" : "masculin",
+                    "word" : "enfants"
+                  }
+                ],
+                "span" : "enfants",
+                "type" : "gender"
+              },
+              {
+                "correction" : "école",
+                "explanation" : "L'auxiliaire du passé composé est 'avoir' pour les verbes réguliers.",
+                "facts" : [
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 2,
+                    "tense" : "passé_compose",
+                    "value" : "avoir",
+                    "word" : "école"
+                  }
+                ],
+                "span" : "école",
+                "type" : "auxiliary"
+              },
+              {
+                "correction" : "avec",
+                "explanation" : "Le participe passé 'été' ne correspond pas au sujet masculin 'enfants'.",
+                "facts" : [
+                  {
+                    "kind" : "agreement",
+                    "person" : 2,
+                    "tense" : "passé_compose",
+                    "value" : "être",
+                    "word" : "avec"
+                  }
+                ],
+                "span" : "avec",
+                "type" : "other"
+              }
+            ]
+          },
+          "toolCalls" : [
+            {
+              "args" : {
+                "noun" : "enfants"
+              },
+              "result" : "enfant: masculin ou féminin selon le sens; pluriel: enfants",
+              "tool" : "lookupNoun"
+            },
+            {
+              "args" : {
+                "person" : "2",
+                "tense" : "passe_compose",
+                "verb" : "aller"
+              },
+              "result" : "aller, passé composé, tu: es allé; passé composé auxiliary: être",
+              "tool" : "conjugate"
+            },
+            {
+              "args" : {
+                "subjectGender" : "masculin",
+                "subjectNumber" : "pluriel",
+                "verb" : "être"
+              },
+              "result" : "être uses avoir: the participle été does not agree with the subject",
+              "tool" : "agreement"
+            }
+          ]
+        },
+        {
+          "id" : "s06",
+          "latencyMs" : 11260,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Demain, je prendrai la voiture pour aller au travail.",
+            "errors" : [
+              {
+                "correction" : "la voiture",
+                "explanation" : "The noun 'voiture' is feminine, so we use 'la' instead of 'une'.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 1,
+                    "tense" : "passé_compose",
+                    "value" : "féminin",
+                    "word" : "voiture"
+                  }
+                ],
+                "span" : "voiture",
+                "type" : "gender"
+              },
+              {
+                "correction" : "avoir",
+                "explanation" : "The verb 'aller' in the passé composé is followed by the auxiliary 'avoir'.",
+                "facts" : [
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 1,
+                    "tense" : "passé_compose",
+                    "value" : "avoir",
+                    "word" : "travail"
+                  }
+                ],
+                "span" : "travail",
+                "type" : "auxiliary"
+              },
+              {
+                "correction" : "au travail",
+                "explanation" : "The subject 'travail' is masculine, so we use 'au' instead of 'à'.",
+                "facts" : [
+                  {
+                    "kind" : "agreement",
+                    "person" : 1,
+                    "tense" : "passé_compose",
+                    "value" : "masculin",
+                    "word" : "travail"
+                  }
+                ],
+                "span" : "travail",
+                "type" : "agreement"
+              }
+            ]
+          },
+          "toolCalls" : [
+            {
+              "args" : {
+                "person" : "1",
+                "tense" : "passe_compose",
+                "verb" : "prendre"
+              },
+              "result" : "prendre, passé composé, je: ai pris; passé composé auxiliary: avoir",
+              "tool" : "conjugate"
+            },
+            {
+              "args" : {
+                "noun" : "voiture"
+              },
+              "result" : "voiture: féminin (une/la voiture); pluriel: voitures",
+              "tool" : "lookupNoun"
+            },
+            {
+              "args" : {
+                "person" : "2",
+                "tense" : "passe_compose",
+                "verb" : "aller"
+              },
+              "result" : "aller, passé composé, tu: es allé; passé composé auxiliary: être",
+              "tool" : "conjugate"
+            },
+            {
+              "args" : {
+                "subjectGender" : "féminin",
+                "subjectNumber" : "singulier",
+                "verb" : "aller"
+              },
+              "result" : "aller uses être: participle agreed with a feminine singular subject = allée",
+              "tool" : "agreement"
+            }
+          ]
+        },
+        {
+          "id" : "s07",
+          "latencyMs" : 10381,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Si j'avais plus de temps, je lirais plus de livres.",
+            "errors" : [
+              {
+                "correction" : "plus de temps",
+                "explanation" : "The auxiliary 'avoir' is used in the passé composé with 'temps' in the imperfect.",
+                "facts" : [
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 2,
+                    "tense" : "passe_compose",
+                    "value" : "avoir",
+                    "word" : "avoir"
+                  },
+                  {
+                    "kind" : "form",
+                    "person" : 2,
+                    "tense" : "imparfait",
+                    "value" : "temps",
+                    "word" : "temps"
+                  }
+                ],
+                "span" : "plus de temps",
+                "type" : "conjugation"
+              },
+              {
+                "correction" : "plus",
+                "explanation" : "The adjective 'plus' agrees with the masculine noun 'temps'.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 2,
+                    "tense" : "imparfait",
+                    "value" : "masculin",
+                    "word" : "temps"
+                  },
+                  {
+                    "kind" : "agreement",
+                    "person" : 2,
+                    "tense" : "imparfait",
+                    "value" : "masculin",
+                    "word" : "temps"
+                  }
+                ],
+                "span" : "plus",
+                "type" : "agreement"
+              },
+              {
+                "correction" : "livres",
+                "explanation" : "The plural noun 'livres' agrees with the masculine subject 'je'.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 2,
+                    "tense" : "imparfait",
+                    "value" : "masculin",
+                    "word" : "livres"
+                  },
+                  {
+                    "kind" : "agreement",
+                    "person" : 2,
+                    "tense" : "imparfait",
+                    "value" : "masculin",
+                    "word" : "livres"
+                  }
+                ],
+                "span" : "livres",
+                "type" : "agreement"
+              }
+            ]
+          },
+          "toolCalls" : [
+            {
+              "args" : {
+                "person" : "2",
+                "tense" : "passe_compose",
+                "verb" : "avoir"
+              },
+              "result" : "avoir, passé composé, tu: as eu; passé composé auxiliary: avoir",
+              "tool" : "conjugate"
+            },
+            {
+              "args" : {
+                "noun" : "livres"
+              },
+              "result" : "livre: masculin ou féminin selon le sens; pluriel: livres",
+              "tool" : "lookupNoun"
+            },
+            {
+              "args" : {
+                "subjectGender" : "masculin",
+                "subjectNumber" : "pluriel",
+                "verb" : "lire"
+              },
+              "result" : "lire uses avoir: the participle lu does not agree with the subject",
+              "tool" : "agreement"
+            }
+          ]
+        },
+        {
+          "id" : "s08",
+          "latencyMs" : 5820,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Elle a été tombé dans la rue et nous avons appelé un ambulance.",
+            "errors" : [
+              {
+                "correction" : "a été",
+                "explanation" : "In the passé composé, 'être' is followed by 'avoir' for verbs ending in '-ir' or '-ir-er'.",
+                "facts" : [
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 2,
+                    "tense" : "present",
+                    "value" : "être",
+                    "word" : "être"
+                  },
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 2,
+                    "tense" : "passé_compose",
+                    "value" : "avoir",
+                    "word" : "avoir"
+                  }
+                ],
+                "span" : "est",
+                "type" : "auxiliary"
+              },
+              {
+                "correction" : "dans",
+                "explanation" : "The preposition 'dans' is feminine and agrees with the feminine singular noun 'rue'.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 2,
+                    "tense" : "present",
+                    "value" : "féminin",
+                    "word" : "rue"
+                  },
+                  {
+                    "kind" : "agreement",
+                    "person" : 2,
+                    "tense" : "present",
+                    "value" : "une/la rue",
+                    "word" : "rue"
+                  }
+                ],
+                "span" : "dans",
+                "type" : "other"
+              }
+            ]
+          },
+          "toolCalls" : [
+            {
+              "args" : {
+                "noun" : "rue"
+              },
+              "result" : "rue: féminin (une/la rue); pluriel: rues",
+              "tool" : "lookupNoun"
+            },
+            {
+              "args" : {
+                "person" : "2",
+                "tense" : "passe_compose",
+                "verb" : "être"
+              },
+              "result" : "être, passé composé, tu: as été; passé composé auxiliary: avoir",
+              "tool" : "conjugate"
+            }
+          ]
+        },
+        {
+          "id" : "s09",
+          "latencyMs" : 9293,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Il faut que tu aies fait tes devoirs avant le dîner.",
+            "errors" : [
+              {
+                "correction" : "tu aies fait tes devoirs",
+                "explanation" : "In the passé composé, the auxiliary verb 'avoir' is used with the subject 'tu' and the past participle of the main verb 'faire'.",
+                "facts" : [
+                  {
+                    "kind" : "form",
+                    "person" : 2,
+                    "tense" : "passe_compose",
+                    "value" : "as fait",
+                    "word" : "faire"
+                  },
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 2,
+                    "tense" : "passe_compose",
+                    "value" : "avoir",
+                    "word" : "avoir"
+                  }
+                ],
+                "span" : "tu fais tes devoirs",
+                "type" : "conjugation"
+              },
+              {
+                "correction" : "dîner",
+                "explanation" : "The noun 'dîner' is masculine and singular, so it should be 'un dîner' instead of 'le dîner'.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "tense" : "un/le dîner",
+                    "value" : "masculin",
+                    "word" : "dîner"
+                  }
+                ],
+                "span" : "dîner",
+                "type" : "gender"
+              }
+            ]
+          },
+          "toolCalls" : [
+            {
+              "args" : {
+                "person" : "2",
+                "tense" : "passe_compose",
+                "verb" : "faire"
+              },
+              "result" : "faire, passé composé, tu: as fait; passé composé auxiliary: avoir",
+              "tool" : "conjugate"
+            },
+            {
+              "args" : {
+                "noun" : "dîner"
+              },
+              "result" : "dîner: masculin (un/le dîner); pluriel: dîners",
+              "tool" : "lookupNoun"
+            },
+            {
+              "args" : {
+                "subjectGender" : "masculin",
+                "subjectNumber" : "pluriel",
+                "verb" : "avoir"
+              },
+              "result" : "avoir uses avoir: the participle eu does not agree with the subject",
+              "tool" : "agreement"
+            }
+          ]
+        },
+        {
+          "id" : "s10",
+          "latencyMs" : 5890,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Mon frère a trouvé un travail au Canada en 2019.",
+            "errors" : [
+              {
+                "correction" : "a trouvé",
+                "explanation" : "In the passé composé, 'avoir' is used with the verb 'trouver' for third-person singular.",
+                "facts" : [
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 3,
+                    "tense" : "passé_compose",
+                    "value" : "avoir",
+                    "word" : "a"
+                  },
+                  {
+                    "kind" : "form",
+                    "person" : 3,
+                    "tense" : "passé_compose",
+                    "value" : "trouva",
+                    "word" : "trouver"
+                  }
+                ],
+                "span" : "a trouvé",
+                "type" : "conjugation"
+              },
+              {
+                "correction" : "un travail",
+                "explanation" : "The masculine singular form of 'travail' is used with 'un' in the passé composé.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 3,
+                    "tense" : "passé_compose",
+                    "value" : "masculin",
+                    "word" : "travail"
+                  },
+                  {
+                    "kind" : "agreement",
+                    "person" : 3,
+                    "tense" : "passé_compose",
+                    "value" : "un",
+                    "word" : "un"
+                  }
+                ],
+                "span" : "un travail",
+                "type" : "agreement"
+              }
+            ]
+          },
+          "toolCalls" : [
+            {
+              "args" : {
+                "noun" : "travail"
+              },
+              "result" : "travail: masculin (un/le travail); pluriel: travaux",
+              "tool" : "lookupNoun"
+            },
+            {
+              "args" : {
+                "person" : "3",
+                "tense" : "passe_compose",
+                "verb" : "trouver"
+              },
+              "result" : "trouver, passé composé, il/elle: a trouvé; passé composé auxiliary: avoir",
+              "tool" : "conjugate"
+            }
+          ]
+        },
+        {
+          "id" : "s11",
+          "latencyMs" : 7610,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "J'ai acheté un ordinateur et une chaise pour mon bureau.",
+            "errors" : [
+              {
+                "correction" : "ordinateur",
+                "explanation" : "The noun 'ordinateur' is masculine, so it should be 'un' in the singular and 'ordinateurs' in the plural.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 2,
+                    "tense" : "passé_compose",
+                    "value" : "masculin",
+                    "word" : "ordinateur"
+                  }
+                ],
+                "span" : "ordinateur",
+                "type" : "gender"
+              },
+              {
+                "correction" : "chaise",
+                "explanation" : "The noun 'chaise' is feminine, so it should be 'une' in the singular and 'chaises' in the plural.",
+                "facts" : [
+                  {
+                    "kind" : "agreement",
+                    "person" : 2,
+                    "tense" : "passé_compose",
+                    "value" : "féminin",
+                    "word" : "chaise"
+                  }
+                ],
+                "span" : "chaise",
+                "type" : "agreement"
+              }
+            ]
+          },
+          "toolCalls" : [
+            {
+              "args" : {
+                "noun" : "ordinateur"
+              },
+              "result" : "ordinateur: masculin (un/le ordinateur); pluriel: ordinateurs",
+              "tool" : "lookupNoun"
+            },
+            {
+              "args" : {
+                "noun" : "chaise"
+              },
+              "result" : "chaise: féminin (une/la chaise); pluriel: chaises",
+              "tool" : "lookupNoun"
+            },
+            {
+              "args" : {
+                "person" : "2",
+                "tense" : "passe_compose",
+                "verb" : "acheter"
+              },
+              "result" : "acheter, passé composé, tu: as acheté; passé composé auxiliary: avoir",
+              "tool" : "conjugate"
+            },
+            {
+              "args" : {
+                "subjectGender" : "féminin",
+                "subjectNumber" : "pluriel",
+                "verb" : "avoir"
+              },
+              "result" : "avoir uses avoir: the participle eu does not agree with the subject",
+              "tool" : "agreement"
+            }
+          ]
+        },
+        {
+          "id" : "s12",
+          "latencyMs" : 6304,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Vous avez fait beaucoup de bruit et vous avez dit des choses bizarres.",
+            "errors" : [
+              {
+                "correction" : "vous avez fait",
+                "explanation" : "In the passé composé, 'faire' is followed by 'avoir' for verbs ending in '-ir' or '-ir-er'.",
+                "facts" : [
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 2,
+                    "tense" : "passé composé",
+                    "value" : "avoir",
+                    "word" : "faire"
+                  },
+                  {
+                    "kind" : "form",
+                    "person" : 2,
+                    "tense" : "passé composé",
+                    "value" : "avoir",
+                    "word" : "faire"
+                  }
+                ],
+                "span" : "vous faisez",
+                "type" : "conjugation"
+              },
+              {
+                "correction" : "vous avez dit",
+                "explanation" : "In the passé composé, 'diser' is followed by 'avoir' for verbs ending in '-ir' or '-ir-er'.",
+                "facts" : [
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 2,
+                    "tense" : "passé composé",
+                    "value" : "avoir",
+                    "word" : "diser"
+                  },
+                  {
+                    "kind" : "form",
+                    "person" : 2,
+                    "tense" : "passé composé",
+                    "value" : "avoir",
+                    "word" : "diser"
+                  }
+                ],
+                "span" : "vous disez",
+                "type" : "conjugation"
+              }
+            ]
+          },
+          "toolCalls" : [
+            {
+              "args" : {
+                "noun" : "bruit"
+              },
+              "result" : "bruit: masculin (un/le bruit); pluriel: bruits",
+              "tool" : "lookupNoun"
+            },
+            {
+              "args" : {
+                "person" : "2",
+                "tense" : "passe_compose",
+                "verb" : "faire"
+              },
+              "result" : "faire, passé composé, tu: as fait; passé composé auxiliary: avoir",
+              "tool" : "conjugate"
+            },
+            {
+              "args" : {
+                "person" : "2",
+                "tense" : "passe_compose",
+                "verb" : "diser"
+              },
+              "result" : "diser (passe_compose): not in the dictionary; do not state this form",
+              "tool" : "conjugate"
+            }
+          ]
+        },
+        {
+          "id" : "s13",
+          "latencyMs" : 6292,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Nous sommes partis tôt et nous sommes arrivés à l'heure.",
+            "errors" : [
+              {
+                "correction" : "Nous sommes partis tôt et nous sommes arrivés à l'heure.",
+                "explanation" : "In the passé composé, 'sommes' becomes 'avons' with the auxiliary 'avoir', and 'partis' changes to 'arrivés' to match the subject 'tu'.",
+                "facts" : [
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 2,
+                    "tense" : "passé_compose",
+                    "value" : "avons",
+                    "word" : "sommes"
+                  },
+                  {
+                    "kind" : "form",
+                    "person" : 2,
+                    "tense" : "passé_compose",
+                    "value" : "arrivés",
+                    "word" : "partis"
+                  }
+                ],
+                "span" : "nous sommes partis tôt",
+                "type" : "conjugation"
+              },
+              {
+                "correction" : "Nous sommes arrivés à l'heure.",
+                "explanation" : "The subject 'nous' is plural, so the verb 'arriver' changes to 'arrivés', and the adjective 'heure' is feminine, so it remains 'heure'.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 2,
+                    "tense" : "passé_compose",
+                    "value" : "féminin",
+                    "word" : "heure"
+                  }
+                ],
+                "span" : "nous sommes arrivés à l'heure",
+                "type" : "agreement"
+              }
+            ]
+          },
+          "toolCalls" : [
+            {
+              "args" : {
+                "person" : "2",
+                "tense" : "passe_compose",
+                "verb" : "être"
+              },
+              "result" : "être, passé composé, tu: as été; passé composé auxiliary: avoir",
+              "tool" : "conjugate"
+            },
+            {
+              "args" : {
+                "person" : "2",
+                "tense" : "passe_compose",
+                "verb" : "arriver"
+              },
+              "result" : "arriver, passé composé, tu: es arrivé; passé composé auxiliary: être",
+              "tool" : "conjugate"
+            }
+          ]
+        },
+        {
+          "id" : "s14",
+          "latencyMs" : 10132,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Mes grands-parents ont eu",
+            "errors" : [
+              {
+                "correction" : "ont eu",
+                "explanation" : "In the passé composé, the auxiliary 'avoir' is used with the past participle of the main verb. Here, 'né' becomes 'né' in the passé composé, so 'avoir' is used with 'né'.",
+                "facts" : [
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 3,
+                    "tense" : "passe_compose",
+                    "value" : "avoir",
+                    "word" : "avoir"
+                  },
+                  {
+                    "kind" : "form",
+                    "person" : 3,
+                    "tense" : "passe_compose",
+                    "value" : "né",
+                    "word" : "né"
+                  }
+                ],
+                "span" : "ont né",
+                "type" : "conjugation"
+              }
+            ]
+          },
+          "toolCalls" : [
+            {
+              "args" : {
+                "noun" : "grand-parents"
+              },
+              "result" : "grand-parents: not in the dictionary; do not state its gender",
+              "tool" : "lookupNoun"
+            },
+            {
+              "args" : {
+                "person" : "3",
+                "tense" : "passe_compose",
+                "verb" : "né"
+              },
+              "result" : "né (passe_compose): not in the dictionary; do not state this form",
+              "tool" : "conjugate"
+            },
+            {
+              "args" : {
+                "person" : "3",
+                "tense" : "passe_compose",
+                "verb" : "être"
+              },
+              "result" : "être, passé composé, il/elle: a été; passé composé auxiliary: avoir",
+              "tool" : "conjugate"
+            },
+            {
+              "args" : {
+                "subjectGender" : "féminin",
+                "subjectNumber" : "pluriel",
+                "verb" : "avoir"
+              },
+              "result" : "avoir uses avoir: the participle eu does not agree with the subject",
+              "tool" : "agreement"
+            }
+          ]
+        },
+        {
+          "id" : "s15",
+          "latencyMs" : 8465,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Hier soir, nous avons regardé des films à la maison.",
+            "errors" : [
+              {
+                "correction" : "films",
+                "explanation" : "Un film est masculin, donc il faut le conjuguer avec avoir.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 2,
+                    "tense" : "passé_compose",
+                    "value" : "masculin",
+                    "word" : "film"
+                  }
+                ],
+                "span" : "film",
+                "type" : "gender"
+              },
+              {
+                "correction" : "avons regardé",
+                "explanation" : "Dans le passé composé, on utilise avoir avec les verbes réguliers.",
+                "facts" : [
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 2,
+                    "tense" : "passé_compose",
+                    "value" : "avoir",
+                    "word" : "avoir"
+                  }
+                ],
+                "span" : "avoir",
+                "type" : "auxiliary"
+              }
+            ]
+          },
+          "toolCalls" : [
+            {
+              "args" : {
+                "person" : "2",
+                "tense" : "passe_compose",
+                "verb" : "regarder"
+              },
+              "result" : "regarder, passé composé, tu: as regardé; passé composé auxiliary: avoir",
+              "tool" : "conjugate"
+            },
+            {
+              "args" : {
+                "noun" : "film"
+              },
+              "result" : "film: masculin (un/le film); pluriel: films",
+              "tool" : "lookupNoun"
+            },
+            {
+              "args" : {
+                "subjectGender" : "masculin",
+                "subjectNumber" : "pluriel",
+                "verb" : "avoir"
+              },
+              "result" : "avoir uses avoir: the participle eu does not agree with the subject",
+              "tool" : "agreement"
+            }
+          ]
+        },
+        {
+          "id" : "s16",
+          "latencyMs" : 6953,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Elles sont sorties avec des amis et elles ont mangé une pizza.",
+            "errors" : [
+              {
+                "correction" : "amis",
+                "explanation" : "Amis is masculine, so we use 'un' before it.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 2,
+                    "tense" : "singulier",
+                    "value" : "masculin",
+                    "word" : "amis"
+                  }
+                ],
+                "span" : "amis",
+                "type" : "gender"
+              },
+              {
+                "correction" : "ont mangé",
+                "explanation" : "In the passé composé, we use 'avoir' with the subject 'elles' (feminine plural).",
+                "facts" : [
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 2,
+                    "tense" : "passe_compose",
+                    "value" : "avoir",
+                    "word" : "avoir"
+                  }
+                ],
+                "span" : "ont mangé",
+                "type" : "auxiliary"
+              }
+            ]
+          },
+          "toolCalls" : [
+            {
+              "args" : {
+                "noun" : "amis"
+              },
+              "result" : "ami: masculin (un/le ami); pluriel: amis",
+              "tool" : "lookupNoun"
+            },
+            {
+              "args" : {
+                "person" : "2",
+                "tense" : "passe_compose",
+                "verb" : "mangé"
+              },
+              "result" : "mangé (passe_compose): not in the dictionary; do not state this form",
+              "tool" : "conjugate"
+            },
+            {
+              "args" : {
+                "person" : "2",
+                "tense" : "passe_compose",
+                "verb" : "être"
+              },
+              "result" : "être, passé composé, tu: as été; passé composé auxiliary: avoir",
+              "tool" : "conjugate"
+            }
+          ]
+        },
+        {
+          "id" : "s17",
+          "latencyMs" : 9054,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Je veux que vous soyez à ma fête samedi.",
+            "errors" : [
+              {
+                "correction" : "vous soyez",
+                "explanation" : "In the passé composé, 'vous' takes the auxiliary 'être' and the correct form of the verb 'venir' is 'êtes venus'.",
+                "facts" : [
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 2,
+                    "tense" : "passé_compose",
+                    "value" : "être",
+                    "word" : "vous"
+                  },
+                  {
+                    "kind" : "form",
+                    "person" : 2,
+                    "tense" : "passé_compose",
+                    "value" : "êtes venus",
+                    "word" : "venir"
+                  }
+                ],
+                "span" : "vous venez",
+                "type" : "conjugation"
+              },
+              {
+                "correction" : "samedi",
+                "explanation" : "The gender of 'samedi' is masculine, so it should be capitalized as 'Samedi'.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "tense" : "passé_compose",
+                    "value" : "masculin",
+                    "word" : "samedi"
+                  }
+                ],
+                "span" : "samedi",
+                "type" : "other"
+              }
+            ]
+          },
+          "toolCalls" : [
+            {
+              "args" : {
+                "person" : "2",
+                "tense" : "passe_compose",
+                "verb" : "venir"
+              },
+              "result" : "venir, passé composé, tu: es venu; passé composé auxiliary: être",
+              "tool" : "conjugate"
+            },
+            {
+              "args" : {
+                "noun" : "fête"
+              },
+              "result" : "fête: féminin (une/la fête); pluriel: fêtes",
+              "tool" : "lookupNoun"
+            },
+            {
+              "args" : {
+                "subjectGender" : "féminin",
+                "subjectNumber" : "pluriel",
+                "verb" : "être"
+              },
+              "result" : "être uses avoir: the participle été does not agree with the subject",
+              "tool" : "agreement"
+            }
+          ]
+        },
+        {
+          "id" : "s18",
+          "latencyMs" : 11421,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "L'été dernier, je suis restée à Montréal avec ma famille.",
+            "errors" : [
+              {
+                "correction" : "ma famille",
+                "explanation" : "Family is feminine in French, so we use 'une' or 'la' before it.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 2,
+                    "tense" : "passé_compose",
+                    "value" : "féminin",
+                    "word" : "famille"
+                  }
+                ],
+                "span" : "ma famille",
+                "type" : "gender"
+              },
+              {
+                "correction" : "avec",
+                "explanation" : "In the passé composé, 'avec' is followed by 'avoir'.",
+                "facts" : [
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 2,
+                    "tense" : "passé_compose",
+                    "value" : "avoir",
+                    "word" : "avec"
+                  }
+                ],
+                "span" : "avec",
+                "type" : "auxiliary"
+              },
+              {
+                "correction" : "l'été dernier",
+                "explanation" : "The phrase 'l'été dernier' is already in the correct passé composé form.",
+                "facts" : [
+                  {
+                    "kind" : "form",
+                    "person" : 2,
+                    "tense" : "passé_compose",
+                    "value" : "passé composé",
+                    "word" : "l'été dernier"
+                  }
+                ],
+                "span" : "l'été dernier",
+                "type" : "other"
+              }
+            ]
+          },
+          "toolCalls" : [
+            {
+              "args" : {
+                "person" : "2",
+                "tense" : "passe_compose",
+                "verb" : "être"
+              },
+              "result" : "être, passé composé, tu: as été; passé composé auxiliary: avoir",
+              "tool" : "conjugate"
+            },
+            {
+              "args" : {
+                "noun" : "famille"
+              },
+              "result" : "famille: féminin (une/la famille); pluriel: familles",
+              "tool" : "lookupNoun"
+            },
+            {
+              "args" : {
+                "person" : "2",
+                "tense" : "passe_compose",
+                "verb" : "rester"
+              },
+              "result" : "rester, passé composé, tu: es resté; passé composé auxiliary: être",
+              "tool" : "conjugate"
+            },
+            {
+              "args" : {
+                "subjectGender" : "féminin",
+                "subjectNumber" : "pluriel",
+                "verb" : "rester"
+              },
+              "result" : "rester uses être: participle agreed with a feminine plural subject = restées",
+              "tool" : "agreement"
+            }
+          ]
+        },
+        {
+          "id" : "s19",
+          "latencyMs" : 10786,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Je pense que tu as pris le bus ce matin.",
+            "errors" : [
+              {
+                "correction" : "tu as pris le bus ce matin.",
+                "explanation" : "The correct form of 'avoir' in the passé composé for 'tu' is 'as eu'.",
+                "facts" : [
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 2,
+                    "tense" : "passé_compose",
+                    "value" : "avoir",
+                    "word" : "avoir"
+                  },
+                  {
+                    "kind" : "form",
+                    "person" : 2,
+                    "tense" : "passé_compose",
+                    "value" : "pris",
+                    "word" : "pris"
+                  }
+                ],
+                "span" : "tu as pris la bus ce matin.",
+                "type" : "conjugation"
+              },
+              {
+                "correction" : "le bus",
+                "explanation" : "The correct gender for 'bus' in the masculine singular is 'le'.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 2,
+                    "tense" : "passé_compose",
+                    "value" : "masculin",
+                    "word" : "bus"
+                  }
+                ],
+                "span" : "la bus",
+                "type" : "gender"
+              }
+            ]
+          },
+          "toolCalls" : [
+            {
+              "args" : {
+                "person" : "2",
+                "tense" : "passe_compose",
+                "verb" : "penser"
+              },
+              "result" : "penser, passé composé, tu: as pensé; passé composé auxiliary: avoir",
+              "tool" : "conjugate"
+            },
+            {
+              "args" : {
+                "noun" : "bus"
+              },
+              "result" : "bus: masculin (un/le bus); pluriel: bus",
+              "tool" : "lookupNoun"
+            },
+            {
+              "args" : {
+                "person" : "2",
+                "tense" : "passe_compose",
+                "verb" : "avoir"
+              },
+              "result" : "avoir, passé composé, tu: as eu; passé composé auxiliary: avoir",
+              "tool" : "conjugate"
+            },
+            {
+              "args" : {
+                "subjectGender" : "féminin",
+                "subjectNumber" : "pluriel",
+                "verb" : "avoir"
+              },
+              "result" : "avoir uses avoir: the participle eu does not agree with the subject",
+              "tool" : "agreement"
+            }
+          ]
+        },
+        {
+          "id" : "s20",
+          "latencyMs" : 7299,
+          "modelVersion" : "apple-foundation-models-system-language-model",
+          "output" : {
+            "corrected" : "Quand j'étais petite, je suis allé à l'école avec ma sœur.",
+            "errors" : [
+              {
+                "correction" : "je suis",
+                "explanation" : "In the passé composé, 'aller' is followed by 'être' for verbs ending in '-ir' or '-ir-er'.",
+                "facts" : [
+                  {
+                    "kind" : "auxiliary",
+                    "person" : 2,
+                    "tense" : "present",
+                    "value" : "être",
+                    "word" : "vais"
+                  },
+                  {
+                    "kind" : "form",
+                    "person" : 2,
+                    "tense" : "passe_compose",
+                    "value" : "es",
+                    "word" : "vais"
+                  }
+                ],
+                "span" : "je vais",
+                "type" : "conjugation"
+              },
+              {
+                "correction" : "avec",
+                "explanation" : "The preposition 'à' is changed to 'avec' to match the feminine subject 'sœur'.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 1,
+                    "tense" : "present",
+                    "value" : "masculin",
+                    "word" : "pied"
+                  },
+                  {
+                    "kind" : "agreement",
+                    "person" : 1,
+                    "tense" : "present",
+                    "value" : "un",
+                    "word" : "pied"
+                  }
+                ],
+                "span" : "à pied",
+                "type" : "other"
+              },
+              {
+                "correction" : "ma",
+                "explanation" : "The possessive pronoun 'mon' is changed to 'ma' to agree with the feminine subject 'sœur'.",
+                "facts" : [
+                  {
+                    "kind" : "gender",
+                    "person" : 1,
+                    "tense" : "present",
+                    "value" : "masculin",
+                    "word" : "mon"
+                  }
+                ],
+                "span" : "mon",
+                "type" : "gender"
+              }
+            ]
+          },
+          "toolCalls" : [
+            {
+              "args" : {
+                "noun" : "sœur"
+              },
+              "result" : "sœur: féminin (une/la sœur); pluriel: sœurs",
+              "tool" : "lookupNoun"
+            },
+            {
+              "args" : {
+                "noun" : "école"
+              },
+              "result" : "école: féminin (une/la école); pluriel: écoles",
+              "tool" : "lookupNoun"
+            },
+            {
+              "args" : {
+                "person" : "2",
+                "tense" : "passe_compose",
+                "verb" : "aller"
+              },
+              "result" : "aller, passé composé, tu: es allé; passé composé auxiliary: être",
+              "tool" : "conjugate"
+            }
+          ]
+        }
+      ],
+      "mode" : "tools_on",
+      "model" : "apple-foundation-models (via Firebase AI Logic)",
+      "route" : "on_device_only",
+      "startedAt" : "2026-11-16T22:15:51Z"
+    }
+  ]
+}

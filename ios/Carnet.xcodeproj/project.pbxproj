@@ -1,0 +1,586 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		04403794F79B5758DBA21545 /* KillTestView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 579B1B1C1526FD39CC41ADE0 /* KillTestView.swift */; };
+		21005F96330B4A50B514444A /* Lexicon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29F48A5905D18705A3FA84C7 /* Lexicon.swift */; };
+		229C9F42A0FF9DCDB42122DC /* SentenceChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86C3B27643FB94221209EB10 /* SentenceChecker.swift */; };
+		39B0D1D714D4E5F202708C4F /* sentences.json in Resources */ = {isa = PBXBuildFile; fileRef = C519A14C7CD2C58191F37347 /* sentences.json */; };
+		43B954DD73146411138A18CF /* FirebaseAppCheck in Frameworks */ = {isa = PBXBuildFile; productRef = B3985CED5E38AD4F9E26B5ED /* FirebaseAppCheck */; };
+		566B810BEBC89DCA8605DC6B /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = EDE0D34F3ED5D943DEFEA0C0 /* GoogleService-Info.plist */; };
+		6A21D8243D991981CA5AE73E /* KillTestRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 165D96FF595C3704539A9EE6 /* KillTestRunner.swift */; };
+		84CB707662467ED1467CB8C1 /* LexiconTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0D2EF58C35657FF5723EBC3 /* LexiconTests.swift */; };
+		8E624208203D7FC438C83C01 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 87E349EA395FED8BDC131FCF /* FirebaseCore */; };
+		9CA3CB992EE75988FA0617B2 /* lexicon-fr.json in Resources */ = {isa = PBXBuildFile; fileRef = 094DBBECC2150972032DEFD3 /* lexicon-fr.json */; };
+		A9147CBC700DD87076C4A4B8 /* FrenchTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B54E718A01CFA190DBFA0833 /* FrenchTextView.swift */; };
+		AFB6E263B5D023152A1DAC65 /* CarnetApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E973CE225E349EB5DE036FF /* CarnetApp.swift */; };
+		B4F64F2B2DFBCFF3F4BCD833 /* CheckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE5CDFBF7942C2834E0D2554 /* CheckView.swift */; };
+		D42B24222896EA9A0AB02904 /* LexiconTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F2525A62B385B990B2904D1 /* LexiconTools.swift */; };
+		E118D5D520465E87250190E0 /* FirebasePerformance in Frameworks */ = {isa = PBXBuildFile; productRef = 903F31A09C7D9056A2436B1C /* FirebasePerformance */; };
+		E714A925EADF473ECF501BB5 /* CheckResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E2256DFE58677F47C6D9A4B /* CheckResult.swift */; };
+		FFBA49A0B607C5F23F7B2D70 /* FirebaseAILogic in Frameworks */ = {isa = PBXBuildFile; productRef = B392F41E7DF289B958D1A29A /* FirebaseAILogic */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		219DCCB8CA883DCAE51E4615 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BA63BD58E55A9A29C72BC72F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7B84A79F4EC1FADEB1303229;
+			remoteInfo = Carnet;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		094DBBECC2150972032DEFD3 /* lexicon-fr.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "lexicon-fr.json"; sourceTree = "<group>"; };
+		165D96FF595C3704539A9EE6 /* KillTestRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KillTestRunner.swift; sourceTree = "<group>"; };
+		1E973CE225E349EB5DE036FF /* CarnetApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarnetApp.swift; sourceTree = "<group>"; };
+		29F48A5905D18705A3FA84C7 /* Lexicon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lexicon.swift; sourceTree = "<group>"; };
+		579B1B1C1526FD39CC41ADE0 /* KillTestView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KillTestView.swift; sourceTree = "<group>"; };
+		5E34D32EDF7CE2CF7F21CE16 /* Carnet.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Carnet.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5F2525A62B385B990B2904D1 /* LexiconTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LexiconTools.swift; sourceTree = "<group>"; };
+		6BBADB9DB830BE4E6C0BBABF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		7E2256DFE58677F47C6D9A4B /* CheckResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckResult.swift; sourceTree = "<group>"; };
+		86C3B27643FB94221209EB10 /* SentenceChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SentenceChecker.swift; sourceTree = "<group>"; };
+		B54E718A01CFA190DBFA0833 /* FrenchTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrenchTextView.swift; sourceTree = "<group>"; };
+		BD6399D8979A6ACE3B737F51 /* CarnetTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CarnetTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C519A14C7CD2C58191F37347 /* sentences.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = sentences.json; sourceTree = "<group>"; };
+		E0D2EF58C35657FF5723EBC3 /* LexiconTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LexiconTests.swift; sourceTree = "<group>"; };
+		EDE0D34F3ED5D943DEFEA0C0 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		FE5CDFBF7942C2834E0D2554 /* CheckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1F58862BE735EDDC960A7C29 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8E624208203D7FC438C83C01 /* FirebaseCore in Frameworks */,
+				FFBA49A0B607C5F23F7B2D70 /* FirebaseAILogic in Frameworks */,
+				43B954DD73146411138A18CF /* FirebaseAppCheck in Frameworks */,
+				E118D5D520465E87250190E0 /* FirebasePerformance in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		073602015D5E1EA571B07088 /* AI */ = {
+			isa = PBXGroup;
+			children = (
+				7E2256DFE58677F47C6D9A4B /* CheckResult.swift */,
+				5F2525A62B385B990B2904D1 /* LexiconTools.swift */,
+				86C3B27643FB94221209EB10 /* SentenceChecker.swift */,
+			);
+			path = AI;
+			sourceTree = "<group>";
+		};
+		11741495736F186ED7D35D42 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				FE5CDFBF7942C2834E0D2554 /* CheckView.swift */,
+				B54E718A01CFA190DBFA0833 /* FrenchTextView.swift */,
+				579B1B1C1526FD39CC41ADE0 /* KillTestView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		17CE0B534E885F70FF137842 /* eval */ = {
+			isa = PBXGroup;
+			children = (
+				EDFC15D6EF04929ECE7DB98A /* killtest */,
+			);
+			path = eval;
+			sourceTree = "<group>";
+		};
+		600957C2596B0A315C2CEC1C /* lexicon */ = {
+			isa = PBXGroup;
+			children = (
+				76C756F1A9689EF797B18990 /* data */,
+			);
+			path = lexicon;
+			sourceTree = "<group>";
+		};
+		683AFBDD68BDB8F3F095EE7A /* carnet */ = {
+			isa = PBXGroup;
+			children = (
+				17CE0B534E885F70FF137842 /* eval */,
+				600957C2596B0A315C2CEC1C /* lexicon */,
+			);
+			name = carnet;
+			path = ..;
+			sourceTree = "<group>";
+		};
+		76C756F1A9689EF797B18990 /* data */ = {
+			isa = PBXGroup;
+			children = (
+				094DBBECC2150972032DEFD3 /* lexicon-fr.json */,
+			);
+			path = data;
+			sourceTree = "<group>";
+		};
+		86095A18596399FAC4579CA0 /* Eval */ = {
+			isa = PBXGroup;
+			children = (
+				165D96FF595C3704539A9EE6 /* KillTestRunner.swift */,
+			);
+			path = Eval;
+			sourceTree = "<group>";
+		};
+		8C23124E3ADD509A22BD61FD = {
+			isa = PBXGroup;
+			children = (
+				B8623EEEE343C85752C0D417 /* Carnet */,
+				683AFBDD68BDB8F3F095EE7A /* carnet */,
+				C3E012BEDB954684B384F731 /* CarnetTests */,
+				BC510AE98049C7148B0BF77C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A4B27804F3C0D62C1BC3FB61 /* Lexicon */ = {
+			isa = PBXGroup;
+			children = (
+				29F48A5905D18705A3FA84C7 /* Lexicon.swift */,
+			);
+			path = Lexicon;
+			sourceTree = "<group>";
+		};
+		B8623EEEE343C85752C0D417 /* Carnet */ = {
+			isa = PBXGroup;
+			children = (
+				1E973CE225E349EB5DE036FF /* CarnetApp.swift */,
+				EDE0D34F3ED5D943DEFEA0C0 /* GoogleService-Info.plist */,
+				6BBADB9DB830BE4E6C0BBABF /* Info.plist */,
+				073602015D5E1EA571B07088 /* AI */,
+				86095A18596399FAC4579CA0 /* Eval */,
+				A4B27804F3C0D62C1BC3FB61 /* Lexicon */,
+				11741495736F186ED7D35D42 /* Views */,
+			);
+			path = Carnet;
+			sourceTree = "<group>";
+		};
+		BC510AE98049C7148B0BF77C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5E34D32EDF7CE2CF7F21CE16 /* Carnet.app */,
+				BD6399D8979A6ACE3B737F51 /* CarnetTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C3E012BEDB954684B384F731 /* CarnetTests */ = {
+			isa = PBXGroup;
+			children = (
+				E0D2EF58C35657FF5723EBC3 /* LexiconTests.swift */,
+			);
+			path = CarnetTests;
+			sourceTree = "<group>";
+		};
+		EDFC15D6EF04929ECE7DB98A /* killtest */ = {
+			isa = PBXGroup;
+			children = (
+				C519A14C7CD2C58191F37347 /* sentences.json */,
+			);
+			path = killtest;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		35D89EEC1B384FEC65694417 /* CarnetTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2F3CE471DD9CFD8FD743B8B5 /* Build configuration list for PBXNativeTarget "CarnetTests" */;
+			buildPhases = (
+				E18AD5DB3A5488B1626BD5E6 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CB239FB9C369E572BBF9EABA /* PBXTargetDependency */,
+			);
+			name = CarnetTests;
+			packageProductDependencies = (
+			);
+			productName = CarnetTests;
+			productReference = BD6399D8979A6ACE3B737F51 /* CarnetTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		7B84A79F4EC1FADEB1303229 /* Carnet */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2FB1B7894488007944527811 /* Build configuration list for PBXNativeTarget "Carnet" */;
+			buildPhases = (
+				9F7D42AC2FAF3BD8215A59DE /* Sources */,
+				DD9B3FE5ACFDC91DD83BD25D /* Resources */,
+				1F58862BE735EDDC960A7C29 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Carnet;
+			packageProductDependencies = (
+				87E349EA395FED8BDC131FCF /* FirebaseCore */,
+				B392F41E7DF289B958D1A29A /* FirebaseAILogic */,
+				B3985CED5E38AD4F9E26B5ED /* FirebaseAppCheck */,
+				903F31A09C7D9056A2436B1C /* FirebasePerformance */,
+			);
+			productName = Carnet;
+			productReference = 5E34D32EDF7CE2CF7F21CE16 /* Carnet.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		BA63BD58E55A9A29C72BC72F /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					7B84A79F4EC1FADEB1303229 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = B660BCE36326861FD2353FE6 /* Build configuration list for PBXProject "Carnet" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 8C23124E3ADD509A22BD61FD;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				15342057DE5002AFCDC53DE7 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = BC510AE98049C7148B0BF77C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7B84A79F4EC1FADEB1303229 /* Carnet */,
+				35D89EEC1B384FEC65694417 /* CarnetTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		DD9B3FE5ACFDC91DD83BD25D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				566B810BEBC89DCA8605DC6B /* GoogleService-Info.plist in Resources */,
+				9CA3CB992EE75988FA0617B2 /* lexicon-fr.json in Resources */,
+				39B0D1D714D4E5F202708C4F /* sentences.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		9F7D42AC2FAF3BD8215A59DE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AFB6E263B5D023152A1DAC65 /* CarnetApp.swift in Sources */,
+				E714A925EADF473ECF501BB5 /* CheckResult.swift in Sources */,
+				B4F64F2B2DFBCFF3F4BCD833 /* CheckView.swift in Sources */,
+				A9147CBC700DD87076C4A4B8 /* FrenchTextView.swift in Sources */,
+				6A21D8243D991981CA5AE73E /* KillTestRunner.swift in Sources */,
+				04403794F79B5758DBA21545 /* KillTestView.swift in Sources */,
+				21005F96330B4A50B514444A /* Lexicon.swift in Sources */,
+				D42B24222896EA9A0AB02904 /* LexiconTools.swift in Sources */,
+				229C9F42A0FF9DCDB42122DC /* SentenceChecker.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E18AD5DB3A5488B1626BD5E6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				84CB707662467ED1467CB8C1 /* LexiconTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		CB239FB9C369E572BBF9EABA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7B84A79F4EC1FADEB1303229 /* Carnet */;
+			targetProxy = 219DCCB8CA883DCAE51E4615 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		5A192882DB6F1385B05B278D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Carnet/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = "-ObjC";
+				PRODUCT_BUNDLE_IDENTIFIER = dev.zencronic.carnet;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		630C24E93EF1F2FAA94F1554 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		686BF754A5A864991CACE807 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		90E3369611786B6AA3A4304B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Carnet/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = "-ObjC";
+				PRODUCT_BUNDLE_IDENTIFIER = dev.zencronic.carnet;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		964094734491ED305F0B8D47 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.zencronic.CarnetTests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Carnet.app/Carnet";
+			};
+			name = Debug;
+		};
+		B0D17F4FF983B53272A938AE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.zencronic.CarnetTests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Carnet.app/Carnet";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2F3CE471DD9CFD8FD743B8B5 /* Build configuration list for PBXNativeTarget "CarnetTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				964094734491ED305F0B8D47 /* Debug */,
+				B0D17F4FF983B53272A938AE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		2FB1B7894488007944527811 /* Build configuration list for PBXNativeTarget "Carnet" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				90E3369611786B6AA3A4304B /* Debug */,
+				5A192882DB6F1385B05B278D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B660BCE36326861FD2353FE6 /* Build configuration list for PBXProject "Carnet" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				630C24E93EF1F2FAA94F1554 /* Debug */,
+				686BF754A5A864991CACE807 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		15342057DE5002AFCDC53DE7 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = exactVersion;
+				version = 12.19.3;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		87E349EA395FED8BDC131FCF /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 15342057DE5002AFCDC53DE7 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		903F31A09C7D9056A2436B1C /* FirebasePerformance */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 15342057DE5002AFCDC53DE7 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebasePerformance;
+		};
+		B392F41E7DF289B958D1A29A /* FirebaseAILogic */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 15342057DE5002AFCDC53DE7 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAILogic;
+		};
+		B3985CED5E38AD4F9E26B5ED /* FirebaseAppCheck */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 15342057DE5002AFCDC53DE7 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAppCheck;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = BA63BD58E55A9A29C72BC72F /* Project object */;
+}

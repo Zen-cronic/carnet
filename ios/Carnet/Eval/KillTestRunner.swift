@@ -1,0 +1,136 @@
+import Foundation
+import Observation
+import UIKit
+
+/// Runs the bundled eval sentences through the on-device model with tools off, then on,
+/// and writes one JSON file that eval/scripts/score.ts reads.
+@MainActor
+@Observable
+final class KillTestRunner {
+  struct GoldFile: Decodable {
+    struct Sentence: Decodable {
+      let id: String
+      let text: String
+    }
+
+    let sentences: [Sentence]
+  }
+
+  struct Item: Codable, Sendable {
+    let id: String
+    let latencyMs: Int
+    let modelVersion: String?
+    let output: ExportOutput?
+    let toolCalls: [ToolCallRecord]
+    let error: String?
+  }
+
+  struct Run: Codable, Sendable {
+    let mode: String
+    let route: String
+    let model: String
+    let device: String
+    let startedAt: String
+    var items: [Item]
+  }
+
+  struct Export: Codable, Sendable {
+    let app: String
+    let device: String
+    let os: String
+    let onDeviceAvailability: String
+    let createdAt: String
+    let runs: [Run]
+  }
+
+  var isRunning = false
+  var status = "Ready"
+  var progress: (done: Int, total: Int) = (0, 0)
+  var lastExportURL: URL?
+  var summary: [String] = []
+
+  private let route: SentenceChecker.Route = .onDeviceOnly
+
+  func run() async {
+    guard !isRunning else { return }
+    isRunning = true
+    defer { isRunning = false }
+    summary = []
+    let sentences: [GoldFile.Sentence]
+    do {
+      guard let url = Bundle.main.url(forResource: "sentences", withExtension: "json") else {
+        status = "sentences.json is missing from the bundle"
+        return
+      }
+      sentences = try JSONDecoder().decode(GoldFile.self, from: Data(contentsOf: url)).sentences
+    } catch {
+      status = "Could not read sentences: \(error.localizedDescription)"
+      return
+    }
+
+    let device = Self.deviceDescription
+    let iso = ISO8601DateFormatter()
+    var runs: [Run] = []
+    progress = (0, sentences.count * 2)
+    for useTools in [false, true] {
+      let mode = useTools ? "tools_on" : "tools_off"
+      var run = Run(mode: mode, route: route.rawValue, model: "apple-foundation-models (via Firebase AI Logic)", device: device, startedAt: iso.string(from: .now), items: [])
+      let checker = SentenceChecker(route: route, useTools: useTools)
+      for s in sentences {
+        status = "\(mode): \(s.id)"
+        let clock = ContinuousClock()
+        let start = clock.now
+        do {
+          let out = try await checker.check(s.text)
+          run.items.append(Item(id: s.id, latencyMs: Self.ms(out.latency), modelVersion: out.modelVersion, output: ExportOutput(out.result), toolCalls: out.toolCalls, error: nil))
+        } catch {
+          run.items.append(Item(id: s.id, latencyMs: Self.ms(clock.now - start), modelVersion: nil, output: nil, toolCalls: [], error: String(describing: error)))
+        }
+        progress.done += 1
+      }
+      let failed = run.items.filter { $0.error != nil }.count
+      let lat = run.items.filter { $0.error == nil }.map(\.latencyMs).sorted()
+      let median = lat.isEmpty ? 0 : lat[lat.count / 2]
+      summary.append("\(mode): \(run.items.count - failed)/\(run.items.count) answered, median \(median) ms")
+      runs.append(run)
+    }
+
+    let export = Export(
+      app: "Carnet \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?")",
+      device: device,
+      os: "\(UIDevice.current.systemName) \(UIDevice.current.systemVersion)",
+      onDeviceAvailability: SentenceChecker.onDeviceAvailability,
+      createdAt: iso.string(from: .now),
+      runs: runs
+    )
+    do {
+      let encoder = JSONEncoder()
+      encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
+      let stamp = iso.string(from: .now).replacingOccurrences(of: ":", with: "-")
+      let url = URL.documentsDirectory.appending(path: "killtest-\(stamp).json")
+      try encoder.encode(export).write(to: url)
+      lastExportURL = url
+      status = "Done. Saved \(url.lastPathComponent)"
+      print("KILLTEST_DONE \(url.path)")
+    } catch {
+      status = "Could not save results: \(error.localizedDescription)"
+    }
+  }
+
+  private static func ms(_ d: Duration) -> Int {
+    Int(d.components.seconds * 1000) + Int(d.components.attoseconds / 1_000_000_000_000_000)
+  }
+
+  static var deviceDescription: String {
+    var info = utsname()
+    uname(&info)
+    let machine = withUnsafeBytes(of: &info.machine) { raw in
+      String(decoding: raw.prefix(while: { $0 != 0 }), as: UTF8.self)
+    }
+    #if targetEnvironment(simulator)
+      return "Simulator (\(UIDevice.current.model), host \(machine))"
+    #else
+      return "\(UIDevice.current.model) \(machine)"
+    #endif
+  }
+}
