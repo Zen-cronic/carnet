@@ -1,0 +1,49 @@
+Licence for the data in lexicon/data/
+
+The file lexicon/data/lexicon-fr.json is derived from Lexique 3.83, a lexical
+database of French by Boris New, Christophe Pallier and contributors
+(http://www.lexique.org), which is licensed under the Creative Commons
+Attribution-ShareAlike 4.0 International licence (CC BY-SA 4.0).
+
+Attribution
+
+  Lexique 3.83, B. New, C. Pallier et al., www.lexique.org, CC BY-SA 4.0.
+  Source file: http://www.lexique.org/databases/Lexique383/Lexique383.zip
+
+  Citation: New, B., Pallier, C., Brysbaert, M., Ferrand, L. (2004)
+  Lexique 2 : A New French Lexical Database. Behavior Research Methods,
+  Instruments, & Computers, 36 (3), 516-524.
+
+Changes made
+
+  The derived file is a subset of Lexique 3.83, reshaped for lookup:
+  - the most frequent nouns, adjectives and verbs are kept; all other words
+    and all other columns (phonology, syllables, frequencies, etc.) are dropped;
+  - nouns are keyed by their singular form with a gender and a plural form;
+    adjectives by their masculine singular with the four forms; verbs by their
+    infinitive with five tense tables built from the "infover" column and a
+    past participle;
+  - forms the corpus does not attest are filled by regular conjugation and
+    agreement rules where those rules have no exception for the verb or
+    adjective concerned, and each such cell is listed in a "derived" field;
+  - "oeu"/"oei" are written with the ligature (cœur, sœur, œil);
+  - noun genders that Lexique leaves blank, and a small number of genders and
+    forms that disagree with standard usage, were set by hand after a
+    comparison with the English Wiktionary (CC BY-SA 4.0); the auxiliary of
+    each verb and the list of verbs conjugated with être were written by
+    hand and compared with Wiktionary in the same way.
+  See lexicon/PROVENANCE.md for the selection rules and every manual decision.
+
+Licence of the derived file
+
+  lexicon/data/lexicon-fr.json is shared under the same licence, Creative
+  Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0):
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+  You may copy, adapt and redistribute it, including commercially, provided
+  you give the attribution above, indicate changes, and share your adaptations
+  under CC BY-SA 4.0. The data is provided as is, without warranty.
+
+The scripts that build the file (lexicon/scripts/) and the query code
+(lexicon/src/) are part of the application and are licensed under the
+Apache License 2.0, like the rest of this repository (see LICENSE).

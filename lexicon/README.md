@@ -15,10 +15,13 @@ The dictionary the on-device model must call for every grammar fact, and the ora
   // lemma -> gender ("m", "f" or "mf" when both are attested) and plural form
   "nouns": { "maison": { "g": "f", "pl": "maisons" } },
   // masculine singular lemma -> the four forms
+  // (optional "derived": forms filled by a regular rule, e.g. ["fp"])
   "adjectives": { "petit": { "ms": "petit", "fs": "petite", "mp": "petits", "fp": "petites" } },
   // infinitive -> auxiliary, past participle (masculine singular) and tense tables.
   // Persons are always in this order: je, tu, il/elle/on, nous, vous, ils/elles.
-  // A form that is not attested is null.
+  // A form that is neither attested nor derivable by a regular rule is null
+  // (e.g. "je" forms of falloir). Cells filled by a rule rather than read from
+  // the corpus are listed in the optional "derived" array as "tense:index".
   "verbs": {
     "aller": {
       "aux": "être",            // "avoir", "être" or "both" (e.g. passer, sortir, monter)
@@ -27,7 +30,8 @@ The dictionary the on-device model must call for every grammar fact, and the ora
       "impf": ["allais", "...", "..."],
       "fut":  ["irai", "..."],
       "cond": ["irais", "..."],
-      "subj": ["aille", "..."]
+      "subj": ["aille", "..."],
+      "derived": ["subj:3", "subj:4"]
     }
   },
   // Verbs conjugated with être in the passé composé (non-reflexive use).
@@ -35,6 +39,19 @@ The dictionary the on-device model must call for every grammar fact, and the ora
   "etreVerbs": ["aller", "arriver", "..."]
 }
 ```
+
+## Query module: `lexicon/src/lexicon.ts`
+
+`loadLexicon(path?)`, `lookupNoun(word)`, `lookupAdjective(word)`, `conjugate(verb, tense, person, { directObject?, gender? })`, `agreement(participle, auxiliary, subjectGender, number)`, `isEtreVerb(verb)`, `auxiliaryOf(verb)`. Inputs are lowercased and NFC-normalised; `se lever` / `s'appeler` are looked up as `lever` / `appeler` with auxiliary être.
+
+## Building and checking
+
+```sh
+npm run lexicon:build -- path/to/Lexique383.tsv     # default: lexicon/.cache/Lexique383.tsv
+node lexicon/scripts/crosscheck-wiktionary.ts         # compare with Wiktionary (network)
+```
+
+See `PROVENANCE.md` for sources, checksums, selection rules and the cross-check results.
 
 ## Rules the tools apply in code
 
