@@ -1,0 +1,46 @@
+# Offline French lexicon
+
+The dictionary the on-device model must call for every grammar fact, and the oracle the eval checks gold labels against. Built from published data by `lexicon/scripts/build.ts`; the generated file is committed so the app works offline from the first launch.
+
+## File: `lexicon/data/lexicon-fr.json`
+
+```jsonc
+{
+  "meta": {
+    "version": "1",
+    "built": "2026-11-16",
+    "sources": [ { "name": "Lexique 3.83", "url": "...", "licence": "CC BY-SA 4.0", "sha256": "..." } ],
+    "counts": { "nouns": 0, "adjectives": 0, "verbs": 0, "etreVerbs": 0 }
+  },
+  // lemma -> gender ("m", "f" or "mf" when both are attested) and plural form
+  "nouns": { "maison": { "g": "f", "pl": "maisons" } },
+  // masculine singular lemma -> the four forms
+  "adjectives": { "petit": { "ms": "petit", "fs": "petite", "mp": "petits", "fp": "petites" } },
+  // infinitive -> auxiliary, past participle (masculine singular) and tense tables.
+  // Persons are always in this order: je, tu, il/elle/on, nous, vous, ils/elles.
+  // A form that is not attested is null.
+  "verbs": {
+    "aller": {
+      "aux": "être",            // "avoir", "être" or "both" (e.g. passer, sortir, monter)
+      "pp": "allé",
+      "pres": ["vais", "vas", "va", "allons", "allez", "vont"],
+      "impf": ["allais", "...", "..."],
+      "fut":  ["irai", "..."],
+      "cond": ["irais", "..."],
+      "subj": ["aille", "..."]
+    }
+  },
+  // Verbs conjugated with être in the passé composé (non-reflexive use).
+  // Any reflexive (pronominal) use also takes être; code applies that rule.
+  "etreVerbs": ["aller", "arriver", "..."]
+}
+```
+
+## Rules the tools apply in code
+
+- Past participle agreement with être: add `e` for feminine, `s` for plural, unless the participle already ends in `s` or `x` (plural only).
+- Elision (`j'`) is a display concern, not stored here.
+
+## Licences
+
+See `LICENSE-DATA`. The app code is Apache-2.0; this data is CC BY-SA 4.0 because it is derived from Lexique 3.83.

@@ -1,0 +1,39 @@
+# Firebase client config and secrets (each developer adds their own)
+GoogleService-Info.plist
+**/GoogleService-Info.plist
+firebase-config.local.*
+web/src/firebase-config.local.ts
+.env
+.env.*
+!.env.example
+*.p8
+*.pem
+*.key
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+npm-debug.log*
+
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+.swiftpm/
+ios/**/*.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/configuration/
+
+# Downloaded source data (the build script fetches it)
+lexicon/.cache/
+
+# Eval run output that is not a recorded result
+eval/out/
+
+# Tooling
+.DS_Store
+.vscode/
+.idea/
+test-results/
+playwright-report/

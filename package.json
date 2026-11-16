@@ -1,0 +1,16 @@
+{
+  "name": "carnet",
+  "private": true,
+  "description": "French exam practice that never makes up grammar, even offline.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "lexicon:build": "node lexicon/scripts/build.ts",
+    "test": "node --test \"lexicon/test/*.test.ts\" \"eval/test/*.test.ts\"",
+    "eval:check-gold": "node eval/scripts/check-gold.ts",
+    "eval:score": "node eval/scripts/score.ts"
+  }
+}
