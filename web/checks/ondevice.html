@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carnet check: on-device structured output</title>
+  </head>
+  <body>
+    <h1>On-device structured output</h1>
+    <p>
+      Asks Chrome's built-in model, through Firebase AI Logic hybrid inference, to list the errors in one
+      sentence as JSON that must match a schema.
+    </p>
+    <button id="run">Run check</button>
+    <pre id="out"></pre>
+    <script type="module" src="./ondevice.ts"></script>
+  </body>
+</html>

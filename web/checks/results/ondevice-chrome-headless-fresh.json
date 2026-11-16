@@ -1,0 +1,54 @@
+{
+  "startedAt": "2026-11-16T22:05:59.866Z",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+  "sentence": "Hier, j'ai allé voir la problème avec mon propriétaire.",
+  "cloudModel": "gemini-3.5-flash-lite",
+  "availability": {
+    "hasLanguageModel": true,
+    "default": "unavailable",
+    "french": "unavailable"
+  },
+  "createOptionsUsed": "default",
+  "onlyOnDevice": {
+    "mode": "only_on_device",
+    "ok": false,
+    "ms": 0,
+    "skipped": "model not ready: {\"hasLanguageModel\":true,\"default\":\"unavailable\",\"french\":\"unavailable\"}"
+  },
+  "preferOnDevice": {
+    "mode": "prefer_on_device",
+    "ok": true,
+    "ms": 1423,
+    "inferenceSource": "in_cloud",
+    "raw": "{\n  \"errors\": [\n    {\n      \"span\": \"j'ai allé\",\n      \"type\": \"auxiliary\",\n      \"correction\": \"je suis allé\"\n    },\n    {\n      \"span\": \"la problème\",\n      \"type\": \"gender\",\n      \"correction\": \"le problème\"\n    }\n  ]\n}",
+    "parsed": {
+      "errors": [
+        {
+          "span": "j'ai allé",
+          "type": "auxiliary",
+          "correction": "je suis allé"
+        },
+        {
+          "span": "la problème",
+          "type": "gender",
+          "correction": "le problème"
+        }
+      ]
+    },
+    "matchesSchema": true
+  },
+  "finishedAt": "2026-11-16T22:06:01.321Z",
+  "browser": "Google Chrome",
+  "headless": true,
+  "chromeArgs": [],
+  "console": [
+    "debug: [vite] connecting...",
+    "log: Firebase App Check debug token: <redacted>",
+    "debug: [vite] connected.",
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "warning: No output language was specified in a LanguageModel API request. An output language should be specified to ensure optimal output quality and properly attest to output safety. Please specify a supported output language code: [de, en, es, fr, ja]",
+    "warning: Unable to create a text session because the service is not running.",
+    "warning: Unable to create a text session because the service is not running.",
+    "warning: Unable to create a text session because the service is not running."
+  ]
+}

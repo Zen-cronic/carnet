@@ -1,0 +1,61 @@
+{
+  "startedAt": "2026-11-16T22:06:35.271Z",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+  "sentence": "Hier, j'ai allé voir la problème avec mon propriétaire.",
+  "cloudModel": "gemini-3.5-flash-lite",
+  "availability": {
+    "hasLanguageModel": true,
+    "frenchOutput": "available",
+    "frenchInputOutput": "available",
+    "default": "available"
+  },
+  "createOptionsUsed": "frenchOutput",
+  "onlyOnDevice": {
+    "mode": "only_on_device",
+    "ok": true,
+    "ms": 8612,
+    "inferenceSource": "on_device",
+    "raw": "{\"errors\": [{\"span\": \"allé\", \"type\": \"conjugation\", \"correction\": \"allé\"}, {\"span\": \"la problème\", \"type\": \"gender\", \"correction\": \"le problème\"}]}",
+    "parsed": {
+      "errors": [
+        {
+          "span": "allé",
+          "type": "conjugation",
+          "correction": "allé"
+        },
+        {
+          "span": "la problème",
+          "type": "gender",
+          "correction": "le problème"
+        }
+      ]
+    },
+    "matchesSchema": true
+  },
+  "preferOnDevice": {
+    "mode": "prefer_on_device",
+    "ok": true,
+    "ms": 1168,
+    "inferenceSource": "on_device",
+    "raw": "{\"errors\": [{\"span\": \"allé\", \"type\": \"conjugation\", \"correction\": \"allé\"}, {\"span\": \"la problème\", \"type\": \"agreement\", \"correction\": \"le problème\"}]}",
+    "parsed": {
+      "errors": [
+        {
+          "span": "allé",
+          "type": "conjugation",
+          "correction": "allé"
+        },
+        {
+          "span": "la problème",
+          "type": "agreement",
+          "correction": "le problème"
+        }
+      ]
+    },
+    "matchesSchema": true
+  },
+  "finishedAt": "2026-11-16T22:06:45.052Z",
+  "browser": "Google Chrome 157.0.8103.51, everyday profile with the built-in model already downloaded",
+  "headless": false,
+  "note": "Both answers kept the wrong auxiliary: the correct fix is 'je suis allé', and the model returned 'allé' unchanged."
+}

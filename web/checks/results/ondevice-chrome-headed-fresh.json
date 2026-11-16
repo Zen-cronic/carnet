@@ -1,0 +1,33 @@
+{
+  "startedAt": "2026-11-16T22:06:16.565Z",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+  "sentence": "Hier, j'ai allé voir la problème avec mon propriétaire.",
+  "cloudModel": "gemini-3.5-flash-lite",
+  "availability": {
+    "hasLanguageModel": true,
+    "frenchOutput": "unavailable",
+    "frenchInputOutput": "unavailable",
+    "default": "unavailable"
+  },
+  "createOptionsUsed": "frenchOutput",
+  "onlyOnDevice": {
+    "mode": "only_on_device",
+    "ok": false,
+    "ms": 0,
+    "skipped": "model not ready: {\"hasLanguageModel\":true,\"frenchOutput\":\"unavailable\",\"frenchInputOutput\":\"unavailable\",\"default\":\"unavailable\"}"
+  },
+  "finishedAt": "2026-11-16T22:06:16.592Z",
+  "browser": "Google Chrome",
+  "headless": false,
+  "chromeArgs": [],
+  "console": [
+    "debug: [vite] connecting...",
+    "log: Firebase App Check debug token: <redacted>",
+    "debug: [vite] connected.",
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "warning: Unable to create a text session because the service is not running.",
+    "warning: Unable to create a text session because the service is not running.",
+    "warning: Unable to create a text session because the service is not running.",
+    "warning: No output language was specified in a LanguageModel API request. An output language should be specified to ensure optimal output quality and properly attest to output safety. Please specify a supported output language code: [de, en, es, fr, ja]"
+  ]
+}

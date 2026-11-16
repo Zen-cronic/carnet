@@ -1,0 +1,19 @@
+{
+  "startedAt": "2026-11-16T22:05:36.366Z",
+  "sentence": "Je suis allée au marché hier.",
+  "textControl": {
+    "model": "gemini-3.5-flash-lite",
+    "ok": true,
+    "ms": 916,
+    "text": "Marché"
+  },
+  "finishedAt": "2026-11-16T22:05:37.282Z",
+  "browser": "Playwright Chromium",
+  "headless": true,
+  "chromeArgs": [],
+  "console": [
+    "debug: [vite] connecting...",
+    "log: Firebase App Check debug token: <redacted>",
+    "debug: [vite] connected."
+  ]
+}

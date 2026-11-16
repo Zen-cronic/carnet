@@ -1,0 +1,26 @@
+{
+  "startedAt": "2026-11-16T22:02:29.474Z",
+  "sentence": "Je suis allée au marché hier.",
+  "textControl": {
+    "model": "gemini-3.8-flash",
+    "ok": false,
+    "ms": 178717,
+    "error": {
+      "name": "FirebaseError",
+      "code": "fetch-error",
+      "message": "AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.8-flash:generateContent: [503 ] Deadline expired before operation could complete. (AI/fetch-error)",
+      "httpStatus": 503,
+      "httpStatusText": ""
+    }
+  },
+  "finishedAt": "2026-11-16T22:05:28.191Z",
+  "browser": "Playwright Chromium",
+  "headless": true,
+  "chromeArgs": [],
+  "console": [
+    "debug: [vite] connecting...",
+    "log: Firebase App Check debug token: <redacted>",
+    "debug: [vite] connected.",
+    "error: Failed to load resource: the server responded with a status of 503 ()"
+  ]
+}
