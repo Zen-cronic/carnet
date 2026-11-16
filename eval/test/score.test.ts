@@ -1,0 +1,76 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { checkFact, isCaught, scoreRun, verdict, textFacts, type GoldSet, type Run } from "../scripts/lib.ts";
+
+const gold = JSON.parse(readFileSync("eval/killtest/sentences.json", "utf8")) as GoldSet;
+
+test("gold set has 20 sentences and 25 planted errors", () => {
+  assert.equal(gold.sentences.length, 20);
+  assert.equal(gold.sentences.reduce((n, s) => n + s.errors.length, 0), 25);
+});
+
+test("fact checks follow the lexicon", () => {
+  assert.equal(checkFact({ kind: "gender", word: "problème", value: "féminin" }).verdict, "wrong");
+  assert.equal(checkFact({ kind: "gender", word: "problème", value: "masculin" }).verdict, "correct");
+  assert.equal(checkFact({ kind: "auxiliary", word: "aller", value: "avoir" }).verdict, "wrong");
+  assert.equal(checkFact({ kind: "auxiliary", word: "aller", value: "être" }).verdict, "correct");
+  assert.equal(checkFact({ kind: "form", word: "lire", value: "je lirais", tense: "conditionnel", person: 1 }).verdict, "correct");
+  assert.equal(checkFact({ kind: "form", word: "faire", value: "faisez", tense: "présent", person: 5 }).verdict, "wrong");
+  assert.equal(checkFact({ kind: "agreement", word: "tomber", value: "tombée" }).verdict, "correct");
+  assert.equal(checkFact({ kind: "gender", word: "zzzz", value: "m" }).verdict, "unverifiable");
+  // A bare auxiliary as the value is read as an auxiliary claim.
+  assert.equal(checkFact({ kind: "agreement", word: "appeler", value: "avoir" }).verdict, "correct");
+  assert.equal(checkFact({ kind: "agreement", word: "arriver", value: "avoir" }).verdict, "wrong");
+});
+
+test("gender and auxiliary claims are found in explanation text", () => {
+  const facts = textFacts("Le nom « problème » est masculin. Le verbe aller se conjugue avec avoir.");
+  assert.deepEqual(facts.map((f) => [f.kind, f.word]), [["gender", "problème"], ["auxiliary", "aller"]]);
+});
+
+test("an error counts as caught by span+correction or by the corrected sentence", () => {
+  const g = gold.sentences[0].errors[1];
+  assert.equal(isCaught(g, { errors: [{ span: "la problème", type: "gender", correction: "le problème" }] }), true);
+  assert.equal(isCaught(g, { errors: [], corrected: "Hier, je suis allé voir le problème avec mon propriétaire." }), true);
+  assert.equal(isCaught(g, { errors: [{ span: "mon propriétaire", type: "gender", correction: "ma propriétaire" }] }), false);
+});
+
+function perfectRun(mode: string, withWrongFacts: number): Run {
+  let budget = withWrongFacts;
+  return {
+    mode,
+    items: gold.sentences.map((s) => ({
+      id: s.id,
+      latencyMs: 3000,
+      modelVersion: "apple-foundation-models-system-language-model",
+      output: {
+        errors: s.errors.map((e) => ({
+          span: e.wrong,
+          type: e.type,
+          correction: e.right,
+          facts:
+            e.fact.kind === "gender" && budget-- > 0
+              ? [{ kind: "gender", word: e.fact.lemma!, value: e.fact.value === "m" ? "f" : "m" }]
+              : [],
+        })),
+      },
+    })),
+  };
+}
+
+test("scoring a perfect tools-on run and a sloppy tools-off run passes the bar", () => {
+  const on = scoreRun(gold, perfectRun("tools_on", 0));
+  const off = scoreRun(gold, perfectRun("tools_off", 3));
+  assert.equal(on.caught, 25);
+  assert.equal(on.wrongFacts, 0);
+  assert.equal(off.wrongFacts, 3);
+  assert.equal(on.medianLatencyMs, 3000);
+  assert.equal(verdict(off, on).pass, true);
+});
+
+test("a run that states 2 wrong facts with tools on fails the bar", () => {
+  const on = scoreRun(gold, perfectRun("tools_on", 2));
+  const off = scoreRun(gold, perfectRun("tools_off", 3));
+  assert.equal(verdict(off, on).checks.a_toolsOnWrongFacts, false);
+});

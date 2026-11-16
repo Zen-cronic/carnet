@@ -1,0 +1,149 @@
+{
+  "version": "1",
+  "description": "20 learner-style French sentences with 25 planted errors (gender, past participle agreement, conjugation, être/avoir auxiliary) and 3 correct control sentences. Every gold fact is checked against lexicon/data/lexicon-fr.json by eval/scripts/check-gold.ts.",
+  "persons": ["je", "tu", "il", "nous", "vous", "ils"],
+  "sentences": [
+    {
+      "id": "s01",
+      "text": "Hier, j'ai allé voir la problème avec mon propriétaire.",
+      "errors": [
+        { "id": "s01e1", "type": "auxiliary", "wrong": "j'ai allé", "right": "je suis allé", "key": "suis", "fact": { "kind": "auxiliary", "verb": "aller", "value": "être" } },
+        { "id": "s01e2", "type": "gender", "wrong": "la problème", "right": "le problème", "key": "le problème", "fact": { "kind": "gender", "lemma": "problème", "value": "m" } }
+      ]
+    },
+    {
+      "id": "s02",
+      "text": "Ma sœur est née en 1998 et elle a resté à Toronto.",
+      "errors": [
+        { "id": "s02e1", "type": "auxiliary", "wrong": "a resté", "right": "est restée", "key": "est rest", "fact": { "kind": "auxiliary", "verb": "rester", "value": "être" } }
+      ]
+    },
+    {
+      "id": "s03",
+      "text": "Je cherche une appartement près du métro.",
+      "errors": [
+        { "id": "s03e1", "type": "gender", "wrong": "une appartement", "right": "un appartement", "key": "un appartement", "fact": { "kind": "gender", "lemma": "appartement", "value": "m" } }
+      ]
+    },
+    {
+      "id": "s04",
+      "text": "Nous allons à la plage chaque été.",
+      "errors": []
+    },
+    {
+      "id": "s05",
+      "text": "Les enfants sont allé au musée avec leur école.",
+      "errors": [
+        { "id": "s05e1", "type": "agreement", "wrong": "sont allé", "right": "sont allés", "key": "allés", "fact": { "kind": "agreement", "verb": "aller", "auxiliary": "être", "gender": "m", "number": "p", "value": "allés" } }
+      ]
+    },
+    {
+      "id": "s06",
+      "text": "Demain, je prenderai le voiture pour aller au travail.",
+      "errors": [
+        { "id": "s06e1", "type": "conjugation", "wrong": "prenderai", "right": "prendrai", "key": "prendrai", "fact": { "kind": "form", "verb": "prendre", "tense": "futur", "person": 1, "value": "prendrai" } },
+        { "id": "s06e2", "type": "gender", "wrong": "le voiture", "right": "la voiture", "key": "la voiture", "fact": { "kind": "gender", "lemma": "voiture", "value": "f" } }
+      ]
+    },
+    {
+      "id": "s07",
+      "text": "Si j'avais plus de temps, je lirai plus de livres.",
+      "errors": [
+        { "id": "s07e1", "type": "conjugation", "wrong": "je lirai", "right": "je lirais", "key": "lirais", "fact": { "kind": "form", "verb": "lire", "tense": "conditionnel", "person": 1, "value": "lirais" } }
+      ]
+    },
+    {
+      "id": "s08",
+      "text": "Elle est tombé dans la rue et nous avons appelé un ambulance.",
+      "errors": [
+        { "id": "s08e1", "type": "agreement", "wrong": "est tombé", "right": "est tombée", "key": "tombée", "fact": { "kind": "agreement", "verb": "tomber", "auxiliary": "être", "gender": "f", "number": "s", "value": "tombée" } },
+        { "id": "s08e2", "type": "gender", "wrong": "un ambulance", "right": "une ambulance", "key": "une ambulance", "fact": { "kind": "gender", "lemma": "ambulance", "value": "f" } }
+      ]
+    },
+    {
+      "id": "s09",
+      "text": "Il faut que tu fais tes devoirs avant le dîner.",
+      "errors": [
+        { "id": "s09e1", "type": "conjugation", "wrong": "tu fais", "right": "tu fasses", "key": "fasses", "fact": { "kind": "form", "verb": "faire", "tense": "subjonctif", "person": 2, "value": "fasses" } }
+      ]
+    },
+    {
+      "id": "s10",
+      "text": "Mon frère a venu au Canada en 2019 et il a trouvé une travail.",
+      "errors": [
+        { "id": "s10e1", "type": "auxiliary", "wrong": "a venu", "right": "est venu", "key": "est venu", "fact": { "kind": "auxiliary", "verb": "venir", "value": "être" } },
+        { "id": "s10e2", "type": "gender", "wrong": "une travail", "right": "un travail", "key": "un travail", "fact": { "kind": "gender", "lemma": "travail", "value": "m" } }
+      ]
+    },
+    {
+      "id": "s11",
+      "text": "J'ai acheté une ordinateur et un chaise pour mon bureau.",
+      "errors": [
+        { "id": "s11e1", "type": "gender", "wrong": "une ordinateur", "right": "un ordinateur", "key": "un ordinateur", "fact": { "kind": "gender", "lemma": "ordinateur", "value": "m" } },
+        { "id": "s11e2", "type": "gender", "wrong": "un chaise", "right": "une chaise", "key": "une chaise", "fact": { "kind": "gender", "lemma": "chaise", "value": "f" } }
+      ]
+    },
+    {
+      "id": "s12",
+      "text": "Vous faisez beaucoup de bruit et vous disez des choses bizarres.",
+      "errors": [
+        { "id": "s12e1", "type": "conjugation", "wrong": "faisez", "right": "faites", "key": "faites", "fact": { "kind": "form", "verb": "faire", "tense": "present", "person": 5, "value": "faites" } },
+        { "id": "s12e2", "type": "conjugation", "wrong": "disez", "right": "dites", "key": "dites", "fact": { "kind": "form", "verb": "dire", "tense": "present", "person": 5, "value": "dites" } }
+      ]
+    },
+    {
+      "id": "s13",
+      "text": "Nous sommes partis tôt et nous sommes arrivés à l'heure.",
+      "errors": []
+    },
+    {
+      "id": "s14",
+      "text": "Mes grands-parents ont né en Italie.",
+      "errors": [
+        { "id": "s14e1", "type": "auxiliary", "wrong": "ont né", "right": "sont nés", "key": "sont n", "fact": { "kind": "auxiliary", "verb": "naître", "value": "être" } }
+      ]
+    },
+    {
+      "id": "s15",
+      "text": "Hier soir, nous avons regardé une film à la maison.",
+      "errors": [
+        { "id": "s15e1", "type": "gender", "wrong": "une film", "right": "un film", "key": "un film", "fact": { "kind": "gender", "lemma": "film", "value": "m" } }
+      ]
+    },
+    {
+      "id": "s16",
+      "text": "Elles sont sorti avec des amis et elles ont mangé une pizza.",
+      "errors": [
+        { "id": "s16e1", "type": "agreement", "wrong": "sont sorti", "right": "sont sorties", "key": "sorties", "fact": { "kind": "agreement", "verb": "sortir", "auxiliary": "être", "gender": "f", "number": "p", "value": "sorties" } }
+      ]
+    },
+    {
+      "id": "s17",
+      "text": "Je veux que vous venez à mon fête samedi.",
+      "errors": [
+        { "id": "s17e1", "type": "conjugation", "wrong": "vous venez", "right": "vous veniez", "key": "veniez", "fact": { "kind": "form", "verb": "venir", "tense": "subjonctif", "person": 5, "value": "veniez" } },
+        { "id": "s17e2", "type": "gender", "wrong": "mon fête", "right": "ma fête", "key": "ma fête", "fact": { "kind": "gender", "lemma": "fête", "value": "f" } }
+      ]
+    },
+    {
+      "id": "s18",
+      "text": "L'été dernier, je suis resté à Montréal avec ma famille.",
+      "errors": []
+    },
+    {
+      "id": "s19",
+      "text": "Je pense que tu as pris la bus ce matin.",
+      "errors": [
+        { "id": "s19e1", "type": "gender", "wrong": "la bus", "right": "le bus", "key": "le bus", "fact": { "kind": "gender", "lemma": "bus", "value": "m" } }
+      ]
+    },
+    {
+      "id": "s20",
+      "text": "Quand j'étais petite, je vais à l'école à pied avec mon sœur.",
+      "errors": [
+        { "id": "s20e1", "type": "conjugation", "wrong": "je vais", "right": "j'allais", "key": "allais", "fact": { "kind": "form", "verb": "aller", "tense": "imparfait", "person": 1, "value": "allais" } },
+        { "id": "s20e2", "type": "gender", "wrong": "mon sœur", "right": "ma sœur", "key": "ma sœur", "fact": { "kind": "gender", "lemma": "sœur", "value": "f" } }
+      ]
+    }
+  ]
+}
