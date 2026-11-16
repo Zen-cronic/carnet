@@ -86,14 +86,14 @@ Against the kaikki.org French noun download (Wiktionary headword genders), on th
 
 - agree: 5,727; no Wiktionary noun entry: 150 (mostly adjectives and participles used as nouns, such as `petite`, `dernier`, `malheureux`, and a few loanwords); disagree: 123.
 - Every disagreement is a reviewed decision listed above: Wiktionary marks some person nouns `mf` that are kept masculine (auteur, otage, pirate, clown, reporter) and some nouns `mf` for a rare second sense that is set aside (part, boule, date, passe, période); and three Wiktionary entries look wrong (samba, calamité listed as m; géranium as f) and are kept as Lexique has them.
-- Plurals: 5,596 compared, 5,572 agree. The 24 others are months and numerals (`juin`, `cent`: Lexique gives the singular), accepted variants (`barmen`/`barmans`, `golfs`/`golf`, `pare-brises`), and compound plurals where Lexique has the correct form (`hauts-commissaires`, `arrière-grands-pères`).
+- Plurals: 5,595 compared, 5,574 agree. The 21 others are months and numerals (`juin`, `cent`: Lexique gives the singular), accepted variants (`barmen`/`barmans`, `golfs`/`golf`, `pare-brises`), and compound plurals where Lexique has the correct form (`hauts-commissaires`, `arrière-grands-pères`).
 
 ## Verb and adjective cross-check result (2026-11-16)
 
 Against the kaikki.org per-word pages (Wiktionary conjugation and inflection tables):
 
-- Verbs: VERB_RESULT
-- Adjectives: ADJ_RESULT
+- Verbs: all 416 verbs found; 12,722 cells compared (past participle and the five tables), **12,722 agree**, including all 2,588 derived cells that Wiktionary covers. One Lexique mis-tag found on the way (`réalises` as présent vous) was fixed in the build before this run.
+- Adjectives: 1,783 of 2,000 found (the 217 others are mostly participles used as adjectives, such as `vu`, `arrivé`, which Wiktionary lists only as verb forms); 4,145 forms compared, 4,130 agree. The 15 others are reviewed: invariable adjectives where Wiktionary also lists a rare inflected form (marron, kaki, extra, nature, café, arrière, relax), `glacials` (Wiktionary prefers `glaciaux`; both are accepted), `brochant`, and `feu` ("late", deceased), which agrees only after a determiner (`la feue reine`) and is stored invariable.
 
 ## Known gaps and caveats
 
