@@ -2,7 +2,7 @@ import SwiftUI
 
 struct CheckView: View {
   @State private var text = "Hier, j'ai allé voir la problème avec mon propriétaire."
-  @State private var useTools = true
+  @State private var useTools = SentenceChecker.Tools.default.contains(.dictionary)
   @State private var route: SentenceChecker.Route = .onDeviceOnly
   @State private var outcome: SentenceChecker.Outcome?
   @State private var errorText: String?

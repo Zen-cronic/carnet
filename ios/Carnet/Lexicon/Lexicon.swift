@@ -167,6 +167,11 @@ final class Lexicon: Sendable {
     return verbs[0]
   }
 
+  /// Whether this word is a past participle (in any agreed form) of some verb in the dictionary.
+  func isPastParticiple(_ word: String) -> Bool {
+    participleToVerbs[Lexicon.normalize(word)] != nil
+  }
+
   /// Splits "se lever" / "s'appeler" into ("lever", true).
   static func stripReflexive(_ verb: String) -> (verb: String, reflexive: Bool) {
     let v = normalize(verb)

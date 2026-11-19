@@ -5,10 +5,40 @@ import Foundation
 
 /// Checks one learner sentence through Firebase AI Logic.
 ///
-/// The short check runs on Apple's on-device model. With tools on, the model must look up every
-/// grammar fact in the bundled dictionary; with tools off it answers from its own knowledge
-/// (the plain-model baseline the eval compares against).
+/// The short check runs on Apple's on-device model. With the dictionary tools, the model must look up
+/// every grammar fact in the bundled dictionary; with no tools it answers from its own knowledge
+/// (the plain-model baseline the eval compares against). With the past-mistakes tool, it is first
+/// shown the learner's own earlier mistakes that bear on the sentence.
+/// Either way, the dictionary checker rules on every grammar fact in the answer afterwards.
 struct SentenceChecker {
+  /// Which tools the on-device model may call during a check.
+  struct Tools: OptionSet, Sendable, Hashable {
+    let rawValue: Int
+    /// lookupNoun, conjugate and agreement over the bundled dictionary.
+    static let dictionary = Tools(rawValue: 1 << 0)
+    /// The learner's own past mistakes relevant to the sentence.
+    static let pastMistakes = Tools(rawValue: 1 << 1)
+
+    /// Run names used in the eval export.
+    static let byExportName: [String: Tools] = [
+      "tools_off": [],
+      "tools_on": .dictionary,
+      "past_mistakes": .pastMistakes,
+      "past_mistakes_dict": [.pastMistakes, .dictionary],
+    ]
+
+    var exportName: String {
+      Self.byExportName.first { $0.value == self }?.key ?? "tools_\(rawValue)"
+    }
+
+    /// The everyday check: no tool calls, then the dictionary checker. On the 20-sentence eval, tool
+    /// calls caught no more errors than this (dictionary tools) or fewer (past mistakes, which the model
+    /// copied into its answers), and were slower (eval/results/2026-11-18-past-mistakes/).
+    static let `default`: Tools = []
+    /// For a "show me why" path: the model looks each fact up before stating it. Slower; opt-in.
+    static let explain: Tools = .dictionary
+  }
+
   enum Route: String, Codable, Sendable, CaseIterable {
     /// Apple's on-device model only; fails rather than leaving the phone.
     case onDeviceOnly = "on_device_only"
@@ -40,6 +70,11 @@ struct SentenceChecker {
     var ranOnDevice: Bool { modelVersion == SentenceChecker.onDeviceModelVersion }
   }
 
+  /// Added in front of the instructions when the past-mistakes tool is on.
+  static let pastMistakesPreamble = "First call pastMistakes once: it returns mistakes this learner made before "
+    + "(what they wrote, the fix and the rule). Treat them as hints about what to check, not as proof: "
+    + "a past mistake does not mean this sentence has it. "
+
   static let instructionsWithTools = """
   You correct French written by a learner. First write the corrected sentence, changing only words \
   that are wrong: noun gender (article or possessive), verb conjugation, past participle agreement, \
@@ -57,7 +92,26 @@ struct SentenceChecker {
   """
 
   let route: Route
-  let useTools: Bool
+  let tools: Tools
+  /// Past mistakes the pastMistakes tool reads from.
+  var history: MistakeHistory = .seed
+
+  init(route: Route, tools: Tools = .default) {
+    self.route = route
+    self.tools = tools
+  }
+
+  /// true = the dictionary tools (the "show me why" path, `Tools.explain`); false = no tools (`Tools.default`).
+  init(route: Route, useTools: Bool) {
+    self.init(route: route, tools: useTools ? .dictionary : [])
+  }
+
+  var useTools: Bool { !tools.isEmpty }
+
+  var instructions: String {
+    let base = tools.contains(.dictionary) ? Self.instructionsWithTools : Self.instructionsWithoutTools
+    return tools.contains(.pastMistakes) ? Self.pastMistakesPreamble + base : base
+  }
 
   func check(_ text: String) async throws -> Outcome {
     let ai = FirebaseAI.firebaseAI(backend: .googleAI())
@@ -73,7 +127,7 @@ struct SentenceChecker {
     // so on-device and cloud latency show up separately in the console.
     let trace = Performance.startTrace(name: "hybrid_inference")
     trace?.setValue(route.rawValue, forAttribute: "route")
-    trace?.setValue(useTools ? "on" : "off", forAttribute: "tools")
+    trace?.setValue(tools.exportName, forAttribute: "tools")
     let clock = ContinuousClock()
     let start = clock.now
     var retried = false
@@ -136,14 +190,18 @@ struct SentenceChecker {
     options: any GenerationOptionsRepresentable
   ) async throws -> (response: GenerativeModelSession.Response<CheckResult>, log: ToolCallLog) {
     let log = ToolCallLog()
-    let tools: [any FoundationModels.Tool] = useTools
-      ? [LookupNounTool(log: log), ConjugateTool(log: log), AgreementTool(log: log)]
-      : []
+    var callable: [any FoundationModels.Tool] = []
+    if tools.contains(.pastMistakes) {
+      callable.append(PastMistakesTool(sentence: text, history: history, log: log))
+    }
+    if tools.contains(.dictionary) {
+      callable += [LookupNounTool(log: log), ConjugateTool(log: log), AgreementTool(log: log)]
+    }
     // A new session per attempt: a session keeps history, and each check must stand alone.
     let session = ai.generativeModelSession(
       model: model,
-      tools: tools,
-      instructions: useTools ? Self.instructionsWithTools : Self.instructionsWithoutTools
+      tools: callable,
+      instructions: instructions
     )
     let response = try await session.respond(to: "Phrase : \(text)", generating: CheckResult.self, options: options)
     return (response, log)

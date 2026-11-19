@@ -26,6 +26,8 @@ Both runs use the on-device route only (no cloud fallback) and greedy sampling. 
 npm run eval:score -- path/to/killtest-<time>.json --out eval/results/<name>.json
 ```
 
+An export with more than two runs (launch the app with `-killTestVariants tools_off,past_mistakes,past_mistakes_dict`) is scored one pair at a time: `--off <run>` and `--on <run>` pick the two runs by name (default `tools_off` and `tools_on`).
+
 | Measure | How it is counted |
 |---|---|
 | Wrong grammar facts stated | Every fact the model listed (gender, auxiliary, verb form, agreement) is checked against the lexicon. Gender and auxiliary claims written in the explanation text are checked too. Facts about words not in the lexicon are counted as unverifiable, not wrong. |

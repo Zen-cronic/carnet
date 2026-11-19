@@ -1,6 +1,8 @@
 // Scores exported runs against the gold set and the lexicon.
 // Usage: node eval/scripts/score.ts <tools_off.json> <tools_on.json> [--gold eval/killtest/sentences.json] [--out result.json]
 // A single file holding { "runs": [run, run] } (the app's export) also works.
+// --off <mode> / --on <mode> pick the two runs to compare by name (default tools_off and tools_on),
+// for exports with more variants (for example --on past_mistakes).
 import { readFileSync, writeFileSync } from "node:fs";
 import { scoreRun, verdict, hasChecked, PASS_BAR, type GoldSet, type Run, type RunScore } from "./lib.ts";
 
@@ -14,6 +16,8 @@ const flag = (name: string) => {
 };
 const goldPath = flag("--gold") ?? "eval/killtest/sentences.json";
 const outPath = flag("--out");
+const offMode = flag("--off") ?? "tools_off";
+const onMode = flag("--on") ?? "tools_on";
 const gold = JSON.parse(readFileSync(goldPath, "utf8")) as GoldSet;
 
 const runs: Run[] = [];
@@ -22,10 +26,10 @@ for (const p of args) {
   if (Array.isArray(data.runs)) runs.push(...data.runs);
   else runs.push(data);
 }
-const off = runs.find((r) => r.mode === "tools_off");
-const on = runs.find((r) => r.mode === "tools_on");
+const off = runs.find((r) => r.mode === offMode);
+const on = runs.find((r) => r.mode === onMode);
 if (!off || !on) {
-  console.error("Need one tools_off run and one tools_on run.");
+  console.error(`Need one ${offMode} run and one ${onMode} run.`);
   process.exit(2);
 }
 
@@ -39,6 +43,7 @@ const offChecked = withChecked ? scoreRun(gold, off, "checked") : null;
 const onChecked = withChecked ? scoreRun(gold, on, "checked") : null;
 const vChecked = onChecked ? verdict(offScore, onChecked) : null;
 
+if (offMode !== "tools_off" || onMode !== "tools_on") console.log(`Comparing ${offMode} (off) with ${onMode} (on).\n`);
 const cols: [string, RunScore][] = [["Tools off", offScore], ["Tools on", onScore]];
 if (offChecked && onChecked) {
   cols.splice(0, 2, ["Off, raw", offScore], ["On, raw", onScore], ["Off, checked", offChecked], ["On, checked", onChecked]);
@@ -83,7 +88,7 @@ if (details.some(([, r]) => r.wrongFactDetails.length)) {
   }
 }
 if (outPath) {
-  const out: Record<string, unknown> = { toolsOff: offScore, toolsOn: onScore, verdict: v };
+  const out: Record<string, unknown> = { offMode, onMode, toolsOff: offScore, toolsOn: onScore, verdict: v };
   if (offChecked && onChecked && vChecked) out.checked = { toolsOff: offChecked, toolsOn: onChecked, verdict: vChecked };
   writeFileSync(outPath, JSON.stringify(out, null, 2) + "\n");
 }
