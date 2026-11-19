@@ -54,7 +54,12 @@ final class KillTestRunner {
   func run() async {
     guard !isRunning else { return }
     isRunning = true
-    defer { isRunning = false }
+    // The on-device model only runs while the app is in front, so keep the screen on for the whole run.
+    UIApplication.shared.isIdleTimerDisabled = true
+    defer {
+      isRunning = false
+      UIApplication.shared.isIdleTimerDisabled = false
+    }
     summary = []
     let sentences: [GoldFile.Sentence]
     do {
