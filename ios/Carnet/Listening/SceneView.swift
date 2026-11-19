@@ -15,6 +15,7 @@ struct SceneView: View {
   @State private var detent: PresentationDetent = .medium
 
   var body: some View {
+    ScrollViewReader { scroller in
     List {
       Section {
         Text(scene.situation).font(.callout).foregroundStyle(Theme.ink)
@@ -35,10 +36,11 @@ struct SceneView: View {
               .foregroundStyle(Theme.ink)
               .accessibilityIdentifier("sceneScore")
             Spacer(minLength: 0)
-            // The same sparrow as the Write tab: pleased with a full score, pen raised at a miss.
-            Piaf(mood: right == scene.questions.count ? .happy : .spotted)
+            // The same ink drop as the Write tab: pleased with a full score, pen raised at a miss.
+            Goutte(mood: right == scene.questions.count ? .happy : .spotted)
               .frame(width: 58)
           }
+          .id("score")
         }
       }
       .listRowBackground(Theme.page)
@@ -81,7 +83,15 @@ struct SceneView: View {
       player.load(store.audioURL(for: scene, in: pack))
       #if DEBUG
         debugLaunch()
+        // Screenshots of the graded score: -listenScrollTo score.
+        if let target = UserDefaults.standard.string(forKey: "listenScrollTo") {
+          Task {
+            try? await Task.sleep(for: .seconds(1))
+            scroller.scrollTo(target, anchor: .center)
+          }
+        }
       #endif
+    }
     }
     .onDisappear { player.stop() }
   }

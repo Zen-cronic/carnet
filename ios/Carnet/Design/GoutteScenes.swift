@@ -1,8 +1,9 @@
 import SwiftUI
 
-/// The sparrow at full size, acting out a state: waiting to mark a page, pleased with a clean
-/// sentence, or asleep when the on-device model can't run. Everything is drawn, nothing is an image.
-struct PiafScene: View {
+/// The ink drop at full size, acting out a state: leaning over a page with the pen ready,
+/// pleased with a clean sentence, or asleep when the on-device model can't run. Everything is
+/// drawn, nothing is an image.
+struct GoutteScene: View {
   enum Kind {
     /// Nothing written yet: pen ready over a blank page.
     case waiting
@@ -18,24 +19,24 @@ struct PiafScene: View {
     HStack(alignment: .bottom, spacing: 0) {
       switch kind {
       case .waiting:
-        Piaf(mood: .writing)
-          .frame(width: 128)
+        Goutte(mood: .writing)
+          .frame(width: 120)
         BlankSheet()
           .frame(width: 76, height: 94)
-          .padding(.leading, -18)
+          .padding(.leading, -14)
       case .clean:
         // Pleased, but no tick: nothing flagged is not a promise that nothing is wrong.
-        Piaf(mood: .happy)
-          .frame(width: 136)
+        Goutte(mood: .happy)
+          .frame(width: 128)
       case .asleep:
-        Piaf(mood: .asleep)
+        Goutte(mood: .asleep)
         VStack(alignment: .leading, spacing: -4) {
           Text("z").font(Theme.display(22))
           Text("z").font(Theme.display(16)).padding(.leading, 8)
         }
         .foregroundStyle(Theme.muted)
-        .padding(.bottom, 60)
-        .padding(.leading, -10)
+        .padding(.bottom, 40)
+        .padding(.leading, -8)
       }
     }
     .frame(maxWidth: .infinity)
@@ -43,7 +44,7 @@ struct PiafScene: View {
   }
 }
 
-/// A blank notebook page with its red margin, for the sparrow to write on.
+/// A blank notebook page with its red margin, for the ink drop to write on.
 struct BlankSheet: View {
   var body: some View {
     ZStack(alignment: .topLeading) {
@@ -51,7 +52,8 @@ struct BlankSheet: View {
       RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(Theme.ink, lineWidth: 2.5)
       VStack(spacing: 13) {
         ForEach(0 ..< 5, id: \.self) { _ in
-          Rectangle().fill(Theme.ruling).frame(height: 1.5)
+          // Neutral lines, so the page still reads on the dark desk.
+          Rectangle().fill(Theme.ink.opacity(0.16)).frame(height: 1.5)
         }
       }
       .padding(.top, 18)
@@ -63,9 +65,9 @@ struct BlankSheet: View {
 
 #Preview {
   VStack(spacing: 40) {
-    PiafScene(kind: .waiting)
-    PiafScene(kind: .clean)
-    PiafScene(kind: .asleep)
+    GoutteScene(kind: .waiting)
+    GoutteScene(kind: .clean)
+    GoutteScene(kind: .asleep)
   }
   .padding()
   .background(Theme.desk)

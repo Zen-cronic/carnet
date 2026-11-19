@@ -4,7 +4,7 @@ import SwiftUI
 /// and a card per change with the grammar facts behind it.
 struct ResultView: View {
   let answer: CheckedAnswer
-  var mood: Piaf.Mood = .spotted
+  var mood: Goutte.Mood = .spotted
   @State private var showDetails = false
 
   private var p: CheckPresentation { answer.presentation }
@@ -22,7 +22,7 @@ struct ResultView: View {
           .padding(.bottom, 8)
         Spacer(minLength: 0)
         if !p.isClean {
-          Piaf(mood: mood)
+          Goutte(mood: mood)
             .frame(width: 84)
             .padding(.top, -40)
             .padding(.bottom, -6)
@@ -50,7 +50,7 @@ struct ResultView: View {
       }
 
       if p.isClean {
-        PiafScene(kind: .clean)
+        GoutteScene(kind: .clean)
           .padding(.vertical, 6)
       }
 

@@ -26,12 +26,16 @@ struct CheckView: View {
 
   private var trimmed: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
 
-  private var mood: Piaf.Mood {
+  private var mood: Goutte.Mood {
     switch phase {
     case .editing: onDeviceReady ? .idle : .asleep
     case .checking: .thinking
-    case let .done(answer): answer.presentation.isClean ? .happy : .spotted
-    case .failed: .idle
+    case let .done(answer):
+      // When the dictionary overruled the model, the ink drop holds up the highlighter.
+      if answer.presentation.chip == .correctedByDictionary { .highlighting }
+      else if answer.presentation.isClean { .happy }
+      else { .spotted }
+    case .failed: .failed
     }
   }
 
@@ -54,12 +58,12 @@ struct CheckView: View {
               FailurePanel(message: message)
             }
             actions
-            // Without the on-device model, the cloud button stays in reach; the sparrow sleeps below it.
+            // Without the on-device model, the cloud button stays in reach; the ink drop sleeps below it.
             if !onDeviceReady {
               UnavailablePanel(reason: availability)
             }
             if showsWaitingScene {
-              PiafScene(kind: .waiting)
+              GoutteScene(kind: .waiting)
                 .padding(.top, 18)
             }
           }
@@ -98,6 +102,11 @@ struct CheckView: View {
       .task { await debugAutoplay() }
     }
     .tint(Theme.ink)
+    #if DEBUG
+      .overlay {
+        if ProcessInfo.processInfo.arguments.contains("-mascotSheet") { GoutteSheet() }
+      }
+    #endif
   }
 
   /// The wordmark, the offline status and, in debug builds, the measurement screen.
@@ -138,12 +147,15 @@ struct CheckView: View {
           .fixedSize(horizontal: false, vertical: true)
           .padding(.bottom, 6)
         Spacer(minLength: 0)
-        // When the sparrow has the stage below (empty or asleep), it isn't repeated up here.
+        // When the ink drop has the stage below (empty or asleep), it isn't repeated up here,
+        // but its slot stays, so the line above keeps the same width in every state.
         if onDeviceReady, !showsWaitingScene {
-          Piaf(mood: mood)
+          Goutte(mood: mood)
             .frame(width: 84)
             .padding(.top, -40)
-            .padding(.bottom, -8)
+            .padding(.bottom, -2)
+        } else {
+          Color.clear.frame(width: 84, height: 1)
         }
       }
     }
@@ -257,6 +269,18 @@ struct CheckView: View {
         phase = .failed(Self.plainError(SimulatedFailure.decodingFailure))
         return
       }
+      // Renders a dictionary correction without waiting for the model to misstate a fact: a fixed
+      // model answer that calls "garage" feminine goes through the real dictionary check.
+      if args.contains("-simulateDictionaryCorrection") {
+        let input = "Hier, j'ai réparé la garage."
+        let answer = CheckResult(corrected: "Hier, j'ai réparé le garage.", mistakes: [
+          Mistake(span: "la garage", type: "gender", facts: [GrammarFact(kind: "gender", word: "garage", value: "féminin", tense: "", person: 0)], correction: "le garage", explanation: ""),
+        ])
+        let (checked, report) = AnswerChecker.check(answer)
+        text = input
+        phase = .done(CheckedAnswer(input: input, outcome: .init(result: answer, checked: checked, report: report, modelVersion: SentenceChecker.onDeviceModelVersion, toolCalls: [], latency: .seconds(2), retried: false)))
+        return
+      }
       if args.contains("-autoCheck") {
         try? await Task.sleep(for: .seconds(1))
         await check(route: onDeviceReady ? .onDeviceOnly : .cloudFirst)
@@ -317,8 +341,8 @@ struct UnavailablePanel: View {
 
   var body: some View {
     HStack(alignment: .top, spacing: 12) {
-      // The sparrow asleep, next to the reason: the on-device model isn't running.
-      PiafScene(kind: .asleep)
+      // The ink drop asleep, next to the reason: the on-device model isn't running.
+      GoutteScene(kind: .asleep)
         .frame(width: 92)
       VStack(alignment: .leading, spacing: 6) {
         Text("Checking on this iPhone needs Apple Intelligence")
