@@ -8,6 +8,27 @@ struct ListenView: View {
   var body: some View {
     NavigationStack(path: $path) {
       List {
+        // Same header as the Write tab: a heavy title, one plain line, and the sparrow.
+        Section {
+          HStack(alignment: .bottom, spacing: 12) {
+            VStack(alignment: .leading, spacing: 6) {
+              Text("Listen to French")
+                .font(Theme.display(34))
+                .foregroundStyle(Theme.ink)
+                .accessibilityAddTraits(.isHeader)
+              Text("Short Montréal scenes with questions. Each pack is made in the cloud once, then plays with no signal.")
+                .font(.subheadline)
+                .foregroundStyle(Theme.muted)
+                .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+            if !library.packs.isEmpty {
+              Piaf(mood: .idle).frame(width: 70)
+            }
+          }
+          .listRowBackground(Color.clear)
+          .listRowInsets(EdgeInsets(top: 8, leading: 4, bottom: 4, trailing: 4))
+        }
         Section {
           MadeInCloudChip()
           if !library.isOnline {
@@ -53,6 +74,7 @@ struct ListenView: View {
       .background(Theme.desk)
       .tint(Theme.pen)
       .navigationTitle("Listen")
+      .toolbar(.hidden, for: .navigationBar)
       .navigationDestination(for: ListenRoute.self) { route in
         switch route {
         case let .pack(id):
@@ -143,7 +165,7 @@ struct MakePackSection: View {
       .disabled(!library.isOnline)
       .accessibilityIdentifier("makePack")
       Text(library.isOnline
-        ? "\(ModelLadder.sceneWriter.primary) writes \(PackBuilder.defaultSceneCount) Montréal scenes; \(FirebaseSpeechMaker.model) voices them in \(PackBuilder.requestedLanguageCode). Takes about a minute."
+        ? "\(ModelLadder.sceneWriter.primary) writes \(PackBuilder.defaultSceneCount) Montréal scenes. \(FirebaseSpeechMaker.model) voices them in \(PackBuilder.requestedLanguageCode). Takes about a minute."
         : "Needs the internet once. Connect, then make the pack.")
         .font(.caption).foregroundStyle(Theme.muted)
     }
