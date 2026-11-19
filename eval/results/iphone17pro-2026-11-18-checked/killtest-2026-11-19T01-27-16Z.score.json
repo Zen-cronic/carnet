@@ -1,0 +1,193 @@
+{
+  "toolsOff": {
+    "mode": "tools_off",
+    "view": "raw",
+    "model": "apple-foundation-models (via Firebase AI Logic)",
+    "sentences": 20,
+    "failedCalls": 1,
+    "plantedErrors": 25,
+    "caught": 15,
+    "falseAlarmsOnCleanSentences": 1,
+    "structuredFacts": {
+      "total": 54,
+      "wrong": 3,
+      "unverifiable": 39
+    },
+    "textFacts": {
+      "total": 3,
+      "wrong": 0,
+      "unverifiable": 1
+    },
+    "wrongFacts": 3,
+    "wrongFactDetails": [
+      {
+        "sentenceId": "s09",
+        "source": "structured",
+        "fact": {
+          "kind": "gender",
+          "person": 2,
+          "tense": "present",
+          "value": "féminin",
+          "word": "devoirs"
+        },
+        "verdict": "wrong",
+        "expected": "m"
+      },
+      {
+        "sentenceId": "s10",
+        "source": "structured",
+        "fact": {
+          "kind": "agreement",
+          "person": 3,
+          "tense": "passé",
+          "value": "trouver",
+          "word": "trouver"
+        },
+        "verdict": "wrong",
+        "expected": "trouvé/trouvés/trouvée/trouvées"
+      },
+      {
+        "sentenceId": "s14",
+        "source": "structured",
+        "fact": {
+          "kind": "gender",
+          "person": 3,
+          "tense": "passé composé",
+          "value": "féminin",
+          "word": "parents"
+        },
+        "verdict": "wrong",
+        "expected": "m"
+      }
+    ],
+    "toolCalls": 0,
+    "retries": 1,
+    "medianLatencyMs": 3427,
+    "onDeviceShare": "19/20"
+  },
+  "toolsOn": {
+    "mode": "tools_on",
+    "view": "raw",
+    "model": "apple-foundation-models (via Firebase AI Logic)",
+    "sentences": 20,
+    "failedCalls": 0,
+    "plantedErrors": 25,
+    "caught": 18,
+    "falseAlarmsOnCleanSentences": 3,
+    "structuredFacts": {
+      "total": 54,
+      "wrong": 2,
+      "unverifiable": 36
+    },
+    "textFacts": {
+      "total": 2,
+      "wrong": 0,
+      "unverifiable": 1
+    },
+    "wrongFacts": 2,
+    "wrongFactDetails": [
+      {
+        "sentenceId": "s13",
+        "source": "structured",
+        "fact": {
+          "kind": "auxiliary",
+          "person": 4,
+          "tense": "présent",
+          "value": "avoir",
+          "word": "arriver"
+        },
+        "verdict": "wrong",
+        "expected": "être"
+      },
+      {
+        "sentenceId": "s17",
+        "source": "structured",
+        "fact": {
+          "kind": "form",
+          "person": 5,
+          "tense": "present",
+          "value": "viens",
+          "word": "venir"
+        },
+        "verdict": "wrong",
+        "expected": "venez"
+      }
+    ],
+    "toolCalls": 80,
+    "retries": 0,
+    "medianLatencyMs": 6566,
+    "onDeviceShare": "20/20"
+  },
+  "verdict": {
+    "checks": {
+      "a_toolsOnWrongFacts": false,
+      "b_toolsOnCaught": false,
+      "c_toolsOffWrongFacts": true,
+      "d_medianLatency": true
+    },
+    "pass": false
+  },
+  "checked": {
+    "toolsOff": {
+      "mode": "tools_off",
+      "view": "checked",
+      "model": "apple-foundation-models (via Firebase AI Logic)",
+      "sentences": 20,
+      "failedCalls": 1,
+      "plantedErrors": 25,
+      "caught": 15,
+      "falseAlarmsOnCleanSentences": 1,
+      "structuredFacts": {
+        "total": 53,
+        "wrong": 0,
+        "unverifiable": 39
+      },
+      "textFacts": {
+        "total": 3,
+        "wrong": 0,
+        "unverifiable": 1
+      },
+      "wrongFacts": 0,
+      "wrongFactDetails": [],
+      "toolCalls": 0,
+      "retries": 1,
+      "medianLatencyMs": 3427,
+      "onDeviceShare": "19/20"
+    },
+    "toolsOn": {
+      "mode": "tools_on",
+      "view": "checked",
+      "model": "apple-foundation-models (via Firebase AI Logic)",
+      "sentences": 20,
+      "failedCalls": 0,
+      "plantedErrors": 25,
+      "caught": 18,
+      "falseAlarmsOnCleanSentences": 3,
+      "structuredFacts": {
+        "total": 54,
+        "wrong": 0,
+        "unverifiable": 36
+      },
+      "textFacts": {
+        "total": 2,
+        "wrong": 0,
+        "unverifiable": 1
+      },
+      "wrongFacts": 0,
+      "wrongFactDetails": [],
+      "toolCalls": 80,
+      "retries": 0,
+      "medianLatencyMs": 6566,
+      "onDeviceShare": "20/20"
+    },
+    "verdict": {
+      "checks": {
+        "a_toolsOnWrongFacts": true,
+        "b_toolsOnCaught": false,
+        "c_toolsOffWrongFacts": true,
+        "d_medianLatency": true
+      },
+      "pass": false
+    }
+  }
+}
