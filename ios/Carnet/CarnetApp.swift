@@ -37,8 +37,11 @@ struct MainTabs: View {
   var body: some View {
     TabView(selection: $tab) {
       Tab("Write", systemImage: "pencil.and.list.clipboard", value: "check") { CheckView() }
-      Tab("Listen", systemImage: "headphones", value: "listen") { ListenView() }
+      // The Listen screens keep the system accent until they get their own design pass.
+      Tab("Listen", systemImage: "headphones", value: "listen") { ListenView().tint(.accentColor) }
     }
+    // The selected tab takes the red pen, the app's one loud colour.
+    .tint(Theme.pen)
   }
 }
 

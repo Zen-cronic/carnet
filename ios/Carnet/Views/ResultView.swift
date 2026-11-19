@@ -17,7 +17,7 @@ struct ResultView: View {
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityAddTraits(.isHeader)
       HStack(alignment: .bottom, spacing: 12) {
-        InferenceBadge(answer: answer)
+        WhereItRanBadge(answer: answer)
           .padding(.bottom, 8)
         Spacer(minLength: 0)
         Piaf(mood: mood)
@@ -83,7 +83,7 @@ struct ResultView: View {
 }
 
 /// Where the answer came from, in plain words: this iPhone or the cloud, the model, and how long it took.
-struct InferenceBadge: View {
+struct WhereItRanBadge: View {
   let answer: CheckedAnswer
 
   var body: some View {
