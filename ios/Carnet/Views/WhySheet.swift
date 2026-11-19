@@ -104,13 +104,23 @@ final class WhyModel {
   }
 
   var phase: Phase = .idle
+  private var inflight: Task<Void, Never>?
 
-  /// Explains the card's change once; later calls keep the result.
+  /// Explains the card's change once; later calls wait for that run or keep its result.
   func run(card: CheckPresentation.Card, context: WhyContext) async {
     switch phase {
-    case .running, .done: return
+    case .done: return
+    case .running:
+      await inflight?.value
+      return
     case .idle, .unavailable, .failed: break
     }
+    let task = Task { await explain(card: card, context: context) }
+    inflight = task
+    await task.value
+  }
+
+  private func explain(card: CheckPresentation.Card, context: WhyContext) async {
     guard WhyExplainer.onDeviceReady else {
       phase = .unavailable
       return
