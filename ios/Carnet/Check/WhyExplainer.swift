@@ -88,7 +88,7 @@ struct WhyExplainer {
       answer = try await respond(prompt, ai: ai, retry: true)
     }
     let latency = clock.now - start
-    let (checked, report) = Self.check(answer.content, wrong: wrong, right: right)
+    let (checked, report) = Self.check(answer.content, sentence: sentence, corrected: corrected, wrong: wrong, right: right)
     return Outcome(raw: answer.content, checked: checked, report: report, modelVersion: answer.version, toolCalls: answer.log.all, latency: latency, retried: retried)
   }
 
@@ -111,10 +111,14 @@ struct WhyExplainer {
   /// The dictionary checker the sentence check uses, on this one change: every stated fact is
   /// confirmed, corrected, dropped or marked unverified, and gender and auxiliary claims in the
   /// explanation are ruled on when they are about the change's words.
-  static func check(_ e: ChangeExplanation, wrong: String, right: String, lexicon: Lexicon = .shared) -> (ChangeExplanation, CheckReport) {
+  static func check(_ e: ChangeExplanation, sentence: String = "", corrected: String? = nil, wrong: String, right: String, lexicon: Lexicon = .shared) -> (ChangeExplanation, CheckReport) {
     // Pronouns and articles named as the fact's word go; conjugated forms become infinitives.
     let facts = HeardFacts.prepare(e.facts, lexicon: lexicon)
-    let owner = Mistake(span: wrong, type: "other", facts: facts, correction: right, explanation: e.explanation)
+    // Claims in the explanation are ruled on when they are about the change or the two words after it
+    // ("café is masculine" on "la → le" before "café").
+    let span = ([wrong] + WhyPresentation.following(wrong, in: sentence)).joined(separator: " ")
+    let correction = ([right] + WhyPresentation.following(right, in: corrected ?? "")).joined(separator: " ")
+    let owner = Mistake(span: span, type: "other", facts: facts, correction: correction, explanation: e.explanation)
     let (checked, report) = AnswerChecker.check(CheckResult(corrected: right, mistakes: [owner]), lexicon: lexicon)
     var out = e
     out.facts = checked.mistakes[0].facts

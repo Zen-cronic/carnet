@@ -10,7 +10,7 @@ struct WhyPresentationTests {
 
   /// The real path minus the model: the dictionary check, then the sheet's view of it.
   private func present(sentence: String, corrected: String? = nil, wrong: String, right: String, facts: [GrammarFact], explanation: String = "") -> WhyPresentation {
-    let (checked, report) = WhyExplainer.check(ChangeExplanation(facts: facts, explanation: explanation), wrong: wrong, right: right)
+    let (checked, report) = WhyExplainer.check(ChangeExplanation(facts: facts, explanation: explanation), sentence: sentence, corrected: corrected, wrong: wrong, right: right)
     return WhyPresentation(sentence: sentence, corrected: corrected, wrong: wrong, right: right, checked: checked, report: report)
   }
 
@@ -87,6 +87,12 @@ struct WhyPresentationTests {
     let p = present(sentence: "Je coupe la fromage.", corrected: "Je coupe le fromage.", wrong: "la", right: "le", facts: [fact("agreement", "fromage", "le")], explanation: "The noun 'fromage' is masculine, so use le.")
     #expect(p.facts == [.init(text: "fromage is masculine", status: .checked)])
     #expect(!p.overruled)
+  }
+
+  @Test func rulesOnAClaimAboutTheNounAfterTheArticle() {
+    let p = present(sentence: "Je coupe la fromage.", corrected: "Je coupe le fromage.", wrong: "la", right: "le", facts: [], explanation: "Le fromage is feminine, so use la.")
+    #expect(p.facts == [.init(text: "fromage is masculine", status: .corrected(modelSaid: "feminine"))])
+    #expect(p.overruled)
   }
 
   @Test func showsTheSameFactOnce() {
