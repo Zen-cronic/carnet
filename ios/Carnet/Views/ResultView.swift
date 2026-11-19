@@ -153,7 +153,7 @@ struct VerdictChip: View {
   var body: some View {
     let (title, reason, icon): (String, String, String) = switch chip {
     case .correctedByDictionary: ("Corrected by dictionary", "The dictionary fixed a grammar fact the model got wrong.", "highlighter")
-    case .checked: ("Checked by dictionary", "The grammar facts the model relied on match the French dictionary.", "checkmark")
+    case .checked: ("Checked by dictionary", "Every grammar fact shown here matches the French dictionary.", "checkmark")
     case .unchecked: ("Unchecked", "Nothing here is a fact the dictionary can look up.", "questionmark.circle")
     }
     VStack(alignment: .leading, spacing: 4) {
