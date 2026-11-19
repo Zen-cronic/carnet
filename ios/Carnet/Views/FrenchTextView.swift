@@ -3,14 +3,17 @@ import UIKit
 
 /// A plain text editor for the learner's French. Autocorrect, spell check, predictive text and
 /// Writing Tools are all off, so the model sees exactly what the learner typed and no other
-/// system model touches the text.
+/// system model touches the text. Keyboard dictation still works.
 struct FrenchTextView: UIViewRepresentable {
   @Binding var text: String
+  var accessibilityLabel = ""
 
   func makeUIView(context: Context) -> UITextView {
     let view = UITextView()
-    view.font = .preferredFont(forTextStyle: .body)
+    view.font = UIFontMetrics(forTextStyle: .title3).scaledFont(for: .systemFont(ofSize: 20, weight: .medium))
     view.adjustsFontForContentSizeCategory = true
+    view.textColor = UIColor(Theme.blueInk)
+    view.tintColor = UIColor(Theme.pen)
     view.autocorrectionType = .no
     view.spellCheckingType = .no
     view.autocapitalizationType = .sentences
@@ -19,10 +22,11 @@ struct FrenchTextView: UIViewRepresentable {
     view.smartInsertDeleteType = .no
     view.inlinePredictionType = .no
     view.writingToolsBehavior = .none
-    view.backgroundColor = .secondarySystemBackground
-    view.layer.cornerRadius = 10
-    view.textContainerInset = UIEdgeInsets(top: 10, left: 8, bottom: 10, right: 8)
+    view.backgroundColor = .clear
+    view.textContainerInset = UIEdgeInsets(top: 4, left: 0, bottom: 4, right: 0)
+    view.textContainer.lineFragmentPadding = 0
     view.accessibilityIdentifier = "learnerText"
+    view.accessibilityLabel = accessibilityLabel
     view.delegate = context.coordinator
     return view
   }

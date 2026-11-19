@@ -1,88 +1,293 @@
 import SwiftUI
 
+/// The check screen: write or dictate French, check it on this iPhone, and see each mistake
+/// marked in your own words, with the grammar facts the dictionary checked.
 struct CheckView: View {
-  @State private var text = "Hier, j'ai allé voir la problème avec mon propriétaire."
-  @State private var useTools = SentenceChecker.Tools.default.contains(.dictionary)
-  @State private var route: SentenceChecker.Route = .onDeviceOnly
-  @State private var outcome: SentenceChecker.Outcome?
-  @State private var errorText: String?
-  @State private var isChecking = false
+  enum Phase: Equatable {
+    case editing
+    case checking
+    case done(CheckedAnswer)
+    case failed(String)
+  }
+
+  @State private var text = ""
+  @State private var phase: Phase = .editing
+  @State private var availability = SentenceChecker.onDeviceAvailability
+  @FocusState private var editorFocused: Bool
+
+  static let example = "Hier, j'ai allé voir la problème avec mon propriétaire."
+
+  private var onDeviceReady: Bool {
+    #if DEBUG
+      if ProcessInfo.processInfo.arguments.contains("-simulateModelUnavailable") { return false }
+    #endif
+    return availability == "available"
+  }
+
+  private var trimmed: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
+
+  private var mood: Piaf.Mood {
+    switch phase {
+    case .editing: onDeviceReady ? .idle : .asleep
+    case .checking: .thinking
+    case let .done(answer): answer.presentation.isClean ? .happy : .spotted
+    case .failed: .idle
+    }
+  }
 
   var body: some View {
     NavigationStack {
+      ScrollViewReader { scroller in
       ScrollView {
-        VStack(alignment: .leading, spacing: 16) {
-          OfflineReadyChip()
-          FrenchTextView(text: $text)
-            .frame(minHeight: 120)
-
-          Toggle("Look up facts in the dictionary", isOn: $useTools)
-            .accessibilityIdentifier("toolsToggle")
-          Picker("Where it runs", selection: $route) {
-            Text("On this phone only").tag(SentenceChecker.Route.onDeviceOnly)
-            Text("Phone first").tag(SentenceChecker.Route.hybrid)
-            Text("Cloud first").tag(SentenceChecker.Route.cloudFirst)
-          }
-          .pickerStyle(.segmented)
-
-          Button {
-            Task { await check() }
-          } label: {
-            Label(isChecking ? "Checking…" : "Vérifier", systemImage: "checkmark.seal")
-              .frame(maxWidth: .infinity)
-          }
-          .buttonStyle(.borderedProminent)
-          .disabled(isChecking || text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-          .accessibilityIdentifier("checkButton")
-
-          if let errorText {
-            Text(errorText).foregroundStyle(.red).font(.callout)
-          }
-          if let outcome {
-            ResultView(outcome: outcome)
+        VStack(alignment: .leading, spacing: 18) {
+          if case let .done(answer) = phase {
+            // After a check the learner's own sentence, marked up, takes the editor's place.
+            ResultView(answer: answer, mood: mood)
+              .transition(.opacity)
+            resultActions
+              .id("bottom")
+          } else {
+            header
+            if !onDeviceReady {
+              UnavailablePanel(reason: availability)
+            }
+            editor
+            actions
+            if case let .failed(message) = phase {
+              FailurePanel(message: message) { Task { await check(route: onDeviceReady ? .onDeviceOnly : .cloudFirst) } }
+            }
           }
         }
-        .padding()
+        .padding(.horizontal, 16)
+        .padding(.bottom, 32)
+        .animation(.easeOut(duration: 0.2), value: phase)
       }
-      .navigationTitle("Carnet")
-      .toolbar {
-        ToolbarItem(placement: .topBarTrailing) {
-          NavigationLink {
-            KillTestView()
-          } label: {
-            Image(systemName: "gauge.with.dots.needle.33percent")
+      .onChange(of: phase) { _, new in
+        #if DEBUG
+          // Screenshots of the lower part of a result: -scrollTo cards|bottom.
+          let args = ProcessInfo.processInfo.arguments
+          if case .done = new, let i = args.firstIndex(of: "-scrollTo"), i + 1 < args.count {
+            let target = args[i + 1]
+            Task {
+              try? await Task.sleep(for: .seconds(1))
+              scroller.scrollTo(target, anchor: .top)
+            }
           }
-          .accessibilityLabel("Measure")
-          .accessibilityIdentifier("killTestLink")
+        #endif
+      }
+      }
+      .safeAreaInset(edge: .top, spacing: 0) {
+        // The wordmark and offline status stay put while the result scrolls under them.
+        topBar
+          .padding(.horizontal, 16)
+          .padding(.bottom, 8)
+          .background(Theme.desk)
+      }
+      .scrollDismissesKeyboard(.interactively)
+      .background(Theme.desk.ignoresSafeArea())
+      .toolbar(.hidden, for: .navigationBar)
+      .task { await debugAutoplay() }
+    }
+    .tint(Theme.ink)
+  }
+
+  /// The wordmark, the offline status and, in debug builds, the measurement screen.
+  private var topBar: some View {
+    HStack(spacing: 10) {
+      Text("Carnet")
+        .font(Theme.display(22, relativeTo: .headline))
+        .foregroundStyle(Theme.ink)
+        .accessibilityAddTraits(.isHeader)
+      Spacer(minLength: 0)
+      OfflineReadyChip(availability: $availability, forceUnavailable: !onDeviceReady && availability == "available")
+      #if DEBUG
+        NavigationLink {
+          KillTestView()
+        } label: {
+          Image(systemName: "gauge.with.dots.needle.33percent")
+            .font(.body.weight(.semibold))
+            .foregroundStyle(Theme.muted)
+            .frame(width: 36, height: 36)
         }
+        .accessibilityLabel("Measure")
+        .accessibilityIdentifier("killTestLink")
+      #endif
+    }
+    .padding(.top, 6)
+  }
+
+  private var header: some View {
+    HStack(alignment: .bottom, spacing: 12) {
+      VStack(alignment: .leading, spacing: 6) {
+        Text("Check your French")
+          .font(Theme.display(34))
+          .foregroundStyle(Theme.ink)
+          .fixedSize(horizontal: false, vertical: true)
+        Text("Noun gender, verb forms and être or avoir, checked on this iPhone against a French dictionary.")
+          .font(.subheadline)
+          .foregroundStyle(Theme.muted)
+          .fixedSize(horizontal: false, vertical: true)
+      }
+      Spacer(minLength: 0)
+      Piaf(mood: mood)
+        .frame(width: 76)
+        .padding(.bottom, -6)
+    }
+    .padding(.top, 4)
+  }
+
+  private var editor: some View {
+    NotebookPage {
+      ZStack(alignment: .topLeading) {
+        if text.isEmpty {
+          Text("Type or dictate a sentence or a short paragraph in French.")
+            .font(.title3.weight(.medium))
+            .foregroundStyle(Theme.muted)
+            .allowsHitTesting(false)
+            .padding(.top, 4)
+        }
+        FrenchTextView(text: $text, accessibilityLabel: "Your French")
+          .focused($editorFocused)
+          .frame(minHeight: 112)
       }
     }
   }
 
-  private func check() async {
-    isChecking = true
-    errorText = nil
-    defer { isChecking = false }
-    do {
-      outcome = try await SentenceChecker(route: route, useTools: useTools).check(text)
-    } catch {
-      outcome = nil
-      errorText = String(describing: error)
+  @ViewBuilder private var actions: some View {
+    VStack(spacing: 10) {
+      Button {
+        Task { await check(route: onDeviceReady ? .onDeviceOnly : .cloudFirst) }
+      } label: {
+        HStack(spacing: 8) {
+          if phase == .checking {
+            ProgressView().tint(Theme.onAction)
+          }
+          Text(buttonTitle)
+        }
+        .font(.headline)
+        .frame(maxWidth: .infinity, minHeight: 52)
+      }
+      .buttonStyle(FilledPillStyle(busy: phase == .checking))
+      .disabled(phase == .checking || trimmed.isEmpty)
+      .accessibilityIdentifier("checkButton")
+
+      if text.isEmpty, phase == .editing {
+        Button("Try an example sentence") { text = Self.example }
+          .buttonStyle(OutlinePillStyle())
+          .accessibilityIdentifier("exampleButton")
+      }
     }
+  }
+
+  private var resultActions: some View {
+    VStack(spacing: 10) {
+      Button {
+        text = ""
+        phase = .editing
+        editorFocused = true
+      } label: {
+        Text("Check another sentence")
+          .font(.headline)
+          .frame(maxWidth: .infinity, minHeight: 52)
+      }
+      .buttonStyle(FilledPillStyle())
+      .accessibilityIdentifier("clearButton")
+      Button("Edit this sentence") {
+        phase = .editing
+        editorFocused = true
+      }
+      .buttonStyle(OutlinePillStyle())
+      .accessibilityIdentifier("editButton")
+    }
+    .padding(.top, 4)
+  }
+
+  private var buttonTitle: String {
+    if phase == .checking { return onDeviceReady ? "Checking on this iPhone…" : "Checking in the cloud…" }
+    return onDeviceReady ? "Check" : "Check in the cloud"
+  }
+
+  private func check(route: SentenceChecker.Route) async {
+    let input = trimmed
+    guard !input.isEmpty else { return }
+    editorFocused = false
+    phase = .checking
+    do {
+      let outcome = try await SentenceChecker(route: route, tools: .default).check(input)
+      phase = .done(CheckedAnswer(input: input, outcome: outcome))
+    } catch {
+      phase = .failed(Self.plainError(error))
+    }
+  }
+
+  /// One plain sentence for the learner; the full error stays in the console.
+  static func plainError(_ error: any Error) -> String {
+    let text = String(describing: error)
+    print("Check failed: \(text)")
+    if text.contains("exceededContextWindowSize") { return "The text is too long for the on-device model. Check one or two sentences at a time." }
+    if text.contains("guardrailViolation") { return "The on-device model declined to read this text. Try rewording it." }
+    if text.contains("decodingFailure") { return "The model's answer came back incomplete, twice. Try again, or shorten the text." }
+    if text.contains("assetsUnavailable") || text.contains("unavailable") { return "Apple's on-device model is not ready on this iPhone yet." }
+    if text.localizedCaseInsensitiveContains("network") || text.contains("NSURLErrorDomain") { return "The cloud check needs an internet connection." }
+    return "Something went wrong during the check. Try again."
+  }
+
+  private func debugAutoplay() async {
+    #if DEBUG
+      let args = ProcessInfo.processInfo.arguments
+      if let i = args.firstIndex(of: "-demoText"), i + 1 < args.count { text = args[i + 1] }
+      // Renders the failure state without breaking the model, for screenshots of that state.
+      if args.contains("-simulateCheckFailure") {
+        phase = .failed(Self.plainError(SimulatedFailure.decodingFailure))
+        return
+      }
+      if args.contains("-autoCheck") {
+        try? await Task.sleep(for: .seconds(1))
+        await check(route: onDeviceReady ? .onDeviceOnly : .cloudFirst)
+      }
+    #endif
   }
 }
 
-/// Shows whether Apple's on-device model is ready, so the learner knows checks will work offline.
+#if DEBUG
+  private enum SimulatedFailure: Error { case decodingFailure }
+#endif
+
+/// A finished check, with the text exactly as it was sent.
+struct CheckedAnswer: Equatable {
+  let input: String
+  let modelVersion: String
+  let latency: Duration
+  let toolCalls: [ToolCallRecord]
+  let presentation: CheckPresentation
+
+  init(input: String, outcome: SentenceChecker.Outcome) {
+    self.input = input
+    modelVersion = outcome.modelVersion
+    latency = outcome.latency
+    toolCalls = outcome.toolCalls
+    presentation = CheckPresentation(input: input, checked: outcome.checked, report: outcome.report)
+  }
+
+  var ranOnDevice: Bool { modelVersion == SentenceChecker.onDeviceModelVersion }
+  var seconds: Double { Double(latency.components.seconds) + Double(latency.components.attoseconds) / 1e18 }
+}
+
+/// Shows whether Apple's on-device model is ready, so the learner knows checks work offline.
 struct OfflineReadyChip: View {
-  @State private var availability = SentenceChecker.onDeviceAvailability
+  @Binding var availability: String
+  var forceUnavailable = false
 
   var body: some View {
-    let ready = availability == "available"
-    Label(ready ? "Ready offline" : "Not ready offline: \(availability)", systemImage: ready ? "airplane.circle.fill" : "icloud.and.arrow.down")
-      .font(.caption.weight(.semibold))
+    let ready = availability == "available" && !forceUnavailable
+    Label(ready ? "Ready offline" : "Not ready offline", systemImage: ready ? "airplane" : "moon.zzz")
+      .font(.caption.weight(.bold))
+      .foregroundStyle(ready ? Theme.onAction : Theme.ink)
       .padding(.horizontal, 10)
       .padding(.vertical, 5)
-      .background(ready ? Color.green.opacity(0.2) : Color.orange.opacity(0.2), in: Capsule())
+      .background(ready ? Theme.action : Theme.page, in: Capsule())
+      .overlay { if !ready { Capsule().strokeBorder(Theme.ink, lineWidth: 1.5) } }
+      .fixedSize()
       .accessibilityIdentifier("offlineReadyChip")
       .task {
         // The model can finish downloading while the screen is open; check again every few seconds until ready.
@@ -94,92 +299,79 @@ struct OfflineReadyChip: View {
   }
 }
 
-struct ModelBadge: View {
-  let modelVersion: String
+/// Shown when Apple's on-device model can't run here: why, and what to do.
+struct UnavailablePanel: View {
+  let reason: String
+
   var body: some View {
-    let onDevice = modelVersion == SentenceChecker.onDeviceModelVersion
-    Text(onDevice ? "ON-DEVICE · Apple model" : "CLOUD · \(modelVersion)")
-      .font(.caption.weight(.semibold))
-      .padding(.horizontal, 8)
-      .padding(.vertical, 4)
-      .background(onDevice ? Color.green.opacity(0.2) : Color.blue.opacity(0.2), in: Capsule())
-      .accessibilityIdentifier("modelBadge")
+    VStack(alignment: .leading, spacing: 6) {
+      Text("Checking on this iPhone needs Apple Intelligence")
+        .font(.headline)
+        .foregroundStyle(Theme.ink)
+      Text(explanation)
+        .font(.subheadline)
+        .foregroundStyle(Theme.muted)
+        .fixedSize(horizontal: false, vertical: true)
+      Text("You can still check in the cloud with Gemini. That needs an internet connection.")
+        .font(.subheadline)
+        .foregroundStyle(Theme.muted)
+        .fixedSize(horizontal: false, vertical: true)
+    }
+    .padding(16)
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .background(Theme.page, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+    .accessibilityIdentifier("unavailablePanel")
+  }
+
+  private var explanation: String {
+    if reason.contains("appleIntelligenceNotEnabled") { return "Turn it on in Settings, Apple Intelligence & Siri." }
+    if reason.contains("modelNotReady") { return "Apple's model is still downloading. Keep the iPhone on Wi-Fi and power for a while." }
+    if reason.contains("deviceNotEligible") { return "This iPhone can't run Apple's on-device model." }
+    return "Apple's on-device model is not available on this iPhone right now."
   }
 }
 
-struct ResultView: View {
-  let outcome: SentenceChecker.Outcome
+struct FailurePanel: View {
+  let message: String
+  let retry: () -> Void
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 12) {
-      HStack {
-        ModelBadge(modelVersion: outcome.modelVersion)
-        Spacer()
-        Text(String(format: "%.1f s", Double(outcome.latency.components.seconds) + Double(outcome.latency.components.attoseconds) / 1e18))
-          .font(.caption).foregroundStyle(.secondary)
-      }
-      CheckChip(report: outcome.report)
-      Text(outcome.checked.corrected).font(.body.weight(.medium))
-      let shown = outcome.checked.mistakes.enumerated().filter { Lexicon.normalize($0.element.span) != Lexicon.normalize($0.element.correction) }
-      if shown.isEmpty {
-        Text("No mistakes found.").foregroundStyle(.secondary)
-      }
-      ForEach(shown, id: \.offset) { i, m in
-        VStack(alignment: .leading, spacing: 4) {
-          Text("\(m.span) → \(m.correction)").font(.headline)
-          Text(m.explanation).font(.callout)
-          ForEach(Array(m.facts.enumerated()), id: \.offset) { j, f in
-            FactRow(fact: f, record: outcome.report.status(mistake: i, fact: j))
-          }
-        }
-        .padding(10)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.quaternary.opacity(0.4), in: RoundedRectangle(cornerRadius: 8))
-      }
-      if !outcome.toolCalls.isEmpty {
-        Text("Dictionary lookups").font(.subheadline.weight(.semibold))
-        ForEach(outcome.toolCalls, id: \.self) { call in
-          Text("\(call.tool)(\(call.args.sorted { $0.key < $1.key }.map(\.value).joined(separator: ", "))) → \(call.result)")
-            .font(.caption.monospaced())
-        }
-      }
+    VStack(alignment: .leading, spacing: 10) {
+      Text("The check didn't finish")
+        .font(.headline)
+        .foregroundStyle(Theme.ink)
+      Text(message)
+        .font(.subheadline)
+        .foregroundStyle(Theme.muted)
+        .fixedSize(horizontal: false, vertical: true)
+      Button("Try again", action: retry)
+        .buttonStyle(OutlinePillStyle())
     }
+    .padding(16)
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .background(Theme.page, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+    .accessibilityIdentifier("failurePanel")
   }
 }
 
-/// "Checked by dictionary" when every checkable fact agreed with it, "Corrected by dictionary" when it changed something.
-struct CheckChip: View {
-  let report: CheckReport
-  var body: some View {
-    let (text, icon, color): (String, String, Color) = switch report.chip {
-    case .correctedByDictionary: ("Corrected by dictionary", "book.closed.fill", .orange)
-    case .checked: ("Checked by dictionary", "checkmark.seal.fill", .green)
-    case .unchecked: ("Nothing to check", "questionmark.circle", .secondary)
-    }
-    Label(text, systemImage: icon)
-      .font(.caption.weight(.semibold))
-      .foregroundStyle(color)
-      .accessibilityIdentifier("checkChip")
+struct FilledPillStyle: ButtonStyle {
+  /// A running action stays full strength; only an action that can't run yet fades.
+  var busy = false
+  @Environment(\.isEnabled) private var isEnabled
+  func makeBody(configuration: Configuration) -> some View {
+    configuration.label
+      .foregroundStyle(Theme.onAction)
+      .background(Theme.action.opacity(isEnabled || busy ? (configuration.isPressed ? 0.8 : 1) : 0.35), in: Capsule())
   }
 }
 
-struct FactRow: View {
-  let fact: GrammarFact
-  let record: FactCheckRecord?
-  var body: some View {
-    HStack(spacing: 6) {
-      switch record?.status {
-      case .confirmed:
-        Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
-        Text("\(fact.word): \(fact.value) · dictionary ✓")
-      case .corrected:
-        Image(systemName: "book.closed.fill").foregroundStyle(.orange)
-        Text("\(fact.word): \(fact.value) · corrected by dictionary (model said \(record?.stated ?? "?"))")
-      default:
-        Image(systemName: "questionmark.circle").foregroundStyle(.secondary)
-        Text("\(fact.word): \(fact.value) · not checked")
-      }
-    }
-    .font(.caption)
+struct OutlinePillStyle: ButtonStyle {
+  func makeBody(configuration: Configuration) -> some View {
+    configuration.label
+      .font(.subheadline.weight(.semibold))
+      .foregroundStyle(Theme.ink)
+      .frame(maxWidth: .infinity, minHeight: 44)
+      .background(Theme.page.opacity(configuration.isPressed ? 0.6 : 1), in: Capsule())
+      .overlay(Capsule().strokeBorder(Theme.ink, lineWidth: 1.5))
   }
 }
