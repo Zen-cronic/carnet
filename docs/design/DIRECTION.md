@@ -12,11 +12,14 @@ A chubby house sparrow, the bird the French call a *piaf*. It has a grey crown, 
 
 | Mood | When | What it does |
 |---|---|---|
-| idle | waiting for text | looks at you, pen at its side |
+| writing | nothing written yet | full size under the Check button, eyes down, pen over a blank notebook page |
+| idle | text typed, waiting for Check | small in the header, looking at you |
 | thinking | the model is running | eyes look up and drift, pen taps (still when Reduce Motion is on) |
-| happy | no mistakes found | eyes closed in a smile |
-| spotted | mistakes found | eyes look down at the page, pen raised |
-| asleep | Apple's on-device model is unavailable | eyes closed, no pen |
+| spotted | fixes found | in the header: brows up, a red "!" by its head, pen raised, one small hop (no hop under Reduce Motion) |
+| happy | nothing flagged | full size under the sentence, eyes closed in a smile. No tick: nothing flagged is not a promise that nothing is wrong |
+| asleep | Apple's on-device model is unavailable | full size above the reason, eyes closed, no pen, three falling "z" |
+
+The Listen tab uses the same sparrow: small in its header, and full size when there is no pack yet.
 
 The mascot's name is used only in code and docs. The interface never names it, so there is no made-up word on screen.
 
@@ -93,18 +96,19 @@ The final mascot is our own vector drawing in SwiftUI, not a generated image.
 
 ## Screens
 
-Real Simulator captures (iPhone 17 Pro, iOS 26.5 Simulator), with Apple's on-device model running through the host. Every result is a real check of the sentence shown, with no tool calls (the default). The unavailable and failed states are shown with debug-only launch flags.
+Real Simulator captures (iPhone 17 Pro, iOS 26.5 Simulator), with Apple's on-device model running through the host. Every check result is a real check of the sentence shown, with no tool calls (the default). The unavailable and failed states are shown with debug-only launch flags. The Listen captures use the bundled pack.
 
 | File | State |
 |---|---|
-| screens/empty-light.png, screens/empty-dark.png | nothing typed yet |
-| screens/loading-light.png | the model is running |
-| screens/result-light.png, screens/result-dark.png | the example sentence, as the model answered it |
-| screens/gender-light.png, screens/gender-dark.png | one gender change, explained by the dictionary |
-| screens/two-genders-light.png, screens/two-genders-cards-light.png | two changes, the corrected sentence shown, then the cards |
-| screens/auxiliary-light.png | an auxiliary change |
-| screens/auxiliary-and-gender-cards-light.png | a listed mistake and an unlisted one |
-| screens/no-mistakes-light.png | a correct sentence |
-| screens/corrected-by-dictionary-explain-path-light.png | the dictionary overrules a fact the model stated (captured with the dictionary tools on, the "show me why" path) |
-| screens/model-unavailable-light.png, screens/model-unavailable-dark.png | Apple's on-device model can't run |
+| screens/check-empty-light.png, screens/check-empty-dark.png | nothing written yet |
+| screens/check-loading-light.png | the model is running |
+| screens/check-result-light.png, screens/check-result-dark.png | one gender fix, explained by the dictionary |
+| screens/check-auxiliary-light.png, screens/check-auxiliary-cards-light.png | an auxiliary fix and a gender fix, then their cards |
+| screens/check-two-changes-light.png | two gender fixes, with the corrected sentence |
+| screens/check-nothing-flagged-light.png, screens/check-nothing-flagged-dark.png | nothing flagged |
+| screens/check-unavailable-light.png, screens/check-unavailable-dark.png | Apple's on-device model can't run |
 | screens/check-failed-light.png | the check didn't finish |
+| screens/listen-packs-light.png, screens/listen-packs-dark.png | the Listen tab with this week's pack |
+| screens/listen-pack-light.png | one pack's scenes |
+| screens/listen-scene-graded-light.png, screens/listen-scene-graded-dark.png | a scene with answers marked |
+| screens/listen-explain-light.png, screens/listen-explain-dark.png | a line explained on the phone, with its grammar facts checked |
