@@ -74,9 +74,23 @@ export interface RunItem {
   id: string;
   latencyMs: number;
   modelVersion?: string;
+  // The model's answer as it came back.
   output?: ModelOutput | null;
+  // The same answer after the app's dictionary checker ruled on its facts (newer exports only).
+  checked?: ModelOutput | null;
+  // What the checker did with each fact (kept for the record; not scored).
+  check?: unknown;
+  // True when the first answer failed to decode and the app asked once more.
+  retried?: boolean;
   toolCalls?: ToolCall[];
   error?: string | null;
+}
+
+// "raw" scores the model's own answer; "checked" scores what the app shows after its dictionary check.
+export type View = "raw" | "checked";
+
+export function hasChecked(run: Run): boolean {
+  return run.items.some((i) => i.checked !== undefined);
 }
 
 export interface Run {
@@ -257,6 +271,7 @@ export function median(xs: number[]): number | null {
 
 export interface RunScore {
   mode: string;
+  view: View;
   model?: string;
   sentences: number;
   failedCalls: number;
@@ -268,13 +283,14 @@ export interface RunScore {
   wrongFacts: number;
   wrongFactDetails: FactCheck[];
   toolCalls: number;
+  retries: number;
   medianLatencyMs: number | null;
   onDeviceShare: string;
 }
 
 export const ON_DEVICE_MODEL = "apple-foundation-models-system-language-model";
 
-export function scoreRun(gold: GoldSet, run: Run): RunScore {
+export function scoreRun(gold: GoldSet, run: Run, view: View = "raw"): RunScore {
   ensureLexicon();
   const byId = new Map(run.items.map((i) => [i.id, i]));
   let planted = 0;
@@ -283,25 +299,28 @@ export function scoreRun(gold: GoldSet, run: Run): RunScore {
   let failed = 0;
   let toolCalls = 0;
   let onDevice = 0;
+  let retries = 0;
   const latencies: number[] = [];
   const checks: FactCheck[] = [];
   for (const s of gold.sentences) {
     const item = byId.get(s.id);
     planted += s.errors.length;
-    if (!item || item.error || !item.output) {
+    const output = view === "checked" ? item?.checked : item?.output;
+    if (!item || item.error || !output) {
       failed += 1;
       continue;
     }
     latencies.push(item.latencyMs);
     toolCalls += item.toolCalls?.length ?? 0;
+    if (item.retried) retries += 1;
     if (item.modelVersion === ON_DEVICE_MODEL) onDevice += 1;
-    for (const g of s.errors) if (isCaught(g, item.output)) caught += 1;
+    for (const g of s.errors) if (isCaught(g, output)) caught += 1;
     // A "mistake" whose correction equals its span changes nothing; the app drops those, so they
     // are not false alarms. Facts attached to them are still checked below.
     if (s.errors.length === 0) {
-      falseAlarms += (item.output.errors ?? []).filter((e) => norm(e.span ?? "") !== norm(e.correction ?? "")).length;
+      falseAlarms += (output.errors ?? []).filter((e) => norm(e.span ?? "") !== norm(e.correction ?? "")).length;
     }
-    for (const e of item.output.errors ?? []) {
+    for (const e of output.errors ?? []) {
       for (const f of e.facts ?? []) {
         const r = checkFact(f);
         checks.push({ sentenceId: s.id, source: "structured", fact: f, verdict: r.verdict, expected: r.expected });
@@ -323,6 +342,7 @@ export function scoreRun(gold: GoldSet, run: Run): RunScore {
   const wrongDetails = checks.filter((c) => c.verdict === "wrong");
   return {
     mode: run.mode,
+    view,
     model: run.model,
     sentences: gold.sentences.length,
     failedCalls: failed,
@@ -334,6 +354,7 @@ export function scoreRun(gold: GoldSet, run: Run): RunScore {
     wrongFacts: wrongDetails.length,
     wrongFactDetails: wrongDetails,
     toolCalls,
+    retries,
     medianLatencyMs: median(latencies),
     onDeviceShare: `${onDevice}/${gold.sentences.length}`,
   };

@@ -2,7 +2,7 @@
 // Usage: node eval/scripts/score.ts <tools_off.json> <tools_on.json> [--gold eval/killtest/sentences.json] [--out result.json]
 // A single file holding { "runs": [run, run] } (the app's export) also works.
 import { readFileSync, writeFileSync } from "node:fs";
-import { scoreRun, verdict, PASS_BAR, type GoldSet, type Run } from "./lib.ts";
+import { scoreRun, verdict, hasChecked, PASS_BAR, type GoldSet, type Run, type RunScore } from "./lib.ts";
 
 const args = process.argv.slice(2);
 const flag = (name: string) => {
@@ -32,29 +32,58 @@ if (!off || !on) {
 const offScore = scoreRun(gold, off);
 const onScore = scoreRun(gold, on);
 const v = verdict(offScore, onScore);
-const table = [
-  ["Measure", "Tools off", "Tools on"],
-  ["Wrong grammar facts stated", String(offScore.wrongFacts), String(onScore.wrongFacts)],
-  ["  structured facts (wrong/total)", `${offScore.structuredFacts.wrong}/${offScore.structuredFacts.total}`, `${onScore.structuredFacts.wrong}/${onScore.structuredFacts.total}`],
-  ["  facts in explanation text (wrong/total)", `${offScore.textFacts.wrong}/${offScore.textFacts.total}`, `${onScore.textFacts.wrong}/${onScore.textFacts.total}`],
-  [`Planted errors caught (of ${onScore.plantedErrors})`, String(offScore.caught), String(onScore.caught)],
-  ["False alarms on correct sentences", String(offScore.falseAlarmsOnCleanSentences), String(onScore.falseAlarmsOnCleanSentences)],
-  ["Tool calls", String(offScore.toolCalls), String(onScore.toolCalls)],
-  ["Median latency (s)", fmt(offScore.medianLatencyMs), fmt(onScore.medianLatencyMs)],
-  ["Answered on device", offScore.onDeviceShare, onScore.onDeviceShare],
-  ["Failed calls", String(offScore.failedCalls), String(onScore.failedCalls)],
+// Newer exports also carry the answer after the app's dictionary check. The product is the checked
+// tools-on answer; the baseline stays the plain model (raw tools off).
+const withChecked = hasChecked(off) && hasChecked(on);
+const offChecked = withChecked ? scoreRun(gold, off, "checked") : null;
+const onChecked = withChecked ? scoreRun(gold, on, "checked") : null;
+const vChecked = onChecked ? verdict(offScore, onChecked) : null;
+
+const cols: [string, RunScore][] = [["Tools off", offScore], ["Tools on", onScore]];
+if (offChecked && onChecked) {
+  cols.splice(0, 2, ["Off, raw", offScore], ["On, raw", onScore], ["Off, checked", offChecked], ["On, checked", onChecked]);
+}
+const rows: [string, (r: RunScore) => string][] = [
+  ["Wrong grammar facts stated", (r) => String(r.wrongFacts)],
+  ["  structured facts (wrong/total)", (r) => `${r.structuredFacts.wrong}/${r.structuredFacts.total}`],
+  ["  facts in explanation text (wrong/total)", (r) => `${r.textFacts.wrong}/${r.textFacts.total}`],
+  [`Planted errors caught (of ${onScore.plantedErrors})`, (r) => String(r.caught)],
+  ["False alarms on correct sentences", (r) => String(r.falseAlarmsOnCleanSentences)],
+  ["Tool calls", (r) => String(r.toolCalls)],
+  ["Median latency (s)", (r) => fmt(r.medianLatencyMs)],
+  ["Answered on device", (r) => r.onDeviceShare],
+  ["Failed calls", (r) => String(r.failedCalls)],
+  ["Retried after a decoding failure", (r) => String(r.retries)],
 ];
 function fmt(ms: number | null) {
   return ms === null ? "n/a" : (ms / 1000).toFixed(1);
 }
-for (const row of table) console.log(row[0].padEnd(44) + row[1].padEnd(12) + row[2]);
+console.log("Measure".padEnd(44) + cols.map(([h]) => h.padEnd(14)).join(""));
+for (const [label, get] of rows) console.log(label.padEnd(44) + cols.map(([, r]) => get(r).padEnd(14)).join(""));
 console.log("\nPass bar:", JSON.stringify(PASS_BAR));
-for (const [k, ok] of Object.entries(v.checks)) console.log(`  ${ok ? "PASS" : "FAIL"} ${k}`);
-console.log(v.pass ? "\nVERDICT: PASS" : "\nVERDICT: FAIL");
-if (offScore.wrongFactDetails.length || onScore.wrongFactDetails.length) {
+const show = (title: string, x: ReturnType<typeof verdict>) => {
+  console.log(`\n${title}`);
+  for (const [k, ok] of Object.entries(x.checks)) console.log(`  ${ok ? "PASS" : "FAIL"} ${k}`);
+  console.log(x.pass ? "VERDICT: PASS" : "VERDICT: FAIL");
+};
+if (vChecked) {
+  show("Model alone (raw tools off vs raw tools on):", v);
+  show("Product (raw tools off vs checked tools on):", vChecked);
+} else {
+  show("Tools off vs tools on:", v);
+}
+const details: [string, RunScore][] = [["off", offScore], ["on", onScore]];
+if (offChecked && onChecked) details.push(["off checked", offChecked], ["on checked", onChecked]);
+if (details.some(([, r]) => r.wrongFactDetails.length)) {
   console.log("\nWrong facts:");
-  for (const d of [...offScore.wrongFactDetails.map((x) => ["off", x] as const), ...onScore.wrongFactDetails.map((x) => ["on", x] as const)]) {
-    console.log(`  [${d[0]}] ${d[1].sentenceId} ${d[1].source} ${d[1].fact.kind} ${d[1].fact.word}=${d[1].fact.value} (lexicon: ${d[1].expected})`);
+  for (const [tag, r] of details) {
+    for (const d of r.wrongFactDetails) {
+      console.log(`  [${tag}] ${d.sentenceId} ${d.source} ${d.fact.kind} ${d.fact.word}=${d.fact.value} (lexicon: ${d.expected})`);
+    }
   }
 }
-if (outPath) writeFileSync(outPath, JSON.stringify({ toolsOff: offScore, toolsOn: onScore, verdict: v }, null, 2) + "\n");
+if (outPath) {
+  const out: Record<string, unknown> = { toolsOff: offScore, toolsOn: onScore, verdict: v };
+  if (offChecked && onChecked && vChecked) out.checked = { toolsOff: offChecked, toolsOn: onChecked, verdict: vChecked };
+  writeFileSync(outPath, JSON.stringify(out, null, 2) + "\n");
+}

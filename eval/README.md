@@ -33,4 +33,13 @@ npm run eval:score -- path/to/killtest-<time>.json --out eval/results/<name>.jso
 | False alarms | Mistakes reported on the 3 correct sentences. |
 | Median latency | Wall-clock time per sentence on the device. |
 
-The scorer's facts are the model's own output before any check by the app. In the product, code then checks each fact against the lexicon and marks it.
+### Two views: the model alone, and what the app shows
+
+Each answer is exported twice:
+
+- **raw** (`output`): the model's answer exactly as it came back.
+- **checked** (`checked`): the same answer after the app's dictionary checker (`ios/Carnet/AI/AnswerChecker.swift`) ruled on every grammar fact in it. A fact the dictionary contradicts is replaced with the dictionary's value when it has a single answer, and dropped when it does not (a participle agreement that depends on the subject). A fact the dictionary cannot check stays, marked unverified. Double-gender nouns and verbs that take either auxiliary are never corrected. The checker does not rewrite the corrected sentence or the corrections, so it cannot change how many planted errors are caught. What it did is exported per answer in `check`.
+
+`npm run eval:score` prints both views when the export has them, and two verdicts: the model alone (raw tools off vs raw tools on) and the product (raw tools off, the plain model, vs checked tools on). The scorer applies the same lexicon rules to both views; it is not the app's checker, so any fact the checker lets through that the lexicon contradicts still counts as wrong.
+
+If the model's answer cannot be decoded (greedy decoding can repeat one token until the JSON breaks), the app asks once more with seeded sampling; `retried` marks those answers and the latency includes both attempts.

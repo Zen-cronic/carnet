@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { checkFact, isCaught, scoreRun, verdict, textFacts, type GoldSet, type Run } from "../scripts/lib.ts";
+import { checkFact, hasChecked, isCaught, scoreRun, verdict, textFacts, type GoldSet, type Run } from "../scripts/lib.ts";
 
 const gold = JSON.parse(readFileSync("eval/killtest/sentences.json", "utf8")) as GoldSet;
 
@@ -73,4 +73,19 @@ test("a run that states 2 wrong facts with tools on fails the bar", () => {
   const on = scoreRun(gold, perfectRun("tools_on", 2));
   const off = scoreRun(gold, perfectRun("tools_off", 3));
   assert.equal(verdict(off, on).checks.a_toolsOnWrongFacts, false);
+});
+
+test("the checked view scores the answer after the app's dictionary check", () => {
+  const raw = perfectRun("tools_on", 2);
+  const fixed = perfectRun("tools_on", 0);
+  const run: Run = { mode: "tools_on", items: raw.items.map((item, i) => ({ ...item, checked: fixed.items[i].output, retried: i === 0 })) };
+  assert.equal(hasChecked(run), true);
+  assert.equal(hasChecked(raw), false);
+  assert.equal(scoreRun(gold, run).wrongFacts, 2);
+  const checked = scoreRun(gold, run, "checked");
+  assert.equal(checked.wrongFacts, 0);
+  assert.equal(checked.view, "checked");
+  assert.equal(checked.retries, 1);
+  // An export without checked answers has nothing to score in the checked view.
+  assert.equal(scoreRun(gold, raw, "checked").failedCalls, 20);
 });
