@@ -52,10 +52,11 @@ struct CheckView: View {
               UnavailablePanel(reason: availability)
             }
             editor
-            actions
+            // The reason sits right above the Check button, which is also the retry.
             if case let .failed(message) = phase {
-              FailurePanel(message: message) { Task { await check(route: onDeviceReady ? .onDeviceOnly : .cloudFirst) } }
+              FailurePanel(message: message)
             }
+            actions
           }
         }
         .padding(.horizontal, 16)
@@ -136,7 +137,7 @@ struct CheckView: View {
           .padding(.bottom, -8)
       }
     }
-    .padding(.top, 4)
+    .padding(.top, 14)
   }
 
   private var editor: some View {
@@ -285,11 +286,7 @@ struct OfflineReadyChip: View {
     let ready = availability == "available" && !forceUnavailable
     Label(ready ? "Ready offline" : "Not ready offline", systemImage: ready ? "airplane" : "moon.zzz")
       .font(.caption.weight(.bold))
-      .foregroundStyle(Theme.ink)
-      .padding(.horizontal, 10)
-      .padding(.vertical, 5)
-      .background(Theme.page, in: Capsule())
-      .overlay { Capsule().strokeBorder(ready ? Theme.ink : Theme.muted, lineWidth: 1.5) }
+      .foregroundStyle(ready ? Theme.ink : Theme.muted)
       .fixedSize()
       .accessibilityIdentifier("offlineReadyChip")
       .task {
@@ -336,10 +333,9 @@ struct UnavailablePanel: View {
 
 struct FailurePanel: View {
   let message: String
-  let retry: () -> Void
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 10) {
+    VStack(alignment: .leading, spacing: 6) {
       Text("The check didn't finish")
         .font(.headline)
         .foregroundStyle(Theme.ink)
@@ -347,8 +343,6 @@ struct FailurePanel: View {
         .font(.subheadline)
         .foregroundStyle(Theme.muted)
         .fixedSize(horizontal: false, vertical: true)
-      Button("Try again", action: retry)
-        .buttonStyle(OutlinePillStyle())
     }
     .padding(16)
     .frame(maxWidth: .infinity, alignment: .leading)
@@ -364,7 +358,9 @@ struct FilledPillStyle: ButtonStyle {
   func makeBody(configuration: Configuration) -> some View {
     configuration.label
       .foregroundStyle(isEnabled || busy ? Theme.onAction : Theme.muted)
-      .background(isEnabled || busy ? Theme.action.opacity(configuration.isPressed ? 0.8 : 1) : Theme.ink.opacity(0.08), in: Capsule())
+      .background(isEnabled || busy ? Theme.action.opacity(configuration.isPressed ? 0.8 : 1) : .clear, in: Capsule())
+      // Waiting for text: a ghost of the button, so it still reads as the main action without shouting.
+      .overlay { if !(isEnabled || busy) { Capsule().strokeBorder(Theme.muted.opacity(0.5), style: StrokeStyle(lineWidth: 1.5, dash: [5, 4])) } }
   }
 }
 

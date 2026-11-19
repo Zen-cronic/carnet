@@ -16,13 +16,14 @@ struct ResultView: View {
         .foregroundStyle(Theme.ink)
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityAddTraits(.isHeader)
+        .padding(.top, 14)
       HStack(alignment: .bottom, spacing: 12) {
         WhereItRanBadge(answer: answer)
           .padding(.bottom, 8)
         Spacer(minLength: 0)
         Piaf(mood: mood)
-          .frame(width: p.isClean ? 96 : 84)
-          .padding(.top, p.isClean ? -18 : -40)
+          .frame(width: 84)
+          .padding(.top, -40)
           .padding(.bottom, -6)
       }
       NotebookPage {
@@ -165,10 +166,9 @@ struct VerdictChip: View {
       }
         .font(.subheadline.weight(.heavy))
         .foregroundStyle(chip == .correctedByDictionary ? Theme.onHighlighter : Theme.ink)
-        .padding(.horizontal, 12)
-        .padding(.vertical, 6)
-        .background(chipFill, in: Capsule())
-        .overlay { if chip != .correctedByDictionary { Capsule().strokeBorder(chip == .checked ? Theme.ink : Theme.muted, lineWidth: 1.5) } }
+        .padding(.horizontal, chip == .correctedByDictionary ? 8 : 0)
+        .padding(.vertical, chip == .correctedByDictionary ? 3 : 0)
+        .background(chipFill, in: RoundedRectangle(cornerRadius: 3))
       Text(reason)
         .font(.footnote)
         .foregroundStyle(Theme.muted)
@@ -190,7 +190,7 @@ struct MistakeCard: View {
   let card: CheckPresentation.Card
 
   var body: some View {
-    NotebookPage {
+    NotebookPage(margin: false) {
       VStack(alignment: .leading, spacing: 10) {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
           if !card.wrong.isEmpty {
@@ -206,15 +206,21 @@ struct MistakeCard: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(card.wrong.isEmpty ? "Add \(card.right)" : "\(card.wrong), corrected to \(card.right)")
 
+        // The grammar fact leads; the model's own words and where the change came from follow.
+        ForEach(Array(card.facts.enumerated()), id: \.offset) { _, fact in
+          FactRow(fact: fact)
+        }
         if let body = bodyText {
           Text(body)
             .font(.callout)
             .foregroundStyle(Theme.ink)
             .fixedSize(horizontal: false, vertical: true)
         }
-
-        ForEach(Array(card.facts.enumerated()), id: \.offset) { _, fact in
-          FactRow(fact: fact)
+        if card.source == .diff {
+          Text("The model made this change without listing it.")
+            .font(.footnote)
+            .foregroundStyle(Theme.muted)
+            .fixedSize(horizontal: false, vertical: true)
         }
       }
     }
@@ -225,7 +231,7 @@ struct MistakeCard: View {
   /// explanation is likely wrong too, so the corrected fact speaks for itself.
   private var bodyText: String? {
     if card.source == .diff {
-      return card.facts.isEmpty ? "Fixed, no explanation given. The model made this change without listing it." : "The model made this change without listing it."
+      return card.facts.isEmpty ? "Fixed, no explanation given." : nil
     }
     if let explanation = card.explanation, !explanation.isEmpty, !card.facts.contains(where: { $0.status.isCorrection }) {
       return explanation
@@ -245,7 +251,7 @@ struct FactRow: View {
         .frame(width: 16)
       VStack(alignment: .leading, spacing: 2) {
         Text(fact.text)
-          .font(.subheadline.weight(.semibold))
+          .font(.headline)
           .foregroundStyle(fact.status.isCorrection ? Theme.onHighlighter : Theme.ink)
           .padding(.horizontal, fact.status.isCorrection ? 4 : 0)
           .background(fact.status.isCorrection ? Theme.highlighter : .clear, in: RoundedRectangle(cornerRadius: 3))

@@ -10,9 +10,9 @@ enum Theme {
   }
 
   /// The desk behind the pages.
-  static let desk = dynamic(0xEDEDED, 0x121212)
+  static let desk = dynamic(0xEDEDED, 0x1E1E1E)
   /// A notebook page (cards).
-  static let page = dynamic(0xFFFFFF, 0x1E1E1E)
+  static let page = dynamic(0xFFFFFF, 0x2A2A2A)
   static let ink = dynamic(0x111111, 0xF2F2F2)
   static let muted = dynamic(0x5E5E5E, 0xA6A6A6)
   /// Thin page ruling, decoration only.
@@ -24,8 +24,9 @@ enum Theme {
   /// Text on the highlighter stays black in both modes.
   static let onHighlighter = Color(UIColor(hex: 0x111111))
   /// Primary action fill: the red pen, so the one loud colour is on every screen.
-  static let action = pen
-  static let onAction = dynamic(0xFFFFFF, 0x111111)
+  /// In dark mode the button keeps a saturated red with white text, not the lighter pen red.
+  static let action = dynamic(0xD7261E, 0xD9302A)
+  static let onAction = Color.white
 
   // Type: Gabarito (SIL Open Font License, bundled) for display and the quoted sentence;
   // the system text face for running English so Dynamic Type and accents stay native.
@@ -80,11 +81,13 @@ extension UIColor {
 /// A white notebook page with the red margin line set in from the left edge.
 struct NotebookPage<Content: View>: View {
   var ruled = false
+  /// Only the page that quotes the learner's sentence carries the red margin.
+  var margin = true
   @ViewBuilder var content: Content
 
   var body: some View {
     content
-      .padding(.leading, 36)
+      .padding(.leading, margin ? 36 : 18)
       .padding([.trailing, .vertical], 18)
       .frame(maxWidth: .infinity, alignment: .leading)
       .background {
@@ -100,7 +103,9 @@ struct NotebookPage<Content: View>: View {
             }
           }
           // The margin is set in from the edge, as on a real page, so it doesn't read as a border.
-          Rectangle().fill(Theme.pen.opacity(0.8)).frame(width: 1.5).padding(.leading, 22)
+          if margin {
+            Rectangle().fill(Theme.pen.opacity(0.8)).frame(width: 1.5).padding(.leading, 22)
+          }
         }
       }
       .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
