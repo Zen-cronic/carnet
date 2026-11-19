@@ -1,0 +1,306 @@
+import Foundation
+
+/// The dictionary's ruling on one grammar fact the model stated.
+enum FactRuling: Equatable, Sendable {
+  /// The dictionary agrees, or accepts either answer (double-gender nouns, verbs that take both auxiliaries).
+  case confirmed
+  /// The dictionary disagrees and has one answer: show this value instead.
+  case corrected(String)
+  /// The dictionary disagrees but has no single answer (an agreement that depends on the subject): drop the fact.
+  case contradicted
+  /// The dictionary cannot rule on it (unknown word, or the claim is not one it can check): keep it, marked unverified.
+  case unverifiable
+}
+
+/// Rules on one grammar fact against the bundled dictionary. Generic: it knows the four fact kinds
+/// and the dictionary, nothing about particular sentences.
+enum FactVerifier {
+  static func verify(_ f: GrammarFact, lexicon: Lexicon = .shared) -> FactRuling {
+    var kind = Lexicon.normalize(f.kind)
+    let value = Lexicon.normalize(f.value)
+    // "appeler: avoir" filed as an agreement or form fact is a claim about the auxiliary.
+    if kind == "agreement" || kind == "form", ["être", "etre", "avoir"].contains(value) { kind = "auxiliary" }
+    switch kind {
+    case "gender":
+      return gender(word: f.word, value: value, lexicon: lexicon)
+    case "auxiliary":
+      return auxiliary(word: f.word, value: value, lexicon: lexicon)
+    case "form":
+      return form(word: f.word, value: value, tense: f.tense, person: f.person, lexicon: lexicon)
+    case "agreement":
+      return agreement(word: f.word, value: value, lexicon: lexicon)
+    default:
+      return .unverifiable
+    }
+  }
+
+  static func gender(word: String, value: String, lexicon: Lexicon) -> FactRuling {
+    guard let stated = statedGender(value) else { return .unverifiable }
+    if let noun = lexicon.lookupNoun(word) {
+      if noun.gender == "mf" { return .confirmed }
+      return stated == noun.gender ? .confirmed : .corrected(genderWord(noun.gender))
+    }
+    if let genders = lexicon.adjectiveGenders(of: word) {
+      if genders.contains(stated) { return .confirmed }
+      return genders.count == 1 ? .corrected(genderWord(genders.first!)) : .contradicted
+    }
+    return .unverifiable
+  }
+
+  static func auxiliary(word: String, value: String, lexicon: Lexicon) -> FactRuling {
+    // "être: avoir" names the auxiliary as the verb; that is not a claim about a verb in the sentence.
+    if ["être", "etre", "avoir"].contains(Lexicon.normalize(word)) { return .unverifiable }
+    guard let stated = statedAuxiliary(value),
+          let verb = resolveVerb(word, lexicon: lexicon),
+          let aux = lexicon.auxiliary(of: verb) else { return .unverifiable }
+    // passer, monter, sortir… take être, or avoir with a direct object: either can be right.
+    if aux == "both" { return .confirmed }
+    return stated == aux ? .confirmed : .corrected(aux)
+  }
+
+  static func form(word: String, value: String, tense tenseText: String, person: Int, lexicon: Lexicon) -> FactRuling {
+    guard let tense = Lexicon.Tense(loose: tenseText), (1 ... 6).contains(person),
+          let verb = resolveVerb(word, lexicon: lexicon),
+          let fact = lexicon.conjugate(verb, tense: tense, person: person) else { return .unverifiable }
+    let got = stripPronouns(value)
+    guard tense == .passeCompose else {
+      return got == stripPronouns(fact.form) ? .confirmed : .corrected(fact.form)
+    }
+    // Passé composé: auxiliary + participle. With être the participle agrees with a subject the fact
+    // does not name, so any agreed form is accepted and a wrong one has no single correction.
+    guard let pp = fact.pastParticiple else { return .unverifiable }
+    let tokens = got.split(separator: " ").map(String.init)
+    guard (1 ... 2).contains(tokens.count) else { return .unverifiable }
+    let participle = tokens[tokens.count - 1]
+    let agreed = lexicon.agreedForms(of: verb)
+    let auxForms = ["être": lexicon.verbs["être"]?.pres?[person - 1] ?? nil, "avoir": lexicon.verbs["avoir"]?.pres?[person - 1] ?? nil]
+    let allowed: [String] = fact.auxiliary == "both" ? ["être", "avoir"] : [fact.auxiliary == "avoir" ? "avoir" : "être"]
+    let usedAux: String? = tokens.count == 2 ? auxForms.first(where: { $0.value == tokens[0] })?.key : nil
+    if tokens.count == 2, usedAux == nil || !allowed.contains(usedAux!) {
+      return fact.auxiliary == "avoir" ? .corrected(fact.form) : .contradicted
+    }
+    let auxes = usedAux.map { [$0] } ?? allowed
+    if auxes.contains("être"), agreed.contains(participle) { return .confirmed }
+    if auxes.contains("avoir") {
+      if participle == pp { return .confirmed }
+      // With avoir the participle can agree with a direct object placed before the verb.
+      if agreed.contains(participle) { return .unverifiable }
+    }
+    return fact.auxiliary == "avoir" ? .corrected(tokens.count == 2 ? fact.form : pp) : .contradicted
+  }
+
+  static func agreement(word: String, value: String, lexicon: Lexicon) -> FactRuling {
+    // "école: féminin" filed as agreement is a gender claim.
+    if statedGender(value) != nil { return gender(word: word, value: value, lexicon: lexicon) }
+    let stated = stripPronouns(value).split(separator: " ").last.map(String.init) ?? ""
+    if let verb = resolveVerb(word, lexicon: lexicon), let aux = lexicon.auxiliary(of: verb),
+       let pp = lexicon.verbs[Lexicon.stripReflexive(verb).verb]?.pp {
+      let agreed = lexicon.agreedForms(of: verb)
+      if aux == "avoir" {
+        if stated == pp { return .confirmed }
+        return agreed.contains(stated) ? .unverifiable : .contradicted
+      }
+      return agreed.contains(stated) ? .confirmed : .contradicted
+    }
+    if let forms = lexicon.adjectiveForms(of: word) {
+      return forms.contains(stated) ? .confirmed : .contradicted
+    }
+    return .unverifiable
+  }
+
+  /// The verb the fact is about: an infinitive (reflexive or not), or a past participle that only one verb has.
+  static func resolveVerb(_ word: String, lexicon: Lexicon) -> String? {
+    let w = Lexicon.normalize(word)
+    if lexicon.verbs[Lexicon.stripReflexive(w).verb] != nil { return w }
+    return lexicon.verb(forParticiple: w)
+  }
+
+  static func statedGender(_ value: String) -> String? {
+    let first = Lexicon.normalize(value).split(whereSeparator: { !$0.isLetter }).first.map(String.init) ?? ""
+    if ["m", "masc", "masculin", "masculine", "male"].contains(first) { return "m" }
+    if ["f", "fem", "fém", "féminin", "feminin", "feminine", "female"].contains(first) { return "f" }
+    return nil
+  }
+
+  static func statedAuxiliary(_ value: String) -> String? {
+    let v = Lexicon.normalize(value)
+    if v.contains("être") || v.contains("etre") { return "être" }
+    if v.contains("avoir") { return "avoir" }
+    return nil
+  }
+
+  static func genderWord(_ g: String) -> String { g == "m" ? "masculin" : "féminin" }
+
+  private static let pronouns = ["je", "j'", "tu", "il", "elle", "on", "nous", "vous", "ils", "elles", "que", "qu'"]
+
+  /// "que vous veniez" → "veniez"; "j'ai bu" → "ai bu".
+  static func stripPronouns(_ text: String) -> String {
+    var out = Lexicon.normalize(text).split(whereSeparator: \.isWhitespace).joined(separator: " ")
+    var changed = true
+    while changed {
+      changed = false
+      for p in pronouns {
+        if p.hasSuffix("'"), out.hasPrefix(p) {
+          out = String(out.dropFirst(p.count)).trimmingCharacters(in: .whitespaces)
+          changed = true
+        } else if out.hasPrefix(p + " ") {
+          out = String(out.dropFirst(p.count + 1))
+          changed = true
+        }
+      }
+    }
+    return out
+  }
+}
+
+/// What the checker did with one fact, kept per answer so the screen can show
+/// "checked" or "corrected by dictionary" and so the eval can count it.
+struct FactCheckRecord: Codable, Sendable, Equatable {
+  enum Status: String, Codable, Sendable {
+    case confirmed
+    case corrected
+    case dropped
+    case unverified
+  }
+
+  enum Source: String, Codable, Sendable {
+    /// One of the structured facts attached to a mistake.
+    case fact
+    /// A gender or auxiliary claim written in the explanation text.
+    case explanation
+  }
+
+  /// Index of the mistake in the model's answer.
+  let mistake: Int
+  /// Index of the fact in the checked mistake's facts; nil for dropped facts and explanation claims.
+  let factIndex: Int?
+  let source: Source
+  let kind: String
+  let word: String
+  let stated: String
+  let status: Status
+  /// The dictionary's value when the checker replaced the stated one.
+  let dictionary: String?
+}
+
+struct CheckReport: Codable, Sendable, Equatable {
+  enum Chip: String, Codable, Sendable {
+    /// At least one fact was corrected or dropped by the dictionary.
+    case correctedByDictionary = "corrected_by_dictionary"
+    /// Every fact the dictionary could check agreed with it.
+    case checked
+    /// Nothing in the answer was a fact the dictionary could check.
+    case unchecked
+  }
+
+  let records: [FactCheckRecord]
+  let chip: Chip
+  let confirmed: Int
+  let corrected: Int
+  let dropped: Int
+  let unverified: Int
+
+  init(records: [FactCheckRecord]) {
+    self.records = records
+    confirmed = records.filter { $0.status == .confirmed }.count
+    corrected = records.filter { $0.status == .corrected }.count
+    dropped = records.filter { $0.status == .dropped }.count
+    unverified = records.filter { $0.status == .unverified }.count
+    chip = corrected + dropped > 0 ? .correctedByDictionary : confirmed > 0 ? .checked : .unchecked
+  }
+
+  func status(mistake: Int, fact: Int) -> FactCheckRecord? {
+    records.first { $0.source == .fact && $0.mistake == mistake && $0.factIndex == fact }
+  }
+}
+
+/// Runs after the model answers and before anything is shown: the model proposes, the dictionary decides.
+/// Every stated fact is confirmed, corrected from the dictionary, dropped (the dictionary disagrees but has
+/// no single answer), or kept as unverified. The corrected sentence and the corrections are left as the
+/// model wrote them; only grammar facts are ruled on.
+enum AnswerChecker {
+  static func check(_ answer: CheckResult, lexicon: Lexicon = .shared) -> (checked: CheckResult, report: CheckReport) {
+    var checked = answer
+    var records: [FactCheckRecord] = []
+    for (i, mistake) in answer.mistakes.enumerated() {
+      var kept: [GrammarFact] = []
+      for fact in mistake.facts {
+        let ruling = FactVerifier.verify(fact, lexicon: lexicon)
+        func record(_ status: FactCheckRecord.Status, index: Int?, dictionary: String? = nil) {
+          records.append(FactCheckRecord(mistake: i, factIndex: index, source: .fact, kind: fact.kind, word: fact.word, stated: fact.value, status: status, dictionary: dictionary))
+        }
+        switch ruling {
+        case .confirmed:
+          record(.confirmed, index: kept.count)
+          kept.append(fact)
+        case let .corrected(value):
+          record(.corrected, index: kept.count, dictionary: value)
+          var fixed = fact
+          fixed.value = value
+          kept.append(fixed)
+        case .contradicted:
+          record(.dropped, index: nil)
+        case .unverifiable:
+          record(.unverified, index: kept.count)
+          kept.append(fact)
+        }
+      }
+      checked.mistakes[i].facts = kept
+      let (text, claims) = checkExplanation(mistake.explanation, mistake: i, lexicon: lexicon)
+      checked.mistakes[i].explanation = text
+      records += claims
+    }
+    return (checked, CheckReport(records: records))
+  }
+
+  // Claims in free text: "le mot X est masculin", "X is feminine", "X se conjugue avec avoir", "X takes être".
+  private static let letters = "a-zàâçéèêëîïôûùüÿœæ-"
+  private static let genderPatterns: [NSRegularExpression] = [
+    "(?:le mot |le nom |« ?|\")?([\(letters)]+)(?: ?»|\")? est (?:un nom )?(masculin|féminin|feminin)",
+    "\\b([\(letters)]+)['\"»]? is (?:an? )?(masculine|feminine)",
+  ].map { try! NSRegularExpression(pattern: $0, options: [.caseInsensitive]) }
+  private static let auxiliaryPattern = try! NSRegularExpression(
+    pattern: "([\(letters)]+(?:er|ir|re|oir))\\b[^.;]{0,40}?(?:se conjugue|utilise|prend|takes|uses)[^.;]{0,20}?(?:l'auxiliaire |the auxiliary )?(être|etre|avoir)",
+    options: [.caseInsensitive]
+  )
+
+  /// Finds gender and auxiliary claims in the explanation and replaces a contradicted one with the dictionary's value.
+  static func checkExplanation(_ text: String, mistake: Int, lexicon: Lexicon) -> (String, [FactCheckRecord]) {
+    // Same length in UTF-16, so ranges found in the matching copy apply to the original.
+    let matchable = text.replacingOccurrences(of: "’", with: "'") as NSString
+    let full = NSRange(location: 0, length: matchable.length)
+    var edits: [(NSRange, String)] = []
+    var records: [FactCheckRecord] = []
+    func consider(_ kind: String, word: String, stated: String, valueRange: NSRange, ruling: FactRuling, english: Bool) {
+      switch ruling {
+      case .confirmed:
+        records.append(FactCheckRecord(mistake: mistake, factIndex: nil, source: .explanation, kind: kind, word: word, stated: stated, status: .confirmed, dictionary: nil))
+      case let .corrected(value):
+        var replacement = value
+        if english, kind == "gender" { replacement = value == "masculin" ? "masculine" : "feminine" }
+        edits.append((valueRange, replacement))
+        records.append(FactCheckRecord(mistake: mistake, factIndex: nil, source: .explanation, kind: kind, word: word, stated: stated, status: .corrected, dictionary: value))
+      case .contradicted, .unverifiable:
+        break
+      }
+    }
+    for (n, pattern) in genderPatterns.enumerated() {
+      for m in pattern.matches(in: matchable as String, range: full) {
+        let word = matchable.substring(with: m.range(at: 1))
+        let stated = matchable.substring(with: m.range(at: 2))
+        guard !edits.contains(where: { NSIntersectionRange($0.0, m.range(at: 2)).length > 0 }) else { continue }
+        consider("gender", word: word, stated: stated, valueRange: m.range(at: 2), ruling: FactVerifier.gender(word: word, value: stated, lexicon: lexicon), english: n == 1)
+      }
+    }
+    for m in auxiliaryPattern.matches(in: matchable as String, range: full) {
+      let word = matchable.substring(with: m.range(at: 1))
+      let stated = matchable.substring(with: m.range(at: 2))
+      consider("auxiliary", word: word, stated: stated, valueRange: m.range(at: 2), ruling: FactVerifier.auxiliary(word: word, value: stated, lexicon: lexicon), english: false)
+    }
+    let out = NSMutableString(string: text)
+    for (range, replacement) in edits.sorted(by: { $0.0.location > $1.0.location }) {
+      out.replaceCharacters(in: range, with: replacement)
+    }
+    return (out as String, records)
+  }
+}

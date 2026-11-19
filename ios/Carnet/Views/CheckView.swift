@@ -118,16 +118,18 @@ struct ResultView: View {
         Text(String(format: "%.1f s", Double(outcome.latency.components.seconds) + Double(outcome.latency.components.attoseconds) / 1e18))
           .font(.caption).foregroundStyle(.secondary)
       }
-      Text(outcome.result.corrected).font(.body.weight(.medium))
-      if outcome.result.realMistakes.isEmpty {
+      CheckChip(report: outcome.report)
+      Text(outcome.checked.corrected).font(.body.weight(.medium))
+      let shown = outcome.checked.mistakes.enumerated().filter { Lexicon.normalize($0.element.span) != Lexicon.normalize($0.element.correction) }
+      if shown.isEmpty {
         Text("No mistakes found.").foregroundStyle(.secondary)
       }
-      ForEach(Array(outcome.result.realMistakes.enumerated()), id: \.offset) { _, m in
+      ForEach(shown, id: \.offset) { i, m in
         VStack(alignment: .leading, spacing: 4) {
           Text("\(m.span) → \(m.correction)").font(.headline)
           Text(m.explanation).font(.callout)
-          ForEach(Array(m.facts.enumerated()), id: \.offset) { _, f in
-            FactRow(fact: f)
+          ForEach(Array(m.facts.enumerated()), id: \.offset) { j, f in
+            FactRow(fact: f, record: outcome.report.status(mistake: i, fact: j))
           }
         }
         .padding(10)
@@ -145,21 +147,37 @@ struct ResultView: View {
   }
 }
 
+/// "Checked by dictionary" when every checkable fact agreed with it, "Corrected by dictionary" when it changed something.
+struct CheckChip: View {
+  let report: CheckReport
+  var body: some View {
+    let (text, icon, color): (String, String, Color) = switch report.chip {
+    case .correctedByDictionary: ("Corrected by dictionary", "book.closed.fill", .orange)
+    case .checked: ("Checked by dictionary", "checkmark.seal.fill", .green)
+    case .unchecked: ("Nothing to check", "questionmark.circle", .secondary)
+    }
+    Label(text, systemImage: icon)
+      .font(.caption.weight(.semibold))
+      .foregroundStyle(color)
+      .accessibilityIdentifier("checkChip")
+  }
+}
+
 struct FactRow: View {
   let fact: GrammarFact
+  let record: FactCheckRecord?
   var body: some View {
-    let status = FactVerifier.verify(fact)
     HStack(spacing: 6) {
-      switch status {
+      switch record?.status {
       case .confirmed:
         Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
         Text("\(fact.word): \(fact.value) · dictionary ✓")
-      case let .corrected(value):
-        Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
-        Text("\(fact.word): \(fact.value) → dictionary says \(value)")
-      case .notInDictionary:
+      case .corrected:
+        Image(systemName: "book.closed.fill").foregroundStyle(.orange)
+        Text("\(fact.word): \(fact.value) · corrected by dictionary (model said \(record?.stated ?? "?"))")
+      default:
         Image(systemName: "questionmark.circle").foregroundStyle(.secondary)
-        Text("\(fact.word): \(fact.value) · not in the dictionary")
+        Text("\(fact.word): \(fact.value) · not checked")
       }
     }
     .font(.caption)

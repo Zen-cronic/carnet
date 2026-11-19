@@ -26,10 +26,17 @@ struct SentenceChecker {
   static let maxResponseTokens = 800
 
   struct Outcome: Sendable {
+    /// The model's answer as it came back.
     let result: CheckResult
+    /// The same answer after the dictionary ruled on every grammar fact in it; this is what the app shows.
+    let checked: CheckResult
+    /// What the dictionary confirmed, corrected, dropped or could not check.
+    let report: CheckReport
     let modelVersion: String
     let toolCalls: [ToolCallRecord]
     let latency: Duration
+    /// True when the first answer could not be decoded and the check was asked again.
+    let retried: Bool
     var ranOnDevice: Bool { modelVersion == SentenceChecker.onDeviceModelVersion }
   }
 
@@ -54,10 +61,6 @@ struct SentenceChecker {
 
   func check(_ text: String) async throws -> Outcome {
     let ai = FirebaseAI.firebaseAI(backend: .googleAI())
-    let log = ToolCallLog()
-    let tools: [any FoundationModels.Tool] = useTools
-      ? [LookupNounTool(log: log), ConjugateTool(log: log), AgreementTool(log: log)]
-      : []
     let model: any LanguageModelProvider = switch route {
     case .onDeviceOnly:
       .systemModel()
@@ -66,21 +69,6 @@ struct SentenceChecker {
     case .cloudFirst:
       .hybridModel(primary: .geminiModel(name: Self.cloudModelName), secondary: .systemModel())
     }
-    // A new session per sentence: a session keeps history, and each check must stand alone.
-    let session = ai.generativeModelSession(
-      model: model,
-      tools: tools,
-      instructions: useTools ? Self.instructionsWithTools : Self.instructionsWithoutTools
-    )
-    let options: any GenerationOptionsRepresentable = switch route {
-    case .onDeviceOnly:
-      FoundationModels.GenerationOptions(sampling: .greedy, maximumResponseTokens: Self.maxResponseTokens)
-    case .hybrid, .cloudFirst:
-      .hybrid(
-        gemini: GenerationConfig(temperature: 0, maxOutputTokens: Self.maxResponseTokens),
-        foundationModels: FoundationModels.GenerationOptions(sampling: .greedy, maximumResponseTokens: Self.maxResponseTokens)
-      )
-    }
     // One Performance Monitoring trace per check, tagged with where it actually ran,
     // so on-device and cloud latency show up separately in the console.
     let trace = Performance.startTrace(name: "hybrid_inference")
@@ -88,29 +76,82 @@ struct SentenceChecker {
     trace?.setValue(useTools ? "on" : "off", forAttribute: "tools")
     let clock = ContinuousClock()
     let start = clock.now
-    let response: GenerativeModelSession.Response<CheckResult>
+    var retried = false
+    let answer: (response: GenerativeModelSession.Response<CheckResult>, log: ToolCallLog)
     do {
-      response = try await session.respond(
-        to: "Phrase : \(text)",
-        generating: CheckResult.self,
-        options: options
-      )
+      do {
+        answer = try await respond(to: text, ai: ai, model: model, options: options(retry: false))
+      } catch where Self.isDecodingFailure(error) {
+        // Greedy decoding can loop on one token until the answer no longer parses. Asking again
+        // greedily would repeat the same loop, so the one retry samples (seeded, so runs repeat).
+        retried = true
+        trace?.setValue("yes", forAttribute: "retried")
+        answer = try await respond(to: text, ai: ai, model: model, options: options(retry: true))
+      }
     } catch {
       trace?.setValue("failed", forAttribute: "inference_source")
       trace?.stop()
       throw error
     }
     let latency = clock.now - start
-    let version = response.rawResponse.modelVersion ?? "unknown"
+    let version = answer.response.rawResponse.modelVersion ?? "unknown"
     trace?.setValue(version == Self.onDeviceModelVersion ? "on_device" : "in_cloud", forAttribute: "inference_source")
-    trace?.incrementMetric("tool_calls", by: Int64(log.all.count))
+    trace?.incrementMetric("tool_calls", by: Int64(answer.log.all.count))
     trace?.stop()
+    let (checked, report) = AnswerChecker.check(answer.response.content)
     return Outcome(
-      result: response.content,
+      result: answer.response.content,
+      checked: checked,
+      report: report,
       modelVersion: version,
-      toolCalls: log.all,
-      latency: latency
+      toolCalls: answer.log.all,
+      latency: latency,
+      retried: retried
     )
+  }
+
+  /// Seed for the single retry after a decoding failure.
+  static let retrySeed: UInt64 = 1
+
+  private func options(retry: Bool) -> any GenerationOptionsRepresentable {
+    let sampling: FoundationModels.GenerationOptions.SamplingMode = retry
+      ? .random(probabilityThreshold: 0.9, seed: Self.retrySeed)
+      : .greedy
+    let onDevice = FoundationModels.GenerationOptions(sampling: sampling, maximumResponseTokens: Self.maxResponseTokens)
+    return switch route {
+    case .onDeviceOnly:
+      onDevice
+    case .hybrid, .cloudFirst:
+      .hybrid(
+        gemini: GenerationConfig(temperature: retry ? 0.4 : 0, maxOutputTokens: Self.maxResponseTokens),
+        foundationModels: onDevice
+      )
+    }
+  }
+
+  private func respond(
+    to text: String,
+    ai: FirebaseAI,
+    model: any LanguageModelProvider,
+    options: any GenerationOptionsRepresentable
+  ) async throws -> (response: GenerativeModelSession.Response<CheckResult>, log: ToolCallLog) {
+    let log = ToolCallLog()
+    let tools: [any FoundationModels.Tool] = useTools
+      ? [LookupNounTool(log: log), ConjugateTool(log: log), AgreementTool(log: log)]
+      : []
+    // A new session per attempt: a session keeps history, and each check must stand alone.
+    let session = ai.generativeModelSession(
+      model: model,
+      tools: tools,
+      instructions: useTools ? Self.instructionsWithTools : Self.instructionsWithoutTools
+    )
+    let response = try await session.respond(to: "Phrase : \(text)", generating: CheckResult.self, options: options)
+    return (response, log)
+  }
+
+  static func isDecodingFailure(_ error: any Error) -> Bool {
+    if let e = error as? FoundationModels.LanguageModelSession.GenerationError, case .decodingFailure = e { return true }
+    return String(describing: error).hasPrefix("decodingFailure")
   }
 
   /// Whether Apple's on-device model can run here, and why not if it can't.
@@ -118,43 +159,6 @@ struct SentenceChecker {
     switch FirebaseAI.SystemLanguageModel.default.availability {
     case .available: "available"
     case let .unavailable(reason): "unavailable (\(reason))"
-    }
-  }
-}
-
-/// Checks each fact the model stated against the dictionary, so the screen can mark it
-/// "dictionary ✓" or show the dictionary's value instead.
-enum FactVerifier {
-  enum Status: Equatable, Sendable {
-    case confirmed
-    case corrected(String)
-    case notInDictionary
-  }
-
-  static func verify(_ f: GrammarFact, lexicon: Lexicon = .shared) -> Status {
-    let value = Lexicon.normalize(f.value)
-    switch f.kind {
-    case "gender":
-      guard let noun = lexicon.lookupNoun(f.word), noun.gender != "mf" else { return .notInDictionary }
-      let stated = value.hasPrefix("m") ? "m" : value.hasPrefix("f") ? "f" : ""
-      return stated == noun.gender ? .confirmed : .corrected(noun.gender == "m" ? "masculin" : "féminin")
-    case "auxiliary":
-      guard let aux = lexicon.auxiliary(of: f.word) else { return .notInDictionary }
-      if aux == "both" { return .confirmed }
-      return value.contains(aux == "être" ? "être" : "avoir") ? .confirmed : .corrected(aux)
-    case "form":
-      guard let tense = Lexicon.Tense(loose: f.tense),
-            let fact = lexicon.conjugate(f.word, tense: tense, person: f.person) else { return .notInDictionary }
-      let stated = value.split(separator: " ").last.map(String.init) ?? value
-      let want = fact.form.split(separator: " ").last.map(String.init) ?? fact.form
-      return stated == want ? .confirmed : .corrected(fact.form)
-    case "agreement":
-      let forms = lexicon.agreedForms(of: f.word)
-      guard !forms.isEmpty else { return .notInDictionary }
-      let stated = value.split(separator: " ").last.map(String.init) ?? value
-      return forms.contains(stated) ? .confirmed : .corrected(forms.sorted().joined(separator: " / "))
-    default:
-      return .notInDictionary
     }
   }
 }

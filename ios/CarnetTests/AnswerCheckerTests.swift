@@ -1,0 +1,126 @@
+import Testing
+@testable import Carnet
+
+/// The checker against dictionary entries. None of these words come from the eval sentences.
+@Suite("Answer checker")
+struct AnswerCheckerTests {
+  let lex = Lexicon.shared
+
+  private func fact(_ kind: String, _ word: String, _ value: String, tense: String = "", person: Int = 0) -> GrammarFact {
+    GrammarFact(kind: kind, word: word, value: value, tense: tense, person: person)
+  }
+
+  private func rule(_ f: GrammarFact) -> FactRuling { FactVerifier.verify(f, lexicon: lex) }
+
+  @Test func nounGender() {
+    #expect(rule(fact("gender", "lune", "masculin")) == .corrected("féminin"))
+    #expect(rule(fact("gender", "soleil", "masculin")) == .confirmed)
+    #expect(rule(fact("gender", "fenêtres", "m")) == .corrected("féminin"))
+    #expect(rule(fact("gender", "la clé", "feminine")) == .confirmed)
+    #expect(rule(fact("gender", "zzzz", "masculin")) == .unverifiable)
+    // A value that is not a gender is not a claim the dictionary can rule on.
+    #expect(rule(fact("gender", "cahier", "le")) == .unverifiable)
+  }
+
+  @Test func doubleGenderNounsAreNeverCorrected() {
+    #expect(rule(fact("gender", "livre", "masculin")) == .confirmed)
+    #expect(rule(fact("gender", "livre", "féminin")) == .confirmed)
+    #expect(rule(fact("gender", "voile", "féminin")) == .confirmed)
+  }
+
+  @Test func adjectiveGenderWhenTheWordIsNotANoun() {
+    #expect(rule(fact("gender", "heureuse", "féminin")) == .confirmed)
+    #expect(rule(fact("gender", "heureuse", "masculin")) == .corrected("féminin"))
+  }
+
+  @Test func auxiliary() {
+    #expect(rule(fact("auxiliary", "mourir", "avoir")) == .corrected("être"))
+    #expect(rule(fact("auxiliary", "finir", "être")) == .corrected("avoir"))
+    #expect(rule(fact("auxiliary", "entrer", "être")) == .confirmed)
+    #expect(rule(fact("auxiliary", "se laver", "avoir")) == .corrected("être"))
+    // A past participle stands for its verb when only one verb has it.
+    #expect(rule(fact("auxiliary", "mort", "avoir")) == .corrected("être"))
+    // Naming the auxiliary itself is not a claim about a verb.
+    #expect(rule(fact("auxiliary", "avoir", "être")) == .unverifiable)
+    // An agreement or form fact whose value is a bare auxiliary is an auxiliary claim.
+    #expect(rule(fact("agreement", "boire", "être")) == .corrected("avoir"))
+  }
+
+  @Test func verbsThatTakeEitherAuxiliaryAreNeverCorrected() {
+    for verb in ["monter", "descendre", "rentrer"] {
+      #expect(rule(fact("auxiliary", verb, "avoir")) == .confirmed)
+      #expect(rule(fact("auxiliary", verb, "être")) == .confirmed)
+    }
+  }
+
+  @Test func simpleTenseForms() {
+    #expect(rule(fact("form", "finir", "nous finissez", tense: "présent", person: 4)) == .corrected("finissons"))
+    #expect(rule(fact("form", "boire", "vous buvez", tense: "present", person: 5)) == .confirmed)
+    #expect(rule(fact("form", "écrire", "j'écrivais", tense: "imparfait", person: 1)) == .confirmed)
+    #expect(rule(fact("form", "vouloir", "que tu veuilles", tense: "subjonctif", person: 2)) == .confirmed)
+    #expect(rule(fact("form", "vouloir", "que tu veux", tense: "subjonctif", person: 2)) == .corrected("veuilles"))
+    // Without a person or a known tense there is nothing to compare.
+    #expect(rule(fact("form", "boire", "buvez", tense: "present", person: 0)) == .unverifiable)
+    #expect(rule(fact("form", "boire", "buvez", tense: "plus-que-parfait", person: 5)) == .unverifiable)
+  }
+
+  @Test func passeComposeForms() {
+    #expect(rule(fact("form", "boire", "j'ai buvé", tense: "passé composé", person: 1)) == .corrected("ai bu"))
+    #expect(rule(fact("form", "boire", "ai bu", tense: "passé composé", person: 1)) == .confirmed)
+    // With être the participle agrees with a subject the fact does not name: any agreed form passes,
+    // and a wrong one has no single correction, so it is dropped.
+    #expect(rule(fact("form", "entrer", "elle est entrée", tense: "passé composé", person: 3)) == .confirmed)
+    #expect(rule(fact("form", "entrer", "il a entré", tense: "passé composé", person: 3)) == .contradicted)
+    #expect(rule(fact("form", "monter", "a monté", tense: "passé composé", person: 3)) == .confirmed)
+    #expect(rule(fact("form", "monter", "est montée", tense: "passé composé", person: 3)) == .confirmed)
+  }
+
+  @Test func participleAgreement() {
+    #expect(rule(fact("agreement", "mourir", "morte")) == .confirmed)
+    #expect(rule(fact("agreement", "entrer", "entrés")) == .confirmed)
+    #expect(rule(fact("agreement", "entrer", "entrer")) == .contradicted)
+    #expect(rule(fact("agreement", "écrire", "écrit")) == .confirmed)
+    // With avoir the participle may agree with a direct object placed before it: not checkable here.
+    #expect(rule(fact("agreement", "écrire", "écrites")) == .unverifiable)
+    #expect(rule(fact("agreement", "heureux", "heureuses")) == .confirmed)
+    #expect(rule(fact("agreement", "heureux", "heureuxe")) == .contradicted)
+    // A gender value on an agreement fact is a gender claim.
+    #expect(rule(fact("agreement", "chanson", "masculin")) == .corrected("féminin"))
+  }
+
+  @Test func explanationClaims() {
+    let (text, records) = AnswerChecker.checkExplanation("Le mot lune est masculin, and mourir se conjugue avec avoir.", mistake: 0, lexicon: lex)
+    #expect(text == "Le mot lune est féminin, and mourir se conjugue avec être.")
+    #expect(records.map(\.status) == [.corrected, .corrected])
+    let (english, _) = AnswerChecker.checkExplanation("'Jardin' is feminine here.", mistake: 0, lexicon: lex)
+    #expect(english == "'Jardin' is masculine here.")
+    let (either, eitherRecords) = AnswerChecker.checkExplanation("Monter uses avoir with an object.", mistake: 0, lexicon: lex)
+    #expect(either == "Monter uses avoir with an object.")
+    #expect(eitherRecords.map(\.status) == [.confirmed])
+  }
+
+  @Test func wholeAnswer() {
+    let answer = CheckResult(
+      corrected: "Elle est morte et nous finissons la chanson.",
+      mistakes: [
+        Mistake(span: "a mort", type: "auxiliary", facts: [fact("auxiliary", "mourir", "avoir"), fact("agreement", "mourir", "mourir")], correction: "est morte", explanation: "Mourir takes être."),
+        Mistake(span: "le chanson", type: "gender", facts: [fact("gender", "chanson", "féminin"), fact("gender", "zzzz", "m")], correction: "la chanson", explanation: "Le mot chanson est masculin."),
+      ]
+    )
+    let (checked, report) = AnswerChecker.check(answer, lexicon: lex)
+    // The model's sentence and corrections are kept; only the facts change.
+    #expect(checked.corrected == answer.corrected)
+    #expect(checked.mistakes.map(\.correction) == ["est morte", "la chanson"])
+    #expect(checked.mistakes[0].facts.map(\.value) == ["être"])
+    #expect(checked.mistakes[1].facts.map(\.value) == ["féminin", "m"])
+    #expect(checked.mistakes[1].explanation == "Le mot chanson est féminin.")
+    #expect(report.chip == .correctedByDictionary)
+    #expect((report.confirmed, report.corrected, report.dropped, report.unverified) == (2, 2, 1, 1))
+    #expect(report.status(mistake: 1, fact: 1)?.status == .unverified)
+    #expect(report.status(mistake: 0, fact: 0)?.dictionary == "être")
+
+    let clean = CheckResult(corrected: "Le soleil.", mistakes: [Mistake(span: "la soleil", type: "gender", facts: [fact("gender", "soleil", "masculin")], correction: "le soleil", explanation: "")])
+    #expect(AnswerChecker.check(clean, lexicon: lex).report.chip == .checked)
+    #expect(AnswerChecker.check(CheckResult(corrected: "Bonjour.", mistakes: []), lexicon: lex).report.chip == .unchecked)
+  }
+}

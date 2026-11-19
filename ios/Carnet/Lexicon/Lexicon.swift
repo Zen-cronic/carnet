@@ -72,6 +72,12 @@ final class Lexicon: Sendable {
   let verbs: [String: Verb]
   let etreVerbs: Set<String>
   private let pluralToLemma: [String: String]
+  /// Every agreed past participle form (allé, allée, allés, allées) to the infinitives that have it.
+  private let participleToVerbs: [String: [String]]
+  /// Every adjective form to the genders it can carry ("rapide" is both).
+  private let adjectiveFormGenders: [String: Set<String>]
+  /// Every adjective form to all four forms of its adjective.
+  private let adjectiveFormFamily: [String: Set<String>]
 
   static let shared: Lexicon = {
     guard let url = Bundle.main.url(forResource: "lexicon-fr", withExtension: "json") else {
@@ -95,6 +101,29 @@ final class Lexicon: Sendable {
       if let pl = noun.pl, pl != lemma, plurals[pl] == nil { plurals[pl] = lemma }
     }
     pluralToLemma = plurals
+    var participles: [String: [String]] = [:]
+    for (verb, entry) in file.verbs {
+      guard let pp = entry.pp else { continue }
+      for f in [false, true] {
+        for p in [false, true] {
+          let form = Lexicon.agree(participle: pp, auxiliary: "être", feminine: f, plural: p)
+          if !(participles[form]?.contains(verb) ?? false) { participles[form, default: []].append(verb) }
+        }
+      }
+    }
+    participleToVerbs = participles
+    var genders: [String: Set<String>] = [:]
+    var families: [String: Set<String>] = [:]
+    for (_, a) in file.adjectives ?? [:] {
+      let forms: [(String?, String)] = [(a.ms, "m"), (a.fs, "f"), (a.mp, "m"), (a.fp, "f")]
+      let family = Set(forms.compactMap(\.0))
+      for case let (form?, gender) in forms {
+        genders[form, default: []].insert(gender)
+        families[form, default: []].formUnion(family)
+      }
+    }
+    adjectiveFormGenders = genders
+    adjectiveFormFamily = families
   }
 
   static func normalize(_ s: String) -> String {
@@ -122,11 +151,30 @@ final class Lexicon: Sendable {
 
   func lookupNoun(_ word: String) -> NounFact? {
     let w = Lexicon.stripDeterminer(Lexicon.normalize(word))
-    if let n = nouns[w] { return NounFact(lemma: w, gender: n.g, plural: n.pl) }
-    if let lemma = pluralToLemma[w], let n = nouns[lemma] {
-      return NounFact(lemma: lemma, gender: n.g, plural: n.pl)
+    // The data spells "oeu"/"oei" with the ligature (cœur, œil); accept the typed "oe" too.
+    for candidate in [w, w.replacingOccurrences(of: "oeu", with: "œu").replacingOccurrences(of: "oei", with: "œi")] {
+      if let n = nouns[candidate] { return NounFact(lemma: candidate, gender: n.g, plural: n.pl) }
+      if let lemma = pluralToLemma[candidate], let n = nouns[lemma] {
+        return NounFact(lemma: lemma, gender: n.g, plural: n.pl)
+      }
     }
     return nil
+  }
+
+  /// The genders an adjective form can carry: ["f"] for "heureuse", ["m", "f"] for "rapide".
+  func adjectiveGenders(of word: String) -> Set<String>? {
+    adjectiveFormGenders[Lexicon.normalize(word)]
+  }
+
+  /// All four forms of the adjective this word is a form of (heureux, heureuse, heureuses).
+  func adjectiveForms(of word: String) -> Set<String>? {
+    adjectiveFormFamily[Lexicon.normalize(word)]
+  }
+
+  /// The infinitive whose past participle (in any agreed form) is this word, when only one verb has it.
+  func verb(forParticiple word: String) -> String? {
+    guard let verbs = participleToVerbs[Lexicon.normalize(word)], verbs.count == 1 else { return nil }
+    return verbs[0]
   }
 
   /// Splits "se lever" / "s'appeler" into ("lever", true).
