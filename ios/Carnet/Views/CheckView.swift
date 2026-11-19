@@ -91,6 +91,8 @@ struct CheckView: View {
           .background(Theme.desk)
           .overlay(alignment: .bottom) { Rectangle().fill(Theme.ink.opacity(0.08)).frame(height: 0.5) }
       }
+      // Room for the floating tab bar, so the last button never sits under it.
+      .contentMargins(.bottom, 96, for: .scrollContent)
       .scrollDismissesKeyboard(.interactively)
       .background(Theme.desk.ignoresSafeArea())
       .toolbar(.hidden, for: .navigationBar)
@@ -369,9 +371,8 @@ struct FilledPillStyle: ButtonStyle {
   func makeBody(configuration: Configuration) -> some View {
     configuration.label
       .foregroundStyle(isEnabled || busy ? Theme.onAction : Theme.muted)
-      .background(isEnabled || busy ? Theme.action.opacity(configuration.isPressed ? 0.8 : 1) : .clear, in: Capsule())
-      // Waiting for text: a ghost of the button, so it still reads as the main action without shouting.
-      .overlay { if !(isEnabled || busy) { Capsule().strokeBorder(Theme.muted.opacity(0.5), style: StrokeStyle(lineWidth: 1.5, dash: [5, 4])) } }
+      // Waiting for text: a pale version of the red button, so it still reads as the main action.
+      .background(isEnabled || busy ? Theme.action.opacity(configuration.isPressed ? 0.8 : 1) : Theme.pen.opacity(0.14), in: Capsule())
   }
 }
 

@@ -47,6 +47,7 @@ struct PackDetailView: View {
     }
     .scrollContentBackground(.hidden)
     .background(Theme.desk)
+    .contentMargins(.bottom, 96, for: .scrollContent)
     .navigationTitle(pack.title)
     .navigationBarTitleDisplayMode(.inline)
   }

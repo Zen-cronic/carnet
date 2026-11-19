@@ -177,7 +177,7 @@ struct VerdictChip: View {
         Text(title)
       } icon: {
         Image(systemName: icon)
-          .foregroundStyle(nothingShown ? Theme.muted : chip == .checked ? Theme.pen : chip == .correctedByDictionary ? Theme.onHighlighter : Theme.muted)
+          .foregroundStyle(nothingShown ? Theme.muted : chip == .checked ? Theme.ink : chip == .correctedByDictionary ? Theme.onHighlighter : Theme.muted)
       }
         .font(.subheadline.weight(.heavy))
         .foregroundStyle(chip == .correctedByDictionary ? Theme.onHighlighter : Theme.ink)
@@ -228,7 +228,7 @@ struct MistakeCard: View {
         if let body = bodyText {
           Text(body)
             .font(.callout)
-            .foregroundStyle(Theme.ink)
+            .foregroundStyle(Theme.muted)
             .fixedSize(horizontal: false, vertical: true)
         }
         if card.source == .diff {
@@ -291,7 +291,8 @@ struct FactRow: View {
 
   private var iconColor: Color {
     switch fact.status {
-    case .checked, .fromDictionary, .removed: Theme.pen
+    case .removed: Theme.pen
+    case .checked, .fromDictionary: Theme.ink
     case .unchecked: Theme.muted
     default: Theme.ink
     }

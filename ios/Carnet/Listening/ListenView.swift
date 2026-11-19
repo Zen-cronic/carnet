@@ -30,7 +30,6 @@ struct ListenView: View {
           .listRowInsets(EdgeInsets(top: 8, leading: 4, bottom: 4, trailing: 4))
         }
         Section {
-          MadeInCloudChip()
           if !library.isOnline {
             Label("Offline. Your saved packs still play, and explanations run on this phone.", systemImage: "wifi.slash")
               .font(.footnote)
@@ -73,6 +72,7 @@ struct ListenView: View {
       .scrollContentBackground(.hidden)
       .background(Theme.desk)
       .tint(Theme.pen)
+      .contentMargins(.bottom, 96, for: .scrollContent)
       .navigationTitle("Listen")
       .toolbar(.hidden, for: .navigationBar)
       .navigationDestination(for: ListenRoute.self) { route in

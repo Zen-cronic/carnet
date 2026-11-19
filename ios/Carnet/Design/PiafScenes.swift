@@ -29,7 +29,7 @@ struct PiafScene: View {
           .frame(width: 136)
       case .asleep:
         Piaf(mood: .asleep)
-          .frame(width: 128)
+          .frame(width: 96)
         VStack(alignment: .leading, spacing: -4) {
           Text("z").font(Theme.display(34))
           Text("z").font(Theme.display(26)).padding(.leading, 14)

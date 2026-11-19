@@ -29,10 +29,16 @@ struct SceneView: View {
         }
         if allAnswered {
           let right = scene.questions.indices.filter { picks[$0] == scene.questions[$0].answer }.count
-          Text("\(right) of \(scene.questions.count) right")
-            .font(Theme.display(22, relativeTo: .headline))
-            .foregroundStyle(Theme.ink)
-            .accessibilityIdentifier("sceneScore")
+          HStack(alignment: .bottom) {
+            Text("\(right) of \(scene.questions.count) right")
+              .font(Theme.display(22, relativeTo: .headline))
+              .foregroundStyle(Theme.ink)
+              .accessibilityIdentifier("sceneScore")
+            Spacer(minLength: 0)
+            // The same sparrow as the Write tab: pleased with a full score, pen raised at a miss.
+            Piaf(mood: right == scene.questions.count ? .happy : .spotted)
+              .frame(width: 58)
+          }
         }
       }
       .listRowBackground(Theme.page)
@@ -64,6 +70,7 @@ struct SceneView: View {
     .scrollContentBackground(.hidden)
     .background(Theme.desk)
     .tint(Theme.pen)
+    .contentMargins(.bottom, 96, for: .scrollContent)
     .navigationTitle(scene.title)
     .navigationBarTitleDisplayMode(.inline)
     .sheet(item: $explaining) { request in
@@ -179,14 +186,17 @@ struct QuestionBlock: View {
         } label: {
           HStack(alignment: .top) {
             Text(["A", "B", "C", "D", "E"][min(i, 4)]).font(.callout.monospaced().weight(.bold))
-            // Marked like a teacher would: a red tick on the right answer, a red line through a wrong pick.
+            // Marked like a teacher would: a tick on the right answer, a red line through a wrong pick.
             Text(choice).frame(maxWidth: .infinity, alignment: .leading)
               .strikethrough(picked == i && i != question.answer, color: Theme.pen)
             if let picked {
+              if i == picked {
+                Text("Your answer").font(.caption.weight(.bold)).foregroundStyle(Theme.muted)
+              }
               if i == question.answer {
-                Image(systemName: "checkmark").font(.body.weight(.black)).foregroundStyle(Theme.pen)
+                Image(systemName: "checkmark").font(.body.weight(.black)).foregroundStyle(Theme.ink)
               } else if i == picked {
-                Image(systemName: "xmark").font(.body.weight(.bold)).foregroundStyle(Theme.muted)
+                Image(systemName: "xmark").font(.body.weight(.bold)).foregroundStyle(Theme.pen)
               }
             }
           }
