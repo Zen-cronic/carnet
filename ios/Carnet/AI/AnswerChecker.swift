@@ -249,14 +249,15 @@ enum AnswerChecker {
     return (checked, CheckReport(records: records))
   }
 
-  // Claims in free text: "le mot X est masculin", "X is feminine", "X se conjugue avec avoir", "X takes être".
+  // Claims in free text: "le mot X est masculin", "X is feminine", "X se conjugue avec avoir", "X takes être",
+  // "X … requires the auxiliary avoir".
   private static let letters = "a-zàâçéèêëîïôûùüÿœæ-"
   private static let genderPatterns: [NSRegularExpression] = [
     "(?:le mot |le nom |« ?|\")?([\(letters)]+)(?: ?»|\")? est (?:un nom )?(masculin|féminin|feminin)",
     "\\b([\(letters)]+)['\"»]? is (?:an? )?(masculine|feminine)",
   ].map { try! NSRegularExpression(pattern: $0, options: [.caseInsensitive]) }
   private static let auxiliaryPattern = try! NSRegularExpression(
-    pattern: "([\(letters)]+(?:er|ir|re|oir))\\b[^.;]{0,40}?(?:se conjugue|utilise|prend|takes|uses)[^.;]{0,20}?(?:l'auxiliaire |the auxiliary )?(être|etre|avoir)",
+    pattern: "([\(letters)]+(?:er|ir|re|oir))\\b[^.;]{0,40}?(?:se conjugue|se construit|est conjugué|utilise|prend|demande|takes|uses|requires|needs|is conjugated|goes with)[^.;]{0,20}?(?:l'auxiliaire |the auxiliary )?(être|etre|avoir)",
     options: [.caseInsensitive]
   )
 

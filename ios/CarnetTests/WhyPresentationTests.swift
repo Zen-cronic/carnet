@@ -95,6 +95,13 @@ struct WhyPresentationTests {
     #expect(p.overruled)
   }
 
+  @Test func correctsAnAuxiliaryTheExplanationSaysTheVerbRequires() {
+    let p = present(sentence: "Mon oncle a mort hier.", corrected: "Mon oncle est mort hier.", wrong: "a", right: "est", facts: [], explanation: "The verb 'mourir' is in the passé composé, which requires the auxiliary 'avoir'.")
+    #expect(p.facts == [.init(text: "mourir takes être in the passé composé", status: .corrected(modelSaid: "avoir"))])
+    #expect(p.overruled)
+    #expect(p.explanation == "The verb 'mourir' is in the passé composé, which requires the auxiliary 'être'.")
+  }
+
   @Test func showsTheSameFactOnce() {
     let p = present(sentence: "Je gare la garage.", wrong: "la garage", right: "le garage", facts: [fact("gender", "garage", "féminin")], explanation: "Garage is feminine.")
     #expect(p.facts == [.init(text: "garage is masculine", status: .corrected(modelSaid: "feminine"))])
