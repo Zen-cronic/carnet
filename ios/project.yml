@@ -17,6 +17,13 @@ targets:
       - path: Carnet
         excludes:
           - GoogleService-Info.plist
+          - Resources/ListeningSeed
+          - Resources/ListeningSeed/**
+      # The listening pack shipped with the app, so it has one to play before it is ever online.
+      - path: Carnet/Resources/ListeningSeed
+        type: folder
+        buildPhase: resources
+        optional: true
       - path: Carnet/GoogleService-Info.plist
         optional: true
         buildPhase: resources
