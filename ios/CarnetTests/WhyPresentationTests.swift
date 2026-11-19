@@ -27,12 +27,14 @@ struct WhyPresentationTests {
     let p = present(sentence: "Je coupe la fromage.", wrong: "la fromage", right: "le fromage", facts: [fact("gender", "fromage", "féminin")])
     #expect(p.facts == [.init(text: "fromage is masculine", status: .corrected(modelSaid: "feminine"))])
     #expect(p.overruled)
+    #expect(!p.showsExplanation)
   }
 
   @Test func correctsAnAuxiliaryForTheParticipleAfterTheChange() {
     let p = present(sentence: "Hier, j'ai entré dans le garage.", corrected: "Hier, je suis entré dans le garage.", wrong: "j'ai", right: "je suis", facts: [fact("auxiliary", "entrer", "avoir")])
     #expect(p.facts == [.init(text: "entrer takes être in the passé composé", status: .corrected(modelSaid: "avoir"))])
     #expect(p.overruled)
+    #expect(!p.showsExplanation)
   }
 
   @Test func hidesACorrectedFactAboutAnotherWord() {
@@ -78,6 +80,7 @@ struct WhyPresentationTests {
     let p = present(sentence: "Je gare la garage.", wrong: "la garage", right: "le garage", facts: [], explanation: "Garage is feminine, so use le.")
     #expect(p.facts == [.init(text: "garage is masculine", status: .corrected(modelSaid: "feminine"))])
     #expect(p.overruled)
+    #expect(!p.showsExplanation)
     // The explanation itself carries the dictionary's word after the check.
     #expect(p.explanation == "Garage is masculine, so use le.")
   }
@@ -93,13 +96,15 @@ struct WhyPresentationTests {
     let p = present(sentence: "Je coupe la fromage.", corrected: "Je coupe le fromage.", wrong: "la", right: "le", facts: [], explanation: "Le fromage is feminine, so use la.")
     #expect(p.facts == [.init(text: "fromage is masculine", status: .corrected(modelSaid: "feminine"))])
     #expect(p.overruled)
+    #expect(!p.showsExplanation)
   }
 
   @Test func correctsAnAuxiliaryTheExplanationSaysTheVerbRequires() {
-    let p = present(sentence: "Mon oncle a mort hier.", corrected: "Mon oncle est mort hier.", wrong: "a", right: "est", facts: [], explanation: "The verb 'mourir' is in the passé composé, which requires the auxiliary 'avoir'.")
-    #expect(p.facts == [.init(text: "mourir takes être in the passé composé", status: .corrected(modelSaid: "avoir"))])
+    let p = present(sentence: "Le client a entré dans le garage.", corrected: "Le client est entré dans le garage.", wrong: "a", right: "est", facts: [], explanation: "The verb 'entrer' is in the passé composé, which requires the auxiliary 'avoir'.")
+    #expect(p.facts == [.init(text: "entrer takes être in the passé composé", status: .corrected(modelSaid: "avoir"))])
     #expect(p.overruled)
-    #expect(p.explanation == "The verb 'mourir' is in the passé composé, which requires the auxiliary 'être'.")
+    #expect(!p.showsExplanation)
+    #expect(p.explanation == "The verb 'entrer' is in the passé composé, which requires the auxiliary 'être'.")
   }
 
   @Test func showsTheSameFactOnce() {
@@ -131,6 +136,7 @@ struct WhyPresentationTests {
     let p = present(sentence: "Il faut que vous finissez ce gâteau.", corrected: "Il faut que vous finissiez ce gâteau.", wrong: "finissez", right: "finissiez", facts: [fact("form", "finir", "finissez", tense: "subjonctif", person: 5)])
     #expect(p.facts == [.init(text: "finir: finissiez (subjonctif)", status: .corrected(modelSaid: "finissez"))])
     #expect(p.overruled)
+    #expect(!p.showsExplanation)
   }
 
   @Test func asksAboutTheOneChangeInTheSentence() {

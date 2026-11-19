@@ -13,9 +13,11 @@ struct WhyPresentation: Equatable {
   /// Facts left out because the dictionary could not check them, or they were about other words.
   let hidden: Int
 
-  /// The model's words are shown as the explanation only when the dictionary confirmed or corrected
-  /// at least one fact about this change; otherwise nothing in them was checked.
-  var showsExplanation: Bool { !explanation.isEmpty && !facts.isEmpty }
+  /// The model's words are shown as the explanation only when the dictionary confirmed a fact about
+  /// this change and overruled none. With nothing checked they are unchecked; when the dictionary
+  /// overruled a fact, the rest of the explanation is likely wrong too (the mistake cards do the same),
+  /// so the corrected fact is the answer.
+  var showsExplanation: Bool { !explanation.isEmpty && !facts.isEmpty && !overruled }
 
   init(sentence: String, corrected: String? = nil, wrong: String, right: String, checked: ChangeExplanation, report: CheckReport, lexicon: Lexicon = .shared) {
     let about = Self.changeWords(sentence: sentence, corrected: corrected, wrong: wrong, right: right, lexicon: lexicon)

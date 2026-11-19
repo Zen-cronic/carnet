@@ -264,8 +264,8 @@ struct WhyAnswer: View {
           }
           if presentation.overruled {
             Text("The dictionary overruled the model on the highlighted fact.")
-              .font(.footnote)
-              .foregroundStyle(Theme.muted)
+              .font(.callout)
+              .foregroundStyle(Theme.ink)
               .fixedSize(horizontal: false, vertical: true)
           }
           ForEach(Array(presentation.facts.enumerated()), id: \.offset) { _, fact in
@@ -273,12 +273,14 @@ struct WhyAnswer: View {
               .accessibilityIdentifier("whyFact")
           }
           if !presentation.showsExplanation {
-            Text("The dictionary couldn't check anything in the model's explanation, so it isn't shown as fact.")
-              .font(.callout)
-              .foregroundStyle(Theme.ink)
-              .fixedSize(horizontal: false, vertical: true)
+            if !presentation.overruled {
+              Text("The dictionary couldn't check anything in the model's explanation, so it isn't shown as fact.")
+                .font(.callout)
+                .foregroundStyle(Theme.ink)
+                .fixedSize(horizontal: false, vertical: true)
+            }
             if !presentation.explanation.isEmpty {
-              DisclosureGroup("The model's unchecked words") {
+              DisclosureGroup(presentation.overruled ? "What the model wrote" : "The model's unchecked words") {
                 Text(presentation.explanation)
                   .font(.footnote)
                   .foregroundStyle(Theme.muted)
