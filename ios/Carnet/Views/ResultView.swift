@@ -21,8 +21,8 @@ struct ResultView: View {
           .padding(.bottom, 8)
         Spacer(minLength: 0)
         Piaf(mood: mood)
-          .frame(width: p.isClean ? 104 : 84)
-          .padding(.top, p.isClean ? -60 : -40)
+          .frame(width: p.isClean ? 96 : 84)
+          .padding(.top, p.isClean ? -18 : -40)
           .padding(.bottom, -6)
       }
       NotebookPage {

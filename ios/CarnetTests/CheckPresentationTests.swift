@@ -57,8 +57,20 @@ struct CheckPresentationTests {
   }
 
   @Test func hidesAFormFactThatRepeatsTheWrongWord() {
-    let p = present([Mistake(span: "entrée", type: "agreement", facts: [GrammarFact(kind: "agreement", word: "entrer", value: "entrée", tense: "", person: 0)], correction: "entré", explanation: "")], corrected: input)
+    let answer = CheckResult(corrected: "Elle est entrée.", mistakes: [
+      Mistake(span: "entré", type: "agreement", facts: [GrammarFact(kind: "agreement", word: "entrer", value: "entré", tense: "", person: 0)], correction: "entrée", explanation: ""),
+    ])
+    let (checked, report) = AnswerChecker.check(answer)
+    let p = CheckPresentation(input: "Elle est entré.", checked: checked, report: report)
+    #expect(p.cards.count == 1)
     #expect(p.cards.first?.facts.isEmpty == true)
+  }
+
+  @Test func leavesOutAListedMistakeTheCorrectedSentenceDidNotMake() {
+    // The model listed "dans → vers" but its corrected sentence keeps "dans".
+    let p = present([auxiliary, Mistake(span: "dans", type: "other", facts: [], correction: "vers", explanation: "")], corrected: "Hier, je suis entré dans la garage.")
+    #expect(p.cards.map(\.wrong) == ["j'ai entré"])
+    #expect(!p.runs.contains(.change(wrong: "dans", right: "vers")))
   }
 
   @Test func hidesACorrectionTheLearnerAlreadyWrote() {

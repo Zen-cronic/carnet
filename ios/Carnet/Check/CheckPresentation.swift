@@ -133,20 +133,15 @@ struct CheckPresentation: Equatable {
       used.formUnion(touching)
       let mistakes = touching.map { listed[$0] }
       var facts: [FactLine] = []
-      for f in mistakes.flatMap(\.facts) where !facts.contains(f) { facts.append(f) }
+      for f in mistakes.flatMap(\.facts) where !facts.contains(where: { $0.text.lowercased() == f.text.lowercased() }) { facts.append(f) }
       // Quote the shortest listed mistake that matches the corrected sentence; otherwise the change itself.
       let quote = mistakes.filter(\.consistent).min { $0.span.count < $1.span.count }
       let explanation = mistakes.map(\.explanation).first { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
       cards.append((range.lowerBound, Card(id: 0, wrong: quote?.span ?? wrong, right: quote?.correction ?? right, explanation: explanation, facts: facts, source: .model)))
     }
 
-    // A listed mistake the corrected sentence did not apply still gets a card and a mark.
-    for (k, mistake) in listed.enumerated() where !used.contains(k) {
-      if let range = mistake.range, !marks.contains(where: { $0.range.overlaps(range) }) {
-        marks.append((range, mistake.correction))
-      }
-      cards.append((mistake.range?.lowerBound ?? input.endIndex, Card(id: 0, wrong: mistake.span, right: mistake.correction, explanation: mistake.explanation, facts: mistake.facts, source: .model)))
-    }
+    // A listed mistake that touches no change is one the model's own corrected sentence did not make
+    // (or a span that isn't in the text). Showing it would contradict the corrected sentence, so it is left out.
 
     var runs: [Run] = []
     var cursor = input.startIndex
