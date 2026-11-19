@@ -43,7 +43,7 @@ struct ResultView: View {
                 .textSelection(.enabled)
             }
           }
-          VerdictChip(chip: p.chip)
+          VerdictChip(chip: p.chip, nothingShown: p.isClean)
         }
       }
 
@@ -150,19 +150,27 @@ struct MarkedSentence: View {
 /// The answer's verdict from the dictionary check, with its reason.
 struct VerdictChip: View {
   let chip: CheckReport.Chip
+  var nothingShown = false
+
+  private var verdictText: (String, String, String) {
+    if nothingShown {
+      return ("Nothing flagged", "The model suggested no fixes here. The dictionary checks only the fixes shown, so a mistake can still slip through.", "minus.circle")
+    }
+    switch chip {
+    case .correctedByDictionary: return ("Corrected by dictionary", "The dictionary fixed a grammar fact the model got wrong.", "highlighter")
+    case .checked: return ("Checked by dictionary", "Every grammar fact shown here matches the French dictionary.", "checkmark")
+    case .unchecked: return ("Unchecked", "Nothing here is a fact the dictionary can look up.", "questionmark.circle")
+    }
+  }
 
   var body: some View {
-    let (title, reason, icon): (String, String, String) = switch chip {
-    case .correctedByDictionary: ("Corrected by dictionary", "The dictionary fixed a grammar fact the model got wrong.", "highlighter")
-    case .checked: ("Checked by dictionary", "Every grammar fact shown here matches the French dictionary.", "checkmark")
-    case .unchecked: ("Unchecked", "Nothing here is a fact the dictionary can look up.", "questionmark.circle")
-    }
+    let (title, reason, icon) = verdictText
     VStack(alignment: .leading, spacing: 4) {
       Label {
         Text(title)
       } icon: {
         Image(systemName: icon)
-          .foregroundStyle(chip == .checked ? Theme.pen : chip == .correctedByDictionary ? Theme.onHighlighter : Theme.muted)
+          .foregroundStyle(nothingShown ? Theme.muted : chip == .checked ? Theme.pen : chip == .correctedByDictionary ? Theme.onHighlighter : Theme.muted)
       }
         .font(.subheadline.weight(.heavy))
         .foregroundStyle(chip == .correctedByDictionary ? Theme.onHighlighter : Theme.ink)
