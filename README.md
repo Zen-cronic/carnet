@@ -16,8 +16,22 @@ Carnet checks your French on the phone with Apple's on-device model through Fire
 | Grammar facts inside each explanation | Dictionary tools the on-device model must call | The model may not state a gender or conjugation it did not look up |
 | Plan next week from a month of mistakes | Cloud (Gemini via Firebase AI Logic) | Too long for the on-device context window |
 | Score a recorded speaking answer | Cloud (Gemini audio input) | Audio is not supported on the device |
+| Write the weekly listening scenes | Cloud (`gemini-4-hydrogen`, falls back to `gemini-3.5-flash-lite`) | Writing six natural Québec scenes with exam questions is a job for a large model |
+| Voice the scenes in Canadian French | Cloud (`gemini-3.8-flash-tts`, `fr-CA`) | The phone has no comparable French voice |
+| Play, grade and explain a missed line | On the device (Apple's model + the dictionary checker) | Works with no signal: in the métro, on a plane |
 
 Every answer shows which model produced it (ON-DEVICE or CLOUD, with the model name).
+
+## Listening: made in the cloud, played offline
+
+The Listen tab holds a weekly pack of six short Montréal scenes, like TCF listening items: a métro announcement, a café counter, a landlord's voicemail, a clinic call, a team meeting and a radio weather bulletin.
+
+1. **Online, once a week.** `gemini-4-hydrogen` writes the scenes as JSON through Firebase AI Logic (response schema): a transcript in spoken Québec French, two or three exam-style questions and the key lines learners miss, with English glosses. On HTTP 500/503 or a timeout it is retried once, then `gemini-3.5-flash-lite` writes the pack; the screen says which model really wrote it.
+2. **Code reviews the draft.** Key lines that are not word for word in the transcript, questions with a bad answer index or repeated choices, and empty scenes are dropped and counted.
+3. **Voiced in `fr-CA`.** `gemini-3.8-flash-tts` speaks each scene (if `fr-CA` were rejected the pack falls back to `fr-FR` and says so). The WAV is compressed to AAC on the phone and saved with a `manifest.json` in Application Support.
+4. **Offline.** The phone plays the scene, grades the answers in code, and "Explain this line" runs on Apple's on-device model. Every grammar fact it states goes through the same dictionary checker as the writing check, and the badge shows ON-DEVICE.
+
+One pack costs at most 3 text calls and 7 speech calls. The app ships one real pack (`ios/Carnet/Resources/ListeningSeed/`, 1.1 MB), so it has something to play before it is ever online. Screens: `docs/screens/listening/`.
 
 ## Repository layout
 
@@ -68,4 +82,9 @@ Carnet pins firebase-ios-sdk 12.19.3 because it is the last release where Fireba
 
 ## What we'll tell you before you find it
 
-Pending.
+- The listening scenes are written by a model, not recorded by people. They are reviewed in code (quotes, answer keys), not by a teacher.
+- Each scene has one speaker: firebase-ios-sdk 12.19.3 has no per-turn speaker metadata for the speech model, so two-person dialogues are not voiced yet.
+- In "Explain this line", only grammar facts are checked. The English notes on meaning come from the on-device model and can be wrong (on the Simulator it called the imperative *arrivez* a question); the pack's own gloss is given to the model to keep it on track.
+- On a heard line the on-device model sometimes names a fact the dictionary cannot check (a word it does not hold, such as *accrochage*); those facts are shown as "not in the dictionary", never as checked.
+
+Other sections pending.
