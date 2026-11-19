@@ -29,15 +29,13 @@ struct PiafScene: View {
           .frame(width: 136)
       case .asleep:
         Piaf(mood: .asleep)
-          .frame(width: 96)
         VStack(alignment: .leading, spacing: -4) {
-          Text("z").font(Theme.display(34))
-          Text("z").font(Theme.display(26)).padding(.leading, 14)
-          Text("z").font(Theme.display(18)).padding(.leading, 26)
+          Text("z").font(Theme.display(22))
+          Text("z").font(Theme.display(16)).padding(.leading, 8)
         }
         .foregroundStyle(Theme.muted)
-        .padding(.bottom, 92)
-        .padding(.leading, -6)
+        .padding(.bottom, 60)
+        .padding(.leading, -10)
       }
     }
     .frame(maxWidth: .infinity)

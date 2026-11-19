@@ -48,17 +48,16 @@ struct CheckView: View {
               .id("bottom")
           } else {
             header
-            if !onDeviceReady {
-              PiafScene(kind: .asleep)
-                .padding(.top, -6)
-              UnavailablePanel(reason: availability)
-            }
             editor
             // The reason sits right above the Check button, which is also the retry.
             if case let .failed(message) = phase {
               FailurePanel(message: message)
             }
             actions
+            // Without the on-device model, the cloud button stays in reach; the sparrow sleeps below it.
+            if !onDeviceReady {
+              UnavailablePanel(reason: availability)
+            }
             if showsWaitingScene {
               PiafScene(kind: .waiting)
                 .padding(.top, 18)
@@ -317,18 +316,23 @@ struct UnavailablePanel: View {
   let reason: String
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 6) {
-      Text("Checking on this iPhone needs Apple Intelligence")
-        .font(.headline)
-        .foregroundStyle(Theme.ink)
-      Text(explanation)
-        .font(.subheadline)
-        .foregroundStyle(Theme.muted)
-        .fixedSize(horizontal: false, vertical: true)
-      Text("You can still check in the cloud with Gemini. That needs an internet connection.")
-        .font(.subheadline)
-        .foregroundStyle(Theme.muted)
-        .fixedSize(horizontal: false, vertical: true)
+    HStack(alignment: .top, spacing: 12) {
+      // The sparrow asleep, next to the reason: the on-device model isn't running.
+      PiafScene(kind: .asleep)
+        .frame(width: 92)
+      VStack(alignment: .leading, spacing: 6) {
+        Text("Checking on this iPhone needs Apple Intelligence")
+          .font(.headline)
+          .foregroundStyle(Theme.ink)
+        Text(explanation)
+          .font(.subheadline)
+          .foregroundStyle(Theme.muted)
+          .fixedSize(horizontal: false, vertical: true)
+        Text("You can still check in the cloud with Gemini. That needs an internet connection.")
+          .font(.subheadline)
+          .foregroundStyle(Theme.muted)
+          .fixedSize(horizontal: false, vertical: true)
+      }
     }
     .padding(16)
     .frame(maxWidth: .infinity, alignment: .leading)

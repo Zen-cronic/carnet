@@ -17,9 +17,9 @@ A chubby house sparrow, the bird the French call a *piaf*. It has a grey crown, 
 | thinking | the model is running | eyes look up and drift, pen taps (still when Reduce Motion is on) |
 | spotted | fixes found | in the header: brows up, a red "!" by its head, pen raised, one small hop (no hop under Reduce Motion) |
 | happy | nothing flagged | full size under the sentence, eyes closed in a smile. No tick: nothing flagged is not a promise that nothing is wrong |
-| asleep | Apple's on-device model is unavailable | full size above the reason, eyes closed, no pen, three falling "z" |
+| asleep | Apple's on-device model is unavailable | inside the panel that gives the reason, under the "Check in the cloud" button, eyes closed, no pen, two "z" |
 
-The Listen tab uses the same sparrow: small in its header, and full size when there is no pack yet.
+The Listen tab uses the same sparrow: small in its header, full size when there is no pack yet, and next to a scene's score (pleased at a full score, pen raised at a miss).
 
 The mascot's name is used only in code and docs. The interface never names it, so there is no made-up word on screen.
 
@@ -54,6 +54,8 @@ Contrast (WCAG 2.x, computed): ink on desk 16.1, ink on page 18.9, muted on page
 
 - The learner's sentence comes back on one page, marked up. That page alone carries the red margin.
 - Each change gets a plain card that leads with the grammar fact, then the model's explanation, then where the change came from.
+- Content always clears the floating tab bar.
+- Ticks for checked facts and right answers are ink. Red marks only what was wrong.
 - Only buttons have outlines or fills. Status lines ("Ready offline", "Checked by dictionary") are plain labels with an icon. The highlighter fill is used only for a fact the dictionary corrected.
 - A failed check explains itself above the Check button, and that button is the retry.
 
