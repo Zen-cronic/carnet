@@ -1,11 +1,12 @@
 {
   "toolsOff": {
     "mode": "tools_off",
+    "view": "raw",
     "model": "apple-foundation-models (via Firebase AI Logic)",
     "sentences": 20,
     "failedCalls": 2,
     "plantedErrors": 25,
-    "caught": 15,
+    "caught": 19,
     "falseAlarmsOnCleanSentences": 1,
     "structuredFacts": {
       "total": 52,
@@ -60,16 +61,18 @@
       }
     ],
     "toolCalls": 0,
+    "retries": 0,
     "medianLatencyMs": 3102,
     "onDeviceShare": "18/20"
   },
   "toolsOn": {
     "mode": "tools_on",
+    "view": "raw",
     "model": "apple-foundation-models (via Firebase AI Logic)",
     "sentences": 20,
     "failedCalls": 0,
     "plantedErrors": 25,
-    "caught": 18,
+    "caught": 19,
     "falseAlarmsOnCleanSentences": 3,
     "structuredFacts": {
       "total": 54,
@@ -111,13 +114,14 @@
       }
     ],
     "toolCalls": 80,
+    "retries": 0,
     "medianLatencyMs": 5143.5,
     "onDeviceShare": "20/20"
   },
   "verdict": {
     "checks": {
       "a_toolsOnWrongFacts": false,
-      "b_toolsOnCaught": false,
+      "b_toolsOnCaught": true,
       "c_toolsOffWrongFacts": true,
       "d_medianLatency": true
     },

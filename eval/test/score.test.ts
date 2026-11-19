@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { checkFact, hasChecked, isCaught, scoreRun, verdict, textFacts, type GoldSet, type Run } from "../scripts/lib.ts";
+import { checkFact, hasChecked, hasPhrase, isCaught, scoreRun, verdict, textFacts, type GoldSet, type Run } from "../scripts/lib.ts";
 
 const gold = JSON.parse(readFileSync("eval/killtest/sentences.json", "utf8")) as GoldSet;
 
@@ -34,6 +34,14 @@ test("an error counts as caught by span+correction or by the corrected sentence"
   assert.equal(isCaught(g, { errors: [{ span: "la problème", type: "gender", correction: "le problème" }] }), true);
   assert.equal(isCaught(g, { errors: [], corrected: "Hier, je suis allé voir le problème avec mon propriétaire." }), true);
   assert.equal(isCaught(g, { errors: [{ span: "mon propriétaire", type: "gender", correction: "ma propriétaire" }] }), false);
+});
+
+test("the corrected sentence must drop the wrong form as a whole word", () => {
+  const g = { id: "x", type: "conjugation", wrong: "je finirai", right: "je finirais", key: "finirais" } as any;
+  assert.equal(isCaught(g, { errors: [], corrected: "Si je pouvais, je finirais ce soir." }), true);
+  assert.equal(isCaught(g, { errors: [], corrected: "Si je pouvais, je finirai ce soir." }), false);
+  assert.equal(hasPhrase("l'enfant joue", "enfant"), true);
+  assert.equal(hasPhrase("les enfants jouent", "enfant"), false);
 });
 
 function perfectRun(mode: string, withWrongFacts: number): Run {

@@ -257,9 +257,16 @@ export function isCaught(gold: GoldError, out: ModelOutput | null | undefined): 
   }
   if (out.corrected) {
     const c = norm(out.corrected);
-    if (c.includes(norm(gold.right)) && !c.includes(norm(gold.wrong))) return true;
+    if (hasPhrase(c, norm(gold.right)) && !hasPhrase(c, norm(gold.wrong))) return true;
   }
   return false;
+}
+
+// Whole-word phrase match: "je lirai" is not found inside "je lirais".
+export function hasPhrase(text: string, phrase: string): boolean {
+  if (!phrase) return false;
+  const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, "u").test(text);
 }
 
 export function median(xs: number[]): number | null {

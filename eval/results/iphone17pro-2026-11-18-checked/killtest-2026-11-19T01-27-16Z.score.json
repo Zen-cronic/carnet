@@ -6,7 +6,7 @@
     "sentences": 20,
     "failedCalls": 1,
     "plantedErrors": 25,
-    "caught": 15,
+    "caught": 19,
     "falseAlarmsOnCleanSentences": 1,
     "structuredFacts": {
       "total": 54,
@@ -72,7 +72,7 @@
     "sentences": 20,
     "failedCalls": 0,
     "plantedErrors": 25,
-    "caught": 18,
+    "caught": 19,
     "falseAlarmsOnCleanSentences": 3,
     "structuredFacts": {
       "total": 54,
@@ -121,7 +121,7 @@
   "verdict": {
     "checks": {
       "a_toolsOnWrongFacts": false,
-      "b_toolsOnCaught": false,
+      "b_toolsOnCaught": true,
       "c_toolsOffWrongFacts": true,
       "d_medianLatency": true
     },
@@ -135,7 +135,7 @@
       "sentences": 20,
       "failedCalls": 1,
       "plantedErrors": 25,
-      "caught": 15,
+      "caught": 19,
       "falseAlarmsOnCleanSentences": 1,
       "structuredFacts": {
         "total": 53,
@@ -161,7 +161,7 @@
       "sentences": 20,
       "failedCalls": 0,
       "plantedErrors": 25,
-      "caught": 18,
+      "caught": 19,
       "falseAlarmsOnCleanSentences": 3,
       "structuredFacts": {
         "total": 54,
@@ -183,11 +183,11 @@
     "verdict": {
       "checks": {
         "a_toolsOnWrongFacts": true,
-        "b_toolsOnCaught": false,
+        "b_toolsOnCaught": true,
         "c_toolsOffWrongFacts": true,
         "d_medianLatency": true
       },
-      "pass": false
+      "pass": true
     }
   }
 }
