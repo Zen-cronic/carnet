@@ -36,15 +36,11 @@ enum FactVerifier {
 
   static func gender(word: String, value: String, lexicon: Lexicon) -> FactRuling {
     guard let stated = statedGender(value) else { return .unverifiable }
-    if let noun = lexicon.lookupNoun(word) {
-      if noun.gender == "mf" { return .confirmed }
-      return stated == noun.gender ? .confirmed : .corrected(genderWord(noun.gender))
-    }
-    if let genders = lexicon.adjectiveGenders(of: word) {
-      if genders.contains(stated) { return .confirmed }
-      return genders.count == 1 ? .corrected(genderWord(genders.first!)) : .contradicted
-    }
-    return .unverifiable
+    // A gender fact is about a noun. Pronouns and adjectives are not ruled on here, even when an
+    // adjective or participle happens to share the spelling (tu, from taire).
+    guard let noun = lexicon.lookupNoun(word) else { return .unverifiable }
+    if noun.gender == "mf" { return .confirmed }
+    return stated == noun.gender ? .confirmed : .corrected(genderWord(noun.gender))
   }
 
   static func auxiliary(word: String, value: String, lexicon: Lexicon) -> FactRuling {
@@ -246,7 +242,7 @@ enum AnswerChecker {
         }
       }
       checked.mistakes[i].facts = kept
-      let (text, claims) = checkExplanation(mistake.explanation, mistake: i, lexicon: lexicon)
+      let (text, claims) = checkExplanation(mistake.explanation, mistake: i, about: mistake, lexicon: lexicon)
       checked.mistakes[i].explanation = text
       records += claims
     }
@@ -265,14 +261,27 @@ enum AnswerChecker {
   )
 
   /// Finds gender and auxiliary claims in the explanation and replaces a contradicted one with the dictionary's value.
-  static func checkExplanation(_ text: String, mistake: Int, lexicon: Lexicon) -> (String, [FactCheckRecord]) {
+  /// Only claims about a word the mistake is about (its span, correction or facts) are ruled on: in
+  /// "parents is feminine, so the article is feminine" the second claim is about the article, not the noun "article".
+  static func checkExplanation(_ text: String, mistake: Int, about owner: Mistake, lexicon: Lexicon) -> (String, [FactCheckRecord]) {
+    func words(_ s: String) -> Set<String> {
+      var out = Set<String>()
+      for w in Lexicon.normalize(s).split(whereSeparator: { !$0.isLetter && $0 != "-" }).map(String.init) {
+        out.insert(w)
+        if let lemma = lexicon.lookupNoun(w)?.lemma { out.insert(lemma) }
+        if let verb = FactVerifier.resolveVerb(w, lexicon: lexicon) { out.insert(Lexicon.stripReflexive(verb).verb) }
+      }
+      return out
+    }
+    let subjects = (owner.facts.map(\.word) + [owner.span, owner.correction]).reduce(into: Set<String>()) { $0.formUnion(words($1)) }
     // Same length in UTF-16, so ranges found in the matching copy apply to the original.
     let matchable = text.replacingOccurrences(of: "’", with: "'") as NSString
     let full = NSRange(location: 0, length: matchable.length)
     var edits: [(NSRange, String)] = []
     var records: [FactCheckRecord] = []
-    func consider(_ kind: String, word: String, stated: String, valueRange: NSRange, ruling: FactRuling, english: Bool) {
-      switch ruling {
+    func consider(_ kind: String, word: String, stated: String, valueRange: NSRange, ruling: @autoclosure () -> FactRuling, english: Bool) {
+      guard !words(word).isDisjoint(with: subjects) else { return }
+      switch ruling() {
       case .confirmed:
         records.append(FactCheckRecord(mistake: mistake, factIndex: nil, source: .explanation, kind: kind, word: word, stated: stated, status: .confirmed, dictionary: nil))
       case let .corrected(value):

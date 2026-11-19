@@ -74,8 +74,6 @@ final class Lexicon: Sendable {
   private let pluralToLemma: [String: String]
   /// Every agreed past participle form (allé, allée, allés, allées) to the infinitives that have it.
   private let participleToVerbs: [String: [String]]
-  /// Every adjective form to the genders it can carry ("rapide" is both).
-  private let adjectiveFormGenders: [String: Set<String>]
   /// Every adjective form to all four forms of its adjective.
   private let adjectiveFormFamily: [String: Set<String>]
 
@@ -112,17 +110,14 @@ final class Lexicon: Sendable {
       }
     }
     participleToVerbs = participles
-    var genders: [String: Set<String>] = [:]
     var families: [String: Set<String>] = [:]
     for (_, a) in file.adjectives ?? [:] {
       let forms: [(String?, String)] = [(a.ms, "m"), (a.fs, "f"), (a.mp, "m"), (a.fp, "f")]
       let family = Set(forms.compactMap(\.0))
-      for case let (form?, gender) in forms {
-        genders[form, default: []].insert(gender)
+      for case let (form?, _) in forms {
         families[form, default: []].formUnion(family)
       }
     }
-    adjectiveFormGenders = genders
     adjectiveFormFamily = families
   }
 
@@ -159,11 +154,6 @@ final class Lexicon: Sendable {
       }
     }
     return nil
-  }
-
-  /// The genders an adjective form can carry: ["f"] for "heureuse", ["m", "f"] for "rapide".
-  func adjectiveGenders(of word: String) -> Set<String>? {
-    adjectiveFormGenders[Lexicon.normalize(word)]
   }
 
   /// All four forms of the adjective this word is a form of (heureux, heureuse, heureuses).

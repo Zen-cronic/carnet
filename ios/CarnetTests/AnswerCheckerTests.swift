@@ -28,9 +28,10 @@ struct AnswerCheckerTests {
     #expect(rule(fact("gender", "voile", "féminin")) == .confirmed)
   }
 
-  @Test func adjectiveGenderWhenTheWordIsNotANoun() {
-    #expect(rule(fact("gender", "heureuse", "féminin")) == .confirmed)
-    #expect(rule(fact("gender", "heureuse", "masculin")) == .corrected("féminin"))
+  @Test func genderFactsAreAboutNouns() {
+    // An adjective form, or a pronoun that shares a participle's spelling, is not ruled on as a noun.
+    #expect(rule(fact("gender", "heureuse", "masculin")) == .unverifiable)
+    #expect(rule(fact("gender", "vous", "féminin")) == .unverifiable)
   }
 
   @Test func auxiliary() {
@@ -88,15 +89,28 @@ struct AnswerCheckerTests {
     #expect(rule(fact("agreement", "chanson", "masculin")) == .corrected("féminin"))
   }
 
+  private func mistake(_ facts: [GrammarFact], span: String = "", correction: String = "") -> Mistake {
+    Mistake(span: span, type: "other", facts: facts, correction: correction, explanation: "")
+  }
+
   @Test func explanationClaims() {
-    let (text, records) = AnswerChecker.checkExplanation("Le mot lune est masculin, and mourir se conjugue avec avoir.", mistake: 0, lexicon: lex)
+    let both = mistake([fact("gender", "lune", "masculin"), fact("auxiliary", "mourir", "avoir")])
+    let (text, records) = AnswerChecker.checkExplanation("Le mot lune est masculin, and mourir se conjugue avec avoir.", mistake: 0, about: both, lexicon: lex)
     #expect(text == "Le mot lune est féminin, and mourir se conjugue avec être.")
     #expect(records.map(\.status) == [.corrected, .corrected])
-    let (english, _) = AnswerChecker.checkExplanation("'Jardin' is feminine here.", mistake: 0, lexicon: lex)
+    let (english, _) = AnswerChecker.checkExplanation("'Jardin' is feminine here.", mistake: 0, about: mistake([], span: "la jardin", correction: "le jardin"), lexicon: lex)
     #expect(english == "'Jardin' is masculine here.")
-    let (either, eitherRecords) = AnswerChecker.checkExplanation("Monter uses avoir with an object.", mistake: 0, lexicon: lex)
+    let (either, eitherRecords) = AnswerChecker.checkExplanation("Monter uses avoir with an object.", mistake: 0, about: mistake([], span: "est monté"), lexicon: lex)
     #expect(either == "Monter uses avoir with an object.")
     #expect(eitherRecords.map(\.status) == [.confirmed])
+  }
+
+  @Test func explanationClaimsAboutOtherWordsAreLeftAlone() {
+    let owner = mistake([fact("gender", "cahiers", "masculin")], span: "les cahiers")
+    let text = "Cahiers is feminine, so the article is feminine."
+    let (out, records) = AnswerChecker.checkExplanation(text, mistake: 0, about: owner, lexicon: lex)
+    #expect(out == "Cahiers is masculine, so the article is feminine.")
+    #expect(records.count == 1)
   }
 
   @Test func wholeAnswer() {
