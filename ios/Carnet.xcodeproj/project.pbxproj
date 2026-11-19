@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		273F14ABFCEEE30BBE325658 /* WhyPresentationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19D118C5ADBDC22430979E3E /* WhyPresentationTests.swift */; };
+		5B7E56C4413E1E6DEC0FABB5 /* WhyExplainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFB4E58503C8EEFBEBC1CAD9 /* WhyExplainer.swift */; };
+		6896DBB2A114496AC470E56D /* WhyPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26AC1ADAF2B880FB32205EEC /* WhyPresentation.swift */; };
+		A4483EFB9DBBEE2038C795A7 /* WhySheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74810D243DDB28E4962D3819 /* WhySheet.swift */; };
 		04403794F79B5758DBA21545 /* KillTestView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 579B1B1C1526FD39CC41ADE0 /* KillTestView.swift */; };
 		1A57C8A03CAD63D6EF610DB4 /* ListeningPackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E89A49ACC2FDBE2F361E6CD /* ListeningPackTests.swift */; };
 		1D5BE63E805E77D58096BCB8 /* PastMistakesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63CB74A4108D6183DB9EE72C /* PastMistakesTests.swift */; };
@@ -66,6 +70,10 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		19D118C5ADBDC22430979E3E /* WhyPresentationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhyPresentationTests.swift; sourceTree = "<group>"; };
+		26AC1ADAF2B880FB32205EEC /* WhyPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhyPresentation.swift; sourceTree = "<group>"; };
+		74810D243DDB28E4962D3819 /* WhySheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhySheet.swift; sourceTree = "<group>"; };
+		DFB4E58503C8EEFBEBC1CAD9 /* WhyExplainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhyExplainer.swift; sourceTree = "<group>"; };
 		05E937E33CEAF08BEC95B033 /* ResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultView.swift; sourceTree = "<group>"; };
 		165D31064D87CF5ADF843AEC /* SceneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneView.swift; sourceTree = "<group>"; };
 		165D96FF595C3704539A9EE6 /* KillTestRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KillTestRunner.swift; sourceTree = "<group>"; };
@@ -147,6 +155,7 @@
 				B54E718A01CFA190DBFA0833 /* FrenchTextView.swift */,
 				579B1B1C1526FD39CC41ADE0 /* KillTestView.swift */,
 				05E937E33CEAF08BEC95B033 /* ResultView.swift */,
+				74810D243DDB28E4962D3819 /* WhySheet.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -180,6 +189,8 @@
 			isa = PBXGroup;
 			children = (
 				81C503962E81855DDAD2E594 /* CheckPresentation.swift */,
+				DFB4E58503C8EEFBEBC1CAD9 /* WhyExplainer.swift */,
+				26AC1ADAF2B880FB32205EEC /* WhyPresentation.swift */,
 			);
 			path = Check;
 			sourceTree = "<group>";
@@ -279,6 +290,7 @@
 			children = (
 				F935035D4E7138397CFDB74A /* AnswerCheckerTests.swift */,
 				82993C075528D8EEFE9B116C /* CheckPresentationTests.swift */,
+				19D118C5ADBDC22430979E3E /* WhyPresentationTests.swift */,
 				E0D2EF58C35657FF5723EBC3 /* LexiconTests.swift */,
 				3E89A49ACC2FDBE2F361E6CD /* ListeningPackTests.swift */,
 				63CB74A4108D6183DB9EE72C /* PastMistakesTests.swift */,
@@ -431,6 +443,9 @@
 				403315428E4017F76E3A29FA /* AudioFiles.swift in Sources */,
 				AFB6E263B5D023152A1DAC65 /* CarnetApp.swift in Sources */,
 				4FADD0D5A57A2EA62F8F87B5 /* CheckPresentation.swift in Sources */,
+				5B7E56C4413E1E6DEC0FABB5 /* WhyExplainer.swift in Sources */,
+				6896DBB2A114496AC470E56D /* WhyPresentation.swift in Sources */,
+				A4483EFB9DBBEE2038C795A7 /* WhySheet.swift in Sources */,
 				E714A925EADF473ECF501BB5 /* CheckResult.swift in Sources */,
 				B4F64F2B2DFBCFF3F4BCD833 /* CheckView.swift in Sources */,
 				6003E3433C7E8B60719E24F5 /* CloudFallback.swift in Sources */,
@@ -466,6 +481,7 @@
 			files = (
 				22DCAA66E323CB6C1AFC5A4D /* AnswerCheckerTests.swift in Sources */,
 				72CF8DB4E21F40AB8AC3DF46 /* CheckPresentationTests.swift in Sources */,
+				273F14ABFCEEE30BBE325658 /* WhyPresentationTests.swift in Sources */,
 				84CB707662467ED1467CB8C1 /* LexiconTests.swift in Sources */,
 				1A57C8A03CAD63D6EF610DB4 /* ListeningPackTests.swift in Sources */,
 				1D5BE63E805E77D58096BCB8 /* PastMistakesTests.swift in Sources */,

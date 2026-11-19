@@ -1,0 +1,126 @@
+import FirebaseAILogic
+import Foundation
+import FoundationModels
+
+/// The model's account of one change, before the dictionary rules on it.
+@Generable
+struct ChangeExplanation: Equatable {
+  @Guide(description: "The grammar facts the explanation relies on: a noun's gender, a verb form, or the auxiliary a verb takes", .maximumCount(3))
+  var facts: [GrammarFact]
+  @Guide(description: "Why the change is right, in one or two short sentences of plain English, about this change only")
+  var explanation: String
+}
+
+/// "Why?" for one change on a mistake card. Apple's on-device model, through Firebase AI Logic,
+/// looks the words up with the dictionary tools and explains the change; the dictionary checker then
+/// rules on every grammar fact it states before anything is shown.
+struct WhyExplainer {
+  struct Outcome: Sendable {
+    /// The model's answer as it came back.
+    let raw: ChangeExplanation
+    /// The same answer after the dictionary check.
+    let checked: ChangeExplanation
+    let report: CheckReport
+    let modelVersion: String
+    let toolCalls: [ToolCallRecord]
+    let latency: Duration
+    let retried: Bool
+    var ranOnDevice: Bool { modelVersion == SentenceChecker.onDeviceModelVersion }
+    var seconds: Double { Double(latency.components.seconds) + Double(latency.components.attoseconds) / 1e18 }
+  }
+
+  static let instructions = """
+  You explain one correction to an English-speaking learner of French. You get the learner's \
+  sentence and one change that fixes it. Before you state a noun's gender, a verb form or the \
+  auxiliary a verb takes, call lookupNoun (nouns) or conjugate (verbs) and use only what the tool \
+  returns. List the grammar facts the change relies on, then say why the change is right in one or \
+  two short sentences of plain English, about this change only.
+  """
+
+  static let maxResponseTokens = 600
+
+  /// Whether Apple's on-device model can run here.
+  static var onDeviceReady: Bool {
+    #if DEBUG
+      if ProcessInfo.processInfo.arguments.contains("-simulateModelUnavailable") { return false }
+    #endif
+    if case .available = FirebaseAI.SystemLanguageModel.default.availability { return true }
+    return false
+  }
+
+  static func prompt(sentence: String, wrong: String, right: String) -> String {
+    let change: String = if wrong.isEmpty {
+      "add « \(right) »"
+    } else if right.isEmpty {
+      "remove « \(wrong) »"
+    } else {
+      "« \(wrong) » → « \(right) »"
+    }
+    return "Sentence: \(sentence)\nChange: \(change)"
+  }
+
+  func explain(sentence: String, wrong: String, right: String) async throws -> Outcome {
+    let ai = FirebaseAI.firebaseAI(backend: .googleAI())
+    let prompt = Self.prompt(sentence: sentence, wrong: wrong, right: right)
+    let clock = ContinuousClock()
+    let start = clock.now
+    var retried = false
+    let answer: (content: ChangeExplanation, version: String, log: ToolCallLog)
+    do {
+      answer = try await respond(prompt, ai: ai, retry: false)
+    } catch where SentenceChecker.isDecodingFailure(error) {
+      // Same rule as the sentence check: one seeded retry, so runs repeat.
+      retried = true
+      answer = try await respond(prompt, ai: ai, retry: true)
+    }
+    let latency = clock.now - start
+    let (checked, report) = Self.check(answer.content, wrong: wrong, right: right)
+    return Outcome(raw: answer.content, checked: checked, report: report, modelVersion: answer.version, toolCalls: answer.log.all, latency: latency, retried: retried)
+  }
+
+  private func respond(_ prompt: String, ai: FirebaseAI, retry: Bool) async throws -> (content: ChangeExplanation, version: String, log: ToolCallLog) {
+    let log = ToolCallLog()
+    // On-device only: the explanation works with no signal and costs nothing.
+    let session = ai.generativeModelSession(
+      model: .systemModel(),
+      tools: [LookupNounTool(log: log), ConjugateTool(log: log), AgreementTool(log: log)],
+      instructions: Self.instructions
+    )
+    let sampling: FoundationModels.GenerationOptions.SamplingMode = retry
+      ? .random(probabilityThreshold: 0.9, seed: SentenceChecker.retrySeed)
+      : .greedy
+    let options = FoundationModels.GenerationOptions(sampling: sampling, maximumResponseTokens: Self.maxResponseTokens)
+    let response = try await session.respond(to: prompt, generating: ChangeExplanation.self, options: options)
+    return (response.content, response.rawResponse.modelVersion, log)
+  }
+
+  /// The dictionary checker the sentence check uses, on this one change: every stated fact is
+  /// confirmed, corrected, dropped or marked unverified, and gender and auxiliary claims in the
+  /// explanation are ruled on when they are about the change's words.
+  static func check(_ e: ChangeExplanation, wrong: String, right: String, lexicon: Lexicon = .shared) -> (ChangeExplanation, CheckReport) {
+    // Pronouns and articles named as the fact's word go; conjugated forms become infinitives.
+    let facts = HeardFacts.prepare(e.facts, lexicon: lexicon)
+    let owner = Mistake(span: wrong, type: "other", facts: facts, correction: right, explanation: e.explanation)
+    let (checked, report) = AnswerChecker.check(CheckResult(corrected: right, mistakes: [owner]), lexicon: lexicon)
+    var out = e
+    out.facts = checked.mistakes[0].facts
+    out.explanation = checked.mistakes[0].explanation
+    return (out, report)
+  }
+}
+
+/// Runs one explanation at a time: the on-device model takes one request at a time.
+@MainActor
+enum WhyQueue {
+  private static var tail: Task<Void, Never>?
+
+  static func run<T: Sendable>(_ operation: @escaping @Sendable () async -> T) async -> T {
+    let previous = tail
+    let task = Task { () -> T in
+      await previous?.value
+      return await operation()
+    }
+    tail = Task { _ = await task.value }
+    return await task.value
+  }
+}

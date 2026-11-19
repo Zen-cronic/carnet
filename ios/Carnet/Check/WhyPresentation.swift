@@ -1,0 +1,87 @@
+import Foundation
+
+/// What the "Why?" sheet shows for one change, built from the checked explanation and the dictionary
+/// report. Only facts the dictionary confirmed or corrected are shown, and only when they are about
+/// this change's words (the words changed, plus the two after it: the noun after an article, the
+/// participle after an auxiliary). Facts the dictionary could not check stay out of sight.
+/// Pure data: no SwiftUI, so tests build it from a hand-written answer.
+struct WhyPresentation: Equatable {
+  let explanation: String
+  let facts: [CheckPresentation.FactLine]
+  /// True when a shown fact is the dictionary's value in place of the model's.
+  let overruled: Bool
+  /// Facts left out because the dictionary could not check them, or they were about other words.
+  let hidden: Int
+
+  init(sentence: String, corrected: String? = nil, wrong: String, right: String, checked: ChangeExplanation, report: CheckReport, lexicon: Lexicon = .shared) {
+    let about = Self.changeWords(sentence: sentence, corrected: corrected, wrong: wrong, right: right, lexicon: lexicon)
+    let wrongWords = Set(Tokenizer.tokens(wrong).map(\.key))
+    let rightWords = Set(Tokenizer.tokens(right).map(\.key))
+    var lines: [CheckPresentation.FactLine] = []
+    var hidden = 0
+    func add(_ line: CheckPresentation.FactLine) {
+      if !lines.contains(where: { $0.text.lowercased() == line.text.lowercased() }) { lines.append(line) }
+    }
+    for (i, fact) in checked.facts.enumerated() {
+      let line = CheckPresentation.factLine(fact, record: report.status(mistake: 0, fact: i))
+      guard line.status == .checked || line.status.isCorrection,
+            Self.concerns(fact.word, about, lexicon: lexicon) else { hidden += 1; continue }
+      // A verb form that is the learner's own wrong word ("tombé" for "tombé → tombée") reads as a contradiction.
+      let k = Lexicon.normalize(fact.kind)
+      if k == "form" || k == "agreement", let last = Tokenizer.tokens(fact.value).last?.key,
+         wrongWords.contains(last), !rightWords.contains(last) { hidden += 1; continue }
+      add(line)
+    }
+    // Removed facts were never kept, so they count as hidden too.
+    hidden += report.records.filter { $0.source == .fact && $0.status == .dropped }.count
+    // Gender and auxiliary claims written in the explanation, as the dictionary ruled on them.
+    for record in report.records where record.source == .explanation {
+      guard Self.concerns(record.word, about, lexicon: lexicon) else { continue }
+      let word = Lexicon.normalize(record.word)
+      switch record.status {
+      case .confirmed:
+        add(.init(text: CheckPresentation.claim(kind: record.kind, word: word, value: record.stated), status: .checked))
+      case .corrected:
+        add(.init(
+          text: CheckPresentation.claim(kind: record.kind, word: word, value: record.dictionary ?? record.stated),
+          status: .corrected(modelSaid: CheckPresentation.valueWord(kind: record.kind, value: record.stated))
+        ))
+      case .dropped, .unverified:
+        break
+      }
+    }
+    explanation = checked.explanation.trimmingCharacters(in: .whitespacesAndNewlines)
+    facts = lines
+    overruled = lines.contains { $0.status.isCorrection }
+    self.hidden = hidden
+  }
+
+  /// The words a fact must be about to belong to this change: the changed words, the two words after
+  /// them in the learner's sentence and in the corrected one, and their lemmas.
+  static func changeWords(sentence: String, corrected: String?, wrong: String, right: String, lexicon: Lexicon) -> Set<String> {
+    var tokens = Tokenizer.tokens(wrong).map(\.key) + Tokenizer.tokens(right).map(\.key)
+    func following(_ phrase: String, in text: String) -> [String] {
+      guard !phrase.isEmpty, let range = Tokenizer.find(phrase, in: text) else { return [] }
+      return Tokenizer.tokens(text).filter { $0.range.lowerBound >= range.upperBound }.prefix(2).map(\.key)
+    }
+    tokens += following(wrong, in: sentence)
+    if let corrected { tokens += following(right, in: corrected) }
+    return tokens.reduce(into: Set<String>()) { $0.formUnion(keys(for: $1, lexicon: lexicon)) }
+  }
+
+  /// A word and what it can be a form of: the noun's singular, the verb's infinitive, the dictionary's lemmas.
+  static func keys(for word: String, lexicon: Lexicon) -> Set<String> {
+    let w = Lexicon.normalize(word)
+    guard !w.isEmpty else { return [] }
+    var out: Set<String> = [w]
+    if let noun = lexicon.lookupNoun(w) { out.insert(noun.lemma) }
+    if let verb = FactVerifier.resolveVerb(w, lexicon: lexicon) { out.insert(Lexicon.stripReflexive(verb).verb) }
+    if let verb = HeardFacts.infinitiveForForm[w] { out.insert(verb) }
+    out.formUnion(lexicon.lemmas(of: w))
+    return out
+  }
+
+  static func concerns(_ word: String, _ about: Set<String>, lexicon: Lexicon) -> Bool {
+    !keys(for: word, lexicon: lexicon).isDisjoint(with: about)
+  }
+}

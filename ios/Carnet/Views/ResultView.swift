@@ -81,6 +81,7 @@ struct ResultView: View {
       .background(Theme.page, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
       .accessibilityIdentifier("details")
     }
+    .whyContext(answer)
   }
 
   /// Each word the model asked the dictionary about, once, in the order asked.
@@ -237,6 +238,7 @@ struct MistakeCard: View {
             .foregroundStyle(Theme.muted)
             .fixedSize(horizontal: false, vertical: true)
         }
+        WhyButton(card: card)
       }
     }
     .accessibilityIdentifier("mistakeCard")

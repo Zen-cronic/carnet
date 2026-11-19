@@ -1,0 +1,105 @@
+import Testing
+@testable import Carnet
+
+/// What the "Why?" sheet shows for one change. None of these words come from the eval sentences.
+@Suite("Why sheet")
+struct WhyPresentationTests {
+  private func fact(_ kind: String, _ word: String, _ value: String, tense: String = "", person: Int = 0) -> GrammarFact {
+    GrammarFact(kind: kind, word: word, value: value, tense: tense, person: person)
+  }
+
+  /// The real path minus the model: the dictionary check, then the sheet's view of it.
+  private func present(sentence: String, corrected: String? = nil, wrong: String, right: String, facts: [GrammarFact], explanation: String = "") -> WhyPresentation {
+    let (checked, report) = WhyExplainer.check(ChangeExplanation(facts: facts, explanation: explanation), wrong: wrong, right: right)
+    return WhyPresentation(sentence: sentence, corrected: corrected, wrong: wrong, right: right, checked: checked, report: report)
+  }
+
+  @Test func showsAConfirmedFactAboutTheNounAfterTheArticle() {
+    // The card changes only the article; the noun it agrees with comes right after it.
+    let p = present(sentence: "Je coupe la fromage.", corrected: "Je coupe le fromage.", wrong: "la", right: "le", facts: [fact("gender", "fromage", "masculin")], explanation: "Fromage is masculine, so it takes le.")
+    #expect(p.facts == [.init(text: "fromage is masculine", status: .checked)])
+    #expect(!p.overruled)
+    #expect(p.hidden == 0)
+    #expect(p.explanation == "Fromage is masculine, so it takes le.")
+  }
+
+  @Test func showsTheDictionaryValueWhenItCorrectsTheModel() {
+    let p = present(sentence: "Je coupe la fromage.", wrong: "la fromage", right: "le fromage", facts: [fact("gender", "fromage", "féminin")])
+    #expect(p.facts == [.init(text: "fromage is masculine", status: .corrected(modelSaid: "feminine"))])
+    #expect(p.overruled)
+  }
+
+  @Test func correctsAnAuxiliaryForTheParticipleAfterTheChange() {
+    let p = present(sentence: "Hier, j'ai entré dans le garage.", corrected: "Hier, je suis entré dans le garage.", wrong: "j'ai", right: "je suis", facts: [fact("auxiliary", "entrer", "avoir")])
+    #expect(p.facts == [.init(text: "entrer takes être in the passé composé", status: .corrected(modelSaid: "avoir"))])
+    #expect(p.overruled)
+  }
+
+  @Test func hidesACorrectedFactAboutAnotherWord() {
+    // The dictionary corrects "lune", but this card is about the cheese, so the correction is not shown here.
+    let p = present(sentence: "Sous la lune, je coupe la fromage.", wrong: "la fromage", right: "le fromage", facts: [
+      fact("gender", "fromage", "masculin"),
+      fact("gender", "lune", "masculin"),
+    ])
+    #expect(p.facts == [.init(text: "fromage is masculine", status: .checked)])
+    #expect(!p.overruled)
+    #expect(p.hidden == 1)
+  }
+
+  @Test func hidesFactsTheDictionaryCannotCheck() {
+    let p = present(sentence: "Je coupe la fromage.", wrong: "la fromage", right: "le fromage", facts: [
+      fact("gender", "fromage", "masculin"),
+      fact("gender", "brouzoufle", "féminin"),
+      fact("form", "fromage", "coupe"),
+    ])
+    #expect(p.facts.map(\.text) == ["fromage is masculine"])
+    #expect(p.facts.allSatisfy { $0.status == .checked })
+    #expect(p.hidden == 2)
+  }
+
+  @Test func countsARemovedFactAsHidden() {
+    // An être participle that agrees with nobody: the dictionary disagrees with no single answer.
+    let p = present(sentence: "Elles sont parti tôt.", wrong: "parti", right: "parties", facts: [fact("agreement", "partir", "partirent")])
+    #expect(p.facts.isEmpty)
+    #expect(p.hidden == 1)
+  }
+
+  @Test func showsAnExplanationClaimTheDictionaryCorrected() {
+    let p = present(sentence: "Je gare la garage.", wrong: "la garage", right: "le garage", facts: [], explanation: "Garage is feminine, so use le.")
+    #expect(p.facts == [.init(text: "garage is masculine", status: .corrected(modelSaid: "feminine"))])
+    #expect(p.overruled)
+    // The explanation itself carries the dictionary's word after the check.
+    #expect(p.explanation == "Garage is masculine, so use le.")
+  }
+
+  @Test func showsAnExplanationClaimTheDictionaryConfirmed() {
+    // The structured fact is one the dictionary can't rule on; the sentence in the explanation is.
+    let p = present(sentence: "Je coupe la fromage.", corrected: "Je coupe le fromage.", wrong: "la", right: "le", facts: [fact("agreement", "fromage", "le")], explanation: "The noun 'fromage' is masculine, so use le.")
+    #expect(p.facts == [.init(text: "fromage is masculine", status: .checked)])
+    #expect(!p.overruled)
+  }
+
+  @Test func showsTheSameFactOnce() {
+    let p = present(sentence: "Je gare la garage.", wrong: "la garage", right: "le garage", facts: [fact("gender", "garage", "féminin")], explanation: "Garage is feminine.")
+    #expect(p.facts == [.init(text: "garage is masculine", status: .corrected(modelSaid: "feminine"))])
+  }
+
+  @Test func doesNotCorrectAnArticleNamedAsTheWord() {
+    // "la" is also a noun (the musical note, masculine); a claim about the article must not become a correction.
+    let p = present(sentence: "Je coupe la fromage.", wrong: "la", right: "le", facts: [fact("gender", "la", "féminin")])
+    #expect(p.facts.isEmpty)
+    #expect(!p.overruled)
+  }
+
+  @Test func hidesAFormThatRepeatsTheLearnersWrongWord() {
+    let p = present(sentence: "La lune est monté.", wrong: "monté", right: "montée", facts: [fact("agreement", "monter", "monté")])
+    #expect(p.facts.isEmpty)
+    #expect(p.hidden == 1)
+  }
+
+  @Test func asksAboutTheOneChangeInTheSentence() {
+    #expect(WhyExplainer.prompt(sentence: "Je coupe la fromage.", wrong: "la", right: "le") == "Sentence: Je coupe la fromage.\nChange: « la » → « le »")
+    #expect(WhyExplainer.prompt(sentence: "Je coupe fromage.", wrong: "", right: "le").hasSuffix("Change: add « le »"))
+    #expect(WhyExplainer.prompt(sentence: "Je le coupe le fromage.", wrong: "le", right: "").hasSuffix("Change: remove « le »"))
+  }
+}
