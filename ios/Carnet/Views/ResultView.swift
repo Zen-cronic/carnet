@@ -11,25 +11,26 @@ struct ResultView: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 14) {
+      Text(p.isClean ? "No mistakes found" : (p.cards.count == 1 ? "1 thing to fix" : "\(p.cards.count) things to fix"))
+        .font(Theme.display(34))
+        .foregroundStyle(Theme.ink)
+        .fixedSize(horizontal: false, vertical: true)
+        .accessibilityAddTraits(.isHeader)
       HStack(alignment: .bottom, spacing: 12) {
-        VStack(alignment: .leading, spacing: 10) {
-          Text(p.isClean ? "No mistakes found" : (p.cards.count == 1 ? "1 thing to fix" : "\(p.cards.count) things to fix"))
-            .font(Theme.display(34))
-            .foregroundStyle(Theme.ink)
-            .fixedSize(horizontal: false, vertical: true)
-            .accessibilityAddTraits(.isHeader)
-          InferenceBadge(answer: answer)
-        }
+        InferenceBadge(answer: answer)
+          .padding(.bottom, 8)
         Spacer(minLength: 0)
         Piaf(mood: mood)
-          .frame(width: 76)
-          .padding(.bottom, -4)
+          .frame(width: p.isClean ? 104 : 84)
+          .padding(.top, p.isClean ? -60 : -40)
+          .padding(.bottom, -6)
       }
       NotebookPage {
         VStack(alignment: .leading, spacing: 14) {
           MarkedSentence(runs: p.runs)
             .accessibilityIdentifier("markedSentence")
-          if !p.isClean {
+          // With several changes the marked sentence gets busy, so the clean version follows it.
+          if p.cards.count > 1 {
             VStack(alignment: .leading, spacing: 4) {
               Text("Corrected")
                 .font(.caption.weight(.bold))
@@ -61,13 +62,15 @@ struct ResultView: View {
         .font(.footnote)
         .foregroundStyle(Theme.muted)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.top, 6)
+        .padding(.top, 8)
       } label: {
         Text("Details")
-          .font(.footnote.weight(.semibold))
-          .foregroundStyle(Theme.muted)
+          .font(.subheadline.weight(.semibold))
+          .foregroundStyle(Theme.ink)
       }
-      .padding(.horizontal, 4)
+      .padding(.horizontal, 16)
+      .padding(.vertical, 12)
+      .background(Theme.page, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
       .accessibilityIdentifier("details")
     }
   }
@@ -84,23 +87,14 @@ struct InferenceBadge: View {
   let answer: CheckedAnswer
 
   var body: some View {
-    HStack(spacing: 10) {
+    Label {
+      Text(answer.ranOnDevice ? "Checked on this iPhone with Apple Foundation Models" : "Checked in the cloud with Gemini (\(answer.modelVersion))")
+        .fixedSize(horizontal: false, vertical: true)
+    } icon: {
       Image(systemName: answer.ranOnDevice ? "iphone" : "cloud")
-        .font(.title3.weight(.semibold))
-        .frame(width: 34, height: 34)
-        .background(answer.ranOnDevice ? Theme.action : Theme.page, in: Circle())
-        .foregroundStyle(answer.ranOnDevice ? Theme.onAction : Theme.ink)
-      VStack(alignment: .leading, spacing: 1) {
-        Text(answer.ranOnDevice ? "Checked on this iPhone" : "Checked in the cloud")
-          .font(.subheadline.weight(.bold))
-          .foregroundStyle(Theme.ink)
-        Text(answer.ranOnDevice ? "Apple Foundation Models, works offline" : "Gemini, \(answer.modelVersion)")
-          .font(.footnote)
-          .foregroundStyle(Theme.muted)
-      }
-      Spacer(minLength: 0)
     }
-    .accessibilityElement(children: .combine)
+    .font(.subheadline.weight(.semibold))
+    .foregroundStyle(Theme.ink)
     .accessibilityIdentifier("modelBadge")
   }
 }
@@ -112,7 +106,7 @@ struct MarkedSentence: View {
   var body: some View {
     Text(attributed)
       .font(Theme.display(23, weight: 560, relativeTo: .title2))
-      .lineSpacing(6)
+      .lineSpacing(1)
       .fixedSize(horizontal: false, vertical: true)
       .accessibilityLabel(spoken)
   }
@@ -123,12 +117,12 @@ struct MarkedSentence: View {
       switch run {
       case let .text(t):
         var a = AttributedString(t)
-        a.foregroundColor = Theme.blueInk
+        a.foregroundColor = Theme.ink
         out += a
       case let .change(wrong, right):
         if !wrong.isEmpty {
           var w = AttributedString(wrong)
-          w.foregroundColor = Theme.blueInk.opacity(0.55)
+          w.foregroundColor = Theme.muted
           w.strikethroughStyle = Text.LineStyle(pattern: .solid, color: Theme.pen)
           out += w
           out += AttributedString(" ")
@@ -158,18 +152,23 @@ struct VerdictChip: View {
 
   var body: some View {
     let (title, reason, icon): (String, String, String) = switch chip {
-    case .correctedByDictionary: ("Corrected by dictionary", "The model got a grammar fact wrong. The dictionary's answer is shown instead.", "highlighter")
-    case .checked: ("Checked by dictionary", "Every grammar fact below matches the French dictionary.", "checkmark.seal.fill")
+    case .correctedByDictionary: ("Corrected by dictionary", "The dictionary fixed a grammar fact the model got wrong.", "highlighter")
+    case .checked: ("Checked by dictionary", "The grammar facts the model relied on match the French dictionary.", "checkmark")
     case .unchecked: ("Unchecked", "Nothing here is a fact the dictionary can look up.", "questionmark.circle")
     }
     VStack(alignment: .leading, spacing: 4) {
-      Label(title, systemImage: icon)
+      Label {
+        Text(title)
+      } icon: {
+        Image(systemName: icon)
+          .foregroundStyle(chip == .checked ? Theme.pen : chip == .correctedByDictionary ? Theme.onHighlighter : Theme.muted)
+      }
         .font(.subheadline.weight(.heavy))
-        .foregroundStyle(chip == .correctedByDictionary ? Theme.onHighlighter : chip == .checked ? Theme.onAction : Theme.ink)
+        .foregroundStyle(chip == .correctedByDictionary ? Theme.onHighlighter : Theme.ink)
         .padding(.horizontal, 12)
         .padding(.vertical, 6)
         .background(chipFill, in: Capsule())
-        .overlay { if chip == .unchecked { Capsule().strokeBorder(Theme.muted, lineWidth: 1.5) } }
+        .overlay { if chip != .correctedByDictionary { Capsule().strokeBorder(chip == .checked ? Theme.ink : Theme.muted, lineWidth: 1.5) } }
       Text(reason)
         .font(.footnote)
         .foregroundStyle(Theme.muted)
@@ -182,8 +181,7 @@ struct VerdictChip: View {
   private var chipFill: Color {
     switch chip {
     case .correctedByDictionary: Theme.highlighter
-    case .checked: Theme.action
-    case .unchecked: .clear
+    case .checked, .unchecked: .clear
     }
   }
 }
@@ -198,7 +196,7 @@ struct MistakeCard: View {
           if !card.wrong.isEmpty {
             Text(card.wrong)
               .font(Theme.display(22, weight: 600, relativeTo: .title3))
-              .foregroundStyle(Theme.blueInk.opacity(0.6))
+              .foregroundStyle(Theme.muted)
               .strikethrough(true, color: Theme.pen)
           }
           Text(card.right.isEmpty ? "remove" : card.right)
@@ -208,22 +206,10 @@ struct MistakeCard: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(card.wrong.isEmpty ? "Add \(card.right)" : "\(card.wrong), corrected to \(card.right)")
 
-        if card.source == .diff {
-          Text("The model made this change without listing it.")
-            .font(.footnote)
-            .foregroundStyle(Theme.muted)
-            .fixedSize(horizontal: false, vertical: true)
-        }
-        // When the dictionary overruled a fact, the model's own explanation is likely wrong too, so the fact replaces it.
-        if let explanation = card.explanation, !explanation.isEmpty, !card.facts.contains(where: { $0.status.isCorrection }) {
-          Text(explanation)
+        if let body = bodyText {
+          Text(body)
             .font(.callout)
             .foregroundStyle(Theme.ink)
-            .fixedSize(horizontal: false, vertical: true)
-        } else if card.facts.isEmpty {
-          Text("Fixed, no explanation given.")
-            .font(.callout)
-            .foregroundStyle(Theme.muted)
             .fixedSize(horizontal: false, vertical: true)
         }
 
@@ -234,60 +220,59 @@ struct MistakeCard: View {
     }
     .accessibilityIdentifier("mistakeCard")
   }
+
+  /// One plain sentence under the change. When the dictionary overruled a fact, the model's own
+  /// explanation is likely wrong too, so the corrected fact speaks for itself.
+  private var bodyText: String? {
+    if card.source == .diff {
+      return card.facts.isEmpty ? "Fixed, no explanation given. The model made this change without listing it." : "The model made this change without listing it."
+    }
+    if let explanation = card.explanation, !explanation.isEmpty, !card.facts.contains(where: { $0.status.isCorrection }) {
+      return explanation
+    }
+    return card.facts.isEmpty ? "Fixed, no explanation given." : nil
+  }
 }
 
 struct FactRow: View {
   let fact: CheckPresentation.FactLine
 
   var body: some View {
-    switch fact.status {
-    case let .corrected(modelSaid):
-      VStack(alignment: .leading, spacing: 6) {
+    HStack(alignment: .firstTextBaseline, spacing: 8) {
+      Image(systemName: icon)
+        .font(.footnote.weight(.bold))
+        .foregroundStyle(iconColor)
+        .frame(width: 16)
+      VStack(alignment: .leading, spacing: 2) {
         Text(fact.text)
-          .font(.subheadline.weight(.bold))
-          .foregroundStyle(Theme.onHighlighter)
-          .padding(.horizontal, 6)
-          .padding(.vertical, 2)
-          .background(Theme.highlighter, in: RoundedRectangle(cornerRadius: 3))
-        Text("Corrected by dictionary. The model said \(modelSaid). The dictionary disagrees, so its answer is shown.")
-          .font(.footnote.weight(.medium))
-          .foregroundStyle(Theme.ink)
+          .font(.subheadline.weight(.semibold))
+          .foregroundStyle(fact.status.isCorrection ? Theme.onHighlighter : Theme.ink)
+          .padding(.horizontal, fact.status.isCorrection ? 4 : 0)
+          .background(fact.status.isCorrection ? Theme.highlighter : .clear, in: RoundedRectangle(cornerRadius: 3))
+          .strikethrough(fact.status == .removed, color: Theme.pen)
+        Text(label)
+          .font(.caption)
+          .foregroundStyle(fact.status.isCorrection ? Theme.ink : Theme.muted)
           .fixedSize(horizontal: false, vertical: true)
       }
-      .accessibilityElement(children: .combine)
-    default:
-      HStack(alignment: .firstTextBaseline, spacing: 8) {
-        Image(systemName: icon)
-          .font(.footnote.weight(.bold))
-          .foregroundStyle(iconColor)
-          .frame(width: 16)
-        VStack(alignment: .leading, spacing: 1) {
-          Text(fact.text)
-            .font(.subheadline.weight(.semibold))
-            .foregroundStyle(Theme.ink)
-            .strikethrough(fact.status == .removed, color: Theme.pen)
-          Text(label)
-            .font(.caption)
-            .foregroundStyle(Theme.muted)
-        }
-      }
-      .accessibilityElement(children: .combine)
     }
+    .accessibilityElement(children: .combine)
   }
 
   private var icon: String {
     switch fact.status {
-    case .checked, .fromDictionary: "checkmark.seal.fill"
+    case .checked, .fromDictionary: "checkmark"
+    case .corrected: "highlighter"
     case .removed: "xmark"
-    default: "questionmark.circle"
+    case .unchecked: "questionmark.circle"
     }
   }
 
   private var iconColor: Color {
     switch fact.status {
-    case .checked, .fromDictionary: Theme.ink
-    case .removed: Theme.pen
-    default: Theme.muted
+    case .checked, .fromDictionary, .removed: Theme.pen
+    case .unchecked: Theme.muted
+    default: Theme.ink
     }
   }
 
@@ -295,9 +280,9 @@ struct FactRow: View {
     switch fact.status {
     case .checked: "Checked by dictionary"
     case .fromDictionary: "From the dictionary"
+    case let .corrected(modelSaid): "Corrected by dictionary. The model said \(modelSaid)."
     case .removed: "Removed. The dictionary disagrees and has no single answer."
     case .unchecked: "Unchecked. This word isn't in the dictionary."
-    case .corrected: ""
     }
   }
 }

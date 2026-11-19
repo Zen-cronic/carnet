@@ -12,7 +12,7 @@ struct FrenchTextView: UIViewRepresentable {
     let view = UITextView()
     view.font = UIFontMetrics(forTextStyle: .title3).scaledFont(for: .systemFont(ofSize: 20, weight: .medium))
     view.adjustsFontForContentSizeCategory = true
-    view.textColor = UIColor(Theme.blueInk)
+    view.textColor = UIColor(Theme.ink)
     view.tintColor = UIColor(Theme.pen)
     view.autocorrectionType = .no
     view.spellCheckingType = .no

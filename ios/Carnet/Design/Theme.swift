@@ -2,8 +2,8 @@ import CoreText
 import SwiftUI
 import UIKit
 
-/// Carnet's colours and type. The world is a French school notebook: grey desk, white ruled page,
-/// the learner's blue ink, the teacher's red pen, and a yellow highlighter for what the dictionary changed.
+/// Carnet's colours and type. The world is a French school notebook: grey desk, white page,
+/// the teacher's red pen as the one loud colour, and a yellow highlighter for what the dictionary changed.
 enum Theme {
   private static func dynamic(_ light: UInt32, _ dark: UInt32) -> Color {
     Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: dark) : UIColor(hex: light) })
@@ -19,14 +19,12 @@ enum Theme {
   static let ruling = dynamic(0xDCDAF2, 0x2F2D44)
   /// The teacher's red pen: struck words, corrections, the page margin. The one loud colour.
   static let pen = dynamic(0xD7261E, 0xFF6157)
-  /// The learner's own words, in blue ink.
-  static let blueInk = dynamic(0x1F3FBF, 0x9DB2FF)
   /// Highlighter: only where the dictionary overruled the model.
   static let highlighter = Color(UIColor(hex: 0xFAC609))
   /// Text on the highlighter stays black in both modes.
   static let onHighlighter = Color(UIColor(hex: 0x111111))
-  /// Primary action fill (black pen on a light desk, white chalk on a dark one).
-  static let action = dynamic(0x111111, 0xF2F2F2)
+  /// Primary action fill: the red pen, so the one loud colour is on every screen.
+  static let action = pen
   static let onAction = dynamic(0xFFFFFF, 0x111111)
 
   // Type: Gabarito (SIL Open Font License, bundled) for display and the quoted sentence;
@@ -79,14 +77,14 @@ extension UIColor {
   }
 }
 
-/// A white notebook page: faint ruling and the red margin line down the left.
+/// A white notebook page with the red margin line set in from the left edge.
 struct NotebookPage<Content: View>: View {
   var ruled = false
   @ViewBuilder var content: Content
 
   var body: some View {
     content
-      .padding(.leading, 30)
+      .padding(.leading, 36)
       .padding([.trailing, .vertical], 18)
       .frame(maxWidth: .infinity, alignment: .leading)
       .background {
@@ -101,9 +99,10 @@ struct NotebookPage<Content: View>: View {
               }
             }
           }
-          Rectangle().fill(Theme.pen.opacity(0.75)).frame(width: 1.5).padding(.leading, 18)
+          // The margin is set in from the edge, as on a real page, so it doesn't read as a border.
+          Rectangle().fill(Theme.pen.opacity(0.8)).frame(width: 1.5).padding(.leading, 22)
         }
       }
-      .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+      .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
   }
 }

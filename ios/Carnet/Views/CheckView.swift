@@ -82,6 +82,7 @@ struct CheckView: View {
           .padding(.horizontal, 16)
           .padding(.bottom, 8)
           .background(Theme.desk)
+          .overlay(alignment: .bottom) { Rectangle().fill(Theme.ink.opacity(0.08)).frame(height: 0.5) }
       }
       .scrollDismissesKeyboard(.interactively)
       .background(Theme.desk.ignoresSafeArea())
@@ -117,21 +118,23 @@ struct CheckView: View {
   }
 
   private var header: some View {
-    HStack(alignment: .bottom, spacing: 12) {
-      VStack(alignment: .leading, spacing: 6) {
-        Text("Check your French")
-          .font(Theme.display(34))
-          .foregroundStyle(Theme.ink)
-          .fixedSize(horizontal: false, vertical: true)
+    VStack(alignment: .leading, spacing: 6) {
+      Text("Check your French")
+        .font(Theme.display(34))
+        .foregroundStyle(Theme.ink)
+        .fixedSize(horizontal: false, vertical: true)
+      HStack(alignment: .bottom, spacing: 12) {
         Text("Noun gender, verb forms and être or avoir, checked on this iPhone against a French dictionary.")
           .font(.subheadline)
           .foregroundStyle(Theme.muted)
           .fixedSize(horizontal: false, vertical: true)
+          .padding(.bottom, 6)
+        Spacer(minLength: 0)
+        Piaf(mood: mood)
+          .frame(width: 84)
+          .padding(.top, -40)
+          .padding(.bottom, -8)
       }
-      Spacer(minLength: 0)
-      Piaf(mood: mood)
-        .frame(width: 76)
-        .padding(.bottom, -6)
     }
     .padding(.top, 4)
   }
@@ -148,7 +151,7 @@ struct CheckView: View {
         }
         FrenchTextView(text: $text, accessibilityLabel: "Your French")
           .focused($editorFocused)
-          .frame(minHeight: 112)
+          .frame(minHeight: 168)
       }
     }
   }
@@ -282,11 +285,11 @@ struct OfflineReadyChip: View {
     let ready = availability == "available" && !forceUnavailable
     Label(ready ? "Ready offline" : "Not ready offline", systemImage: ready ? "airplane" : "moon.zzz")
       .font(.caption.weight(.bold))
-      .foregroundStyle(ready ? Theme.onAction : Theme.ink)
+      .foregroundStyle(Theme.ink)
       .padding(.horizontal, 10)
       .padding(.vertical, 5)
-      .background(ready ? Theme.action : Theme.page, in: Capsule())
-      .overlay { if !ready { Capsule().strokeBorder(Theme.ink, lineWidth: 1.5) } }
+      .background(Theme.page, in: Capsule())
+      .overlay { Capsule().strokeBorder(ready ? Theme.ink : Theme.muted, lineWidth: 1.5) }
       .fixedSize()
       .accessibilityIdentifier("offlineReadyChip")
       .task {
@@ -319,7 +322,7 @@ struct UnavailablePanel: View {
     }
     .padding(16)
     .frame(maxWidth: .infinity, alignment: .leading)
-    .background(Theme.page, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+    .background(Theme.page, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
     .accessibilityIdentifier("unavailablePanel")
   }
 
@@ -349,7 +352,7 @@ struct FailurePanel: View {
     }
     .padding(16)
     .frame(maxWidth: .infinity, alignment: .leading)
-    .background(Theme.page, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+    .background(Theme.page, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
     .accessibilityIdentifier("failurePanel")
   }
 }
@@ -360,8 +363,8 @@ struct FilledPillStyle: ButtonStyle {
   @Environment(\.isEnabled) private var isEnabled
   func makeBody(configuration: Configuration) -> some View {
     configuration.label
-      .foregroundStyle(Theme.onAction)
-      .background(Theme.action.opacity(isEnabled || busy ? (configuration.isPressed ? 0.8 : 1) : 0.35), in: Capsule())
+      .foregroundStyle(isEnabled || busy ? Theme.onAction : Theme.muted)
+      .background(isEnabled || busy ? Theme.action.opacity(configuration.isPressed ? 0.8 : 1) : Theme.ink.opacity(0.08), in: Capsule())
   }
 }
 
