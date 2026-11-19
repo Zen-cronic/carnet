@@ -2,8 +2,9 @@ import Foundation
 import Observation
 import UIKit
 
-/// Runs the bundled eval sentences through the on-device model with tools off, then on,
-/// and writes one JSON file that eval/scripts/score.ts reads.
+/// Runs the bundled eval sentences through the on-device model once per tool set (by default no tools,
+/// then the dictionary tools) and writes one JSON file that eval/scripts/score.ts reads.
+/// Launch with `-killTestVariants tools_off,past_mistakes,past_mistakes_dict` to choose the tool sets.
 @MainActor
 @Observable
 final class KillTestRunner {
@@ -57,6 +58,16 @@ final class KillTestRunner {
 
   private let route: SentenceChecker.Route = .onDeviceOnly
 
+  /// Tool sets to run, in order, by export name (see SentenceChecker.Tools.byExportName).
+  static var variants: [(name: String, tools: SentenceChecker.Tools)] {
+    let args = ProcessInfo.processInfo.arguments
+    var names = ["tools_off", "tools_on"]
+    if let i = args.firstIndex(of: "-killTestVariants"), i + 1 < args.count {
+      names = args[i + 1].split(separator: ",").map { String($0).trimmingCharacters(in: .whitespaces) }
+    }
+    return names.compactMap { name in SentenceChecker.Tools.byExportName[name].map { (name, $0) } }
+  }
+
   func run() async {
     guard !isRunning else { return }
     isRunning = true
@@ -82,11 +93,11 @@ final class KillTestRunner {
     let device = Self.deviceDescription
     let iso = ISO8601DateFormatter()
     var runs: [Run] = []
-    progress = (0, sentences.count * 2)
-    for useTools in [false, true] {
-      let mode = useTools ? "tools_on" : "tools_off"
+    let variants = Self.variants
+    progress = (0, sentences.count * variants.count)
+    for (mode, tools) in variants {
       var run = Run(mode: mode, route: route.rawValue, model: "apple-foundation-models (via Firebase AI Logic)", device: device, startedAt: iso.string(from: .now), items: [])
-      let checker = SentenceChecker(route: route, useTools: useTools)
+      let checker = SentenceChecker(route: route, tools: tools)
       for s in sentences {
         status = "\(mode): \(s.id)"
         let clock = ContinuousClock()

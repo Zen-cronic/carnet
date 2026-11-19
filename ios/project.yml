@@ -24,6 +24,8 @@ targets:
         buildPhase: resources
       - path: ../eval/killtest/sentences.json
         buildPhase: resources
+      - path: ../eval/history/past-mistakes-seed.json
+        buildPhase: resources
     dependencies:
       - package: Firebase
         product: FirebaseCore
