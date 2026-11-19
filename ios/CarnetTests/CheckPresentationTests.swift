@@ -147,6 +147,18 @@ struct CheckPresentationTests {
     #expect(p.runs == [.text("Il voit "), .change(wrong: "l'", right: "une "), .text("arbre.")])
   }
 
+  @Test func aLigatureSpelledOutIsNotAChange() {
+    let answer = CheckResult(corrected: "Ma soeur chante.", mistakes: [Mistake(span: "sœur", type: "other", facts: [], correction: "soeur", explanation: "")])
+    let (checked, report) = AnswerChecker.check(answer)
+    let p = CheckPresentation(input: "Ma sœur chante.", checked: checked, report: report)
+    #expect(p.isClean)
+  }
+
+  @Test func addsTheDictionaryFactToAListedMistakeWithoutOne() {
+    let p = present([Mistake(span: "j'ai", type: "auxiliary", facts: [], correction: "je suis", explanation: "Use the other auxiliary.")], corrected: "Hier, je suis entré dans la garage.")
+    #expect(p.cards.first?.facts == [.init(text: "entrer takes être in the passé composé", status: .fromDictionary)])
+  }
+
   @Test func tokenizerKeepsElisionsApart() {
     #expect(Tokenizer.tokens("J’ai vu l'arbre.").map(\.key) == ["j'", "ai", "vu", "l'", "arbre"])
     #expect(WordDiff.hunks(["a", "b", "c"], ["a", "x", "y", "c"]) == [WordDiff.Hunk(old: 1 ..< 2, new: 1 ..< 3)])

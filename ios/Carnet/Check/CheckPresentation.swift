@@ -78,7 +78,7 @@ struct CheckPresentation: Equatable {
     var listed: [Listed] = []
     for (i, mistake) in checked.mistakes.enumerated() {
       // A correction that repeats the original words is not a mistake.
-      guard Lexicon.normalize(mistake.span) != Lexicon.normalize(mistake.correction) else { continue }
+      guard Tokenizer.tokens(mistake.span).map(\.key) != Tokenizer.tokens(mistake.correction).map(\.key) else { continue }
       let range = Tokenizer.find(mistake.span, in: input)
       // A correction the learner already wrote in that place ("appelé" → "avons appelé" after "nous avons") is not a change.
       if let range, let already = Tokenizer.find(mistake.correction, in: input), already.overlaps(range) { continue }
@@ -135,6 +135,13 @@ struct CheckPresentation: Equatable {
       var facts: [FactLine] = []
       for f in mistakes.flatMap(\.facts) where !facts.contains(where: { $0.text.lowercased() == f.text.lowercased() }) { facts.append(f) }
       // Quote the shortest listed mistake that matches the corrected sentence; otherwise the change itself.
+      if facts.isEmpty {
+        // The model gave no fact the dictionary could confirm; say what the dictionary knows about this change.
+        let context = Array(correctedTokens[hunk.new.upperBound...].prefix(3)).map(\.key)
+        if let fact = DiffExplainer.explain(wrong: wrongTokens.map(\.key), right: rightTokens.map(\.key), following: context, lexicon: lexicon) {
+          facts.append(FactLine(text: fact, status: .fromDictionary))
+        }
+      }
       let quote = mistakes.filter(\.consistent).min { $0.span.count < $1.span.count }
       let explanation = mistakes.map(\.explanation).first { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
       cards.append((range.lowerBound, Card(id: 0, wrong: quote?.span ?? wrong, right: quote?.correction ?? right, explanation: explanation, facts: facts, source: .model)))
@@ -226,7 +233,8 @@ enum Tokenizer {
       while s < e, isEdgePunctuation(text[text.index(before: e)]) { e = text.index(before: e) }
       guard s < e else { return }
       let piece = String(text[s ..< e])
-      let key = Lexicon.normalize(piece)
+      // "sœur" and "soeur" are the same word typed two ways; neither is a change.
+      let key = Lexicon.normalize(piece).replacingOccurrences(of: "œ", with: "oe").replacingOccurrences(of: "æ", with: "ae")
       if !key.isEmpty { out.append(Token(text: piece, key: key, range: s ..< e)) }
       start = nil
     }
