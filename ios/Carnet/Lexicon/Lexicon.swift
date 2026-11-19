@@ -76,6 +76,9 @@ final class Lexicon: Sendable {
   private let participleToVerbs: [String: [String]]
   /// Every adjective form to all four forms of its adjective.
   private let adjectiveFormFamily: [String: Set<String>]
+  /// Every word form the dictionary has (nouns and their plurals, adjective forms, infinitives,
+  /// conjugated forms, participles) to the lemmas it is a form of.
+  private let formToLemmas: [String: Set<String>]
 
   static let shared: Lexicon = {
     guard let url = Bundle.main.url(forResource: "lexicon-fr", withExtension: "json") else {
@@ -119,7 +122,107 @@ final class Lexicon: Sendable {
       }
     }
     adjectiveFormFamily = families
+    var forms: [String: Set<String>] = [:]
+    func add(_ form: String?, _ lemma: String) {
+      guard let form, !form.isEmpty else { return }
+      forms[Lexicon.formKey(form), default: []].insert(lemma)
+    }
+    for (lemma, noun) in file.nouns {
+      add(lemma, lemma)
+      add(noun.pl, lemma)
+    }
+    for (lemma, a) in file.adjectives ?? [:] {
+      for form in [lemma, a.ms, a.fs, a.mp, a.fp] { add(form, lemma) }
+    }
+    for (verb, entry) in file.verbs {
+      add(verb, verb)
+      for table in [entry.pres, entry.impf, entry.fut, entry.cond, entry.subj] {
+        for form in table ?? [] { add(form, verb) }
+      }
+      if let pp = entry.pp {
+        for f in [false, true] {
+          for p in [false, true] { add(Lexicon.agree(participle: pp, auxiliary: "être", feminine: f, plural: p), verb) }
+        }
+      }
+      // Present participle from the nous form (mangeons → mangeant), with the three irregular ones.
+      if let special = Lexicon.irregularPresentParticiples[verb] {
+        add(special, verb)
+      } else if let nous = entry.pres?[3] ?? nil, nous.hasSuffix("ons") {
+        add(String(nous.dropLast(3)) + "ant", verb)
+      }
+    }
+    formToLemmas = forms
   }
+
+  private static let irregularPresentParticiples = ["être": "étant", "avoir": "ayant", "savoir": "sachant"]
+
+  /// The lookup key for a word form: lower case, and "œ"/"æ" typed out the way the tokenizer keys them.
+  static func formKey(_ word: String) -> String {
+    normalize(word).replacingOccurrences(of: "œ", with: "oe").replacingOccurrences(of: "æ", with: "ae")
+  }
+
+  /// Small words the noun, adjective and verb lists leave out: articles, determiners, pronouns,
+  /// prepositions, conjunctions and common adverbs, each with the word it is a form of.
+  static let closedClass: [String: String] = {
+    let groups: [String: [String]] = [
+      // Articles and determiners
+      "le": ["le", "la", "les", "l'"], "un": ["un", "une", "des"], "du": ["du"], "au": ["au", "aux"],
+      "mon": ["mon", "ma", "mes"], "ton": ["ton", "ta", "tes"], "son": ["son", "sa", "ses"],
+      "notre": ["notre", "nos"], "votre": ["votre", "vos"], "leur": ["leur", "leurs"],
+      "ce": ["ce", "cet", "cette", "ces", "c'"], "quel": ["quel", "quelle", "quels", "quelles"],
+      "tout": ["tout", "toute", "tous", "toutes"], "aucun": ["aucun", "aucune"], "quelque": ["quelque", "quelques"],
+      "chaque": ["chaque"], "plusieurs": ["plusieurs"], "certain": ["certain", "certaine", "certains", "certaines"],
+      // Pronouns
+      "je": ["je", "j'"], "tu": ["tu"], "il": ["il", "ils"], "elle": ["elle", "elles"], "on": ["on"],
+      "nous": ["nous"], "vous": ["vous"], "me": ["me", "m'", "moi"], "te": ["te", "t'", "toi"],
+      "se": ["se", "s'", "soi"], "lui": ["lui"], "eux": ["eux"], "y": ["y"], "en": ["en"],
+      "ça": ["ça", "cela", "ceci"], "celui": ["celui", "celle", "ceux", "celles"], "qui": ["qui"],
+      "que": ["que", "qu'"], "quoi": ["quoi"], "dont": ["dont"], "où": ["où"],
+      "lequel": ["lequel", "laquelle", "lesquels", "lesquelles"], "rien": ["rien"], "t": ["t"],
+      // Prepositions
+      "à": ["à"], "de": ["de", "d'"], "dans": ["dans"], "sur": ["sur"], "sous": ["sous"], "avec": ["avec"],
+      "sans": ["sans"], "pour": ["pour"], "par": ["par"], "chez": ["chez"], "vers": ["vers"], "entre": ["entre"],
+      "contre": ["contre"], "depuis": ["depuis"], "pendant": ["pendant"], "avant": ["avant"], "après": ["après"],
+      "devant": ["devant"], "derrière": ["derrière"], "jusque": ["jusque", "jusqu'"], "malgré": ["malgré"],
+      "selon": ["selon"], "parmi": ["parmi"], "près": ["près"], "loin": ["loin"], "durant": ["durant"],
+      // Conjunctions
+      "et": ["et"], "ou": ["ou"], "mais": ["mais"], "donc": ["donc"], "or": ["or"], "ni": ["ni"], "car": ["car"],
+      "quand": ["quand"], "si": ["si"], "comme": ["comme"], "lorsque": ["lorsque", "lorsqu'"],
+      "puisque": ["puisque", "puisqu'"], "parce": ["parce"],
+      // Negation and common adverbs
+      "ne": ["ne", "n'"], "pas": ["pas"], "plus": ["plus"], "jamais": ["jamais"], "très": ["très"],
+      "bien": ["bien"], "aussi": ["aussi"], "trop": ["trop"], "peu": ["peu"], "beaucoup": ["beaucoup"],
+      "déjà": ["déjà"], "encore": ["encore"], "toujours": ["toujours"], "souvent": ["souvent"],
+      "parfois": ["parfois"], "hier": ["hier"], "demain": ["demain"], "aujourd'hui": ["aujourd'", "hui"],
+      "ici": ["ici"], "là": ["là"], "maintenant": ["maintenant"], "ensuite": ["ensuite"], "puis": ["puis"],
+      "alors": ["alors"], "oui": ["oui"], "non": ["non"], "assez": ["assez"], "moins": ["moins"],
+      "tard": ["tard"], "tôt": ["tôt"], "vraiment": ["vraiment"], "seulement": ["seulement"], "vite": ["vite"],
+    ]
+    var out: [String: String] = [:]
+    for (lemma, words) in groups {
+      for word in words { out[word] = lemma }
+    }
+    return out
+  }()
+
+  static func isClosedClass(_ word: String) -> Bool { closedClass[formKey(word)] != nil }
+
+  /// The lemmas this word is a form of ("allées" → aller, "voit" → voir, "la" → le). Empty for a word
+  /// the dictionary does not have. Numbers count as known, and so does a hyphenated word whose parts are.
+  func lemmas(of word: String) -> Set<String> {
+    let w = Lexicon.formKey(word)
+    var out = formToLemmas[w] ?? []
+    if let closed = Lexicon.closedClass[w] { out.insert(closed) }
+    if out.isEmpty, w.contains(where: \.isNumber) { out.insert(w) }
+    if out.isEmpty, w.contains("-") {
+      let parts = w.split(separator: "-").map(String.init)
+      if parts.count > 1, parts.allSatisfy({ !lemmas(of: $0).isEmpty }) { out.insert(w) }
+    }
+    return out
+  }
+
+  /// Whether the dictionary has this word in any form.
+  func knows(_ word: String) -> Bool { !lemmas(of: word).isEmpty }
 
   static func normalize(_ s: String) -> String {
     s.precomposedStringWithCanonicalMapping

@@ -12,6 +12,21 @@ struct LexiconTests {
     #expect(lex.lookupNoun("zzzz") == nil)
   }
 
+  @Test func knowsEveryFormOfAWord() {
+    #expect(lex.lemmas(of: "fenêtres") == ["fenêtre"])
+    #expect(lex.lemmas(of: "ouvrent").contains("ouvrir"))
+    #expect(lex.lemmas(of: "observées").contains("observer"))
+    #expect(lex.lemmas(of: "regardant").contains("regarder"))
+    #expect(lex.lemmas(of: "bleues").contains("bleu"))
+    #expect(lex.lemmas(of: "Chez") == ["chez"])
+    #expect(lex.lemmas(of: "cette") == ["ce"])
+    #expect(lex.knows("2026"))
+    #expect(!lex.knows("fenétre"))
+    #expect(!lex.knows("chéz"))
+    #expect(Lexicon.isClosedClass("l'"))
+    #expect(!Lexicon.isClosedClass("fenêtre"))
+  }
+
   @Test func auxiliaries() {
     #expect(lex.auxiliary(of: "aller") == "être")
     #expect(lex.auxiliary(of: "manger") == "avoir")

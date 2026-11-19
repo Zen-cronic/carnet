@@ -159,6 +159,93 @@ struct CheckPresentationTests {
     #expect(p.cards.first?.facts == [.init(text: "entrer takes être in the passé composé", status: .fromDictionary)])
   }
 
+  private func present(_ input: String, corrected: String, _ mistakes: [Mistake] = []) -> CheckPresentation {
+    let (checked, report) = AnswerChecker.check(CheckResult(corrected: corrected, mistakes: mistakes))
+    return CheckPresentation(input: input, checked: checked, report: report)
+  }
+
+  @Test func leavesOutAnAccentChangeToAWordTheDictionaryDoesNotKnow() {
+    let input = "Il ouvre la fenêtre."
+    let p = present(input, corrected: "Il ouvre la fenétre.", [Mistake(span: "fenêtre", type: "other", facts: [], correction: "fenétre", explanation: "")])
+    #expect(p.isClean)
+    #expect(p.cards.isEmpty)
+    #expect(p.corrected == input)
+    #expect(p.runs == [.text(input)])
+  }
+
+  @Test func leavesOutAMisspeltSmallWord() {
+    let input = "Il mange chez sa tante."
+    let p = present(input, corrected: "Il mange chéz sa tante.")
+    #expect(p.isClean)
+    #expect(p.corrected == input)
+  }
+
+  @Test func leavesOutAnUnexplainedSwapForAnotherWord() {
+    let input = "J'aime regarder les oiseaux."
+    let p = present(input, corrected: "J'aime observer les oiseaux.")
+    #expect(p.isClean)
+    #expect(p.corrected == input)
+    #expect(p.runs == [.text(input)])
+  }
+
+  @Test func leavesOutAnUnexplainedAccentChangeThatMakesAnotherWord() {
+    // "sûr" is a word, but not the learner's word: the accent changed the meaning and nobody said why.
+    let input = "Il pose la pomme sur la table."
+    let p = present(input, corrected: "Il pose la pomme sûr la table.", [Mistake(span: "sur", type: "other", facts: [], correction: "sûr", explanation: "")])
+    #expect(p.isClean)
+    #expect(p.corrected == input)
+  }
+
+  @Test func keepsASwapTheModelExplained() {
+    let p = present("J'aime regarder les oiseaux.", corrected: "J'aime observer les oiseaux.", [
+      Mistake(span: "regarder", type: "other", facts: [], correction: "observer", explanation: "Observer means to watch closely."),
+    ])
+    #expect(p.cards.map(\.right) == ["observer"])
+    #expect(p.corrected == "J'aime observer les oiseaux.")
+  }
+
+  @Test func keepsTheRealFixAndDropsTheNonWordBesideIt() {
+    let p = present("Elle pose une pomme sur le table, près de la fenêtre.", corrected: "Elle pose une pomme sur la table, près de la fenétre.", [
+      Mistake(span: "le table", type: "gender", facts: [fact("gender", "table", "féminin")], correction: "la table", explanation: "Table is feminine."),
+      Mistake(span: "fenêtre", type: "other", facts: [], correction: "fenétre", explanation: "Spelling."),
+    ])
+    #expect(p.cards.count == 1)
+    #expect(p.cards.first?.wrong == "le table")
+    #expect(p.cards.first?.right == "la table")
+    #expect(p.corrected == "Elle pose une pomme sur la table, près de la fenêtre.")
+    #expect(p.runs == [.text("Elle pose une pomme sur "), .change(wrong: "le", right: "la"), .text(" table, près de la fenêtre.")])
+  }
+
+  @Test func keepsTheArticleFixInTheSameStretchAsANonWord() {
+    // One changed stretch, "le fenêtre" → "la fenétre": the article fix stays, the spelling goes back.
+    let p = present("Il ouvre le fenêtre.", corrected: "Il ouvre la fenétre.")
+    #expect(p.cards.count == 1)
+    #expect(p.cards.first?.wrong == "le")
+    #expect(p.cards.first?.right == "la")
+    #expect(p.cards.first?.facts == [.init(text: "fenêtre is feminine", status: .fromDictionary)])
+    #expect(p.corrected == "Il ouvre la fenêtre.")
+  }
+
+  @Test func keepsAnAccentFixToAKnownWord() {
+    let p = present("Il ferme la fenetre.", corrected: "Il ferme la fenêtre.")
+    #expect(p.cards.map(\.wrong) == ["fenetre"])
+    #expect(p.cards.map(\.right) == ["fenêtre"])
+    #expect(p.corrected == "Il ferme la fenêtre.")
+  }
+
+  @Test func doesNotCallAnElisionSwapAGenderFix() {
+    // "l'armoire" → "une armoire" is not about gender, so the dictionary has nothing to add.
+    let p = present("Il ouvre l'armoire.", corrected: "Il ouvre une armoire.")
+    #expect(p.cards.count == 1)
+    #expect(p.cards.first?.facts.isEmpty == true)
+  }
+
+  @Test func putsBackAnElisionWithoutASpace() {
+    let text = "Il ouvre une armoire."
+    let range = text.range(of: "une")!
+    #expect(CheckPresentation.replacing([(range, "l'")], in: text) == "Il ouvre l'armoire.")
+  }
+
   @Test func tokenizerKeepsElisionsApart() {
     #expect(Tokenizer.tokens("J’ai vu l'arbre.").map(\.key) == ["j'", "ai", "vu", "l'", "arbre"])
     #expect(WordDiff.hunks(["a", "b", "c"], ["a", "x", "y", "c"]) == [WordDiff.Hunk(old: 1 ..< 2, new: 1 ..< 3)])

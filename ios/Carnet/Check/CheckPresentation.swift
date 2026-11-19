@@ -3,8 +3,11 @@ import Foundation
 /// What the check screen shows for one answer, built from the checked answer and the dictionary report.
 ///
 /// It quotes the learner's own text back with each changed span marked, gives one card per change,
-/// and adds a card for any change in the corrected sentence that no mistake explains. Pure data:
-/// no SwiftUI, so tests can build it from a hand-written answer.
+/// and adds a card for any change in the corrected sentence that no mistake explains. Changes the
+/// dictionary shows to be wrong are left out, and the learner's own words stay in the corrected
+/// sentence there: a word the dictionary doesn't know written over one it does ("problème" →
+/// "probléme"), an accent change to a form it doesn't know, and an unexplained swap of one word for
+/// another ("voir" → "regarder"). Pure data: no SwiftUI, so tests can build it from a hand-written answer.
 struct CheckPresentation: Equatable {
   /// A run of the learner's text: unchanged, or a marked change with the words that replace it.
   enum Run: Equatable {
@@ -71,7 +74,9 @@ struct CheckPresentation: Equatable {
 
   init(input: String, checked: CheckResult, report: CheckReport, lexicon: Lexicon = .shared) {
     let inputTokens = Tokenizer.tokens(input)
-    let correctedTokens = Tokenizer.tokens(checked.corrected)
+    // The learner's words go back where the model wrote a word the dictionary doesn't know.
+    let repaired = Self.keepingKnownWords(input: input, inputTokens: inputTokens, corrected: checked.corrected, lexicon: lexicon)
+    let correctedTokens = Tokenizer.tokens(repaired)
     let hunks = WordDiff.hunks(inputTokens.map(\.key), correctedTokens.map(\.key))
 
     // The listed mistakes the screen can show.
@@ -97,7 +102,7 @@ struct CheckPresentation: Equatable {
       }
       // Only facts the dictionary confirmed or corrected are shown. Unchecked and removed claims stay in the report.
       facts = facts.filter { $0.status == .checked || $0.status.isCorrection }
-      let consistent = Tokenizer.find(mistake.correction, in: checked.corrected) != nil
+      let consistent = Tokenizer.find(mistake.correction, in: repaired) != nil
       listed.append(Listed(span: mistake.span, correction: mistake.correction, explanation: mistake.explanation, facts: facts, range: range, consistent: consistent))
     }
 
@@ -105,12 +110,14 @@ struct CheckPresentation: Equatable {
     // their explanation and facts; a change no mistake touches gets what the dictionary can say.
     var cards: [(position: String.Index, card: Card)] = []
     var marks: [(range: Range<String.Index>, right: String)] = []
+    // Changes that are left out, as the place in the corrected sentence and the learner's words for it.
+    var reverts: [(range: Range<String.Index>, with: String)] = []
     var used = Set<Int>()
     for hunk in hunks {
       let wrongTokens = Array(inputTokens[hunk.old])
       let rightTokens = Array(correctedTokens[hunk.new])
       let wrong = Tokenizer.text(of: wrongTokens, in: input)
-      let right = Tokenizer.text(of: rightTokens, in: checked.corrected)
+      let right = Tokenizer.text(of: rightTokens, in: repaired)
       let range: Range<String.Index>
       if let first = wrongTokens.first, let last = wrongTokens.last {
         range = first.range.lowerBound ..< last.range.upperBound
@@ -118,7 +125,13 @@ struct CheckPresentation: Equatable {
         let at = hunk.old.lowerBound < inputTokens.count ? inputTokens[hunk.old.lowerBound].range.lowerBound : input.endIndex
         range = at ..< at
       }
-      marks.append((range, right))
+      // A change nobody explains that swaps a word for a different one is a change of meaning, not a fix.
+      let swapsWord = Self.swapsForAnotherWord(wrong: wrongTokens.map(\.key), right: rightTokens.map(\.key), lexicon: lexicon)
+      func revert() {
+        if let first = rightTokens.first, let last = rightTokens.last {
+          reverts.append((first.range.lowerBound ..< last.range.upperBound, wrong))
+        }
+      }
 
       let touching = listed.indices.filter { k in
         guard !used.contains(k), let r = listed[k].range else { return false }
@@ -127,6 +140,8 @@ struct CheckPresentation: Equatable {
       if touching.isEmpty {
         let context = Array(correctedTokens[hunk.new.upperBound...].prefix(3)).map(\.key)
         let fact = DiffExplainer.explain(wrong: wrongTokens.map(\.key), right: rightTokens.map(\.key), following: context, lexicon: lexicon)
+        if fact == nil, swapsWord { revert(); continue }
+        marks.append((range, right))
         cards.append((range.lowerBound, Card(id: 0, wrong: wrong, right: right, explanation: nil, facts: fact.map { [FactLine(text: $0, status: .fromDictionary)] } ?? [], source: .diff)))
         continue
       }
@@ -144,6 +159,8 @@ struct CheckPresentation: Equatable {
       }
       let quote = mistakes.filter(\.consistent).min { $0.span.count < $1.span.count }
       let explanation = mistakes.map(\.explanation).first { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
+      if explanation == nil, facts.isEmpty, swapsWord { revert(); continue }
+      marks.append((range, right))
       cards.append((range.lowerBound, Card(id: 0, wrong: quote?.span ?? wrong, right: quote?.correction ?? right, explanation: explanation, facts: facts, source: .model)))
     }
 
@@ -169,7 +186,7 @@ struct CheckPresentation: Equatable {
       let c = item.element.card
       return Card(id: n, wrong: c.wrong, right: c.right, explanation: c.explanation, facts: c.facts, source: c.source)
     }
-    corrected = checked.corrected
+    corrected = Self.replacing(reverts, in: repaired)
     // The verdict follows what the learner can see: "Corrected by dictionary" only when a corrected
     // fact is on a card shown here, never for one on a mistake that was left out.
     let shown = self.cards.flatMap(\.facts)
@@ -180,6 +197,70 @@ struct CheckPresentation: Equatable {
     } else {
       chip = .unchecked
     }
+  }
+
+  /// The corrected sentence with the learner's words put back wherever the model wrote a word the
+  /// dictionary doesn't know over one it does, or changed only an accent to a form it doesn't know.
+  static func keepingKnownWords(input: String, inputTokens: [Tokenizer.Token], corrected: String, lexicon: Lexicon) -> String {
+    let correctedTokens = Tokenizer.tokens(corrected)
+    var edits: [(range: Range<String.Index>, with: String)] = []
+    for hunk in WordDiff.hunks(inputTokens.map(\.key), correctedTokens.map(\.key)) where !hunk.old.isEmpty && !hunk.new.isEmpty {
+      let wrong = Array(inputTokens[hunk.old])
+      let right = Array(correctedTokens[hunk.new])
+      if wrong.count == right.count {
+        // Word for word ("la problème" → "le probléme"): keep the fixes, put back the unknown words.
+        for (w, r) in zip(wrong, right) where w.key != r.key && !lexicon.knows(r.key) {
+          if lexicon.knows(w.key) || isAccentOnly(w.key, r.key) { edits.append((r.range, w.text)) }
+        }
+      } else if wrong.allSatisfy({ lexicon.knows($0.key) }), right.contains(where: { !lexicon.knows($0.key) }),
+                let first = right.first, let last = right.last {
+        edits.append((first.range.lowerBound ..< last.range.upperBound, Tokenizer.text(of: wrong, in: input)))
+      }
+    }
+    return replacing(edits, in: corrected)
+  }
+
+  /// Whether two words differ only in accents ("fenêtre", "fenétre").
+  static func isAccentOnly(_ a: String, _ b: String) -> Bool {
+    a != b && a.folding(options: .diacriticInsensitive, locale: nil) == b.folding(options: .diacriticInsensitive, locale: nil)
+  }
+
+  /// Whether a change drops a word the dictionary knows and brings in a different noun, adjective or
+  /// verb, not another form of the same one: "allé voir" → "regardé", "à" → "a", but not "mange" →
+  /// "mangé", "la" → "le", or a word added where nothing was.
+  static func swapsForAnotherWord(wrong: [String], right: [String], lexicon: Lexicon) -> Bool {
+    guard !wrong.isEmpty, !right.isEmpty, wrong.allSatisfy({ lexicon.knows($0) }) else { return false }
+    let wrongLemmas = wrong.map { lexicon.lemmas(of: $0) }
+    let rightLemmas = right.map { lexicon.lemmas(of: $0) }
+    let allWrong = wrongLemmas.reduce(into: Set<String>()) { $0.formUnion($1) }
+    let allRight = rightLemmas.reduce(into: Set<String>()) { $0.formUnion($1) }
+    let dropsAWord = wrongLemmas.contains { $0.isDisjoint(with: allRight) }
+    let bringsAWord = zip(right, rightLemmas).contains { word, lemmas in
+      !Lexicon.isClosedClass(word) && !lemmas.isEmpty && lemmas.isDisjoint(with: allWrong)
+    }
+    return dropsAWord && bringsAWord
+  }
+
+  /// `text` with each range replaced, keeping the spacing right around an elision ("une heure" → "l'heure").
+  static func replacing(_ edits: [(range: Range<String.Index>, with: String)], in text: String) -> String {
+    guard !edits.isEmpty else { return text }
+    func isApostrophe(_ c: Character?) -> Bool { c == "'" || c == "’" }
+    var out = ""
+    var cursor = text.startIndex
+    for edit in edits.sorted(by: { $0.range.lowerBound < $1.range.lowerBound }) where edit.range.lowerBound >= cursor {
+      out += text[cursor ..< edit.range.lowerBound]
+      out += edit.with
+      cursor = edit.range.upperBound
+      let wasElided = isApostrophe(text[edit.range].last)
+      let isElided = isApostrophe(edit.with.last)
+      if isElided, !wasElided {
+        while cursor < text.endIndex, text[cursor] == " " { cursor = text.index(after: cursor) }
+      } else if wasElided, !isElided, cursor < text.endIndex, !text[cursor].isWhitespace {
+        out += " "
+      }
+    }
+    out += text[cursor...]
+    return out
   }
 
   static func factLine(_ fact: GrammarFact, record: FactCheckRecord?) -> FactLine {
@@ -334,7 +415,10 @@ enum DiffExplainer {
       for candidate in following {
         guard let noun = lexicon.lookupNoun(candidate), noun.gender != "mf" else { continue }
         let usesRightGender = noun.gender == "m" ? !r.isDisjoint(with: masculine) : !r.isDisjoint(with: feminine)
-        if usesRightGender { return "\(noun.lemma) is \(noun.gender == "m" ? "masculine" : "feminine")" }
+        // Only a fix of the other gender (or a missing article) is about gender: "la garage" → "le garage",
+        // not "l'heure" → "une heure".
+        let hadOtherGender = wrong.isEmpty || (noun.gender == "m" ? !w.isDisjoint(with: feminine) : !w.isDisjoint(with: masculine))
+        if usesRightGender, hadOtherGender { return "\(noun.lemma) is \(noun.gender == "m" ? "masculine" : "feminine")" }
       }
     }
     // Auxiliary: avoir became être (or the other way) before a past participle.
