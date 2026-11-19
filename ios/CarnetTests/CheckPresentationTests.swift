@@ -73,6 +73,15 @@ struct CheckPresentationTests {
     #expect(!p.runs.contains(.change(wrong: "dans", right: "vers")))
   }
 
+  @Test func verdictIgnoresACorrectionOnAMistakeThatWasLeftOut() {
+    // The corrected fact sits on a listed mistake the corrected sentence never made.
+    let p = present([
+      auxiliary,
+      Mistake(span: "dans", type: "gender", facts: [fact("gender", "garage", "féminin")], correction: "vers", explanation: ""),
+    ], corrected: "Hier, je suis entré dans la garage.")
+    #expect(p.chip != .correctedByDictionary)
+  }
+
   @Test func hidesACorrectionTheLearnerAlreadyWrote() {
     let p = present([Mistake(span: "entré", type: "other", facts: [], correction: "ai entré", explanation: "")], corrected: input)
     #expect(p.cards.isEmpty)

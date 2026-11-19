@@ -163,7 +163,16 @@ struct CheckPresentation: Equatable {
       return Card(id: n, wrong: c.wrong, right: c.right, explanation: c.explanation, facts: c.facts, source: c.source)
     }
     corrected = checked.corrected
-    chip = report.chip
+    // The verdict follows what the learner can see: "Corrected by dictionary" only when a corrected
+    // fact is on a card shown here, never for one on a mistake that was left out.
+    let shown = self.cards.flatMap(\.facts)
+    if shown.contains(where: { $0.status.isCorrection }) {
+      chip = .correctedByDictionary
+    } else if shown.contains(where: { $0.status == .checked || $0.status == .fromDictionary }) || report.confirmed > 0 {
+      chip = .checked
+    } else {
+      chip = .unchecked
+    }
   }
 
   static func factLine(_ fact: GrammarFact, record: FactCheckRecord?) -> FactLine {
