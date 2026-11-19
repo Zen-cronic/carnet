@@ -1,6 +1,6 @@
 # Carnet design direction
 
-Carnet looks like a French school notebook. Your writing sits on a white page, the teacher's corrections are in red pen, and a yellow highlighter marks the one place the dictionary overruled the model. A small sparrow holding the red pen reacts to each check.
+Carnet looks like a French school notebook. Your writing sits on a white page, the teacher's corrections are in red pen, and a yellow highlighter marks the one place the dictionary overruled the model. A small drop of black ink holding the red pen reacts to each check.
 
 ## The signature detail
 
@@ -8,20 +8,37 @@ Carnet looks like a French school notebook. Your writing sits on a white page, t
 
 ## Mascot
 
-A chubby house sparrow, the bird the French call a *piaf*. It has a grey crown, pale cheeks, two big round eyes, a black bib, an orange beak and a short tail, and it holds a red ballpoint pen. It is drawn in code from circles and ellipses (`ios/Carnet/Design/Piaf.swift`), so it stays sharp at any size and needs no image files. It has five moods, and each one follows the check:
+A drop of black ink, the kind a fountain pen leaves on a school page (*une goutte d'encre*). It has a teardrop body with a pointed tip that can curl, two white oval eyes, short arms and two small feet, and it holds the teacher's red ballpoint pen. It is made of the notebook's own materials: black ink, a white page, the red pen and, for one job, the yellow highlighter. It adds no new colour, and it can't be mistaken for a bird or an owl. It is drawn in code from curves (`ios/Carnet/Design/Goutte.swift`), so it stays sharp at any size and needs no image files.
+
+The tip always keeps its curl, so the outline stays the same character. Each state changes the pose, not just the eyes, so it still reads at 32 pt. On the Write tab the header keeps a fixed slot for it at 84 pt, even when the drop is drawn below, so the text beside it never reflows:
 
 | Mood | When | What it does |
 |---|---|---|
-| writing | nothing written yet | full size under the Check button, eyes down, pen over a blank notebook page |
-| idle | text typed, waiting for Check | small in the header, looking at you |
-| thinking | the model is running | eyes look up and drift, pen taps (still when Reduce Motion is on) |
-| spotted | fixes found | in the header: brows up, a red "!" by its head, pen raised, one small hop (no hop under Reduce Motion) |
+| writing | nothing written yet | full size under the Check button, leaning toward a blank notebook page, eyes down, pen ready |
+| idle | text typed, waiting for Check | small in the header, looking at you, tip in a small curl |
+| thinking | the model is running | the tip curls into a question-mark hook, a trail of three dots rises beside its head, eyes look up and drift, the pen taps (all still when Reduce Motion is on) |
+| spotted | fixes found | in the header: the tip stands taller with only a small flick, eyes wide with raised brows, pen raised, a red "!" by its head, one small hop |
+| highlighting | the dictionary corrected a fact the model got wrong ("Corrected by dictionary") | in the header: the tip tall, holding up the yellow highlighter, eyes on it, one small hop |
 | happy | nothing flagged | full size under the sentence, eyes closed in a smile. No tick: nothing flagged is not a promise that nothing is wrong |
-| asleep | Apple's on-device model is unavailable | inside the panel that gives the reason, under the "Check in the cloud" button, eyes closed, no pen, two "z" |
+| asleep | Apple's on-device model is unavailable | inside the panel that gives the reason: the same drop lying on its side, tip on the ground, eyes closed, no pen, two "z" |
+| failed | the check didn't finish | in the header: the drop leans over, eyes are two x marks, ink has spilled at its feet and the pen lies dropped in front |
 
-The Listen tab uses the same sparrow: small in its header, full size when there is no pack yet, and next to a scene's score (pleased at a full score, pen raised at a miss).
+The hop is skipped under Reduce Motion. In dark mode the drop stays black and gets a light #F2F2F2 edge, so its outline holds on the dark desk.
+
+The Listen tab uses the same drop: small in its header, full size when there is no pack yet, and next to a scene's score (pleased at a full score, tip up and pen raised at a miss).
 
 The mascot's name is used only in code and docs. The interface never names it, so there is no made-up word on screen.
+
+### Why an ink drop
+
+The first mascot, a sparrow drawn from circles, was read as an owl by a fresh reviewer (big round eyes on an egg-shaped body). Three new directions were drawn as concept boards (see the table below): a notebook with a face on its cover label, a young moose, and an ink drop. The ink drop was picked because:
+
+- it belongs to the notebook world the app already uses, and its colours are the palette's own (ink, page, pen, highlighter).
+- its silhouette carries the state (a curl, a straight tip, a slump, a spill), the way strong app mascots put personality in pose and eyes and stay the same character on every screen.
+- it holds the trust moment: it raises the yellow highlighter exactly when the dictionary overrules the model, and the red pen when it finds a mistake.
+- it is a few curves, so it draws cleanly in code at every size.
+
+The runners-up: the notebook read as a small robot with a screen for a face, and a black notebook with an elastic strap looks like one well-known brand. The moose reads instantly and is a nice Québec link, but it is detailed (wide antlers, a long muzzle), less legible at 32 pt, and it doesn't come from the notebook world.
 
 ## Palette
 
@@ -39,7 +56,7 @@ Neutral base and one loud signature colour (the red pen), plus a yellow highligh
 | highlighter | #FAC609 | #FAC609 | only "Corrected by dictionary" |
 | ruling | #DCDAF2 | #2F2D44 | reserved for page ruling (off: lines that don't follow the text look messy) |
 
-Mascot illustration colours: feather #8A5A3B, wing and tail #6E4128, belly #F3DFB8, crown #8E8E8E, cheek #F7F1E6, beak #F29A1F, outline #111111, pen #D7261E. In dark mode the bird gets a #F2F2F2 edge so its outline and legs stay visible.
+Mascot illustration colours: ink #111111, eyes white, pen #D7261E, highlighter #FAC609 (only in the highlighting state). In dark mode the drop gets a #F2F2F2 edge so its outline and feet stay visible.
 
 Contrast (WCAG 2.x, computed): ink on desk 16.1, ink on page 18.9, muted on page 6.5, muted on desk 5.5, pen on page 5.0 (red text appears only on pages), white on the red button 5.0, ink on highlighter 11.8. Dark: ink on page 12.8, muted on page 5.9, muted on desk 6.9, pen on page 4.9, white on the red button 4.8, the red button against the desk 3.5.
 
@@ -79,7 +96,7 @@ Before drawing anything we looked at shipped iOS apps for language practice, wri
 
 Patterns left out: sparkle icons for AI, dark glass panels, green "correct" colours, verified-seal badges, gamified streak chrome, and tilted badges.
 
-## Concept images (generated, 8 images)
+## Concept images (generated)
 
 Saved in `docs/design/concepts/`. These are concept images only. None of them ships in the app.
 
@@ -91,26 +108,47 @@ Saved in `docs/design/concepts/`. These are concept images only. None of them sh
 | mascot-c-red-pen.jpg | a red pen as a character | reads as an office-assistant character, and the long thin body leaves little face to read |
 | palette-notebook-objects.jpg | Seyès page, red-pen correction, Bic pen, sparrow, swatches, "Vérifié." | palette source |
 | screen-concept-light.jpg | light check screen mock | layout check. Its teal chips were rejected |
-| mascot-chosen-states.jpg | simplified geometric sparrow in five states | drawing reference for `Piaf.swift` |
+| mascot-chosen-states.jpg | simplified geometric sparrow in five states | drawing reference for the first mascot (replaced) |
 | screen-concept-dark.jpg | dark check screen mock | dark-mode check. Its tilted yellow chip was rejected (no tilted badges) |
+
+The second mascot round (13 images, fal `nano-banana-2` for the 12 direction boards and `nano-banana-pro/edit` for the lineup). Every prompt asked for a flat 2D vector character, a thick even black outline, flat fills with no gradients or shading, a plain #EDEDED background, one red (#D7261E) only on the pen, and personality from the eyes and pose.
+
+| File | Prompt (short) | Verdict |
+|---|---|---|
+| mascot2-a1-notebook-moods.jpg | a black school exercise book, its white cover label as the face, holding a red pen, four moods | reads as a small robot with a screen for a face |
+| mascot2-a2-notebook-opens.jpg | the notebook opening like a mouth to show ruled pages | the open pages are charming, but too detailed for 32 pt |
+| mascot2-a3-notebook-highlighter.jpg | spiral notebook highlighting a line with the yellow highlighter | strongest notebook board |
+| mascot2-a4-notebook-states.jpg | notebook asleep, failed, writing, holding the highlighter | the elastic strap version looks like one well-known notebook brand |
+| mascot2-b1-moose-moods.jpg | young Québec moose with paddle antlers, red pen, four moods | reads instantly as a moose, charming |
+| mascot2-b2-moose-heads.jpg | four moose head simplifications for small sizes | the antlers make it wide and busy at small size |
+| mascot2-b3-moose-highlighter.jpg | moose highlighting a line, pen hooked on an antler | runner-up. Good attitude, but not from the notebook world |
+| mascot2-b4-moose-states.jpg | moose asleep, failed, writing, spotted | |
+| mascot2-c1-inkdrop-moods.jpg | a drop of black fountain-pen ink with a curled tip, red pen, four moods | chosen. One silhouette, the palette's own colours |
+| mascot2-c2-inkdrop-strike.jpg | the drop striking a word in red, then stretching into an underline | the drop is part of the marking, not decoration |
+| mascot2-c3-inkdrop-highlighter.jpg | the drop holding the yellow highlighter | source of the highlighting state |
+| mascot2-c4-inkdrop-states.jpg | drop asleep as a puddle, failed as a splat, writing, spotted | the outline carries the state |
+| mascot2-c5-inkdrop-lineup.jpg | the chosen drop in all eight states | drawing reference for `Goutte.swift`. Its asleep puddle looked like a hat brim, so the drawn version lies on its side instead |
 
 The final mascot is our own vector drawing in SwiftUI, not a generated image.
 
 ## Screens
 
-Real Simulator captures (iPhone 17 Pro, iOS 26.5 Simulator), with Apple's on-device model running through the host. Every check result is a real check of the sentence shown, with no tool calls (the default). The unavailable and failed states are shown with debug-only launch flags. The Listen captures use the bundled pack.
+Real Simulator captures (iPhone 17 Pro, iOS 26.5 Simulator), with Apple's on-device model running through the host. Every check result is a real check of the sentence shown, with no tool calls (the default). The unavailable, failed and dictionary-correction states are shown with debug-only launch flags. The status bar is overridden to 9:41 with a full, not charging, battery. The Listen captures use the bundled pack.
 
 | File | State |
 |---|---|
+| screens/mascot-moods-light.png, screens/mascot-moods-dark.png | every mascot state at 84, 46 and 28 pt (debug-only `-mascotSheet`) |
 | screens/check-empty-light.png, screens/check-empty-dark.png | nothing written yet |
+| screens/check-idle-light.png | text typed, before Check |
 | screens/check-loading-light.png | the model is running |
-| screens/check-result-light.png, screens/check-result-dark.png | one gender fix, explained by the dictionary |
-| screens/check-auxiliary-light.png, screens/check-auxiliary-cards-light.png | an auxiliary fix and a gender fix, then their cards |
-| screens/check-two-changes-light.png | two gender fixes, with the corrected sentence |
+| screens/check-result-light.png, screens/check-result-dark.png | one gender fix |
+| screens/check-corrected-light.png, screens/check-corrected-dark.png | the dictionary corrected the model's gender fact (debug-only `-simulateDictionaryCorrection`: a fixed model answer through the real dictionary check) |
+| screens/check-auxiliary-cards-light.png | an auxiliary fix and a gender fix, their cards |
 | screens/check-nothing-flagged-light.png, screens/check-nothing-flagged-dark.png | nothing flagged |
 | screens/check-unavailable-light.png, screens/check-unavailable-dark.png | Apple's on-device model can't run |
-| screens/check-failed-light.png | the check didn't finish |
+| screens/check-failed-light.png, screens/check-failed-dark.png | the check didn't finish |
 | screens/listen-packs-light.png, screens/listen-packs-dark.png | the Listen tab with this week's pack |
 | screens/listen-pack-light.png | one pack's scenes |
-| screens/listen-scene-graded-light.png, screens/listen-scene-graded-dark.png | a scene with answers marked |
+| screens/listen-scene-graded-light.png, screens/listen-scene-graded-dark.png | a scene with every answer right |
+| screens/listen-scene-miss-light.png, screens/listen-scene-miss-dark.png | a scene with one answer wrong |
 | screens/listen-explain-light.png, screens/listen-explain-dark.png | a line explained on the phone, with its grammar facts checked |
