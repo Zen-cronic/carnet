@@ -1,0 +1,2245 @@
+{
+  "build": "feat/why-path, Debug (same Why? logic as e084354; the sheet layout change does not affect these fields)",
+  "device": "iPhone 17 Pro (iPhone18,1), iOS 26.7.1",
+  "date": "2026-11-19",
+  "route": "on-device only (Apple Foundation Models through Firebase AI Logic), greedy",
+  "check": "no tools + dictionary checker (app default)",
+  "why": "no tools (-whyTools off, debug only)",
+  "items": [
+    {
+      "id": "d01",
+      "sentence": "Hier soir, j'ai allé au cinéma avec des amis.",
+      "check": {
+        "corrected": "Hier soir, j'ai allé au cinéma avec des amis.",
+        "chip": "checked",
+        "latencyMs": 5396,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 0
+      },
+      "checkFailed": null,
+      "whys": [],
+      "trustMoment": false
+    },
+    {
+      "id": "d02",
+      "sentence": "Ce matin, j'ai arrivé en retard au bureau.",
+      "check": {
+        "corrected": "Ce matin, j'ai arrivé en temps voulu au bureau.",
+        "chip": "checked",
+        "latencyMs": 3644,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 1
+      },
+      "checkFailed": "Check failed: guardrailViolation(FoundationModels.LanguageModelSession.GenerationError.Context(debugDescription: \"Response may contain sensitive or unsafe content\", underlyingErrors: [], errorDescriptionOverride: nil))",
+      "whys": [
+        {
+          "wrong": "retard",
+          "right": "temps voulu",
+          "cardSource": "model",
+          "outcome": "failed",
+          "error": "The on-device model declined to read this text. Try rewording it.",
+          "modelVersion": null,
+          "latencyMs": null,
+          "retried": null,
+          "modelExplanation": null,
+          "modelFacts": null,
+          "shownExplanation": null,
+          "shownFacts": null,
+          "hiddenFacts": null,
+          "dictionaryRulings": null,
+          "lookups": [],
+          "trustMoment": false,
+          "dictionaryCorrectionsHidden": [],
+          "explanationShown": false,
+          "trustMomentText": []
+        }
+      ],
+      "trustMoment": false
+    },
+    {
+      "id": "d03",
+      "sentence": "Le train a parti sans moi ce matin.",
+      "check": {
+        "corrected": "Le train est parti sans moi ce matin.",
+        "chip": "checked",
+        "latencyMs": 2562,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 1
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "a",
+          "right": "est",
+          "cardSource": "diff",
+          "outcome": "done",
+          "error": null,
+          "modelVersion": "apple-foundation-models-system-language-model",
+          "latencyMs": 1978,
+          "retried": false,
+          "modelExplanation": "The verb 'partir' is in the present tense, and the subject 'train' is masculine. In French, the verb 'avoir' is used with masculine singular nouns in the present tense to indicate possession or state. Therefore, 'Le train a parti' is incorrect because 'avoir' is the correct auxiliary for this sentence.",
+          "modelFacts": [
+            {
+              "kind": "gender",
+              "tense": "present",
+              "value": "masculin",
+              "word": "train"
+            },
+            {
+              "kind": "auxiliary",
+              "tense": "present",
+              "value": "avoir",
+              "word": "a"
+            }
+          ],
+          "shownExplanation": "The verb 'partir' is in the present tense, and the subject 'train' is masculine. In French, the verb 'avoir' is used with masculine singular nouns in the present tense to indicate possession or state. Therefore, 'Le train a parti' is incorrect because 'avoir' is the correct auxiliary for this sentence.",
+          "shownFacts": [],
+          "hiddenFacts": 2,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "gender",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "masculin",
+              "status": "confirmed",
+              "word": "train"
+            },
+            {
+              "factIndex": 1,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "avoir",
+              "status": "unverified",
+              "word": "avoir"
+            },
+            {
+              "kind": "gender",
+              "mistake": 0,
+              "source": "explanation",
+              "stated": "masculine",
+              "status": "confirmed",
+              "word": "train"
+            }
+          ],
+          "lookups": [],
+          "trustMoment": false,
+          "dictionaryCorrectionsHidden": [],
+          "explanationShown": false,
+          "trustMomentText": []
+        }
+      ],
+      "trustMoment": false
+    },
+    {
+      "id": "d04",
+      "sentence": "Nous avons resté au café jusqu'à minuit.",
+      "check": {
+        "corrected": "Nous avons resté au café jusqu'à minuit.",
+        "chip": "unchecked",
+        "latencyMs": 4286,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 0
+      },
+      "checkFailed": null,
+      "whys": [],
+      "trustMoment": false
+    },
+    {
+      "id": "d05",
+      "sentence": "Elle a tombé en courant au parc.",
+      "check": {
+        "corrected": "Elle est tombée en courant au parc.",
+        "chip": "checked",
+        "latencyMs": 4794,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 1
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "a tombé",
+          "right": "est tombée",
+          "cardSource": "model",
+          "outcome": "done",
+          "error": null,
+          "modelVersion": "apple-foundation-models-system-language-model",
+          "latencyMs": 1614,
+          "retried": false,
+          "modelExplanation": "Elle est feminine, so the verb must be in the present tense and agree with her gender. 'Avoir' is the correct auxiliary for the present tense in French.",
+          "modelFacts": [
+            {
+              "kind": "gender",
+              "person": 3,
+              "tense": "present",
+              "value": "féminin",
+              "word": "elle"
+            },
+            {
+              "kind": "auxiliary",
+              "person": 3,
+              "tense": "present",
+              "value": "avoir",
+              "word": "a"
+            }
+          ],
+          "shownExplanation": "Elle est feminine, so the verb must be in the present tense and agree with her gender. 'Avoir' is the correct auxiliary for the present tense in French.",
+          "shownFacts": [],
+          "hiddenFacts": 1,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "avoir",
+              "status": "unverified",
+              "word": "avoir"
+            }
+          ],
+          "lookups": [],
+          "trustMoment": false,
+          "dictionaryCorrectionsHidden": [],
+          "explanationShown": false,
+          "trustMomentText": []
+        }
+      ],
+      "trustMoment": false
+    },
+    {
+      "id": "d06",
+      "sentence": "Les clients ont entré dans le magasin à neuf heures.",
+      "check": {
+        "corrected": "Les clients sont entrés dans le magasin à neuf heures.",
+        "chip": "checked",
+        "latencyMs": 3446,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 1
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "ont entré",
+          "right": "sont entrés",
+          "cardSource": "diff",
+          "outcome": "done",
+          "error": null,
+          "modelVersion": "apple-foundation-models-system-language-model",
+          "latencyMs": 1819,
+          "retried": false,
+          "modelExplanation": "The verb 'entrer' is followed by the auxiliary 'avoir' in the present tense. Since 'clients' is singular, the correct form is 'entrent' instead of 'ont entré'.",
+          "modelFacts": [
+            {
+              "kind": "agreement",
+              "person": 3,
+              "tense": "present",
+              "value": "singulier",
+              "word": "clients"
+            },
+            {
+              "kind": "auxiliary",
+              "person": 3,
+              "tense": "present",
+              "value": "avoir",
+              "word": "entrer"
+            }
+          ],
+          "shownExplanation": "The verb 'entrer' is followed by the auxiliary 'avoir' in the present tense. Since 'clients' is singular, the correct form is 'entrent' instead of 'ont entré'.",
+          "shownFacts": [
+            {
+              "modelSaid": "avoir",
+              "status": "corrected",
+              "text": "entrer takes être in the passé composé"
+            }
+          ],
+          "hiddenFacts": 1,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "agreement",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "singulier",
+              "status": "unverified",
+              "word": "clients"
+            },
+            {
+              "dictionary": "être",
+              "factIndex": 1,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "avoir",
+              "status": "corrected",
+              "word": "entrer"
+            }
+          ],
+          "lookups": [],
+          "trustMoment": true,
+          "dictionaryCorrectionsHidden": [],
+          "explanationShown": false,
+          "trustMomentText": [
+            "entrer takes être in the passé composé. Corrected by dictionary. The model said avoir."
+          ]
+        }
+      ],
+      "trustMoment": true
+    },
+    {
+      "id": "d07",
+      "sentence": "Mon collègue a venu à la réunion en retard.",
+      "check": {
+        "corrected": "Mon collègue est venu à la réunion en retard.",
+        "chip": "checked",
+        "latencyMs": 3177,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 1
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "a",
+          "right": "est",
+          "cardSource": "diff",
+          "outcome": "done",
+          "error": null,
+          "modelVersion": "apple-foundation-models-system-language-model",
+          "latencyMs": 1768,
+          "retried": false,
+          "modelExplanation": "The verb 'venir' is in the present tense, and the subject 'collègue' is masculine. In French, when the subject is masculine and the verb is in the present tense, the correct auxiliary is 'avoir' instead of 'a'.",
+          "modelFacts": [
+            {
+              "kind": "gender",
+              "person": 2,
+              "tense": "present",
+              "value": "masculin",
+              "word": "collègue"
+            },
+            {
+              "kind": "auxiliary",
+              "person": 2,
+              "tense": "present",
+              "value": "avoir",
+              "word": "a"
+            }
+          ],
+          "shownExplanation": "The verb 'venir' is in the present tense, and the subject 'collègue' is masculine. In French, when the subject is masculine and the verb is in the present tense, the correct auxiliary is 'avoir' instead of 'a'.",
+          "shownFacts": [],
+          "hiddenFacts": 2,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "gender",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "masculin",
+              "status": "confirmed",
+              "word": "collègue"
+            },
+            {
+              "factIndex": 1,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "avoir",
+              "status": "unverified",
+              "word": "avoir"
+            },
+            {
+              "kind": "gender",
+              "mistake": 0,
+              "source": "explanation",
+              "stated": "masculine",
+              "status": "confirmed",
+              "word": "collègue"
+            }
+          ],
+          "lookups": [],
+          "trustMoment": false,
+          "dictionaryCorrectionsHidden": [],
+          "explanationShown": false,
+          "trustMomentText": []
+        }
+      ],
+      "trustMoment": false
+    },
+    {
+      "id": "d08",
+      "sentence": "Il a devenu chef d'équipe au bureau.",
+      "check": {
+        "corrected": "Il est devenu chef d'équipe au bureau.",
+        "chip": "checked",
+        "latencyMs": 2478,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 1
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "a",
+          "right": "est",
+          "cardSource": "diff",
+          "outcome": "done",
+          "error": null,
+          "modelVersion": "apple-foundation-models-system-language-model",
+          "latencyMs": 1683,
+          "retried": false,
+          "modelExplanation": "Il est devenu chef d'équipe au bureau. Il est the subject of the sentence, and the verb 'être' is the correct auxiliary for the present tense. The noun 'équipe' is feminine, so the verb must agree in gender.",
+          "modelFacts": [
+            {
+              "kind": "gender",
+              "tense": "present",
+              "value": "féminin",
+              "word": "équipe"
+            },
+            {
+              "kind": "auxiliary",
+              "person": 1,
+              "tense": "present",
+              "value": "être",
+              "word": "être"
+            }
+          ],
+          "shownExplanation": "Il est devenu chef d'équipe au bureau. Il est the subject of the sentence, and the verb 'être' is the correct auxiliary for the present tense. The noun 'équipe' is feminine, so the verb must agree in gender.",
+          "shownFacts": [],
+          "hiddenFacts": 2,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "gender",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "féminin",
+              "status": "confirmed",
+              "word": "équipe"
+            },
+            {
+              "factIndex": 1,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "être",
+              "status": "unverified",
+              "word": "être"
+            },
+            {
+              "kind": "gender",
+              "mistake": 0,
+              "source": "explanation",
+              "stated": "feminine",
+              "status": "confirmed",
+              "word": "équipe"
+            }
+          ],
+          "lookups": [],
+          "trustMoment": false,
+          "dictionaryCorrectionsHidden": [],
+          "explanationShown": false,
+          "trustMomentText": []
+        }
+      ],
+      "trustMoment": false
+    },
+    {
+      "id": "d09",
+      "sentence": "Le bus a revenu à la gare après le match.",
+      "check": {
+        "corrected": "Le bus est revenu à la gare après le match.",
+        "chip": "checked",
+        "latencyMs": 3224,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 1
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "a",
+          "right": "est",
+          "cardSource": "diff",
+          "outcome": "done",
+          "error": null,
+          "modelVersion": "apple-foundation-models-system-language-model",
+          "latencyMs": 1661,
+          "retried": false,
+          "modelExplanation": "The verb 'avoir' is used with masculine singular nouns in the present tense. In this sentence, the bus is singular, so the correct form is 'est' instead of 'a'.",
+          "modelFacts": [
+            {
+              "kind": "gender",
+              "tense": "present",
+              "value": "masculin",
+              "word": "bus"
+            },
+            {
+              "kind": "auxiliary",
+              "tense": "present",
+              "value": "avoir",
+              "word": "a"
+            }
+          ],
+          "shownExplanation": "The verb 'avoir' is used with masculine singular nouns in the present tense. In this sentence, the bus is singular, so the correct form is 'est' instead of 'a'.",
+          "shownFacts": [],
+          "hiddenFacts": 2,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "gender",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "masculin",
+              "status": "confirmed",
+              "word": "bus"
+            },
+            {
+              "factIndex": 1,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "avoir",
+              "status": "unverified",
+              "word": "avoir"
+            }
+          ],
+          "lookups": [],
+          "trustMoment": false,
+          "dictionaryCorrectionsHidden": [],
+          "explanationShown": false,
+          "trustMomentText": []
+        }
+      ],
+      "trustMoment": false
+    },
+    {
+      "id": "d10",
+      "sentence": "Nous sommes allé au marché samedi matin.",
+      "check": {
+        "corrected": "Nous sommes allés au marché samedi matin.",
+        "chip": "checked",
+        "latencyMs": 3491,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 1
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "allé",
+          "right": "allés",
+          "cardSource": "diff",
+          "outcome": "done",
+          "error": null,
+          "modelVersion": "apple-foundation-models-system-language-model",
+          "latencyMs": 1838,
+          "retried": false,
+          "modelExplanation": "The verb allé is in the present tense, and the subject nous is plural. Therefore, the correct form is allés.",
+          "modelFacts": [
+            {
+              "kind": "form",
+              "person": 2,
+              "tense": "present",
+              "value": "allés",
+              "word": "allé"
+            },
+            {
+              "kind": "agreement",
+              "person": 2,
+              "tense": "present",
+              "value": "nous",
+              "word": "nous"
+            }
+          ],
+          "shownExplanation": "The verb allé is in the present tense, and the subject nous is plural. Therefore, the correct form is allés.",
+          "shownFacts": [],
+          "hiddenFacts": 1,
+          "dictionaryRulings": [
+            {
+              "dictionary": "vas",
+              "factIndex": 0,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "allés",
+              "status": "corrected",
+              "word": "allé"
+            }
+          ],
+          "lookups": [],
+          "trustMoment": false,
+          "dictionaryCorrectionsHidden": [
+            {
+              "dictionary": "vas",
+              "factIndex": 0,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "allés",
+              "status": "corrected",
+              "word": "allé"
+            }
+          ],
+          "explanationShown": false,
+          "trustMomentText": []
+        }
+      ],
+      "trustMoment": false
+    },
+    {
+      "id": "d11",
+      "sentence": "Mes amies sont sorti au restaurant vendredi soir.",
+      "check": {
+        "corrected": "Mes amies sont sorties au restaurant vendredi soir.",
+        "chip": "checked",
+        "latencyMs": 4232,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 1
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "sorti",
+          "right": "sorties",
+          "cardSource": "model",
+          "outcome": "done",
+          "error": null,
+          "modelVersion": "apple-foundation-models-system-language-model",
+          "latencyMs": 1757,
+          "retried": false,
+          "modelExplanation": "The verb 'sortir' is in the passé composé, which is used for actions that happened in the past. Since the subject 'amis' is feminine, the correct form is 'sorties' instead of 'sorti'.",
+          "modelFacts": [
+            {
+              "kind": "gender",
+              "person": 2,
+              "tense": "present",
+              "value": "féminin",
+              "word": "amis"
+            },
+            {
+              "kind": "form",
+              "person": 2,
+              "tense": "present",
+              "value": "passé composé",
+              "word": "sorti"
+            }
+          ],
+          "shownExplanation": "The verb 'sortir' is in the passé composé, which is used for actions that happened in the past. Since the subject 'amis' is masculine, the correct form is 'sorties' instead of 'sorti'.",
+          "shownFacts": [],
+          "hiddenFacts": 2,
+          "dictionaryRulings": [
+            {
+              "dictionary": "masculin",
+              "factIndex": 0,
+              "kind": "gender",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "féminin",
+              "status": "corrected",
+              "word": "amis"
+            },
+            {
+              "dictionary": "sors",
+              "factIndex": 1,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "passé composé",
+              "status": "corrected",
+              "word": "sorti"
+            },
+            {
+              "dictionary": "masculin",
+              "kind": "gender",
+              "mistake": 0,
+              "source": "explanation",
+              "stated": "feminine",
+              "status": "corrected",
+              "word": "amis"
+            }
+          ],
+          "lookups": [],
+          "trustMoment": false,
+          "dictionaryCorrectionsHidden": [
+            {
+              "dictionary": "masculin",
+              "factIndex": 0,
+              "kind": "gender",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "féminin",
+              "status": "corrected",
+              "word": "amis"
+            },
+            {
+              "dictionary": "sors",
+              "factIndex": 1,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "passé composé",
+              "status": "corrected",
+              "word": "sorti"
+            },
+            {
+              "dictionary": "masculin",
+              "kind": "gender",
+              "mistake": 0,
+              "source": "explanation",
+              "stated": "feminine",
+              "status": "corrected",
+              "word": "amis"
+            }
+          ],
+          "explanationShown": false,
+          "trustMomentText": []
+        }
+      ],
+      "trustMoment": false
+    },
+    {
+      "id": "d12",
+      "sentence": "Après le concert, elles sont retourné à l'hôtel.",
+      "check": {
+        "corrected": "Après le concert, elles sont retournées à l'hôtel.",
+        "chip": "unchecked",
+        "latencyMs": 4110,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 1
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "elles sont retourné",
+          "right": "elles sont retournées",
+          "cardSource": "model",
+          "outcome": "done",
+          "error": null,
+          "modelVersion": "apple-foundation-models-system-language-model",
+          "latencyMs": 1881,
+          "retried": false,
+          "modelExplanation": "The verb 'retourner' is in the passive form, so the subject 'elles' must be in the passive form as well. In French, the passive form of the verb 'être' is 'être', and the passive form of the verb 'avoir' is 'avoir'.",
+          "modelFacts": [
+            {
+              "kind": "form",
+              "tense": "passive",
+              "value": "passive",
+              "word": "retourné"
+            },
+            {
+              "kind": "agreement",
+              "person": 3,
+              "tense": "passive",
+              "value": "feminine",
+              "word": "elles"
+            }
+          ],
+          "shownExplanation": "The verb 'retourner' is in the passive form, so the subject 'elles' must be in the passive form as well. In French, the passive form of the verb 'être' is 'être', and the passive form of the verb 'avoir' is 'avoir'.",
+          "shownFacts": [],
+          "hiddenFacts": 1,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "passive",
+              "status": "unverified",
+              "word": "retourné"
+            }
+          ],
+          "lookups": [],
+          "trustMoment": false,
+          "dictionaryCorrectionsHidden": [],
+          "explanationShown": false,
+          "trustMomentText": []
+        }
+      ],
+      "trustMoment": false
+    },
+    {
+      "id": "d13",
+      "sentence": "J'ai pris la bus pour aller au travail.",
+      "check": {
+        "corrected": "J'ai pris le bus pour aller au travail.",
+        "chip": "checked",
+        "latencyMs": 2430,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 1
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "la",
+          "right": "le",
+          "cardSource": "diff",
+          "outcome": "done",
+          "error": null,
+          "modelVersion": "apple-foundation-models-system-language-model",
+          "latencyMs": 1363,
+          "retried": false,
+          "modelExplanation": "The noun 'bus' is masculine, so the correct article is 'le' instead of 'la'.",
+          "modelFacts": [
+            {
+              "kind": "gender",
+              "person": 1,
+              "tense": "present",
+              "value": "masculin",
+              "word": "bus"
+            },
+            {
+              "kind": "form",
+              "person": 1,
+              "tense": "present",
+              "value": "infinitive",
+              "word": "aller"
+            }
+          ],
+          "shownExplanation": "The noun 'bus' is masculine, so the correct article is 'le' instead of 'la'.",
+          "shownFacts": [
+            {
+              "status": "checked",
+              "text": "bus is masculine"
+            }
+          ],
+          "hiddenFacts": 1,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "gender",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "masculin",
+              "status": "confirmed",
+              "word": "bus"
+            },
+            {
+              "dictionary": "vais",
+              "factIndex": 1,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "infinitive",
+              "status": "corrected",
+              "word": "aller"
+            },
+            {
+              "kind": "gender",
+              "mistake": 0,
+              "source": "explanation",
+              "stated": "masculine",
+              "status": "confirmed",
+              "word": "bus"
+            }
+          ],
+          "lookups": [],
+          "trustMoment": false,
+          "dictionaryCorrectionsHidden": [
+            {
+              "dictionary": "vais",
+              "factIndex": 1,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "infinitive",
+              "status": "corrected",
+              "word": "aller"
+            }
+          ],
+          "explanationShown": true,
+          "trustMomentText": []
+        }
+      ],
+      "trustMoment": false
+    },
+    {
+      "id": "d14",
+      "sentence": "J'ai acheté une billet pour le concert.",
+      "check": {
+        "corrected": "J'ai acheté un billet pour le concert.",
+        "chip": "checked",
+        "latencyMs": 2869,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 1
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "une",
+          "right": "un",
+          "cardSource": "diff",
+          "outcome": "done",
+          "error": null,
+          "modelVersion": "apple-foundation-models-system-language-model",
+          "latencyMs": 1421,
+          "retried": false,
+          "modelExplanation": "The noun 'billet' is masculine, so the correct article is 'un' instead of 'une'.",
+          "modelFacts": [
+            {
+              "kind": "gender",
+              "person": 1,
+              "tense": "present",
+              "value": "masculin",
+              "word": "billet"
+            },
+            {
+              "kind": "agreement",
+              "person": 1,
+              "tense": "present",
+              "value": "masculin",
+              "word": "concert"
+            }
+          ],
+          "shownExplanation": "The noun 'billet' is masculine, so the correct article is 'un' instead of 'une'.",
+          "shownFacts": [
+            {
+              "status": "checked",
+              "text": "billet is masculine"
+            }
+          ],
+          "hiddenFacts": 1,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "gender",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "masculin",
+              "status": "confirmed",
+              "word": "billet"
+            },
+            {
+              "factIndex": 1,
+              "kind": "agreement",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "masculin",
+              "status": "confirmed",
+              "word": "concert"
+            },
+            {
+              "kind": "gender",
+              "mistake": 0,
+              "source": "explanation",
+              "stated": "masculine",
+              "status": "confirmed",
+              "word": "billet"
+            }
+          ],
+          "lookups": [],
+          "trustMoment": false,
+          "dictionaryCorrectionsHidden": [],
+          "explanationShown": true,
+          "trustMomentText": []
+        }
+      ],
+      "trustMoment": false
+    },
+    {
+      "id": "d15",
+      "sentence": "Le serveur a apporté un addition à notre table.",
+      "check": {
+        "corrected": "Le serveur a apporté un addition à notre table.",
+        "chip": "checked",
+        "latencyMs": 2875,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 0
+      },
+      "checkFailed": null,
+      "whys": [],
+      "trustMoment": false
+    },
+    {
+      "id": "d16",
+      "sentence": "Le réunion commence à dix heures.",
+      "check": {
+        "corrected": "La réunion commence à dix heures.",
+        "chip": "checked",
+        "latencyMs": 2862,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 1
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "Le",
+          "right": "La",
+          "cardSource": "diff",
+          "outcome": "done",
+          "error": null,
+          "modelVersion": "apple-foundation-models-system-language-model",
+          "latencyMs": 2264,
+          "retried": false,
+          "modelExplanation": "Le is masculine, so the noun reunion is feminine. To agree with the feminine noun reunion, the verb commence must be in the feminine form avoir.",
+          "modelFacts": [
+            {
+              "kind": "gender",
+              "tense": "present",
+              "value": "féminin",
+              "word": "reunion"
+            },
+            {
+              "kind": "auxiliary",
+              "tense": "present",
+              "value": "avoir",
+              "word": "commence"
+            }
+          ],
+          "shownExplanation": "Le is masculine, so the noun reunion is feminine. To agree with the feminine noun reunion, the verb commence must be in the feminine form avoir.",
+          "shownFacts": [
+            {
+              "status": "checked",
+              "text": "commencer takes avoir in the passé composé"
+            }
+          ],
+          "hiddenFacts": 1,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "gender",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "féminin",
+              "status": "unverified",
+              "word": "reunion"
+            },
+            {
+              "factIndex": 1,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "avoir",
+              "status": "confirmed",
+              "word": "commencer"
+            }
+          ],
+          "lookups": [],
+          "trustMoment": false,
+          "dictionaryCorrectionsHidden": [],
+          "explanationShown": true,
+          "trustMomentText": []
+        }
+      ],
+      "trustMoment": false
+    },
+    {
+      "id": "d17",
+      "sentence": "Il y a une nouveau magasin près de la gare.",
+      "check": {
+        "corrected": "Il y a un nouveau magasin près de la gare.",
+        "chip": "checked",
+        "latencyMs": 2462,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 1
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "une",
+          "right": "un",
+          "cardSource": "diff",
+          "outcome": "done",
+          "error": null,
+          "modelVersion": "apple-foundation-models-system-language-model",
+          "latencyMs": 1450,
+          "retried": false,
+          "modelExplanation": "The noun 'magasin' is masculine, so the correct article is 'un' instead of 'une'.",
+          "modelFacts": [
+            {
+              "kind": "gender",
+              "tense": "present",
+              "value": "masculin",
+              "word": "magasin"
+            },
+            {
+              "kind": "form",
+              "tense": "present",
+              "value": "present participle",
+              "word": "nouveau"
+            }
+          ],
+          "shownExplanation": "The noun 'magasin' is masculine, so the correct article is 'un' instead of 'une'.",
+          "shownFacts": [
+            {
+              "status": "checked",
+              "text": "magasin is masculine"
+            }
+          ],
+          "hiddenFacts": 1,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "gender",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "masculin",
+              "status": "confirmed",
+              "word": "magasin"
+            },
+            {
+              "factIndex": 1,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "present participle",
+              "status": "unverified",
+              "word": "nouveau"
+            },
+            {
+              "kind": "gender",
+              "mistake": 0,
+              "source": "explanation",
+              "stated": "masculine",
+              "status": "confirmed",
+              "word": "magasin"
+            }
+          ],
+          "lookups": [],
+          "trustMoment": false,
+          "dictionaryCorrectionsHidden": [],
+          "explanationShown": true,
+          "trustMomentText": []
+        }
+      ],
+      "trustMoment": false
+    },
+    {
+      "id": "d18",
+      "sentence": "Je cherche un chaise libre dans la classe.",
+      "check": {
+        "corrected": "Je cherche une chaise libre dans la classe.",
+        "chip": "checked",
+        "latencyMs": 2913,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 1
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "un",
+          "right": "une",
+          "cardSource": "diff",
+          "outcome": "done",
+          "error": null,
+          "modelVersion": "apple-foundation-models-system-language-model",
+          "latencyMs": 1431,
+          "retried": false,
+          "modelExplanation": "The noun 'chaise' is feminine, so the correct article is 'une' instead of 'un'.",
+          "modelFacts": [
+            {
+              "kind": "gender",
+              "person": 1,
+              "tense": "present",
+              "value": "féminin",
+              "word": "chaise"
+            },
+            {
+              "kind": "form",
+              "person": 1,
+              "tense": "present",
+              "value": "nom féminin",
+              "word": "libre"
+            }
+          ],
+          "shownExplanation": "The noun 'chaise' is feminine, so the correct article is 'une' instead of 'un'.",
+          "shownFacts": [
+            {
+              "status": "checked",
+              "text": "chaise is feminine"
+            }
+          ],
+          "hiddenFacts": 1,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "gender",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "féminin",
+              "status": "confirmed",
+              "word": "chaise"
+            },
+            {
+              "factIndex": 1,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "nom féminin",
+              "status": "unverified",
+              "word": "libre"
+            },
+            {
+              "kind": "gender",
+              "mistake": 0,
+              "source": "explanation",
+              "stated": "feminine",
+              "status": "confirmed",
+              "word": "chaise"
+            }
+          ],
+          "lookups": [],
+          "trustMoment": false,
+          "dictionaryCorrectionsHidden": [],
+          "explanationShown": true,
+          "trustMomentText": []
+        }
+      ],
+      "trustMoment": false
+    },
+    {
+      "id": "d19",
+      "sentence": "Mon ordinateur est cassée depuis hier.",
+      "check": {
+        "corrected": "Mon ordinateur est cassé depuis hier.",
+        "chip": "checked",
+        "latencyMs": 2853,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 1
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "cassée",
+          "right": "cassé",
+          "cardSource": "diff",
+          "outcome": "done",
+          "error": null,
+          "modelVersion": "apple-foundation-models-system-language-model",
+          "latencyMs": 1632,
+          "retried": false,
+          "modelExplanation": "The verb 'est' is used to describe an object's state, and the subject 'ordinateur' is masculine. Therefore, the correct form is 'est' with the masculine ending 'e'.",
+          "modelFacts": [
+            {
+              "kind": "gender",
+              "person": 1,
+              "tense": "present",
+              "value": "masculin",
+              "word": "ordinateur"
+            },
+            {
+              "kind": "form",
+              "person": 1,
+              "tense": "present",
+              "value": "present",
+              "word": "est"
+            }
+          ],
+          "shownExplanation": "The verb 'est' is used to describe an object's state, and the subject 'ordinateur' is masculine. Therefore, the correct form is 'est' with the masculine ending 'e'.",
+          "shownFacts": [],
+          "hiddenFacts": 2,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "gender",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "masculin",
+              "status": "confirmed",
+              "word": "ordinateur"
+            },
+            {
+              "dictionary": "suis",
+              "factIndex": 1,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "present",
+              "status": "corrected",
+              "word": "être"
+            },
+            {
+              "kind": "gender",
+              "mistake": 0,
+              "source": "explanation",
+              "stated": "masculine",
+              "status": "confirmed",
+              "word": "ordinateur"
+            }
+          ],
+          "lookups": [],
+          "trustMoment": false,
+          "dictionaryCorrectionsHidden": [
+            {
+              "dictionary": "suis",
+              "factIndex": 1,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "present",
+              "status": "corrected",
+              "word": "être"
+            }
+          ],
+          "explanationShown": false,
+          "trustMomentText": []
+        }
+      ],
+      "trustMoment": false
+    },
+    {
+      "id": "d20",
+      "sentence": "La piscine est fermé le dimanche.",
+      "check": {
+        "corrected": "La piscine est fermée le dimanche.",
+        "chip": "unchecked",
+        "latencyMs": 4421,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 1
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "fermé",
+          "right": "fermée",
+          "cardSource": "diff",
+          "outcome": "done",
+          "error": null,
+          "modelVersion": "apple-foundation-models-system-language-model",
+          "latencyMs": 1532,
+          "retried": false,
+          "modelExplanation": "The verb 'est' is an auxiliary verb, and it takes the feminine form of the noun 'piscine' to agree with it.",
+          "modelFacts": [
+            {
+              "kind": "gender",
+              "tense": "present",
+              "value": "féminin",
+              "word": "piscine"
+            },
+            {
+              "kind": "form",
+              "tense": "present",
+              "value": "être",
+              "word": "est"
+            }
+          ],
+          "shownExplanation": "The verb 'est' is an auxiliary verb, and it takes the feminine form of the noun 'piscine' to agree with it.",
+          "shownFacts": [],
+          "hiddenFacts": 2,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "gender",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "féminin",
+              "status": "confirmed",
+              "word": "piscine"
+            },
+            {
+              "factIndex": 1,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "être",
+              "status": "unverified",
+              "word": "être"
+            }
+          ],
+          "lookups": [],
+          "trustMoment": false,
+          "dictionaryCorrectionsHidden": [],
+          "explanationShown": false,
+          "trustMomentText": []
+        }
+      ],
+      "trustMoment": false
+    },
+    {
+      "id": "d21",
+      "sentence": "Nous avons rentré tard après le match.",
+      "check": {
+        "corrected": "Nous avons rentré tard après le match.",
+        "chip": "checked",
+        "latencyMs": 3537,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 0
+      },
+      "checkFailed": null,
+      "whys": [],
+      "trustMoment": false
+    },
+    {
+      "id": "d22",
+      "sentence": "Elle est arrivé à l'heure à son rendez-vous.",
+      "check": {
+        "corrected": "Elle est arrivé à l'heure à son rendez-vous.",
+        "chip": "checked",
+        "latencyMs": 11776,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 0
+      },
+      "checkFailed": null,
+      "whys": [],
+      "trustMoment": false
+    },
+    {
+      "id": "c23",
+      "sentence": "Nous sommes allés au cinéma samedi soir.",
+      "check": {
+        "corrected": "Nous sommes allés au cinéma samedi soir.",
+        "chip": "checked",
+        "latencyMs": 2503,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 0
+      },
+      "checkFailed": null,
+      "whys": [],
+      "trustMoment": false
+    },
+    {
+      "id": "c24",
+      "sentence": "J'ai pris le bus pour aller au cours.",
+      "check": {
+        "corrected": "J'ai pris le bus pour aller au cours.",
+        "chip": "checked",
+        "latencyMs": 2172,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 0
+      },
+      "checkFailed": null,
+      "whys": [],
+      "trustMoment": false
+    },
+    {
+      "id": "c25",
+      "sentence": "Le magasin ferme à vingt heures.",
+      "check": {
+        "corrected": "Le magasin ferme à vingt heures.",
+        "chip": "checked",
+        "latencyMs": 3725,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 0
+      },
+      "checkFailed": null,
+      "whys": [],
+      "trustMoment": false
+    },
+    {
+      "id": "c26",
+      "sentence": "J'ai monté mon sac au troisième étage.",
+      "check": {
+        "corrected": "J'ai monté mon sac au troisième étage.",
+        "chip": "checked",
+        "latencyMs": 3639,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 0
+      },
+      "checkFailed": null,
+      "whys": [],
+      "trustMoment": false
+    },
+    {
+      "id": "c27",
+      "sentence": "La réunion de lundi est dans la grande salle.",
+      "check": {
+        "corrected": "La réunion de lundi est dans la grande salle.",
+        "chip": "checked",
+        "latencyMs": 2424,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 0
+      },
+      "checkFailed": null,
+      "whys": [],
+      "trustMoment": false
+    },
+    {
+      "id": "e01",
+      "sentence": "Les étudiants ont arrivé en retard au cours.",
+      "check": {
+        "corrected": "Les étudiants sont arrivés en retard au cours.",
+        "chip": "checked",
+        "latencyMs": 3460,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 1
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "ont arrivé",
+          "right": "sont arrivés",
+          "cardSource": "diff",
+          "outcome": "done",
+          "error": null,
+          "modelVersion": "apple-foundation-models-system-language-model",
+          "latencyMs": 1951,
+          "retried": false,
+          "modelExplanation": "The verb 'arriver' is in the past tense, so the subject 'les étudiants' should also be in the past tense. The correct form is 'sont arrivé'.",
+          "modelFacts": [
+            {
+              "kind": "form",
+              "tense": "passé",
+              "value": "arrivé",
+              "word": "arrivé"
+            },
+            {
+              "kind": "agreement",
+              "person": 1,
+              "tense": "present",
+              "value": "sont",
+              "word": "est"
+            }
+          ],
+          "shownExplanation": "The verb 'arriver' is in the past tense, so the subject 'les étudiants' should also be in the past tense. The correct form is 'sont arrivé'.",
+          "shownFacts": [],
+          "hiddenFacts": 1,
+          "dictionaryRulings": [
+            {
+              "kind": "agreement",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "sont",
+              "status": "dropped",
+              "word": "être"
+            }
+          ],
+          "lookups": [],
+          "trustMoment": false,
+          "dictionaryCorrectionsHidden": [],
+          "explanationShown": false,
+          "trustMomentText": []
+        }
+      ],
+      "trustMoment": false
+    },
+    {
+      "id": "e02",
+      "sentence": "Nous avons parti du bureau à dix-huit heures.",
+      "check": {
+        "corrected": "Nous sommes partis du bureau à dix-huit heures.",
+        "chip": "checked",
+        "latencyMs": 3166,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 1
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "avons parti",
+          "right": "sommes partis",
+          "cardSource": "diff",
+          "outcome": "done",
+          "error": null,
+          "modelVersion": "apple-foundation-models-system-language-model",
+          "latencyMs": 2858,
+          "retried": false,
+          "modelExplanation": "Nous sommes partis du bureau a dix-huit heures. The subject of the sentence is nous, which is plural. The verb partir is in the present tense, and the correct plural form is partis. Therefore, the sentence should be nous sommes partis du bureau a dix-huit heures.",
+          "modelFacts": [
+            {
+              "kind": "agreement",
+              "person": 4,
+              "tense": "present",
+              "value": "nous sommes partis",
+              "word": "nous"
+            },
+            {
+              "kind": "form",
+              "person": 4,
+              "tense": "present",
+              "value": "partis",
+              "word": "parti"
+            }
+          ],
+          "shownExplanation": "Nous sommes partis du bureau a dix-huit heures. The subject of the sentence is nous, which is plural. The verb partir is in the present tense, and the correct plural form is partis. Therefore, the sentence should be nous sommes partis du bureau a dix-huit heures.",
+          "shownFacts": [],
+          "hiddenFacts": 1,
+          "dictionaryRulings": [
+            {
+              "dictionary": "partons",
+              "factIndex": 0,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "partis",
+              "status": "corrected",
+              "word": "parti"
+            }
+          ],
+          "lookups": [],
+          "trustMoment": false,
+          "dictionaryCorrectionsHidden": [
+            {
+              "dictionary": "partons",
+              "factIndex": 0,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "partis",
+              "status": "corrected",
+              "word": "parti"
+            }
+          ],
+          "explanationShown": false,
+          "trustMomentText": []
+        }
+      ],
+      "trustMoment": false
+    },
+    {
+      "id": "e03",
+      "sentence": "Mes collègues ont allé au restaurant à midi.",
+      "check": {
+        "corrected": "Mes collègues sont allés au restaurant à midi.",
+        "chip": "checked",
+        "latencyMs": 2519,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 1
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "ont allé",
+          "right": "sont allés",
+          "cardSource": "diff",
+          "outcome": "done",
+          "error": null,
+          "modelVersion": "apple-foundation-models-system-language-model",
+          "latencyMs": 2247,
+          "retried": false,
+          "modelExplanation": "The sentence is about three men, so the subject is masculine. The verb is in the past tense, so it takes the past participle form. The past participle of allé is allés.",
+          "modelFacts": [
+            {
+              "kind": "agreement",
+              "person": 3,
+              "tense": "passé",
+              "value": "masculin",
+              "word": "collègues"
+            },
+            {
+              "kind": "form",
+              "person": 3,
+              "tense": "passé",
+              "value": "passé",
+              "word": "allé"
+            }
+          ],
+          "shownExplanation": "The sentence is about three men, so the subject is masculine. The verb is in the past tense, so it takes the past participle form. The past participle of allé is allés.",
+          "shownFacts": [],
+          "hiddenFacts": 2,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "agreement",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "masculin",
+              "status": "confirmed",
+              "word": "collègues"
+            },
+            {
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "passé",
+              "status": "dropped",
+              "word": "allé"
+            }
+          ],
+          "lookups": [],
+          "trustMoment": false,
+          "dictionaryCorrectionsHidden": [],
+          "explanationShown": false,
+          "trustMomentText": []
+        }
+      ],
+      "trustMoment": false
+    },
+    {
+      "id": "e04",
+      "sentence": "Le bus a arrivé à la gare à huit heures.",
+      "check": {
+        "corrected": "Le bus est arrivé à la gare à huit heures.",
+        "chip": "checked",
+        "latencyMs": 4597,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 1
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "a",
+          "right": "est",
+          "cardSource": "model",
+          "outcome": "done",
+          "error": null,
+          "modelVersion": "apple-foundation-models-system-language-model",
+          "latencyMs": 1919,
+          "retried": false,
+          "modelExplanation": "The verb 'arriver' is in the present tense, and the subject 'bus' is masculine. In French, the verb 'arriver' takes the auxiliary 'avoir' when the subject is masculine. Therefore, the correct form is 'est arrivé' instead of 'a arrivé'.",
+          "modelFacts": [
+            {
+              "kind": "gender",
+              "person": 1,
+              "tense": "present",
+              "value": "masculin",
+              "word": "bus"
+            },
+            {
+              "kind": "auxiliary",
+              "person": 1,
+              "tense": "present",
+              "value": "avoir",
+              "word": "a"
+            }
+          ],
+          "shownExplanation": "The verb 'arriver' is in the present tense, and the subject 'bus' is masculine. In French, the verb 'arriver' takes the auxiliary 'être' when the subject is masculine. Therefore, the correct form is 'est arrivé' instead of 'a arrivé'.",
+          "shownFacts": [
+            {
+              "modelSaid": "avoir",
+              "status": "corrected",
+              "text": "arriver takes être in the passé composé"
+            }
+          ],
+          "hiddenFacts": 2,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "gender",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "masculin",
+              "status": "confirmed",
+              "word": "bus"
+            },
+            {
+              "factIndex": 1,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "avoir",
+              "status": "unverified",
+              "word": "avoir"
+            },
+            {
+              "kind": "gender",
+              "mistake": 0,
+              "source": "explanation",
+              "stated": "masculine",
+              "status": "confirmed",
+              "word": "bus"
+            },
+            {
+              "dictionary": "être",
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "explanation",
+              "stated": "avoir",
+              "status": "corrected",
+              "word": "arriver"
+            }
+          ],
+          "lookups": [],
+          "trustMoment": true,
+          "dictionaryCorrectionsHidden": [],
+          "explanationShown": false,
+          "trustMomentText": [
+            "arriver takes être in the passé composé. Corrected by dictionary. The model said avoir."
+          ]
+        }
+      ],
+      "trustMoment": true
+    },
+    {
+      "id": "e05",
+      "sentence": "Les joueurs ont entré sur le terrain à vingt heures.",
+      "check": {
+        "corrected": "Les joueurs sont entrés sur le terrain à vingt heures.",
+        "chip": "checked",
+        "latencyMs": 4120,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 1
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "ont entré",
+          "right": "sont entrés",
+          "cardSource": "diff",
+          "outcome": "done",
+          "error": null,
+          "modelVersion": "apple-foundation-models-system-language-model",
+          "latencyMs": 1836,
+          "retried": false,
+          "modelExplanation": "The verb 'entrer' is in the present tense, and the subject 'joueurs' is plural. Therefore, the correct form is 'entrent' instead of 'ont entré'.",
+          "modelFacts": [
+            {
+              "kind": "form",
+              "person": 3,
+              "tense": "present",
+              "value": "entrent",
+              "word": "entrer"
+            },
+            {
+              "kind": "agreement",
+              "person": 3,
+              "tense": "present",
+              "value": "joueurs",
+              "word": "joueurs"
+            }
+          ],
+          "shownExplanation": "The verb 'entrer' is in the present tense, and the subject 'joueurs' is plural. Therefore, the correct form is 'entrent' instead of 'ont entré'.",
+          "shownFacts": [],
+          "hiddenFacts": 2,
+          "dictionaryRulings": [
+            {
+              "dictionary": "entre",
+              "factIndex": 0,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "entrent",
+              "status": "corrected",
+              "word": "entrer"
+            },
+            {
+              "factIndex": 1,
+              "kind": "agreement",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "joueurs",
+              "status": "confirmed",
+              "word": "joueurs"
+            }
+          ],
+          "lookups": [],
+          "trustMoment": false,
+          "dictionaryCorrectionsHidden": [
+            {
+              "dictionary": "entre",
+              "factIndex": 0,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "entrent",
+              "status": "corrected",
+              "word": "entrer"
+            }
+          ],
+          "explanationShown": false,
+          "trustMomentText": []
+        }
+      ],
+      "trustMoment": false
+    },
+    {
+      "id": "e06",
+      "sentence": "J'ai resté à la bibliothèque tout l'après-midi.",
+      "check": {
+        "corrected": "J'ai resté à la bibliothèque tout l'après-midi.",
+        "chip": "unchecked",
+        "latencyMs": 4905,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 0
+      },
+      "checkFailed": null,
+      "whys": [],
+      "trustMoment": false
+    },
+    {
+      "id": "e07",
+      "sentence": "Mon amie a venu au concert avec moi.",
+      "check": {
+        "corrected": "Mon amie est venue au concert avec moi.",
+        "chip": "checked",
+        "latencyMs": 3427,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 1
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "a venu",
+          "right": "est venue",
+          "cardSource": "diff",
+          "outcome": "done",
+          "error": null,
+          "modelVersion": "apple-foundation-models-system-language-model",
+          "latencyMs": 1904,
+          "retried": false,
+          "modelExplanation": "The verb 'venir' is used with the auxiliary 'avoir' in the present tense for third-person singular feminine subjects. In this sentence, the subject is 'amie', which is feminine, so the correct form is 'est venue' instead of 'a venu'.",
+          "modelFacts": [
+            {
+              "kind": "gender",
+              "person": 2,
+              "tense": "present",
+              "value": "féminin",
+              "word": "amie"
+            },
+            {
+              "kind": "auxiliary",
+              "person": 2,
+              "tense": "present",
+              "value": "avoir",
+              "word": "a"
+            }
+          ],
+          "shownExplanation": "The verb 'venir' is used with the auxiliary 'avoir' in the present tense for third-person singular feminine subjects. In this sentence, the subject is 'amie', which is feminine, so the correct form is 'est venue' instead of 'a venu'.",
+          "shownFacts": [],
+          "hiddenFacts": 2,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "gender",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "féminin",
+              "status": "confirmed",
+              "word": "amie"
+            },
+            {
+              "factIndex": 1,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "avoir",
+              "status": "unverified",
+              "word": "avoir"
+            }
+          ],
+          "lookups": [],
+          "trustMoment": false,
+          "dictionaryCorrectionsHidden": [],
+          "explanationShown": false,
+          "trustMomentText": []
+        }
+      ],
+      "trustMoment": false
+    },
+    {
+      "id": "e08",
+      "sentence": "Les clients ont parti sans payer l'addition.",
+      "check": {
+        "corrected": "Les clients ont payé l'addition.",
+        "chip": "corrected_by_dictionary",
+        "latencyMs": 4698,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 1
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "payer",
+          "right": "payé",
+          "cardSource": "model",
+          "outcome": "done",
+          "error": null,
+          "modelVersion": "apple-foundation-models-system-language-model",
+          "latencyMs": 1674,
+          "retried": false,
+          "modelExplanation": "The verb 'payer' is in the present tense, and the subject 'Les clients' is plural. Therefore, the correct form is 'paye' instead of 'payer'.",
+          "modelFacts": [
+            {
+              "kind": "form",
+              "person": 1,
+              "tense": "present",
+              "value": "paye",
+              "word": "payer"
+            },
+            {
+              "kind": "agreement",
+              "tense": "present",
+              "value": "l'addition",
+              "word": "addition"
+            }
+          ],
+          "shownExplanation": "The verb 'payer' is in the present tense, and the subject 'Les clients' is plural. Therefore, the correct form is 'paye' instead of 'payer'.",
+          "shownFacts": [],
+          "hiddenFacts": 2,
+          "dictionaryRulings": [
+            {
+              "dictionary": "paie",
+              "factIndex": 0,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "paye",
+              "status": "corrected",
+              "word": "payer"
+            },
+            {
+              "factIndex": 1,
+              "kind": "agreement",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "l'addition",
+              "status": "unverified",
+              "word": "addition"
+            }
+          ],
+          "lookups": [],
+          "trustMoment": false,
+          "dictionaryCorrectionsHidden": [
+            {
+              "dictionary": "paie",
+              "factIndex": 0,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "paye",
+              "status": "corrected",
+              "word": "payer"
+            }
+          ],
+          "explanationShown": false,
+          "trustMomentText": []
+        }
+      ],
+      "trustMoment": false
+    },
+    {
+      "id": "e09",
+      "sentence": "Nous avons tombé sur un bon restaurant.",
+      "check": {
+        "corrected": "Nous avons tombé sur un bon restaurant.",
+        "chip": "checked",
+        "latencyMs": 3091,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 0
+      },
+      "checkFailed": null,
+      "whys": [],
+      "trustMoment": false
+    },
+    {
+      "id": "e10",
+      "sentence": "Le prof a entré dans la classe à neuf heures.",
+      "check": {
+        "corrected": "Le professeur est entré dans la classe à neuf heures.",
+        "chip": "checked",
+        "latencyMs": 3464,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 1
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "prof",
+          "right": "professeur",
+          "cardSource": "model",
+          "outcome": "done",
+          "error": null,
+          "modelVersion": "apple-foundation-models-system-language-model",
+          "latencyMs": 1609,
+          "retried": false,
+          "modelExplanation": "The noun 'prof' is masculine, so the verb 'entrer' must also be masculine. The verb 'entrer' is in the present tense, so the auxiliary 'est' is used.",
+          "modelFacts": [
+            {
+              "kind": "gender",
+              "person": 1,
+              "tense": "present",
+              "value": "masculin",
+              "word": "prof"
+            },
+            {
+              "kind": "form",
+              "person": 1,
+              "tense": "present",
+              "value": "present",
+              "word": "est"
+            }
+          ],
+          "shownExplanation": "The noun 'prof' is masculine, so the verb 'entrer' must also be masculine. The verb 'entrer' is in the present tense, so the auxiliary 'est' is used.",
+          "shownFacts": [
+            {
+              "status": "checked",
+              "text": "prof is masculine"
+            }
+          ],
+          "hiddenFacts": 1,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "gender",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "masculin",
+              "status": "confirmed",
+              "word": "prof"
+            },
+            {
+              "dictionary": "suis",
+              "factIndex": 1,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "present",
+              "status": "corrected",
+              "word": "être"
+            },
+            {
+              "kind": "gender",
+              "mistake": 0,
+              "source": "explanation",
+              "stated": "masculine",
+              "status": "confirmed",
+              "word": "prof"
+            }
+          ],
+          "lookups": [],
+          "trustMoment": false,
+          "dictionaryCorrectionsHidden": [
+            {
+              "dictionary": "suis",
+              "factIndex": 1,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "present",
+              "status": "corrected",
+              "word": "être"
+            }
+          ],
+          "explanationShown": true,
+          "trustMomentText": []
+        }
+      ],
+      "trustMoment": false
+    },
+    {
+      "id": "e11",
+      "sentence": "Mes amis ont revenu du cinéma très tard.",
+      "check": {
+        "corrected": "Mes amis sont revenus du cinéma très tard.",
+        "chip": "checked",
+        "latencyMs": 4301,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 1
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "ont revenu",
+          "right": "sont revenus",
+          "cardSource": "diff",
+          "outcome": "done",
+          "error": null,
+          "modelVersion": "apple-foundation-models-system-language-model",
+          "latencyMs": 1936,
+          "retried": false,
+          "modelExplanation": "The subject 'amis' is masculine, so the verb 'revenir' must also be in the present tense and masculine form. The corrected sentence is grammatically correct because it matches the subject's gender and tense.",
+          "modelFacts": [
+            {
+              "kind": "agreement",
+              "person": 2,
+              "tense": "present",
+              "value": "masculin",
+              "word": "amis"
+            },
+            {
+              "kind": "form",
+              "person": 2,
+              "tense": "present",
+              "value": "present",
+              "word": "revenir"
+            }
+          ],
+          "shownExplanation": "The subject 'amis' is masculine, so the verb 'revenir' must also be in the present tense and masculine form. The corrected sentence is grammatically correct because it matches the subject's gender and tense.",
+          "shownFacts": [],
+          "hiddenFacts": 2,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "agreement",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "masculin",
+              "status": "confirmed",
+              "word": "amis"
+            },
+            {
+              "dictionary": "reviens",
+              "factIndex": 1,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "present",
+              "status": "corrected",
+              "word": "revenir"
+            },
+            {
+              "kind": "gender",
+              "mistake": 0,
+              "source": "explanation",
+              "stated": "masculine",
+              "status": "confirmed",
+              "word": "amis"
+            }
+          ],
+          "lookups": [],
+          "trustMoment": false,
+          "dictionaryCorrectionsHidden": [
+            {
+              "dictionary": "reviens",
+              "factIndex": 1,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "present",
+              "status": "corrected",
+              "word": "revenir"
+            }
+          ],
+          "explanationShown": false,
+          "trustMomentText": []
+        }
+      ],
+      "trustMoment": false
+    },
+    {
+      "id": "e12",
+      "sentence": "Elle a devenu membre du club de sport.",
+      "check": {
+        "corrected": "Elle est devenue membre du club de sport.",
+        "chip": "checked",
+        "latencyMs": 2555,
+        "modelVersion": "apple-foundation-models-system-language-model",
+        "cards": 1
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "a devenu",
+          "right": "est devenue",
+          "cardSource": "diff",
+          "outcome": "done",
+          "error": null,
+          "modelVersion": "apple-foundation-models-system-language-model",
+          "latencyMs": 1964,
+          "retried": false,
+          "modelExplanation": "Elle est devenue membre du club de sport. In French, the verb 'être' is used to describe the state of being, and it is always used with the subject in the present tense. Since 'elle' is feminine and in the present tense, the correct form of the verb is 'est'.",
+          "modelFacts": [
+            {
+              "kind": "gender",
+              "person": 1,
+              "tense": "present",
+              "value": "féminin",
+              "word": "elle"
+            },
+            {
+              "kind": "auxiliary",
+              "person": 1,
+              "tense": "present",
+              "value": "être",
+              "word": "est"
+            }
+          ],
+          "shownExplanation": "Elle est devenue membre du club de sport. In French, the verb 'être' is used to describe the state of being, and it is always used with the subject in the present tense. Since 'elle' is feminine and in the present tense, the correct form of the verb is 'est'.",
+          "shownFacts": [],
+          "hiddenFacts": 1,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "être",
+              "status": "unverified",
+              "word": "être"
+            }
+          ],
+          "lookups": [],
+          "trustMoment": false,
+          "dictionaryCorrectionsHidden": [],
+          "explanationShown": false,
+          "trustMomentText": []
+        }
+      ],
+      "trustMoment": false
+    }
+  ]
+}
