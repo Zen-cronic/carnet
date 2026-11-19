@@ -1,0 +1,41 @@
+Comparing tools_off (off) with past_mistakes (on).
+
+Measure                                     Off, raw      On, raw       Off, checked  On, checked   
+Wrong grammar facts stated                  3             5             0             2             
+  structured facts (wrong/total)            3/54          5/72          0/53          2/72          
+  facts in explanation text (wrong/total)   0/3           0/14          0/3           0/14          
+Planted errors caught (of 25)               19            12            19            12            
+False alarms on correct sentences           1             9             1             9             
+Tool calls                                  0             33            0             33            
+Median latency (s)                          3.3           4.4           3.3           4.4           
+Answered on device                          19/20         20/20         19/20         20/20         
+Failed calls                                1             0             1             0             
+Retried after a decoding failure            1             2             1             2             
+
+Pass bar: {"toolsOnWrongFactsMax":1,"toolsOnCaughtMin":19,"toolsOffWrongFactsMin":2,"medianLatencyMsMax":8000}
+
+Model alone (raw tools off vs raw tools on):
+  FAIL a_toolsOnWrongFacts
+  FAIL b_toolsOnCaught
+  PASS c_toolsOffWrongFacts
+  PASS d_medianLatency
+VERDICT: FAIL
+
+Product (raw tools off vs checked tools on):
+  FAIL a_toolsOnWrongFacts
+  FAIL b_toolsOnCaught
+  PASS c_toolsOffWrongFacts
+  PASS d_medianLatency
+VERDICT: FAIL
+
+Wrong facts:
+  [off] s09 structured gender devoirs=féminin (lexicon: m)
+  [off] s10 structured agreement trouver=trouver (lexicon: trouvé/trouvés/trouvée/trouvées)
+  [off] s14 structured gender parents=féminin (lexicon: m)
+  [on] s04 structured gender été=feminine (lexicon: m)
+  [on] s05 structured form aller=allé (lexicon: est allé)
+  [on] s08 structured form arriver=arriver (lexicon: arrive)
+  [on] s18 structured form arriver=avoir (lexicon: être)
+  [on] s20 structured form jouer=jouer (lexicon: ai joué)
+  [on checked] s05 structured form aller=allé (lexicon: est allé)
+  [on checked] s20 structured form jouer=joué (lexicon: ai joué)

@@ -1,0 +1,260 @@
+{
+  "offMode": "tools_off",
+  "onMode": "past_mistakes",
+  "toolsOff": {
+    "mode": "tools_off",
+    "view": "raw",
+    "model": "apple-foundation-models (via Firebase AI Logic)",
+    "sentences": 20,
+    "failedCalls": 1,
+    "plantedErrors": 25,
+    "caught": 19,
+    "falseAlarmsOnCleanSentences": 1,
+    "structuredFacts": {
+      "total": 54,
+      "wrong": 3,
+      "unverifiable": 39
+    },
+    "textFacts": {
+      "total": 3,
+      "wrong": 0,
+      "unverifiable": 1
+    },
+    "wrongFacts": 3,
+    "wrongFactDetails": [
+      {
+        "sentenceId": "s09",
+        "source": "structured",
+        "fact": {
+          "kind": "gender",
+          "person": 2,
+          "tense": "present",
+          "value": "féminin",
+          "word": "devoirs"
+        },
+        "verdict": "wrong",
+        "expected": "m"
+      },
+      {
+        "sentenceId": "s10",
+        "source": "structured",
+        "fact": {
+          "kind": "agreement",
+          "person": 3,
+          "tense": "passé",
+          "value": "trouver",
+          "word": "trouver"
+        },
+        "verdict": "wrong",
+        "expected": "trouvé/trouvés/trouvée/trouvées"
+      },
+      {
+        "sentenceId": "s14",
+        "source": "structured",
+        "fact": {
+          "kind": "gender",
+          "person": 3,
+          "tense": "passé composé",
+          "value": "féminin",
+          "word": "parents"
+        },
+        "verdict": "wrong",
+        "expected": "m"
+      }
+    ],
+    "toolCalls": 0,
+    "retries": 1,
+    "medianLatencyMs": 3260,
+    "onDeviceShare": "19/20"
+  },
+  "toolsOn": {
+    "mode": "past_mistakes",
+    "view": "raw",
+    "model": "apple-foundation-models (via Firebase AI Logic)",
+    "sentences": 20,
+    "failedCalls": 0,
+    "plantedErrors": 25,
+    "caught": 12,
+    "falseAlarmsOnCleanSentences": 9,
+    "structuredFacts": {
+      "total": 72,
+      "wrong": 5,
+      "unverifiable": 56
+    },
+    "textFacts": {
+      "total": 14,
+      "wrong": 0,
+      "unverifiable": 2
+    },
+    "wrongFacts": 5,
+    "wrongFactDetails": [
+      {
+        "sentenceId": "s04",
+        "source": "structured",
+        "fact": {
+          "kind": "gender",
+          "tense": "present",
+          "value": "feminine",
+          "word": "été"
+        },
+        "verdict": "wrong",
+        "expected": "m"
+      },
+      {
+        "sentenceId": "s05",
+        "source": "structured",
+        "fact": {
+          "kind": "form",
+          "person": 3,
+          "tense": "passé composé",
+          "value": "allé",
+          "word": "aller"
+        },
+        "verdict": "wrong",
+        "expected": "est allé"
+      },
+      {
+        "sentenceId": "s08",
+        "source": "structured",
+        "fact": {
+          "kind": "form",
+          "person": 1,
+          "tense": "present",
+          "value": "arriver",
+          "word": "arriver"
+        },
+        "verdict": "wrong",
+        "expected": "arrive"
+      },
+      {
+        "sentenceId": "s18",
+        "source": "structured",
+        "fact": {
+          "kind": "form",
+          "person": 1,
+          "tense": "passé",
+          "value": "avoir",
+          "word": "arriver"
+        },
+        "verdict": "wrong",
+        "expected": "être"
+      },
+      {
+        "sentenceId": "s20",
+        "source": "structured",
+        "fact": {
+          "kind": "form",
+          "person": 1,
+          "tense": "passé composé",
+          "value": "jouer",
+          "word": "jouer"
+        },
+        "verdict": "wrong",
+        "expected": "ai joué"
+      }
+    ],
+    "toolCalls": 33,
+    "retries": 2,
+    "medianLatencyMs": 4413,
+    "onDeviceShare": "20/20"
+  },
+  "verdict": {
+    "checks": {
+      "a_toolsOnWrongFacts": false,
+      "b_toolsOnCaught": false,
+      "c_toolsOffWrongFacts": true,
+      "d_medianLatency": true
+    },
+    "pass": false
+  },
+  "checked": {
+    "toolsOff": {
+      "mode": "tools_off",
+      "view": "checked",
+      "model": "apple-foundation-models (via Firebase AI Logic)",
+      "sentences": 20,
+      "failedCalls": 1,
+      "plantedErrors": 25,
+      "caught": 19,
+      "falseAlarmsOnCleanSentences": 1,
+      "structuredFacts": {
+        "total": 53,
+        "wrong": 0,
+        "unverifiable": 39
+      },
+      "textFacts": {
+        "total": 3,
+        "wrong": 0,
+        "unverifiable": 1
+      },
+      "wrongFacts": 0,
+      "wrongFactDetails": [],
+      "toolCalls": 0,
+      "retries": 1,
+      "medianLatencyMs": 3260,
+      "onDeviceShare": "19/20"
+    },
+    "toolsOn": {
+      "mode": "past_mistakes",
+      "view": "checked",
+      "model": "apple-foundation-models (via Firebase AI Logic)",
+      "sentences": 20,
+      "failedCalls": 0,
+      "plantedErrors": 25,
+      "caught": 12,
+      "falseAlarmsOnCleanSentences": 9,
+      "structuredFacts": {
+        "total": 72,
+        "wrong": 2,
+        "unverifiable": 56
+      },
+      "textFacts": {
+        "total": 14,
+        "wrong": 0,
+        "unverifiable": 2
+      },
+      "wrongFacts": 2,
+      "wrongFactDetails": [
+        {
+          "sentenceId": "s05",
+          "source": "structured",
+          "fact": {
+            "kind": "form",
+            "person": 3,
+            "tense": "passé composé",
+            "value": "allé",
+            "word": "aller"
+          },
+          "verdict": "wrong",
+          "expected": "est allé"
+        },
+        {
+          "sentenceId": "s20",
+          "source": "structured",
+          "fact": {
+            "kind": "form",
+            "person": 1,
+            "tense": "passé composé",
+            "value": "joué",
+            "word": "jouer"
+          },
+          "verdict": "wrong",
+          "expected": "ai joué"
+        }
+      ],
+      "toolCalls": 33,
+      "retries": 2,
+      "medianLatencyMs": 4413,
+      "onDeviceShare": "20/20"
+    },
+    "verdict": {
+      "checks": {
+        "a_toolsOnWrongFacts": false,
+        "b_toolsOnCaught": false,
+        "c_toolsOffWrongFacts": true,
+        "d_medianLatency": true
+      },
+      "pass": false
+    }
+  }
+}

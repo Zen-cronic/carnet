@@ -1,0 +1,273 @@
+{
+  "offMode": "tools_off",
+  "onMode": "past_mistakes_dict",
+  "toolsOff": {
+    "mode": "tools_off",
+    "view": "raw",
+    "model": "apple-foundation-models (via Firebase AI Logic)",
+    "sentences": 20,
+    "failedCalls": 1,
+    "plantedErrors": 25,
+    "caught": 19,
+    "falseAlarmsOnCleanSentences": 1,
+    "structuredFacts": {
+      "total": 54,
+      "wrong": 3,
+      "unverifiable": 39
+    },
+    "textFacts": {
+      "total": 3,
+      "wrong": 0,
+      "unverifiable": 1
+    },
+    "wrongFacts": 3,
+    "wrongFactDetails": [
+      {
+        "sentenceId": "s09",
+        "source": "structured",
+        "fact": {
+          "kind": "gender",
+          "person": 2,
+          "tense": "present",
+          "value": "féminin",
+          "word": "devoirs"
+        },
+        "verdict": "wrong",
+        "expected": "m"
+      },
+      {
+        "sentenceId": "s10",
+        "source": "structured",
+        "fact": {
+          "kind": "agreement",
+          "person": 3,
+          "tense": "passé",
+          "value": "trouver",
+          "word": "trouver"
+        },
+        "verdict": "wrong",
+        "expected": "trouvé/trouvés/trouvée/trouvées"
+      },
+      {
+        "sentenceId": "s14",
+        "source": "structured",
+        "fact": {
+          "kind": "gender",
+          "person": 3,
+          "tense": "passé composé",
+          "value": "féminin",
+          "word": "parents"
+        },
+        "verdict": "wrong",
+        "expected": "m"
+      }
+    ],
+    "toolCalls": 0,
+    "retries": 1,
+    "medianLatencyMs": 4655,
+    "onDeviceShare": "19/20"
+  },
+  "toolsOn": {
+    "mode": "past_mistakes_dict",
+    "view": "raw",
+    "model": "apple-foundation-models (via Firebase AI Logic)",
+    "sentences": 20,
+    "failedCalls": 0,
+    "plantedErrors": 25,
+    "caught": 11,
+    "falseAlarmsOnCleanSentences": 10,
+    "structuredFacts": {
+      "total": 77,
+      "wrong": 8,
+      "unverifiable": 57
+    },
+    "textFacts": {
+      "total": 12,
+      "wrong": 0,
+      "unverifiable": 0
+    },
+    "wrongFacts": 8,
+    "wrongFactDetails": [
+      {
+        "sentenceId": "s01",
+        "source": "structured",
+        "fact": {
+          "kind": "form",
+          "person": 1,
+          "tense": "passé composé",
+          "value": "arriver",
+          "word": "aller"
+        },
+        "verdict": "wrong",
+        "expected": "suis allé"
+      },
+      {
+        "sentenceId": "s01",
+        "source": "structured",
+        "fact": {
+          "kind": "form",
+          "person": 1,
+          "tense": "passé composé",
+          "value": "être",
+          "word": "voir"
+        },
+        "verdict": "wrong",
+        "expected": "avoir"
+      },
+      {
+        "sentenceId": "s07",
+        "source": "structured",
+        "fact": {
+          "kind": "form",
+          "person": 1,
+          "tense": "imparfait",
+          "value": "habiterais",
+          "word": "habiter"
+        },
+        "verdict": "wrong",
+        "expected": "habitais"
+      },
+      {
+        "sentenceId": "s08",
+        "source": "structured",
+        "fact": {
+          "kind": "form",
+          "person": 1,
+          "tense": "passé composé",
+          "value": "arriver",
+          "word": "arriver"
+        },
+        "verdict": "wrong",
+        "expected": "suis arrivé"
+      },
+      {
+        "sentenceId": "s08",
+        "source": "structured",
+        "fact": {
+          "kind": "form",
+          "person": 2,
+          "tense": "passé composé",
+          "value": "partir",
+          "word": "partir"
+        },
+        "verdict": "wrong",
+        "expected": "es parti"
+      },
+      {
+        "sentenceId": "s18",
+        "source": "structured",
+        "fact": {
+          "kind": "form",
+          "person": 1,
+          "tense": "passé composé",
+          "value": "être arrivé",
+          "word": "arriver"
+        },
+        "verdict": "wrong",
+        "expected": "suis arrivé"
+      },
+      {
+        "sentenceId": "s18",
+        "source": "structured",
+        "fact": {
+          "kind": "form",
+          "person": 2,
+          "tense": "passé composé",
+          "value": "être parti",
+          "word": "partir"
+        },
+        "verdict": "wrong",
+        "expected": "es parti"
+      },
+      {
+        "sentenceId": "s20",
+        "source": "structured",
+        "fact": {
+          "kind": "form",
+          "person": 1,
+          "tense": "imparfait",
+          "value": "jouerais",
+          "word": "jouer"
+        },
+        "verdict": "wrong",
+        "expected": "jouais"
+      }
+    ],
+    "toolCalls": 89,
+    "retries": 0,
+    "medianLatencyMs": 12527,
+    "onDeviceShare": "20/20"
+  },
+  "verdict": {
+    "checks": {
+      "a_toolsOnWrongFacts": false,
+      "b_toolsOnCaught": false,
+      "c_toolsOffWrongFacts": true,
+      "d_medianLatency": false
+    },
+    "pass": false
+  },
+  "checked": {
+    "toolsOff": {
+      "mode": "tools_off",
+      "view": "checked",
+      "model": "apple-foundation-models (via Firebase AI Logic)",
+      "sentences": 20,
+      "failedCalls": 1,
+      "plantedErrors": 25,
+      "caught": 19,
+      "falseAlarmsOnCleanSentences": 1,
+      "structuredFacts": {
+        "total": 53,
+        "wrong": 0,
+        "unverifiable": 39
+      },
+      "textFacts": {
+        "total": 3,
+        "wrong": 0,
+        "unverifiable": 1
+      },
+      "wrongFacts": 0,
+      "wrongFactDetails": [],
+      "toolCalls": 0,
+      "retries": 1,
+      "medianLatencyMs": 4655,
+      "onDeviceShare": "19/20"
+    },
+    "toolsOn": {
+      "mode": "past_mistakes_dict",
+      "view": "checked",
+      "model": "apple-foundation-models (via Firebase AI Logic)",
+      "sentences": 20,
+      "failedCalls": 0,
+      "plantedErrors": 25,
+      "caught": 11,
+      "falseAlarmsOnCleanSentences": 10,
+      "structuredFacts": {
+        "total": 72,
+        "wrong": 0,
+        "unverifiable": 57
+      },
+      "textFacts": {
+        "total": 12,
+        "wrong": 0,
+        "unverifiable": 0
+      },
+      "wrongFacts": 0,
+      "wrongFactDetails": [],
+      "toolCalls": 89,
+      "retries": 0,
+      "medianLatencyMs": 12527,
+      "onDeviceShare": "20/20"
+    },
+    "verdict": {
+      "checks": {
+        "a_toolsOnWrongFacts": true,
+        "b_toolsOnCaught": false,
+        "c_toolsOffWrongFacts": true,
+        "d_medianLatency": false
+      },
+      "pass": false
+    }
+  }
+}

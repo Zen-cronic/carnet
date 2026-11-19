@@ -4,7 +4,7 @@
 
 French exam practice (TCF Canada, TEF, DELF) that never makes up grammar, even offline.
 
-Carnet checks your French on the phone with Apple's on-device model through Firebase AI Logic hybrid inference. The model has to look up every grammar fact (noun gender, conjugation, être or avoir) in a bundled dictionary, and the app checks those facts again in code. Long jobs, like reading a month of your mistakes and planning next week, go to Gemini in the cloud.
+Carnet checks your French on the phone with Apple's on-device model through Firebase AI Logic hybrid inference. Every grammar fact the model states (noun gender, conjugation, être or avoir) is checked in code against a bundled dictionary before you see it. Long jobs, like reading a month of your mistakes and planning next week, go to Gemini in the cloud.
 
 > Status: early build. Sections marked "pending" are filled in as each part lands.
 
@@ -13,7 +13,7 @@ Carnet checks your French on the phone with Apple's on-device model through Fire
 | Job | Where it runs | Why |
 |---|---|---|
 | Check one sentence or short answer | On the device (Apple Foundation Models via Firebase AI Logic `HybridModel`) | Small, frequent, must work offline and cost nothing |
-| Grammar facts inside each explanation | Dictionary tools the on-device model must call | The model may not state a gender or conjugation it did not look up |
+| Grammar facts inside each explanation | The dictionary checker, in code, after the model answers | A gender or conjugation the dictionary contradicts is corrected or dropped before it is shown |
 | Plan next week from a month of mistakes | Cloud (Gemini via Firebase AI Logic) | Too long for the on-device context window |
 | Score a recorded speaking answer | Cloud (Gemini audio input) | Audio is not supported on the device |
 
@@ -38,6 +38,12 @@ Pending. Measured on 20 learner-style sentences with 25 planted errors. Every go
 | Wrong grammar facts stated | pending | pending |
 | Planted errors caught (of 25) | pending | pending |
 | Median latency per sentence | pending | pending |
+
+### Tool calls on the device: measured, then dropped
+
+- With the dictionary checker on, letting the on-device model call the dictionary tools caught no more errors (19 of 25 either way, 0 wrong facts either way) and was slower: 6.6 s against 3.4 s median on an iPhone 17 Pro, with 3 false alarms against 1.
+- A tool that gives the model the learner's own past mistakes made it worse: in a pre-registered test it caught 12 of 25 against 19, with 9 false alarms against 1 (same answers on the Simulator and the iPhone; 4.4 s against 3.3 s median on the phone), because the model copied past mistakes into its answer for the new sentence (`eval/results/2026-11-18-past-mistakes/`).
+- So the everyday check runs with no tool calls, followed by the dictionary checker. The dictionary tools stay in the code for a slower "show me why" path.
 
 ## Run it
 
