@@ -3,6 +3,7 @@ import SwiftUI
 /// "Explain this line": Apple's on-device model explains, the dictionary checks, the badge says where it ran.
 struct LineExplainSheet: View {
   let line: String
+  let gloss: String?
   let scene: ListeningScene
 
   @State private var outcome: LineExplainer.Outcome?
@@ -77,9 +78,9 @@ struct LineExplainSheet: View {
       return
     }
     do {
-      let o = try await LineExplainer().explain(line: line, scene: scene)
+      let o = try await LineExplainer().explain(line: line, gloss: gloss, scene: scene)
       outcome = o
-      ListeningLibrary.log("explain on \(o.modelVersion) \(o.latency) facts \(o.report.records.map { "\($0.word)=\($0.status.rawValue)" })")
+      ListeningLibrary.log("explain on \(o.modelVersion) \(o.latency) facts \(o.report.records.map { "\($0.kind) \($0.word): \($0.stated) -> \($0.status.rawValue) \($0.dictionary ?? "")" })")
     } catch {
       errorText = "Couldn't explain this line: \(error)"
     }

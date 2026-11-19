@@ -12,6 +12,7 @@ struct SceneView: View {
   @State private var picks: [Int: Int] = [:]
   @State private var showTranscript = false
   @State private var explaining: ExplainRequest?
+  @State private var detent: PresentationDetent = .medium
 
   var body: some View {
     List {
@@ -36,7 +37,7 @@ struct SceneView: View {
       if allAnswered || showTranscript {
         Section {
           ForEach(scene.keyLines) { line in
-            LineRow(text: line.text, gloss: line.gloss) { explaining = ExplainRequest(line: line.text) }
+            LineRow(text: line.text, gloss: line.gloss) { explaining = ExplainRequest(line: line.text, gloss: line.gloss) }
           }
         } header: {
           Text("Lines people miss")
@@ -50,7 +51,7 @@ struct SceneView: View {
           .accessibilityIdentifier("transcriptToggle")
         if showTranscript {
           ForEach(scene.sentences, id: \.self) { sentence in
-            LineRow(text: sentence, gloss: nil) { explaining = ExplainRequest(line: sentence) }
+            LineRow(text: sentence, gloss: nil) { explaining = ExplainRequest(line: sentence, gloss: nil) }
           }
         }
       }
@@ -58,8 +59,8 @@ struct SceneView: View {
     .navigationTitle(scene.title)
     .navigationBarTitleDisplayMode(.inline)
     .sheet(item: $explaining) { request in
-      LineExplainSheet(line: request.line, scene: scene)
-        .presentationDetents([.medium, .large])
+      LineExplainSheet(line: request.line, gloss: request.gloss, scene: scene)
+        .presentationDetents([.medium, .large], selection: $detent)
     }
     .onAppear {
       player.load(store.audioURL(for: scene, in: pack))
@@ -142,7 +143,8 @@ struct SceneView: View {
       }
       if d.bool(forKey: "listenTranscript") { showTranscript = true }
       if let n = d.string(forKey: "listenExplain").flatMap(Int.init), scene.keyLines.indices.contains(n) {
-        explaining = ExplainRequest(line: scene.keyLines[n].text)
+        explaining = ExplainRequest(line: scene.keyLines[n].text, gloss: scene.keyLines[n].gloss)
+        if d.bool(forKey: "listenExplainLarge") { detent = .large }
       }
     }
   #endif
@@ -150,6 +152,7 @@ struct SceneView: View {
 
 struct ExplainRequest: Identifiable {
   let line: String
+  let gloss: String?
   var id: String { line }
 }
 
@@ -180,7 +183,8 @@ struct QuestionBlock: View {
           .background(background(for: i), in: RoundedRectangle(cornerRadius: 8))
         }
         .buttonStyle(.plain)
-        .disabled(picked != nil)
+        // Answered choices stay readable (no disabled dimming); the tap is ignored once picked.
+        .allowsHitTesting(picked == nil)
       }
       if picked != nil {
         Text(question.why).font(.caption).foregroundStyle(.secondary)

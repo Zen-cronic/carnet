@@ -338,6 +338,42 @@ struct LineExplanationCheckTests {
     #expect(report.chip == .correctedByDictionary)
   }
 
+  @Test func anInfinitiveIsNotCorrectedToAConjugatedForm() {
+    // Seen on the Simulator: the on-device model filed "pour manger" as a present-tense form.
+    let e = LineExplanation(
+      meaning: "Do you want that for here or to go?",
+      points: [],
+      facts: [GrammarFact(kind: "form", word: "manger", value: "manger", tense: "present", person: 2)]
+    )
+    let (checked, report) = LineExplainer.check(e, line: "Vous voulez-tu ça pour manger ici ou pour emporter?")
+    #expect(checked.facts.isEmpty)
+    #expect(report.corrected == 0)
+  }
+
+  @Test func pronounsAreNotRuledOnAsNouns() {
+    // Seen on the Simulator: "moi: féminin" was corrected as the noun "le moi".
+    let e = LineExplanation(meaning: "m", points: [], facts: [
+      GrammarFact(kind: "gender", word: "moi", value: "féminin", tense: "", person: 0),
+      GrammarFact(kind: "auxiliary", word: "qui", value: "avoir", tense: "", person: 0),
+    ])
+    let (checked, report) = LineExplainer.check(e, line: "Rappelle-moi, c'est moi qui appelle.")
+    #expect(checked.facts.isEmpty)
+    #expect(report.records.isEmpty)
+  }
+
+  @Test func heardFormsAreCheckedAsTheirInfinitive() {
+    #expect(HeardFacts.dropInvertedSubject("voulez-tu") == "voulez")
+    let e = LineExplanation(meaning: "m", points: [], facts: [
+      GrammarFact(kind: "auxiliary", word: "arrivez", value: "avoir", tense: "", person: 0),
+      GrammarFact(kind: "auxiliary", word: "voulez-tu", value: "avoir", tense: "", person: 0),
+    ])
+    let (checked, report) = LineExplainer.check(e, line: "Vous voulez-tu arriver? Arrivez tôt.")
+    #expect(checked.facts.map(\.word) == ["arriver", "vouloir"])
+    #expect(checked.facts[0].value == "être")
+    #expect(report.corrected == 1)
+    #expect(report.confirmed == 1)
+  }
+
   @Test func rightAuxiliaryIsConfirmed() {
     let e = LineExplanation(
       meaning: "The technician will come.",

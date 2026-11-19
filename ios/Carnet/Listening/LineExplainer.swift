@@ -53,16 +53,19 @@ struct LineExplainer {
 
   static let maxResponseTokens = 600
 
-  func explain(line: String, scene: ListeningScene) async throws -> Outcome {
+  /// - Parameter gloss: the pack's English meaning for a key line, if there is one; it anchors the
+  ///   on-device model so a small model does not invent a different meaning.
+  func explain(line: String, gloss: String? = nil, scene: ListeningScene) async throws -> Outcome {
     let ai = FirebaseAI.firebaseAI(backend: .googleAI())
     // On-device only: this runs where there is no signal, and it costs nothing.
     let session = ai.generativeModelSession(model: .systemModel(), instructions: Self.instructions)
     let options = FoundationModels.GenerationOptions(sampling: .greedy, maximumResponseTokens: Self.maxResponseTokens)
-    let prompt = """
+    var prompt = """
     Situation: \(scene.situation)
     Speaker: \(scene.speaker)
     Line: \(line)
     """
+    if let gloss, !gloss.isEmpty { prompt += "\nMeaning of the line (from the lesson, keep to it): \(gloss)" }
     let start = ContinuousClock.now
     let response = try await session.respond(to: prompt, generating: LineExplanation.self, options: options)
     let latency = ContinuousClock.now - start
@@ -80,7 +83,8 @@ struct LineExplainer {
   /// corrected from the dictionary, dropped, or marked unverified; gender and auxiliary claims written
   /// in the notes are ruled on too, but only about words in the line.
   static func check(_ e: LineExplanation, line: String, lexicon: Lexicon = .shared) -> (LineExplanation, CheckReport) {
-    let owner = Mistake(span: line, type: "other", facts: e.facts, correction: line, explanation: e.meaning)
+    let facts = HeardFacts.prepare(e.facts, lexicon: lexicon)
+    let owner = Mistake(span: line, type: "other", facts: facts, correction: line, explanation: e.meaning)
     let (checked, report) = AnswerChecker.check(CheckResult(corrected: line, mistakes: [owner]), lexicon: lexicon)
     var out = e
     out.facts = checked.mistakes[0].facts
