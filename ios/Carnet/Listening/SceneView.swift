@@ -17,10 +17,11 @@ struct SceneView: View {
   var body: some View {
     List {
       Section {
-        Text(scene.situation).font(.callout)
-        Text(scene.speaker).font(.caption).foregroundStyle(.secondary)
+        Text(scene.situation).font(.callout).foregroundStyle(Theme.ink)
+        Text(scene.speaker).font(.caption).foregroundStyle(Theme.muted)
         playerRow
       }
+      .listRowBackground(Theme.page)
 
       Section("Questions") {
         ForEach(Array(scene.questions.enumerated()), id: \.offset) { qi, q in
@@ -29,10 +30,12 @@ struct SceneView: View {
         if allAnswered {
           let right = scene.questions.indices.filter { picks[$0] == scene.questions[$0].answer }.count
           Text("\(right) of \(scene.questions.count) right")
-            .font(.headline)
+            .font(Theme.display(22, relativeTo: .headline))
+            .foregroundStyle(Theme.ink)
             .accessibilityIdentifier("sceneScore")
         }
       }
+      .listRowBackground(Theme.page)
 
       if allAnswered || showTranscript {
         Section {
@@ -42,8 +45,9 @@ struct SceneView: View {
         } header: {
           Text("Lines people miss")
         } footer: {
-          Text("Explanations run on this phone with Apple's model; a dictionary checks every grammar fact.")
+          Text("Explanations run on this phone with Apple's model. A dictionary checks every grammar fact.")
         }
+        .listRowBackground(Theme.page)
       }
 
       Section {
@@ -55,7 +59,11 @@ struct SceneView: View {
           }
         }
       }
+      .listRowBackground(Theme.page)
     }
+    .scrollContentBackground(.hidden)
+    .background(Theme.desk)
+    .tint(Theme.pen)
     .navigationTitle(scene.title)
     .navigationBarTitleDisplayMode(.inline)
     .sheet(item: $explaining) { request in
@@ -81,6 +89,7 @@ struct SceneView: View {
         } label: {
           Image(systemName: player.isPlaying ? "pause.circle.fill" : "play.circle.fill")
             .font(.system(size: 44))
+            .foregroundStyle(Theme.action)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(player.isPlaying ? "Pause" : "Play")
@@ -91,11 +100,11 @@ struct SceneView: View {
             Text("\(Self.clock(player.currentTime)) / \(Self.clock(player.duration))")
             Spacer()
             if let audio = scene.audio {
-              Text("\(audio.voiceName) · \(audio.languageCode)")
+              Text("\(audio.voiceName), \(audio.languageCode)")
             }
           }
           .font(.caption.monospacedDigit())
-          .foregroundStyle(.secondary)
+          .foregroundStyle(Theme.muted)
         }
         Button {
           player.replay(seconds: 5)
@@ -108,7 +117,7 @@ struct SceneView: View {
       .padding(.vertical, 4)
     } else {
       Label("No audio for this scene. Read the transcript instead.", systemImage: "speaker.slash")
-        .font(.footnote).foregroundStyle(.secondary)
+        .font(.footnote).foregroundStyle(Theme.muted)
     }
   }
 
@@ -163,41 +172,44 @@ struct QuestionBlock: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 8) {
-      Text(question.prompt).font(.body.weight(.semibold))
+      Text(question.prompt).font(.body.weight(.semibold)).foregroundStyle(Theme.ink)
       ForEach(Array(question.choices.enumerated()), id: \.offset) { i, choice in
         Button {
           if picked == nil { pick(i) }
         } label: {
           HStack(alignment: .top) {
             Text(["A", "B", "C", "D", "E"][min(i, 4)]).font(.callout.monospaced().weight(.bold))
+            // Marked like a teacher would: a red tick on the right answer, a red line through a wrong pick.
             Text(choice).frame(maxWidth: .infinity, alignment: .leading)
+              .strikethrough(picked == i && i != question.answer, color: Theme.pen)
             if let picked {
               if i == question.answer {
-                Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+                Image(systemName: "checkmark").font(.body.weight(.black)).foregroundStyle(Theme.pen)
               } else if i == picked {
-                Image(systemName: "xmark.circle.fill").foregroundStyle(.red)
+                Image(systemName: "xmark").font(.body.weight(.bold)).foregroundStyle(Theme.muted)
               }
             }
           }
+          .foregroundStyle(Theme.ink)
           .padding(8)
           .background(background(for: i), in: RoundedRectangle(cornerRadius: 8))
+          .overlay { if picked != nil, i == question.answer { RoundedRectangle(cornerRadius: 8).strokeBorder(Theme.ink, lineWidth: 1.5) } }
         }
         .buttonStyle(.plain)
         // Answered choices stay readable (no disabled dimming); the tap is ignored once picked.
         .allowsHitTesting(picked == nil)
       }
       if picked != nil {
-        Text(question.why).font(.caption).foregroundStyle(.secondary)
+        Text(question.why).font(.caption).foregroundStyle(Theme.muted)
       }
     }
     .padding(.vertical, 4)
   }
 
   private func background(for i: Int) -> Color {
-    guard let picked else { return Color.secondary.opacity(0.08) }
-    if i == question.answer { return Color.green.opacity(0.15) }
-    if i == picked { return Color.red.opacity(0.12) }
-    return Color.secondary.opacity(0.05)
+    guard picked != nil else { return Theme.desk }
+    if i == question.answer { return Theme.page }
+    return Theme.desk.opacity(0.6)
   }
 }
 
@@ -208,8 +220,8 @@ struct LineRow: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 4) {
-      Text(text).font(.body)
-      if let gloss { Text(gloss).font(.caption).foregroundStyle(.secondary) }
+      Text(text).font(.body).foregroundStyle(Theme.ink)
+      if let gloss { Text(gloss).font(.caption).foregroundStyle(Theme.muted) }
       Button(action: explain) {
         Label("Explain this line", systemImage: "text.magnifyingglass")
           .font(.caption.weight(.semibold))

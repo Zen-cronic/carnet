@@ -9,13 +9,13 @@ struct PackDetailView: View {
       Section {
         MadeInCloudChip()
         WriterBadge(writer: pack.writer)
-        LabeledContent("Voice", value: "\(pack.voice.model) · \(pack.voice.languageCode)\(pack.voice.usedLocaleFallback ? " (\(pack.voice.requestedLanguageCode) unavailable)" : "")")
+        LabeledContent("Voice", value: "\(pack.voice.model), \(pack.voice.languageCode)\(pack.voice.usedLocaleFallback ? " (\(pack.voice.requestedLanguageCode) unavailable)" : "")")
           .font(.footnote)
         if pack.writer.attempts.count > 1 {
           VStack(alignment: .leading, spacing: 2) {
             Text("Cloud attempts").font(.footnote.weight(.semibold))
             ForEach(Array(pack.writer.attempts.enumerated()), id: \.offset) { _, a in
-              Text("\(a.model): \(a.outcome) · \(Self.seconds(a.milliseconds))").font(.caption.monospaced())
+              Text("\(a.model): \(a.outcome), \(Self.seconds(a.milliseconds))").font(.caption.monospaced())
             }
           }
           .accessibilityIdentifier("attempts")
@@ -23,26 +23,30 @@ struct PackDetailView: View {
         if pack.checks.total > 0 {
           Label("Code removed \(pack.checks.total) item\(pack.checks.total == 1 ? "" : "s") the model got wrong (\(Self.checkSummary(pack.checks)))",
                 systemImage: "checkmark.shield")
-            .font(.caption).foregroundStyle(.secondary)
+            .font(.caption).foregroundStyle(Theme.muted)
         }
       }
+      .listRowBackground(Theme.page)
       Section("Scenes") {
         ForEach(pack.scenes) { scene in
           NavigationLink(value: ListenRoute.scene(pack.id, scene.id)) {
             HStack(spacing: 12) {
               Image(systemName: SceneView.icon(for: scene.kind))
                 .frame(width: 28)
-                .foregroundStyle(.tint)
+                .foregroundStyle(Theme.pen)
               VStack(alignment: .leading, spacing: 2) {
-                Text(scene.title).font(.body)
-                Text(scene.audio.map { "\(Int($0.seconds.rounded())) s · \(scene.questions.count) questions" } ?? "Transcript only · \(scene.questions.count) questions")
-                  .font(.caption).foregroundStyle(.secondary)
+                Text(scene.title).font(Theme.display(17, weight: 750, relativeTo: .body)).foregroundStyle(Theme.ink)
+                Text(scene.audio.map { "\(Int($0.seconds.rounded())) s, \(scene.questions.count) questions" } ?? "Transcript only, \(scene.questions.count) questions")
+                  .font(.caption).foregroundStyle(Theme.muted)
               }
             }
           }
         }
       }
+      .listRowBackground(Theme.page)
     }
+    .scrollContentBackground(.hidden)
+    .background(Theme.desk)
     .navigationTitle(pack.title)
     .navigationBarTitleDisplayMode(.inline)
   }

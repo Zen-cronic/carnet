@@ -13,6 +13,7 @@ struct CarnetApp: App {
       AppCheck.setAppCheckProviderFactory(CarnetAppCheckProviderFactory())
     #endif
     FirebaseApp.configure()
+    Theme.styleNavigationBars()
   }
 
   var body: some Scene {
@@ -37,8 +38,7 @@ struct MainTabs: View {
   var body: some View {
     TabView(selection: $tab) {
       Tab("Write", systemImage: "pencil.and.list.clipboard", value: "check") { CheckView() }
-      // The Listen screens keep the system accent until they get their own design pass.
-      Tab("Listen", systemImage: "headphones", value: "listen") { ListenView().tint(.accentColor) }
+      Tab("Listen", systemImage: "headphones", value: "listen") { ListenView() }
     }
     // The selected tab takes the red pen, the app's one loud colour.
     .tint(Theme.pen)

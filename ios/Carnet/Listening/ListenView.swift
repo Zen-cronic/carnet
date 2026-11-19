@@ -13,19 +13,29 @@ struct ListenView: View {
           if !library.isOnline {
             Label("Offline. Your saved packs still play, and explanations run on this phone.", systemImage: "wifi.slash")
               .font(.footnote)
-              .foregroundStyle(.secondary)
+              .foregroundStyle(Theme.muted)
               .accessibilityIdentifier("offlineNote")
           }
         }
+        .listRowBackground(Theme.page)
         Section("Your packs") {
           if !library.loaded {
             ProgressView()
           } else if library.packs.isEmpty {
-            ContentUnavailableView(
-              "No listening pack yet",
-              systemImage: "headphones",
-              description: Text("Make this week's pack while you're online. It plays with no signal afterwards.")
-            )
+            VStack(spacing: 10) {
+              Piaf(mood: .idle)
+                .frame(width: 110)
+              Text("No listening pack yet")
+                .font(Theme.display(24, relativeTo: .title2))
+                .foregroundStyle(Theme.ink)
+              Text("Make this week's pack while you're online. It plays with no signal afterwards.")
+                .font(.subheadline)
+                .foregroundStyle(Theme.muted)
+                .multilineTextAlignment(.center)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 12)
+            .accessibilityElement(children: .combine)
             .accessibilityIdentifier("emptyPacks")
           } else {
             ForEach(library.packs) { pack in
@@ -33,10 +43,15 @@ struct ListenView: View {
             }
           }
         }
+        .listRowBackground(Theme.page)
         Section {
           MakePackSection(library: library)
         }
+        .listRowBackground(Theme.page)
       }
+      .scrollContentBackground(.hidden)
+      .background(Theme.desk)
+      .tint(Theme.pen)
       .navigationTitle("Listen")
       .navigationDestination(for: ListenRoute.self) { route in
         switch route {
@@ -82,9 +97,9 @@ struct PackRow: View {
   let pack: ListeningPack
   var body: some View {
     VStack(alignment: .leading, spacing: 4) {
-      Text(pack.title).font(.headline)
-      Text("\(pack.scenes.count) scenes · \(pack.createdAt.formatted(date: .abbreviated, time: .omitted))")
-        .font(.subheadline).foregroundStyle(.secondary)
+      Text(pack.title).font(Theme.display(19, weight: 800, relativeTo: .headline)).foregroundStyle(Theme.ink)
+      Text("\(pack.scenes.count) scenes, \(pack.createdAt.formatted(date: .abbreviated, time: .omitted))")
+        .font(.subheadline).foregroundStyle(Theme.muted)
       WriterBadge(writer: pack.writer)
     }
     .padding(.vertical, 2)
@@ -99,14 +114,14 @@ struct MakePackSection: View {
     case let .running(stage):
       HStack(spacing: 10) {
         ProgressView()
-        Text(Self.text(for: stage)).font(.callout)
+        Text(Self.text(for: stage)).font(.callout).foregroundStyle(Theme.ink)
       }
       .accessibilityIdentifier("buildProgress")
     case let .failed(message):
       VStack(alignment: .leading, spacing: 8) {
         Label("Couldn't make the pack", systemImage: "exclamationmark.triangle.fill")
-          .foregroundStyle(.orange).font(.callout.weight(.semibold))
-        Text(message).font(.caption).foregroundStyle(.secondary)
+          .foregroundStyle(Theme.pen).font(.callout.weight(.semibold))
+        Text(message).font(.caption).foregroundStyle(Theme.muted)
         makeButton(title: "Try again")
       }
       .accessibilityIdentifier("buildError")
@@ -120,14 +135,17 @@ struct MakePackSection: View {
       Button {
         Task { await library.makePack() }
       } label: {
-        Label(title, systemImage: "sparkles")
+        Text(title)
+          .font(.headline)
+          .frame(maxWidth: .infinity, minHeight: 50)
       }
+      .buttonStyle(FilledPillStyle())
       .disabled(!library.isOnline)
       .accessibilityIdentifier("makePack")
       Text(library.isOnline
         ? "\(ModelLadder.sceneWriter.primary) writes \(PackBuilder.defaultSceneCount) Montréal scenes; \(FirebaseSpeechMaker.model) voices them in \(PackBuilder.requestedLanguageCode). Takes about a minute."
         : "Needs the internet once. Connect, then make the pack.")
-        .font(.caption).foregroundStyle(.secondary)
+        .font(.caption).foregroundStyle(Theme.muted)
     }
   }
 
@@ -145,10 +163,8 @@ struct MakePackSection: View {
 struct MadeInCloudChip: View {
   var body: some View {
     Label("Made in the cloud, plays offline", systemImage: "icloud.and.arrow.down")
-      .font(.caption.weight(.semibold))
-      .padding(.horizontal, 10)
-      .padding(.vertical, 5)
-      .background(Color.blue.opacity(0.15), in: Capsule())
+      .font(.caption.weight(.bold))
+      .foregroundStyle(Theme.ink)
       .accessibilityIdentifier("madeInCloudChip")
   }
 }
@@ -160,7 +176,7 @@ struct WriterBadge: View {
     Label(writer.usedFallback ? "Written in the cloud by \(writer.model) (fallback)" : "Written in the cloud by \(writer.model)",
           systemImage: "cloud.fill")
       .font(.caption2.weight(.semibold))
-      .foregroundStyle(writer.usedFallback ? .orange : .blue)
+      .foregroundStyle(writer.usedFallback ? Theme.muted : Theme.ink)
       .accessibilityIdentifier("writerBadge")
   }
 }
@@ -170,11 +186,9 @@ struct InferenceBadge: View {
   let modelVersion: String
   var body: some View {
     Label(onDevice ? "Explained on this iPhone with Apple Foundation Models" : "Explained in the cloud with Gemini (\(modelVersion))", systemImage: onDevice ? "iphone" : "cloud.fill")
-      .font(.caption2.weight(.bold))
+      .font(.caption.weight(.semibold))
+      .foregroundStyle(Theme.ink)
       .fixedSize(horizontal: false, vertical: true)
-      .padding(.horizontal, 8)
-      .padding(.vertical, 3)
-      .background((onDevice ? Color.green : Color.blue).opacity(0.18), in: RoundedRectangle(cornerRadius: 8))
       .accessibilityIdentifier("inferenceBadge")
   }
 }
