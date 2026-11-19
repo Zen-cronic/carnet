@@ -13,8 +13,14 @@ struct WhyPresentation: Equatable {
   /// Facts left out because the dictionary could not check them, or they were about other words.
   let hidden: Int
 
+  /// The model's words are shown as the explanation only when the dictionary confirmed or corrected
+  /// at least one fact about this change; otherwise nothing in them was checked.
+  var showsExplanation: Bool { !explanation.isEmpty && !facts.isEmpty }
+
   init(sentence: String, corrected: String? = nil, wrong: String, right: String, checked: ChangeExplanation, report: CheckReport, lexicon: Lexicon = .shared) {
     let about = Self.changeWords(sentence: sentence, corrected: corrected, wrong: wrong, right: right, lexicon: lexicon)
+    // The words a verb-form fact may name: what the change writes and the two words after it.
+    let written = Set(Tokenizer.tokens(right).map(\.key) + Self.following(right, in: corrected ?? ""))
     let wrongWords = Set(Tokenizer.tokens(wrong).map(\.key))
     let rightWords = Set(Tokenizer.tokens(right).map(\.key))
     var lines: [CheckPresentation.FactLine] = []
@@ -30,6 +36,10 @@ struct WhyPresentation: Equatable {
       let k = Lexicon.normalize(fact.kind)
       if k == "form" || k == "agreement", let last = Tokenizer.tokens(fact.value).last?.key,
          wrongWords.contains(last), !rightWords.contains(last) { hidden += 1; continue }
+      // A verb form is shown only when it is a form the change writes. "entrer: entrez (present)" on
+      // "ont entré → sont entrées" is the dictionary fixing a tense the model mislabelled, not this change.
+      if k == "form" || k == "agreement", FactVerifier.statedAuxiliary(fact.value) == nil,
+         let last = Tokenizer.tokens(fact.value).last?.key, !written.contains(last) { hidden += 1; continue }
       add(line)
     }
     // Removed facts were never kept, so they count as hidden too.
@@ -60,13 +70,15 @@ struct WhyPresentation: Equatable {
   /// them in the learner's sentence and in the corrected one, and their lemmas.
   static func changeWords(sentence: String, corrected: String?, wrong: String, right: String, lexicon: Lexicon) -> Set<String> {
     var tokens = Tokenizer.tokens(wrong).map(\.key) + Tokenizer.tokens(right).map(\.key)
-    func following(_ phrase: String, in text: String) -> [String] {
-      guard !phrase.isEmpty, let range = Tokenizer.find(phrase, in: text) else { return [] }
-      return Tokenizer.tokens(text).filter { $0.range.lowerBound >= range.upperBound }.prefix(2).map(\.key)
-    }
     tokens += following(wrong, in: sentence)
     if let corrected { tokens += following(right, in: corrected) }
     return tokens.reduce(into: Set<String>()) { $0.formUnion(keys(for: $1, lexicon: lexicon)) }
+  }
+
+  /// The two words after `phrase` in `text`.
+  static func following(_ phrase: String, in text: String) -> [String] {
+    guard !phrase.isEmpty, let range = Tokenizer.find(phrase, in: text) else { return [] }
+    return Tokenizer.tokens(text).filter { $0.range.lowerBound >= range.upperBound }.prefix(2).map(\.key)
   }
 
   /// A word and what it can be a form of: the noun's singular, the verb's infinitive, the dictionary's lemmas.

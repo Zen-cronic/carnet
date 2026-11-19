@@ -37,7 +37,19 @@ struct WhyExplainer {
   two short sentences of plain English, about this change only.
   """
 
+  /// Without the dictionary tools: the plain on-device model explains from what it knows.
+  static let instructionsWithoutTools = """
+  You explain one correction to an English-speaking learner of French. You get the learner's \
+  sentence and one change that fixes it. List the grammar facts the change relies on (a noun's \
+  gender, a verb form, or the auxiliary a verb takes), then say why the change is right in one or \
+  two short sentences of plain English, about this change only.
+  """
+
   static let maxResponseTokens = 600
+
+  /// The model looks words up in the dictionary before stating them. Debug runs can turn this off
+  /// (`-whyTools off`) to measure the plain model on the same changes.
+  var useTools = true
 
   /// Whether Apple's on-device model can run here.
   static var onDeviceReady: Bool {
@@ -48,7 +60,7 @@ struct WhyExplainer {
     return false
   }
 
-  static func prompt(sentence: String, wrong: String, right: String) -> String {
+  static func prompt(sentence: String, corrected: String? = nil, wrong: String, right: String) -> String {
     let change: String = if wrong.isEmpty {
       "add « \(right) »"
     } else if right.isEmpty {
@@ -56,12 +68,14 @@ struct WhyExplainer {
     } else {
       "« \(wrong) » → « \(right) »"
     }
-    return "Sentence: \(sentence)\nChange: \(change)"
+    var out = "Sentence: \(sentence)\n"
+    if let corrected, corrected != sentence { out += "Corrected sentence: \(corrected)\n" }
+    return out + "Change: \(change)"
   }
 
-  func explain(sentence: String, wrong: String, right: String) async throws -> Outcome {
+  func explain(sentence: String, corrected: String? = nil, wrong: String, right: String) async throws -> Outcome {
     let ai = FirebaseAI.firebaseAI(backend: .googleAI())
-    let prompt = Self.prompt(sentence: sentence, wrong: wrong, right: right)
+    let prompt = Self.prompt(sentence: sentence, corrected: corrected, wrong: wrong, right: right)
     let clock = ContinuousClock()
     let start = clock.now
     var retried = false
@@ -83,8 +97,8 @@ struct WhyExplainer {
     // On-device only: the explanation works with no signal and costs nothing.
     let session = ai.generativeModelSession(
       model: .systemModel(),
-      tools: [LookupNounTool(log: log), ConjugateTool(log: log), AgreementTool(log: log)],
-      instructions: Self.instructions
+      tools: useTools ? [LookupNounTool(log: log), ConjugateTool(log: log), AgreementTool(log: log)] : [],
+      instructions: useTools ? Self.instructions : Self.instructionsWithoutTools
     )
     let sampling: FoundationModels.GenerationOptions.SamplingMode = retry
       ? .random(probabilityThreshold: 0.9, seed: SentenceChecker.retrySeed)

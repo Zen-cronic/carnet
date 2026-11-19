@@ -126,10 +126,15 @@ final class WhyModel {
       return
     }
     phase = .running
-    let (sentence, wrong, right) = (context.sentence, card.wrong, card.right)
+    let (sentence, corrected, wrong, right) = (context.sentence, context.corrected, card.wrong, card.right)
+    var explainer = WhyExplainer()
+    #if DEBUG
+      if UserDefaults.standard.string(forKey: "whyTools") == "off" { explainer.useTools = false }
+    #endif
+    let chosen = explainer
     let result: Result<WhyExplainer.Outcome, any Error> = await WhyQueue.run {
       do {
-        return .success(try await WhyExplainer().explain(sentence: sentence, wrong: wrong, right: right))
+        return .success(try await chosen.explain(sentence: sentence, corrected: corrected, wrong: wrong, right: right))
       } catch {
         return .failure(error)
       }
@@ -250,7 +255,7 @@ struct WhyAnswer: View {
 
       NotebookPage(margin: false) {
         VStack(alignment: .leading, spacing: 12) {
-          if !presentation.explanation.isEmpty {
+          if presentation.showsExplanation {
             Text(presentation.explanation)
               .font(.body)
               .foregroundStyle(Theme.ink)
@@ -267,11 +272,24 @@ struct WhyAnswer: View {
             FactRow(fact: fact)
               .accessibilityIdentifier("whyFact")
           }
-          if presentation.facts.isEmpty {
-            Text("No grammar fact here that the dictionary can check.")
-              .font(.footnote)
-              .foregroundStyle(Theme.muted)
+          if !presentation.showsExplanation {
+            Text("The dictionary couldn't check anything in the model's explanation, so it isn't shown as fact.")
+              .font(.callout)
+              .foregroundStyle(Theme.ink)
               .fixedSize(horizontal: false, vertical: true)
+            if !presentation.explanation.isEmpty {
+              DisclosureGroup("The model's unchecked words") {
+                Text(presentation.explanation)
+                  .font(.footnote)
+                  .foregroundStyle(Theme.muted)
+                  .fixedSize(horizontal: false, vertical: true)
+                  .frame(maxWidth: .infinity, alignment: .leading)
+                  .padding(.top, 6)
+              }
+              .font(.footnote.weight(.semibold))
+              .foregroundStyle(Theme.ink)
+              .accessibilityIdentifier("whyUnchecked")
+            }
           }
         }
       }

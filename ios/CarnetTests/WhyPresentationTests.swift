@@ -57,6 +57,16 @@ struct WhyPresentationTests {
     #expect(p.hidden == 2)
   }
 
+  @Test func keepsAnExplanationWithNothingCheckedOutOfTheAnswer() {
+    // Nothing the dictionary can rule on: the model's words are not presented as the reason.
+    let p = present(sentence: "Je coupe la fromage.", wrong: "la", right: "le", facts: [fact("gender", "brouzoufle", "féminin")], explanation: "Because the cheese is soft.")
+    #expect(p.facts.isEmpty)
+    #expect(!p.showsExplanation)
+    #expect(p.explanation == "Because the cheese is soft.")
+    let checked = present(sentence: "Je coupe la fromage.", wrong: "la", right: "le", facts: [fact("gender", "fromage", "masculin")], explanation: "Fromage is masculine.")
+    #expect(checked.showsExplanation)
+  }
+
   @Test func countsARemovedFactAsHidden() {
     // An être participle that agrees with nobody: the dictionary disagrees with no single answer.
     let p = present(sentence: "Elles sont parti tôt.", wrong: "parti", right: "parties", facts: [fact("agreement", "partir", "partirent")])
@@ -97,8 +107,23 @@ struct WhyPresentationTests {
     #expect(p.hidden == 1)
   }
 
+  @Test func hidesAFormFixForATenseTheModelMislabelled() {
+    // The model files the change's own participle as a present form; the dictionary's present form is not this change.
+    let p = present(sentence: "Les garçons ont entré dans le garage.", corrected: "Les garçons sont entrés dans le garage.", wrong: "ont entré", right: "sont entrés", facts: [fact("form", "entrer", "entrés", tense: "present", person: 6)])
+    #expect(p.facts.isEmpty)
+    #expect(!p.overruled)
+  }
+
+  @Test func showsAFormFixThatTheChangeWrites() {
+    let p = present(sentence: "Il faut que vous finissez ce gâteau.", corrected: "Il faut que vous finissiez ce gâteau.", wrong: "finissez", right: "finissiez", facts: [fact("form", "finir", "finissez", tense: "subjonctif", person: 5)])
+    #expect(p.facts == [.init(text: "finir: finissiez (subjonctif)", status: .corrected(modelSaid: "finissez"))])
+    #expect(p.overruled)
+  }
+
   @Test func asksAboutTheOneChangeInTheSentence() {
     #expect(WhyExplainer.prompt(sentence: "Je coupe la fromage.", wrong: "la", right: "le") == "Sentence: Je coupe la fromage.\nChange: « la » → « le »")
+    #expect(WhyExplainer.prompt(sentence: "Je coupe la fromage.", corrected: "Je coupe le fromage.", wrong: "la", right: "le")
+      == "Sentence: Je coupe la fromage.\nCorrected sentence: Je coupe le fromage.\nChange: « la » → « le »")
     #expect(WhyExplainer.prompt(sentence: "Je coupe fromage.", wrong: "", right: "le").hasSuffix("Change: add « le »"))
     #expect(WhyExplainer.prompt(sentence: "Je le coupe le fromage.", wrong: "le", right: "").hasSuffix("Change: remove « le »"))
   }
