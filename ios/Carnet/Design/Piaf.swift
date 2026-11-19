@@ -7,6 +7,8 @@ import SwiftUI
 struct Piaf: View {
   enum Mood: Equatable {
     case idle
+    /// Looking down at a page with the pen ready to write (the empty state).
+    case writing
     case thinking
     case happy
     case spotted
@@ -16,6 +18,7 @@ struct Piaf: View {
   var mood: Mood = .idle
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @Environment(\.colorScheme) private var colorScheme
+  @State private var hop: CGFloat = 0
 
   var body: some View {
     TimelineView(.animation(minimumInterval: 1 / 30, paused: mood != .thinking || reduceMotion)) { timeline in
@@ -28,6 +31,13 @@ struct Piaf: View {
       }
     }
     .aspectRatio(100 / 112, contentMode: .fit)
+    .offset(y: hop)
+    .onChange(of: mood, initial: true) { _, new in
+      // A small hop when it finds something, or when the sentence is clean. Skipped under Reduce Motion.
+      guard !reduceMotion, new == .spotted || new == .happy else { return }
+      withAnimation(.easeOut(duration: 0.14)) { hop = -10 }
+      withAnimation(.easeIn(duration: 0.22).delay(0.14)) { hop = 0 }
+    }
     .accessibilityHidden(true)
   }
 
@@ -126,7 +136,8 @@ struct Piaf: View {
     default:
       let look: CGPoint = switch mood {
       case .thinking: CGPoint(x: 3.5 * sin(time * 2.2), y: -3.5)
-      case .spotted: CGPoint(x: 3, y: 3.5)
+      case .spotted: CGPoint(x: 0, y: 0)
+      case .writing: CGPoint(x: 3.5, y: 4)
       default: CGPoint(x: 1.2, y: 1)
       }
       for c in eyes {
@@ -137,6 +148,19 @@ struct Piaf: View {
         context.fill(Path(ellipseIn: CGRect(x: p.x - 4.8, y: p.y - 4.8, width: 9.6, height: 9.6)), with: .color(o))
         context.fill(Path(ellipseIn: CGRect(x: p.x - 3.2, y: p.y - 3.4, width: 2.8, height: 2.8)), with: .color(.white))
       }
+    }
+
+    // Spotted a mistake: raised brows and a red "!" by its head.
+    if mood == .spotted {
+      var brows = Path()
+      for c in eyes {
+        brows.move(to: CGPoint(x: c.x - 7, y: c.y - 15))
+        brows.addQuadCurve(to: CGPoint(x: c.x + 7, y: c.y - 15), control: CGPoint(x: c.x, y: c.y - 20))
+      }
+      context.stroke(brows, with: .color(o), style: StrokeStyle(lineWidth: 3, lineCap: .round))
+      let bang = Path(roundedRect: CGRect(x: 6, y: 2, width: 6, height: 16), cornerRadius: 3)
+      context.fill(bang, with: .color(Self.pen))
+      context.fill(Path(ellipseIn: CGRect(x: 6, y: 21, width: 6, height: 6)), with: .color(Self.pen))
     }
 
     // Beak
@@ -153,12 +177,13 @@ struct Piaf: View {
     let tap = mood == .thinking ? 4 * sin(time * 6) : 0
     let angle: Double = switch mood {
     case .spotted: 12
+    case .writing: -40
     case .happy: -15
     default: 24 + tap
     }
     var penContext = context
     // Raised, the pen sits outside the body so it never crosses the face.
-    penContext.translateBy(x: mood == .spotted ? 89 : 84, y: mood == .spotted ? 50 : 74)
+    penContext.translateBy(x: mood == .spotted ? 89 : mood == .writing ? 86 : 84, y: mood == .spotted ? 50 : mood == .writing ? 80 : 74)
     penContext.rotate(by: .degrees(angle))
     let barrel = Path(roundedRect: CGRect(x: -3.5, y: -30, width: 7, height: 32), cornerRadius: 3.5)
     penContext.fill(barrel, with: .color(Self.pen))

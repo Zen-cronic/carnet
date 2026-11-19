@@ -46,6 +46,19 @@ enum Theme {
     return UIFontMetrics(forTextStyle: style).scaledFont(for: base)
   }
 
+  /// Navigation bar titles in Gabarito and ink, for every screen that shows one (the Listen tab, Measure).
+  static func styleNavigationBars() {
+    let appearance = UINavigationBarAppearance()
+    appearance.configureWithTransparentBackground()
+    appearance.backgroundColor = UIColor(desk)
+    appearance.largeTitleTextAttributes = [.font: gabarito(size: 34, weight: 900, style: .largeTitle), .foregroundColor: UIColor(ink)]
+    appearance.titleTextAttributes = [.font: gabarito(size: 17, weight: 800, style: .headline), .foregroundColor: UIColor(ink)]
+    let bar = UINavigationBar.appearance()
+    bar.standardAppearance = appearance
+    bar.scrollEdgeAppearance = appearance
+    bar.compactAppearance = appearance
+  }
+
   /// Registers the bundled font once (the variable font carries every weight).
   private static let registerFonts: Void = {
     if let url = Bundle.main.url(forResource: "Gabarito-Variable", withExtension: "ttf") {

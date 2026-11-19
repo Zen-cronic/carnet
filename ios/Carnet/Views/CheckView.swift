@@ -49,6 +49,8 @@ struct CheckView: View {
           } else {
             header
             if !onDeviceReady {
+              PiafScene(kind: .asleep)
+                .padding(.top, -6)
               UnavailablePanel(reason: availability)
             }
             editor
@@ -57,6 +59,10 @@ struct CheckView: View {
               FailurePanel(message: message)
             }
             actions
+            if showsWaitingScene {
+              PiafScene(kind: .waiting)
+                .padding(.top, 18)
+            }
           }
         }
         .padding(.horizontal, 16)
@@ -131,14 +137,19 @@ struct CheckView: View {
           .fixedSize(horizontal: false, vertical: true)
           .padding(.bottom, 6)
         Spacer(minLength: 0)
-        Piaf(mood: mood)
-          .frame(width: 84)
-          .padding(.top, -40)
-          .padding(.bottom, -8)
+        // When the sparrow has the stage below (empty or asleep), it isn't repeated up here.
+        if onDeviceReady, !showsWaitingScene {
+          Piaf(mood: mood)
+            .frame(width: 84)
+            .padding(.top, -40)
+            .padding(.bottom, -8)
+        }
       }
     }
     .padding(.top, 14)
   }
+
+  private var showsWaitingScene: Bool { onDeviceReady && phase == .editing && text.isEmpty }
 
   private var editor: some View {
     NotebookPage {

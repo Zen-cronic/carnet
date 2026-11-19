@@ -11,7 +11,7 @@ struct ResultView: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 14) {
-      Text(p.isClean ? "No mistakes found" : (p.cards.count == 1 ? "1 thing to fix" : "\(p.cards.count) things to fix"))
+      Text(p.isClean ? "Nothing flagged" : (p.cards.count == 1 ? "1 thing to fix" : "\(p.cards.count) things to fix"))
         .font(Theme.display(34))
         .foregroundStyle(Theme.ink)
         .fixedSize(horizontal: false, vertical: true)
@@ -21,10 +21,12 @@ struct ResultView: View {
         WhereItRanBadge(answer: answer)
           .padding(.bottom, 8)
         Spacer(minLength: 0)
-        Piaf(mood: mood)
-          .frame(width: 84)
-          .padding(.top, -40)
-          .padding(.bottom, -6)
+        if !p.isClean {
+          Piaf(mood: mood)
+            .frame(width: 84)
+            .padding(.top, -40)
+            .padding(.bottom, -6)
+        }
       }
       NotebookPage {
         VStack(alignment: .leading, spacing: 14) {
@@ -45,6 +47,11 @@ struct ResultView: View {
           }
           VerdictChip(chip: p.chip, nothingShown: p.isClean)
         }
+      }
+
+      if p.isClean {
+        PiafScene(kind: .clean)
+          .padding(.vertical, 6)
       }
 
       ForEach(p.cards) { card in
