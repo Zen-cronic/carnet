@@ -144,7 +144,7 @@ struct MakePackSection: View {
 /// The promise of the pack: the cloud made it, the phone plays it with no signal.
 struct MadeInCloudChip: View {
   var body: some View {
-    Label("Made in the cloud · plays offline", systemImage: "icloud.and.arrow.down")
+    Label("Made in the cloud, plays offline", systemImage: "icloud.and.arrow.down")
       .font(.caption.weight(.semibold))
       .padding(.horizontal, 10)
       .padding(.vertical, 5)
@@ -153,11 +153,11 @@ struct MadeInCloudChip: View {
   }
 }
 
-/// "Written by gemini-4-hydrogen", or the fallback model with a label, from what really produced the pack.
+/// "Written in the cloud by gemini-4-hydrogen", or the fallback model with a label, from what really produced the pack.
 struct WriterBadge: View {
   let writer: WriterProvenance
   var body: some View {
-    Label(writer.usedFallback ? "CLOUD · written by \(writer.model) (fallback)" : "CLOUD · written by \(writer.model)",
+    Label(writer.usedFallback ? "Written in the cloud by \(writer.model) (fallback)" : "Written in the cloud by \(writer.model)",
           systemImage: "cloud.fill")
       .font(.caption2.weight(.semibold))
       .foregroundStyle(writer.usedFallback ? .orange : .blue)
@@ -169,11 +169,12 @@ struct InferenceBadge: View {
   let onDevice: Bool
   let modelVersion: String
   var body: some View {
-    Label(onDevice ? "ON-DEVICE · Apple model" : "CLOUD · \(modelVersion)", systemImage: onDevice ? "iphone" : "cloud.fill")
+    Label(onDevice ? "Explained on this iPhone with Apple Foundation Models" : "Explained in the cloud with Gemini (\(modelVersion))", systemImage: onDevice ? "iphone" : "cloud.fill")
       .font(.caption2.weight(.bold))
+      .fixedSize(horizontal: false, vertical: true)
       .padding(.horizontal, 8)
       .padding(.vertical, 3)
-      .background((onDevice ? Color.green : Color.blue).opacity(0.18), in: Capsule())
+      .background((onDevice ? Color.green : Color.blue).opacity(0.18), in: RoundedRectangle(cornerRadius: 8))
       .accessibilityIdentifier("inferenceBadge")
   }
 }
