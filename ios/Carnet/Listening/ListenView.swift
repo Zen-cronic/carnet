@@ -4,77 +4,62 @@ import SwiftUI
 struct ListenView: View {
   @State private var library = ListeningLibrary()
   @State private var path: [ListenRoute] = []
+  @State private var availability = SentenceChecker.onDeviceAvailability
 
   var body: some View {
     NavigationStack(path: $path) {
-      List {
-        // Same header as the Write tab: a heavy title, one plain line, and the mascot.
-        Section {
-          HStack(alignment: .bottom, spacing: 12) {
-            VStack(alignment: .leading, spacing: 6) {
-              Text("Listen to French")
-                .font(Theme.display(34))
-                .foregroundStyle(Theme.ink)
-                .accessibilityAddTraits(.isHeader)
-              Text("Short Montréal scenes with questions. Each pack is made in the cloud once, then plays with no signal.")
-                .font(.subheadline)
-                .foregroundStyle(Theme.muted)
-                .fixedSize(horizontal: false, vertical: true)
-            }
-            Spacer(minLength: 0)
-            if !library.packs.isEmpty {
-              Mascot(mood: .idle).frame(width: 70)
-            }
-          }
-          .listRowBackground(Color.clear)
-          .listRowInsets(EdgeInsets(top: 8, leading: 4, bottom: 4, trailing: 4))
-        }
-        Section {
+      ScrollView {
+        VStack(alignment: .leading, spacing: 18) {
+          header
           if !library.isOnline {
-            Label("Offline. Your saved packs still play, and explanations run on this phone.", systemImage: "wifi.slash")
+            Label("Offline. Your saved packs still play, and explanations run on this iPhone.", systemImage: "wifi.slash")
               .font(.footnote)
               .foregroundStyle(Theme.muted)
+              .fixedSize(horizontal: false, vertical: true)
               .accessibilityIdentifier("offlineNote")
           }
-        }
-        .listRowBackground(Theme.page)
-        Section("Your packs") {
           if !library.loaded {
-            ProgressView()
+            ProgressView().frame(maxWidth: .infinity)
           } else if library.packs.isEmpty {
-            VStack(spacing: 10) {
-              Mascot(mood: .idle)
-                .frame(width: 110)
-              Text("No listening pack yet")
-                .font(Theme.display(24, relativeTo: .title2))
-                .foregroundStyle(Theme.ink)
-              Text("Make this week's pack while you're online. It plays with no signal afterwards.")
-                .font(.subheadline)
-                .foregroundStyle(Theme.muted)
-                .multilineTextAlignment(.center)
+            NotebookPage(margin: false) {
+              VStack(spacing: 10) {
+                Mascot(mood: .idle)
+                  .frame(width: 110)
+                Text("No listening pack yet")
+                  .font(Theme.display(24, relativeTo: .title2))
+                  .foregroundStyle(Theme.ink)
+                Text("Make this week's pack while you're online. It plays with no signal afterwards.")
+                  .font(.subheadline)
+                  .foregroundStyle(Theme.muted)
+                  .multilineTextAlignment(.center)
+              }
+              .frame(maxWidth: .infinity)
             }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 12)
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("emptyPacks")
           } else {
             ForEach(library.packs) { pack in
               NavigationLink(value: ListenRoute.pack(pack.id)) { PackRow(pack: pack) }
+                .buttonStyle(.plain)
             }
           }
-        }
-        .listRowBackground(Theme.page)
-        Section {
           MakePackSection(library: library)
+            .padding(.top, 4)
         }
-        .listRowBackground(Theme.page)
+        .padding(.horizontal, 16)
       }
-      .scrollContentBackground(.hidden)
-      .background(Theme.desk)
-      .tint(Theme.pen)
-      .contentMargins(.bottom, 96, for: .scrollContent)
-      .navigationTitle("Listen")
+      .safeAreaInset(edge: .top, spacing: 0) {
+        // The same header as the Write tab: the wordmark and whether checks work offline.
+        CarnetHeader(availability: $availability)
+          .padding(.horizontal, 16)
+          .padding(.bottom, 8)
+          .background(Theme.desk)
+          .overlay(alignment: .bottom) { Rectangle().fill(Theme.ink.opacity(0.08)).frame(height: 0.5) }
+      }
+      .contentMargins(.bottom, Theme.tabBarClearance, for: .scrollContent)
+      .background(Theme.desk.ignoresSafeArea())
       .toolbar(.hidden, for: .navigationBar)
+      .navigationTitle("Listen")
       .navigationDestination(for: ListenRoute.self) { route in
         switch route {
         case let .pack(id):
@@ -86,12 +71,39 @@ struct ListenView: View {
         }
       }
     }
+    .tint(Theme.ink)
     .task {
       library.load()
       #if DEBUG
         await debugLaunch()
       #endif
     }
+  }
+
+  /// A heavy title, one plain line, and the mascot, as on the Write tab.
+  private var header: some View {
+    VStack(alignment: .leading, spacing: 6) {
+      Text("Listen to French")
+        .font(Theme.display(34))
+        .foregroundStyle(Theme.ink)
+        .fixedSize(horizontal: false, vertical: true)
+        .accessibilityAddTraits(.isHeader)
+      HStack(alignment: .bottom, spacing: 12) {
+        Text("Short Montréal scenes with questions. Each week's pack downloads once, then plays with no signal.")
+          .font(.subheadline)
+          .foregroundStyle(Theme.muted)
+          .fixedSize(horizontal: false, vertical: true)
+          .padding(.bottom, 6)
+        Spacer(minLength: 0)
+        if !library.packs.isEmpty {
+          Mascot(mood: .idle)
+            .frame(width: 84)
+            .padding(.top, -40)
+            .padding(.bottom, -2)
+        }
+      }
+    }
+    .padding(.top, 14)
   }
 
   #if DEBUG
@@ -118,13 +130,55 @@ enum ListenRoute: Hashable {
 struct PackRow: View {
   let pack: ListeningPack
   var body: some View {
-    VStack(alignment: .leading, spacing: 4) {
-      Text(pack.title).font(Theme.display(19, weight: 800, relativeTo: .headline)).foregroundStyle(Theme.ink)
-      Text("\(pack.scenes.count) scenes, \(pack.createdAt.formatted(date: .abbreviated, time: .omitted))")
-        .font(.subheadline).foregroundStyle(Theme.muted)
-      WriterBadge(writer: pack.writer)
+    NotebookPage(margin: false) {
+      HStack(spacing: 12) {
+        VStack(alignment: .leading, spacing: 4) {
+          Text(pack.shortTitle)
+            .font(Theme.display(24, weight: 850, relativeTo: .title2))
+            .foregroundStyle(Theme.ink)
+          Text(pack.summary)
+            .font(.subheadline)
+            .foregroundStyle(Theme.ink)
+          Label("Made in the cloud, plays offline", systemImage: "icloud.and.arrow.down")
+            .font(.caption)
+            .foregroundStyle(Theme.muted)
+        }
+        Spacer(minLength: 0)
+        Image(systemName: "chevron.right")
+          .font(.subheadline.weight(.semibold))
+          .foregroundStyle(Theme.muted)
+      }
     }
-    .padding(.vertical, 2)
+    .accessibilityElement(children: .combine)
+  }
+}
+
+extension ListeningPack {
+  /// "Week of Nov 18": short enough for a navigation title. The writer's long title stays in the data.
+  var shortTitle: String { "Week of \(createdAt.formatted(.dateTime.month(.abbreviated).day()))" }
+
+  /// "6 scenes, about 3 minutes of audio".
+  var summary: String {
+    let seconds = scenes.compactMap(\.audio?.seconds).reduce(0, +)
+    let scenesText = "\(scenes.count) scene\(scenes.count == 1 ? "" : "s")"
+    guard seconds > 0 else { return scenesText }
+    let minutes = max(1, Int((seconds / 60).rounded()))
+    return "\(scenesText), about \(minutes) minute\(minutes == 1 ? "" : "s") of audio"
+  }
+
+  /// The models that made the pack, in one small line.
+  var modelsLine: String {
+    "Written by \(writer.model)\(writer.usedFallback ? " (backup model)" : ""), voiced by \(voice.model)"
+  }
+
+  /// "Kore, Canadian French": the same voice label on the pack page and the player.
+  static func voiceLabel(name: String, languageCode: String) -> String {
+    let language = switch languageCode {
+    case "fr-CA": "Canadian French"
+    case "fr-FR": "French from France"
+    default: languageCode
+    }
+    return "\(name), \(language)"
   }
 }
 
@@ -142,7 +196,7 @@ struct MakePackSection: View {
     case let .failed(message):
       VStack(alignment: .leading, spacing: 8) {
         Label("Couldn't make the pack", systemImage: "exclamationmark.triangle.fill")
-          .foregroundStyle(Theme.pen).font(.callout.weight(.semibold))
+          .foregroundStyle(Theme.ink).font(.callout.weight(.semibold))
         Text(message).font(.caption).foregroundStyle(Theme.muted)
         makeButton(title: "Try again")
       }
@@ -165,7 +219,7 @@ struct MakePackSection: View {
       .disabled(!library.isOnline)
       .accessibilityIdentifier("makePack")
       Text(library.isOnline
-        ? "\(ModelLadder.sceneWriter.primary) writes \(PackBuilder.defaultSceneCount) Montréal scenes. \(FirebaseSpeechMaker.model) voices them in \(PackBuilder.requestedLanguageCode). Takes about a minute."
+        ? "Gemini writes \(PackBuilder.defaultSceneCount) Montréal scenes in the cloud and voices them in Canadian French. Takes about a minute."
         : "Needs the internet once. Connect, then make the pack.")
         .font(.caption).foregroundStyle(Theme.muted)
     }
@@ -181,33 +235,14 @@ struct MakePackSection: View {
   }
 }
 
-/// The promise of the pack: the cloud made it, the phone plays it with no signal.
-struct MadeInCloudChip: View {
-  var body: some View {
-    Label("Made in the cloud, plays offline", systemImage: "icloud.and.arrow.down")
-      .font(.caption.weight(.bold))
-      .foregroundStyle(Theme.ink)
-      .accessibilityIdentifier("madeInCloudChip")
-  }
-}
-
-/// "Written in the cloud by gemini-4-hydrogen", or the fallback model with a label, from what really produced the pack.
-struct WriterBadge: View {
-  let writer: WriterProvenance
-  var body: some View {
-    Label(writer.usedFallback ? "Written in the cloud by \(writer.model) (fallback)" : "Written in the cloud by \(writer.model)",
-          systemImage: "cloud.fill")
-      .font(.caption2.weight(.semibold))
-      .foregroundStyle(writer.usedFallback ? Theme.muted : Theme.ink)
-      .accessibilityIdentifier("writerBadge")
-  }
-}
-
+/// One line for where an explanation came from, the same shape as the Write tab's source line.
 struct InferenceBadge: View {
   let onDevice: Bool
   let modelVersion: String
+  var factsChecked = false
   var body: some View {
-    Label(onDevice ? "Explained on this iPhone with Apple Foundation Models" : "Explained in the cloud with Gemini (\(modelVersion))", systemImage: onDevice ? "iphone" : "cloud.fill")
+    let place = onDevice ? "Explained on this iPhone by Apple Foundation Models" : "Explained in the cloud by Gemini"
+    Label(factsChecked ? "\(place), grammar facts checked against a French dictionary" : place, systemImage: onDevice ? "iphone" : "cloud")
       .font(.caption.weight(.semibold))
       .foregroundStyle(Theme.ink)
       .fixedSize(horizontal: false, vertical: true)

@@ -88,7 +88,7 @@ struct LadderError: Error, CustomStringConvertible {
 
   var description: String {
     switch failure {
-    case .offline: "You're offline. Making a pack needs the internet once; saved packs play offline."
+    case .offline: "You're offline. Making a pack needs the internet once, and saved packs play offline."
     default: "The cloud models could not write a pack (\(attempts.map { "\($0.model): \($0.outcome)" }.joined(separator: "; ")))."
     }
   }

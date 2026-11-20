@@ -16,130 +16,165 @@ struct SceneView: View {
 
   var body: some View {
     ScrollViewReader { scroller in
-    List {
-      Section {
-        Text(scene.situation).font(.callout).foregroundStyle(Theme.ink)
-        Text(scene.speaker).font(.caption).foregroundStyle(Theme.muted)
-        playerRow
-      }
-      .listRowBackground(Theme.page)
+      ScrollView {
+        VStack(alignment: .leading, spacing: 16) {
+          NotebookPage {
+            VStack(alignment: .leading, spacing: 10) {
+              Text(scene.situation)
+                .font(.callout)
+                .foregroundStyle(Theme.ink)
+                .fixedSize(horizontal: false, vertical: true)
+              Text(scene.speaker)
+                .font(.caption)
+                .foregroundStyle(Theme.muted)
+              playerRow
+            }
+          }
+          .padding(.top, 8)
 
-      Section("Questions") {
-        ForEach(Array(scene.questions.enumerated()), id: \.offset) { qi, q in
-          QuestionBlock(question: q, picked: picks[qi]) { picks[qi] = $0 }
-        }
-        if allAnswered {
-          let right = scene.questions.indices.filter { picks[$0] == scene.questions[$0].answer }.count
-          HStack(alignment: .bottom) {
-            Text("\(right) of \(scene.questions.count) right")
-              .font(Theme.display(22, relativeTo: .headline))
-              .foregroundStyle(Theme.ink)
-              .accessibilityIdentifier("sceneScore")
-            Spacer(minLength: 0)
-            // The same mascot as the Write tab: pleased with a full score, pen raised at a miss.
-            Mascot(mood: right == scene.questions.count ? .happy : .spotted)
-              .frame(width: 76)
+          sectionTitle("Questions")
+          ForEach(Array(scene.questions.enumerated()), id: \.offset) { qi, q in
+            NotebookPage {
+              QuestionBlock(question: q, picked: picks[qi]) { picks[qi] = $0 }
+            }
+            .id("q\(qi)")
           }
-          .id("score")
-        }
-      }
-      .listRowBackground(Theme.page)
+          if allAnswered {
+            let right = scene.questions.indices.filter { picks[$0] == scene.questions[$0].answer }.count
+            HStack(alignment: .bottom) {
+              Text("\(right) of \(scene.questions.count) right")
+                .font(Theme.display(30, relativeTo: .title))
+                .foregroundStyle(Theme.ink)
+                .accessibilityIdentifier("sceneScore")
+                .padding(.bottom, 10)
+              Spacer(minLength: 0)
+              // The same mascot as the Write tab: pleased with a full score, pen raised at a miss.
+              Mascot(mood: right == scene.questions.count ? .happy : .spotted)
+                .frame(width: 84)
+            }
+            .id("score")
+          }
 
-      if allAnswered || showTranscript {
-        Section {
-          ForEach(scene.keyLines) { line in
-            LineRow(text: line.text, gloss: line.gloss) { explaining = ExplainRequest(line: line.text, gloss: line.gloss) }
+          if allAnswered || showTranscript {
+            sectionTitle("Lines people miss")
+            NotebookPage(margin: false) {
+              VStack(alignment: .leading, spacing: 0) {
+                ForEach(Array(scene.keyLines.enumerated()), id: \.element.id) { n, line in
+                  LineRow(text: line.text, gloss: line.gloss) { explaining = ExplainRequest(line: line.text, gloss: line.gloss) }
+                    .padding(.vertical, 12)
+                    .overlay(alignment: .top) { if n > 0 { Rectangle().fill(Theme.ruling).frame(height: 1) } }
+                }
+              }
+              .padding(.vertical, -6)
+            }
+            .id("lines")
+            Text("Explanations run on this iPhone with Apple's model. Grammar facts in them are checked against a French dictionary.")
+              .font(.caption)
+              .foregroundStyle(Theme.muted)
+              .fixedSize(horizontal: false, vertical: true)
           }
-        } header: {
-          Text("Lines people miss")
-        } footer: {
-          Text("Explanations run on this phone with Apple's model. A dictionary checks every grammar fact.")
-        }
-        .listRowBackground(Theme.page)
-      }
 
-      Section {
-        Button(showTranscript ? "Hide transcript" : "Show transcript") { showTranscript.toggle() }
-          .accessibilityIdentifier("transcriptToggle")
-        if showTranscript {
-          ForEach(scene.sentences, id: \.self) { sentence in
-            LineRow(text: sentence, gloss: nil) { explaining = ExplainRequest(line: sentence, gloss: nil) }
+          Button(showTranscript ? "Hide transcript" : "Show transcript") { showTranscript.toggle() }
+            .buttonStyle(OutlinePillStyle())
+            .accessibilityIdentifier("transcriptToggle")
+          if showTranscript {
+            NotebookPage(margin: false) {
+              VStack(alignment: .leading, spacing: 0) {
+                ForEach(Array(scene.sentences.enumerated()), id: \.offset) { n, sentence in
+                  LineRow(text: sentence, gloss: nil) { explaining = ExplainRequest(line: sentence, gloss: nil) }
+                    .padding(.vertical, 12)
+                    .overlay(alignment: .top) { if n > 0 { Rectangle().fill(Theme.ruling).frame(height: 1) } }
+                }
+              }
+              .padding(.vertical, -6)
+            }
           }
         }
+        .padding(.horizontal, 16)
       }
-      .listRowBackground(Theme.page)
-    }
-    .scrollContentBackground(.hidden)
-    .background(Theme.desk)
-    .tint(Theme.pen)
-    .contentMargins(.bottom, 96, for: .scrollContent)
-    .navigationTitle(scene.title)
-    .navigationBarTitleDisplayMode(.inline)
-    .sheet(item: $explaining) { request in
-      LineExplainSheet(line: request.line, gloss: request.gloss, scene: scene)
-        .presentationDetents([.medium, .large], selection: $detent)
-    }
-    .onAppear {
-      player.load(store.audioURL(for: scene, in: pack))
-      #if DEBUG
-        debugLaunch()
-        // Screenshots of the graded score: -listenScrollTo score.
-        if let target = UserDefaults.standard.string(forKey: "listenScrollTo") {
-          Task {
-            try? await Task.sleep(for: .seconds(1))
-            scroller.scrollTo(target, anchor: .center)
+      .contentMargins(.bottom, Theme.tabBarClearance, for: .scrollContent)
+      .background(Theme.desk.ignoresSafeArea())
+      .navigationTitle(scene.title)
+      .navigationBarTitleDisplayMode(.inline)
+      .sheet(item: $explaining) { request in
+        LineExplainSheet(line: request.line, gloss: request.gloss, scene: scene)
+          .presentationDetents([.medium, .large], selection: $detent)
+      }
+      .onAppear {
+        player.load(store.audioURL(for: scene, in: pack))
+        #if DEBUG
+          debugLaunch()
+          // Screenshots of the graded score: -listenScrollTo score.
+          if let target = UserDefaults.standard.string(forKey: "listenScrollTo") {
+            Task {
+              try? await Task.sleep(for: .seconds(1))
+              scroller.scrollTo(target, anchor: .center)
+            }
           }
-        }
-      #endif
-    }
+        #endif
+      }
     }
     .onDisappear { player.stop() }
+  }
+
+  private func sectionTitle(_ text: String) -> some View {
+    Text(text)
+      .font(Theme.display(20, weight: 800, relativeTo: .title3))
+      .foregroundStyle(Theme.ink)
+      .accessibilityAddTraits(.isHeader)
+      .padding(.top, 6)
   }
 
   private var allAnswered: Bool { picks.count == scene.questions.count }
 
   @ViewBuilder private var playerRow: some View {
     if player.isLoaded {
-      HStack(spacing: 14) {
-        Button {
-          player.toggle()
-        } label: {
-          Image(systemName: player.isPlaying ? "pause.circle.fill" : "play.circle.fill")
-            .font(.system(size: 44))
-            .foregroundStyle(Theme.action)
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(player.isPlaying ? "Pause" : "Play")
-        .accessibilityIdentifier("playButton")
-        VStack(alignment: .leading, spacing: 4) {
-          ProgressView(value: player.progress)
-          HStack {
-            Text("\(Self.clock(player.currentTime)) / \(Self.clock(player.duration))")
-            Spacer()
-            if let audio = scene.audio {
-              Text("\(audio.voiceName), \(audio.languageCode)")
-            }
+      VStack(alignment: .leading, spacing: 6) {
+        HStack(spacing: 14) {
+          Button {
+            player.toggle()
+          } label: {
+            Image(systemName: player.isPlaying ? "pause.circle.fill" : "play.circle.fill")
+              .font(.system(size: 46))
+              .foregroundStyle(Theme.ink)
           }
-          .font(.caption.monospacedDigit())
-          .foregroundStyle(Theme.muted)
+          .buttonStyle(.plain)
+          .accessibilityLabel(player.isPlaying ? "Pause" : "Play")
+          .accessibilityIdentifier("playButton")
+          VStack(alignment: .leading, spacing: 4) {
+            ProgressView(value: player.progress)
+              .tint(Theme.ink)
+            Text("\(Self.clock(player.currentTime)) / \(Self.clock(scene.audio?.seconds ?? player.duration))")
+              .font(.caption.monospacedDigit())
+              .foregroundStyle(Theme.muted)
+          }
+          Button {
+            player.replay(seconds: 5)
+          } label: {
+            Image(systemName: "gobackward.5")
+              .font(.title3.weight(.semibold))
+              .foregroundStyle(Theme.ink)
+              .frame(width: 44, height: 44)
+          }
+          .buttonStyle(.plain)
+          .accessibilityLabel("Back 5 seconds")
         }
-        Button {
-          player.replay(seconds: 5)
-        } label: {
-          Image(systemName: "gobackward.5")
+        if let audio = scene.audio {
+          Text("Voice: \(ListeningPack.voiceLabel(name: audio.voiceName, languageCode: audio.languageCode))")
+            .font(.caption)
+            .foregroundStyle(Theme.muted)
         }
-        .buttonStyle(.plain)
-        .accessibilityLabel("Back 5 seconds")
       }
-      .padding(.vertical, 4)
+      .padding(.top, 4)
     } else {
       Label("No audio for this scene. Read the transcript instead.", systemImage: "speaker.slash")
         .font(.footnote).foregroundStyle(Theme.muted)
     }
   }
 
+  /// "0:24", rounded to the nearest second, for the scene list and the player alike.
   static func clock(_ t: TimeInterval) -> String {
-    let s = Int(t.rounded(.down))
+    let s = Int(t.rounded())
     return String(format: "%d:%02d", s / 60, s % 60)
   }
 
@@ -189,47 +224,69 @@ struct QuestionBlock: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 8) {
-      Text(question.prompt).font(.body.weight(.semibold)).foregroundStyle(Theme.ink)
+      Text(question.prompt)
+        .font(.body.weight(.semibold))
+        .foregroundStyle(Theme.ink)
+        .fixedSize(horizontal: false, vertical: true)
       ForEach(Array(question.choices.enumerated()), id: \.offset) { i, choice in
-        Button {
-          if picked == nil { pick(i) }
-        } label: {
-          HStack(alignment: .top) {
-            Text(["A", "B", "C", "D", "E"][min(i, 4)]).font(.callout.monospaced().weight(.bold))
-            // Marked like a teacher would: a tick on the right answer, a red line through a wrong pick.
-            Text(choice).frame(maxWidth: .infinity, alignment: .leading)
-              .strikethrough(picked == i && i != question.answer, color: Theme.pen)
-            if let picked {
-              if i == picked {
-                Text("Your answer").font(.caption.weight(.bold)).foregroundStyle(Theme.muted)
-              }
-              if i == question.answer {
-                Image(systemName: "checkmark").font(.body.weight(.black)).foregroundStyle(Theme.ink)
-              } else if i == picked {
-                Image(systemName: "xmark").font(.body.weight(.bold)).foregroundStyle(Theme.pen)
-              }
-            }
+        if picked == nil {
+          // Before an answer, each choice is a button.
+          Button {
+            pick(i)
+          } label: {
+            choiceRow(i, choice)
+              .padding(.horizontal, 10)
+              .padding(.vertical, 9)
+              .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(Theme.ink.opacity(0.3), lineWidth: 1))
+              .contentShape(Rectangle())
           }
-          .foregroundStyle(Theme.ink)
-          .padding(8)
-          .background(background(for: i), in: RoundedRectangle(cornerRadius: 8))
-          .overlay { if picked != nil, i == question.answer { RoundedRectangle(cornerRadius: 8).strokeBorder(Theme.ink, lineWidth: 1.5) } }
+          .buttonStyle(.plain)
+        } else {
+          // After it, marked like a teacher would: an ink tick on the right answer, red through a wrong pick.
+          choiceRow(i, choice)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 6)
+            .accessibilityElement(children: .combine)
         }
-        .buttonStyle(.plain)
-        // Answered choices stay readable (no disabled dimming); the tap is ignored once picked.
-        .allowsHitTesting(picked == nil)
       }
       if picked != nil {
-        Text(question.why).font(.caption).foregroundStyle(Theme.muted)
+        Text(question.why)
+          .font(.footnote)
+          .foregroundStyle(Theme.muted)
+          .fixedSize(horizontal: false, vertical: true)
+          .padding(.top, 2)
       }
     }
-    .padding(.vertical, 4)
   }
 
-  private func background(for i: Int) -> Color {
-    guard picked != nil else { return Theme.desk }
-    if i == question.answer { return Theme.page }
-    return Theme.desk.opacity(0.6)
+  private func choiceRow(_ i: Int, _ choice: String) -> some View {
+    let isAnswer = i == question.answer
+    let isWrongPick = picked == i && !isAnswer
+    return HStack(alignment: .firstTextBaseline, spacing: 10) {
+      Text(["A", "B", "C", "D", "E"][min(i, 4)])
+        .font(.callout.monospaced().weight(.bold))
+        .foregroundStyle(picked == nil || isAnswer ? Theme.ink : Theme.muted)
+      VStack(alignment: .leading, spacing: 2) {
+        Text(choice)
+          .font(picked != nil && isAnswer ? .body.weight(.semibold) : .body)
+          .foregroundStyle(picked == nil || isAnswer ? Theme.ink : Theme.muted)
+          .strikethrough(isWrongPick, color: Theme.pen)
+          .fixedSize(horizontal: false, vertical: true)
+        if picked == i {
+          Text("Your answer").font(.caption.weight(.bold)).foregroundStyle(Theme.muted)
+        }
+      }
+      .frame(maxWidth: .infinity, alignment: .leading)
+      if picked != nil {
+        if isAnswer {
+          Image(systemName: "checkmark").font(.body.weight(.black)).foregroundStyle(Theme.ink)
+            .accessibilityLabel("Right answer")
+        } else if isWrongPick {
+          Image(systemName: "xmark").font(.body.weight(.bold)).foregroundStyle(Theme.pen)
+            .accessibilityLabel("Wrong")
+        }
+      }
+    }
   }
 }
 
@@ -239,17 +296,27 @@ struct LineRow: View {
   let explain: () -> Void
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 4) {
-      Text(text).font(.body).foregroundStyle(Theme.ink)
-      if let gloss { Text(gloss).font(.caption).foregroundStyle(Theme.muted) }
+    VStack(alignment: .leading, spacing: 6) {
+      Text(text).font(.body.weight(.medium)).foregroundStyle(Theme.ink)
+        .fixedSize(horizontal: false, vertical: true)
+      if let gloss {
+        Text(gloss).font(.footnote).foregroundStyle(Theme.muted)
+          .fixedSize(horizontal: false, vertical: true)
+      }
       Button(action: explain) {
         Label("Explain this line", systemImage: "text.magnifyingglass")
-          .font(.caption.weight(.semibold))
+          .font(.subheadline.weight(.semibold))
+          .foregroundStyle(Theme.ink)
+          .padding(.horizontal, 12)
+          .padding(.vertical, 6)
+          .overlay(Capsule().strokeBorder(Theme.ink.opacity(0.6), lineWidth: 1))
+          .contentShape(Capsule())
       }
-      .buttonStyle(.borderless)
+      .buttonStyle(.plain)
+      .padding(.top, 2)
       .accessibilityIdentifier("explainLine")
     }
-    .padding(.vertical, 2)
+    .frame(maxWidth: .infinity, alignment: .leading)
   }
 }
 

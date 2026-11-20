@@ -55,7 +55,7 @@ struct FirebaseSetupTests {
     defer { try? FileManager.default.removeItem(at: dir) }
     let file = dir.appendingPathComponent(FirebaseSetup.fileName(for: "test"))
     let plist: [String: Any] = [
-      "API_KEY": "test-key", "GCM_SENDER_ID": "123", "BUNDLE_ID": "dev.zencronic.carnet",
+      "API_KEY": "test-key", "GCM_SENDER_ID": "123", "BUNDLE_ID": "com.kaungzinhein.carnet",
       "PROJECT_ID": "second-project-test", "GOOGLE_APP_ID": "1:123:ios:abc", "STORAGE_BUCKET": "second-project-test.appspot.com",
     ]
     try PropertyListSerialization.data(fromPropertyList: plist, format: .xml, options: 0).write(to: file)

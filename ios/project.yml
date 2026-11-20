@@ -1,6 +1,6 @@
 name: Carnet
 options:
-  bundleIdPrefix: dev.zencronic
+  bundleIdPrefix: com.kaungzinhein
   deploymentTarget:
     iOS: "26.0"
   createIntermediateGroups: true
@@ -56,7 +56,7 @@ targets:
           - UIInterfaceOrientationPortrait
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: dev.zencronic.carnet
+        PRODUCT_BUNDLE_IDENTIFIER: com.kaungzinhein.carnet
         SWIFT_VERSION: "6.0"
         TARGETED_DEVICE_FAMILY: "1"
         OTHER_LDFLAGS: -ObjC

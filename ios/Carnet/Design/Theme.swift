@@ -15,18 +15,25 @@ enum Theme {
   static let page = dynamic(0xFFFFFF, 0x2A2A2A)
   static let ink = dynamic(0x111111, 0xF2F2F2)
   static let muted = dynamic(0x5E5E5E, 0xA6A6A6)
-  /// Thin page ruling, decoration only.
-  static let ruling = dynamic(0xDCDAF2, 0x2F2D44)
+  /// Thin neutral lines between rows on a page, and page ruling.
+  static let ruling = dynamic(0xE3E3E3, 0x3A3A3A)
   /// The teacher's red pen: struck words, corrections, the page margin. The one loud colour.
-  static let pen = dynamic(0xD7261E, 0xFF6157)
+  /// Dark mode uses the same red as the button, so there is one red on screen. Red text in dark
+  /// mode is always large and bold (the corrections), where 3.1 to 1 on the page passes.
+  static let pen = dynamic(0xD7261E, 0xDD3329)
   /// Highlighter: only where the dictionary overruled the model.
   static let highlighter = Color(UIColor(hex: 0xFAC609))
   /// Text on the highlighter stays black in both modes.
   static let onHighlighter = Color(UIColor(hex: 0x111111))
-  /// Primary action fill: the red pen, so the one loud colour is on every screen.
-  /// In dark mode the button keeps a saturated red with white text, not the lighter pen red.
-  static let action = dynamic(0xD7261E, 0xD9302A)
+  /// Primary action fill: the red pen, so the one loud colour is on every screen. White text on it
+  /// is 5.0 to 1 in light mode and 4.6 to 1 in dark mode.
+  static let action = dynamic(0xD7261E, 0xDD3329)
   static let onAction = Color.white
+  /// A button that can't run yet: neutral grey, never a pale red. Muted text on it is 4.9 to 1 (light)
+  /// and 4.8 to 1 (dark).
+  static let disabled = dynamic(0xE0E0E0, 0x383838)
+  /// Room under the last item of every scroll view, on top of the floating tab bar's own safe area.
+  static let tabBarClearance: CGFloat = 96
 
   // Type: Gabarito (SIL Open Font License, bundled) for display and the quoted sentence;
   // the system text face for running English so Dynamic Type and accents stay native.

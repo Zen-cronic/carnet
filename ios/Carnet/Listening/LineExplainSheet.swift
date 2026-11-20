@@ -36,7 +36,7 @@ struct LineExplainSheet: View {
           } else {
             HStack(spacing: 10) {
               ProgressView()
-              Text("Explaining on this phone…").font(.callout).foregroundStyle(Theme.ink)
+              Text("Explaining on this iPhone…").font(.callout).foregroundStyle(Theme.ink)
             }
             .padding(.vertical, 8)
           }
@@ -48,13 +48,13 @@ struct LineExplainSheet: View {
       .navigationTitle("Explain this line")
       .navigationBarTitleDisplayMode(.inline)
     }
-    .tint(Theme.pen)
+    .tint(Theme.ink)
     .task { await run() }
   }
 
   private func run() async {
     guard LineExplainer.onDeviceReady else {
-      errorText = "Explanations need Apple Intelligence on this phone (the on-device model is not ready). The transcript and glosses still work."
+      errorText = "Explanations need Apple Intelligence on this iPhone, and its on-device model isn't ready yet. The transcript and the English meanings still work."
       return
     }
     do {
@@ -79,14 +79,16 @@ struct LineExplainAnswer: View {
   var body: some View {
     let p = presentation
     VStack(alignment: .leading, spacing: 14) {
-      InferenceBadge(onDevice: outcome.ranOnDevice, modelVersion: outcome.modelVersion)
+      InferenceBadge(onDevice: outcome.ranOnDevice, modelVersion: outcome.modelVersion, factsChecked: !p.facts.isEmpty)
 
       NotebookPage(margin: false) {
         VStack(alignment: .leading, spacing: 14) {
           if !p.facts.isEmpty {
-            DictionaryChip(chip: p.chip)
+            if p.chip != .checked {
+              DictionaryChip(chip: p.chip)
+            }
             ForEach(Array(p.facts.enumerated()), id: \.offset) { _, fact in
-              FactRow(fact: fact)
+              FactRow(fact: fact, prominent: true)
                 .accessibilityIdentifier("explainFact")
             }
             if p.overruled {
@@ -144,16 +146,28 @@ struct LineExplainAnswer: View {
     }
   }
 
-  private var hasModelText: Bool { !presentation.meaning.isEmpty || !presentation.points.isEmpty }
+  private var hasModelText: Bool { !meaning.isEmpty || !presentation.points.isEmpty }
+
+  /// The model's meaning, left out when it only repeats the lesson's.
+  private var meaning: String {
+    let m = presentation.meaning.trimmingCharacters(in: .whitespacesAndNewlines)
+    let g = (presentation.gloss ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+    return m.compare(g, options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame ? "" : m
+  }
 
   /// The model's meaning and "listen for" notes, in muted type: its words, not the app's.
   private var modelText: some View {
     VStack(alignment: .leading, spacing: 8) {
-      if !presentation.meaning.isEmpty {
-        Text(presentation.meaning)
+      if !meaning.isEmpty {
+        Text(meaning)
       }
       ForEach(Array(presentation.points.enumerated()), id: \.offset) { _, point in
-        Text("\(Text(point.phrase).fontWeight(.semibold)): \(point.note)")
+        VStack(alignment: .leading, spacing: 2) {
+          Text(point.phrase)
+            .font(.subheadline.weight(.bold))
+            .foregroundStyle(Theme.ink)
+          Text(point.note)
+        }
       }
     }
     .font(.footnote)
@@ -177,7 +191,7 @@ struct DictionaryChip: View {
   var body: some View {
     let (text, icon, color): (String, String, Color) = switch chip {
     case .correctedByDictionary: ("Corrected by dictionary", "highlighter", Theme.onHighlighter)
-    case .checked: ("Checked by dictionary", "checkmark", Theme.pen)
+    case .checked: ("Checked by dictionary", "checkmark", Theme.ink)
     case .unchecked: ("No fact the dictionary can check", "questionmark.circle", Theme.muted)
     }
     Label {

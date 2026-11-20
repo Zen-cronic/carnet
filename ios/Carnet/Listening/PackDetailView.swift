@@ -4,52 +4,87 @@ struct PackDetailView: View {
   let pack: ListeningPack
   let store: PackStore
 
+  private var voiceName: String? { pack.scenes.compactMap(\.audio).first?.voiceName }
+
   var body: some View {
-    List {
-      Section {
-        MadeInCloudChip()
-        WriterBadge(writer: pack.writer)
-        ProjectLine(writer: pack.writer)
-        LabeledContent("Voice", value: "\(pack.voice.model), \(pack.voice.languageCode)\(pack.voice.usedLocaleFallback ? " (\(pack.voice.requestedLanguageCode) unavailable)" : "")")
-          .font(.footnote)
-        if pack.writer.attempts.count > 1 {
-          VStack(alignment: .leading, spacing: 2) {
-            Text("Cloud attempts").font(.footnote.weight(.semibold))
-            ForEach(Array(pack.writer.attempts.enumerated()), id: \.offset) { _, a in
-              Text("\(a.model): \(a.outcome), \(Self.seconds(a.milliseconds))").font(.caption.monospaced())
-            }
-          }
-          .accessibilityIdentifier("attempts")
+    ScrollView {
+      VStack(alignment: .leading, spacing: 18) {
+        VStack(alignment: .leading, spacing: 6) {
+          Text(pack.summary)
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(Theme.ink)
+          Label("Made in the cloud, plays offline", systemImage: "icloud.and.arrow.down")
+            .font(.subheadline)
+            .foregroundStyle(Theme.muted)
+            .accessibilityIdentifier("madeInCloudChip")
         }
-        if pack.checks.total > 0 {
-          Label("Code removed \(pack.checks.total) item\(pack.checks.total == 1 ? "" : "s") the model got wrong (\(Self.checkSummary(pack.checks)))",
-                systemImage: "checkmark.shield")
-            .font(.caption).foregroundStyle(Theme.muted)
-        }
-      }
-      .listRowBackground(Theme.page)
-      Section("Scenes") {
-        ForEach(pack.scenes) { scene in
-          NavigationLink(value: ListenRoute.scene(pack.id, scene.id)) {
-            HStack(spacing: 12) {
-              Image(systemName: SceneView.icon(for: scene.kind))
-                .frame(width: 28)
-                .foregroundStyle(Theme.pen)
-              VStack(alignment: .leading, spacing: 2) {
-                Text(scene.title).font(Theme.display(17, weight: 750, relativeTo: .body)).foregroundStyle(Theme.ink)
-                Text(scene.audio.map { "\(Int($0.seconds.rounded())) s, \(scene.questions.count) questions" } ?? "Transcript only, \(scene.questions.count) questions")
-                  .font(.caption).foregroundStyle(Theme.muted)
+        .padding(.top, 8)
+
+        NotebookPage(margin: false) {
+          VStack(alignment: .leading, spacing: 0) {
+            ForEach(Array(pack.scenes.enumerated()), id: \.element.id) { n, scene in
+              NavigationLink(value: ListenRoute.scene(pack.id, scene.id)) {
+                HStack(spacing: 12) {
+                  Image(systemName: SceneView.icon(for: scene.kind))
+                    .font(.body.weight(.semibold))
+                    .frame(width: 28)
+                    .foregroundStyle(Theme.ink)
+                  VStack(alignment: .leading, spacing: 2) {
+                    Text(scene.title)
+                      .font(Theme.display(18, weight: 750, relativeTo: .body))
+                      .foregroundStyle(Theme.ink)
+                      .multilineTextAlignment(.leading)
+                    Text(scene.audio.map { "\(SceneView.clock($0.seconds)), \(scene.questions.count) questions" } ?? "Transcript only, \(scene.questions.count) questions")
+                      .font(.caption.monospacedDigit())
+                      .foregroundStyle(Theme.muted)
+                  }
+                  Spacer(minLength: 0)
+                  Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Theme.muted)
+                }
+                .padding(.vertical, 12)
+                .contentShape(Rectangle())
+              }
+              .buttonStyle(.plain)
+              .overlay(alignment: .top) {
+                if n > 0 { Rectangle().fill(Theme.ruling).frame(height: 1).padding(.leading, 40) }
               }
             }
           }
+          .padding(.vertical, -6)
         }
+
+        VStack(alignment: .leading, spacing: 4) {
+          Text("Details")
+            .font(.caption.weight(.bold))
+            .foregroundStyle(Theme.muted)
+            .textCase(.uppercase)
+          if let voiceName {
+            Text("Voice: \(ListeningPack.voiceLabel(name: voiceName, languageCode: pack.voice.languageCode))\(pack.voice.usedLocaleFallback ? " (Canadian French was unavailable)" : "")")
+          }
+          Text(pack.modelsLine)
+            .accessibilityIdentifier("writerBadge")
+          ProjectLine(writer: pack.writer)
+          if pack.writer.attempts.count > 1 {
+            ForEach(Array(pack.writer.attempts.enumerated()), id: \.offset) { _, a in
+              Text("\(a.model): \(a.outcome), \(Self.seconds(a.milliseconds))")
+            }
+            .accessibilityIdentifier("attempts")
+          }
+          if pack.checks.total > 0 {
+            Text("Code removed \(pack.checks.total) item\(pack.checks.total == 1 ? "" : "s") the model got wrong (\(Self.checkSummary(pack.checks))).")
+          }
+        }
+        .font(.caption)
+        .foregroundStyle(Theme.muted)
+        .fixedSize(horizontal: false, vertical: true)
       }
-      .listRowBackground(Theme.page)
+      .padding(.horizontal, 16)
     }
-    .scrollContentBackground(.hidden)
-    .background(Theme.desk)
-    .contentMargins(.bottom, 96, for: .scrollContent)
-    .navigationTitle(pack.title)
+    .contentMargins(.bottom, Theme.tabBarClearance, for: .scrollContent)
+    .background(Theme.desk.ignoresSafeArea())
+    .navigationTitle(pack.shortTitle)
     .navigationBarTitleDisplayMode(.inline)
   }
 
