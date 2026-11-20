@@ -63,7 +63,7 @@ Pending. Measured on 20 learner-style sentences with 25 planted errors. Every go
 
 **iOS** (Xcode 26.6, an Apple Intelligence iPhone on iOS 26):
 
-1. Create a Firebase project with Firebase AI Logic (Gemini Developer API) and an iOS app with bundle id `dev.zencronic.carnet`, then save its `GoogleService-Info.plist` to `ios/Carnet/` (ignored by git).
+1. Create a Firebase project with Firebase AI Logic (Gemini Developer API) and an iOS app with bundle id `com.kaungzinhein.carnet`, then save its `GoogleService-Info.plist` to `ios/Carnet/` (ignored by git).
 2. `open ios/Carnet.xcodeproj` (the project is generated from `ios/project.yml` with XcodeGen), pick your team under Signing & Capabilities, and run on the phone.
 3. Debug builds use the App Check debug provider: register the token the app prints, or set `AppCheckDebugToken` in the scheme's environment.
 
