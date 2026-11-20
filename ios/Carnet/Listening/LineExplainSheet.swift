@@ -36,7 +36,7 @@ struct LineExplainSheet: View {
           } else {
             HStack(spacing: 10) {
               ProgressView()
-              Text("Explaining on this phone…").font(.callout).foregroundStyle(Theme.ink)
+              Text("Explaining on this iPhone…").font(.callout).foregroundStyle(Theme.ink)
             }
             .padding(.vertical, 8)
           }
@@ -48,13 +48,13 @@ struct LineExplainSheet: View {
       .navigationTitle("Explain this line")
       .navigationBarTitleDisplayMode(.inline)
     }
-    .tint(Theme.pen)
+    .tint(Theme.ink)
     .task { await run() }
   }
 
   private func run() async {
     guard LineExplainer.onDeviceReady else {
-      errorText = "Explanations need Apple Intelligence on this phone (the on-device model is not ready). The transcript and glosses still work."
+      errorText = "Explanations need Apple Intelligence on this iPhone, and its on-device model isn't ready yet. The transcript and the English meanings still work."
       return
     }
     do {
@@ -79,12 +79,14 @@ struct LineExplainAnswer: View {
   var body: some View {
     let p = presentation
     VStack(alignment: .leading, spacing: 14) {
-      InferenceBadge(onDevice: outcome.ranOnDevice, modelVersion: outcome.modelVersion)
+      InferenceBadge(onDevice: outcome.ranOnDevice, modelVersion: outcome.modelVersion, factsChecked: !p.facts.isEmpty)
 
       NotebookPage(margin: false) {
         VStack(alignment: .leading, spacing: 14) {
           if !p.facts.isEmpty {
-            DictionaryChip(chip: p.chip)
+            if p.chip != .checked {
+              DictionaryChip(chip: p.chip)
+            }
             ForEach(Array(p.facts.enumerated()), id: \.offset) { _, fact in
               FactRow(fact: fact)
                 .accessibilityIdentifier("explainFact")
@@ -177,7 +179,7 @@ struct DictionaryChip: View {
   var body: some View {
     let (text, icon, color): (String, String, Color) = switch chip {
     case .correctedByDictionary: ("Corrected by dictionary", "highlighter", Theme.onHighlighter)
-    case .checked: ("Checked by dictionary", "checkmark", Theme.pen)
+    case .checked: ("Checked by dictionary", "checkmark", Theme.ink)
     case .unchecked: ("No fact the dictionary can check", "questionmark.circle", Theme.muted)
     }
     Label {
