@@ -99,13 +99,14 @@ enum SceneDraft {
   enum DecodeError: Error, CustomStringConvertible {
     case empty
     case badJSON(String)
-    case noScenes
+    /// Every drafted scene was dropped in review; carries the first reasons.
+    case noScenes(String = "")
 
     var description: String {
       switch self {
       case .empty: "The model returned no text."
       case let .badJSON(detail): "The model's JSON did not match the pack shape (\(detail))."
-      case .noScenes: "The model's pack had no usable scenes."
+      case let .noScenes(why): "The model's pack had no usable scenes." + (why.isEmpty ? "" : " " + why)
       }
     }
   }

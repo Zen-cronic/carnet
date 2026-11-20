@@ -4,6 +4,8 @@ import Foundation
 /// parts of daily life. Each set pairs two kinds of situation, three scenes each.
 struct PackTheme: Sendable, Equatable {
   var id: String
+  /// A short name for the pack list, for example "Class and transit".
+  var name: String
   /// Shown in the prompt, for example "class and getting around".
   var summary: String
   var situations: [(kind: String, brief: String)]
@@ -16,6 +18,7 @@ struct PackTheme: Sendable, Equatable {
 
   static let classAndTransit = PackTheme(
     id: "class-transit",
+    name: "Class and transit",
     summary: "French class and getting around the city",
     situations: [
       ("school", "A teacher in an evening French class for adults announces next week's oral test: the day, the time, the room and what to prepare."),
@@ -29,6 +32,7 @@ struct PackTheme: Sendable, Equatable {
 
   static let workAndAppointments = PackTheme(
     id: "work-appointments",
+    name: "Work and appointments",
     summary: "work at an office and appointments",
     situations: [
       ("meeting", "A manager opens the Monday team meeting at an office: a deadline that moved, a new client, and who presents on Thursday."),
@@ -42,6 +46,7 @@ struct PackTheme: Sendable, Equatable {
 
   static let errandsAndFriends = PackTheme(
     id: "errands-friends",
+    name: "Errands and friends",
     summary: "shopping, errands and going out with friends",
     situations: [
       ("store", "An announcement in a grocery store: this week's specials with prices, and the store's closing time on Sunday."),
@@ -52,4 +57,10 @@ struct PackTheme: Sendable, Equatable {
       ("event", "A radio announcement for a hockey game or a show downtown: the date, the ticket prices and how to get there by métro."),
     ]
   )
+}
+
+extension ListeningPack {
+  /// The theme's short name ("Work and appointments"), or nil for a pack on the default set. Packs made
+  /// the same week share a date, so the list needs this to tell them apart.
+  nonisolated var themeName: String? { theme.flatMap(PackTheme.named)?.name }
 }

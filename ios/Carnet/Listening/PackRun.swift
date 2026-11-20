@@ -133,7 +133,7 @@
       } catch {
         let attempts = (error as? LadderError)?.attempts ?? []
         report.packs.append(.init(
-          theme: theme.id, packID: nil, error: String(String(describing: error).prefix(240)), wallMilliseconds: start.millisecondsSince,
+          theme: theme.id, packID: nil, error: String(String(describing: error).prefix(600)), wallMilliseconds: start.millisecondsSince,
           writerModel: nil, usedFallback: nil, attempts: attempts, voiceModel: nil, languageCode: nil, voiceCalls: 0,
           voiceFailures: 0, voiceMilliseconds: 0, scenes: 0, voicedScenes: 0, audioBytes: 0, sourceAudioBytes: 0,
           audioSeconds: 0, notes: []

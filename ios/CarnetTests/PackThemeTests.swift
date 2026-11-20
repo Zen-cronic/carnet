@@ -2,17 +2,20 @@ import Foundation
 import Testing
 @testable import Carnet
 
-/// Situations stay in daily life: no family members, no deaths.
-let offTopicWords = [
+/// Situations stay in daily life: no family members, no deaths. English for the briefs, French for transcripts
+/// (kept apart because some English words are ordinary French ones, like "son").
+let offTopicEnglish = [
   "parent", "parents", "mother", "father", "child", "children", "kid", "kids", "daughter", "son", "wife", "husband",
   "family", "funeral", "death", "died", "baby", "daycare", "grandmother", "grandfather",
+]
+let offTopicFrench = [
   "mère", "père", "enfant", "enfants", "fils", "fille", "famille", "décès", "funérailles", "mort", "morte",
   "bébé", "garderie", "grand-mère", "grand-père", "mari",
 ]
 
-func offTopic(_ text: String) -> [String] {
+func offTopic(_ text: String, words list: [String]) -> [String] {
   let words = Set(text.lowercased().components(separatedBy: CharacterSet.letters.union(CharacterSet(charactersIn: "-")).inverted))
-  return offTopicWords.filter(words.contains)
+  return list.filter(words.contains)
 }
 
 @Suite("Listening pack: themes and provenance")
@@ -31,7 +34,7 @@ struct PackThemeTests {
 
   @Test func themeSituationsStayInDailyLife() {
     for theme in PackTheme.all {
-      for s in theme.situations { #expect(offTopic(s.brief).isEmpty, "\(theme.id): \(s.brief)") }
+      for s in theme.situations { #expect(offTopic(s.brief, words: offTopicEnglish).isEmpty, "\(theme.id): \(s.brief)") }
     }
   }
 
@@ -60,7 +63,24 @@ struct PackThemeTests {
     let loaded = try store.load(id: pack.id)
     #expect(loaded.theme == "class-transit")
     #expect(loaded.writer.project == "second-project-test")
+    #expect(loaded.themeName == "Class and transit")
     #expect(ProjectLine.text(for: loaded.writer) == "Made through Firebase project second-project-test")
+  }
+
+  /// When review drops every scene, the error says how many were drafted and why they were dropped.
+  @Test func aPackWithNoUsableScenesSaysWhy() async throws {
+    let store = tempStore()
+    defer { try? FileManager.default.removeItem(at: store.root.deletingLastPathComponent()) }
+    let empty = #"{"title":"x","scenes":[{"kind":"cafe","title":"t","situation":"s","speaker":"p","voice":"male","transcript":"Bonjour.","questions":[],"keyLines":[]}]}"#
+    let b = PackBuilder(writer: FakeWriter(script: Script<String>([.success(empty)])), speech: FakeSpeech(script: Script<Data>([])),
+                        store: store, clock: NoSleep())
+    do {
+      _ = try await b.build()
+      Issue.record("expected no usable scenes")
+    } catch let SceneDraft.DecodeError.noScenes(why) {
+      #expect(why.hasPrefix("1 drafted"))
+      #expect(why.contains("no transcript or no usable question"))
+    }
   }
 
   /// Packs saved before the theme and project were recorded still load.
@@ -87,7 +107,7 @@ struct PackThemeTests {
       #expect(!(pack.writer.project ?? "").isEmpty, "\(pack.id) has no project")
       if let theme = pack.theme { #expect(PackTheme.named(theme) != nil, "\(pack.id): unknown theme \(theme)") }
       for scene in pack.scenes {
-        #expect(offTopic(scene.transcript).isEmpty, "\(pack.id)/\(scene.id): \(offTopic(scene.transcript))")
+        #expect(offTopic(scene.transcript, words: offTopicFrench).isEmpty, "\(pack.id)/\(scene.id): \(offTopic(scene.transcript, words: offTopicFrench))")
       }
     }
     let themes = packs.compactMap(\.theme)

@@ -1,0 +1,434 @@
+{
+  "checks" : {
+    "keyLinesDropped" : 0,
+    "notes" : [
+
+    ],
+    "questionsDropped" : 0,
+    "scenesDropped" : 0
+  },
+  "createdAt" : "2026-11-20T21:49:43Z",
+  "format" : 1,
+  "id" : "week-2026-11-20-1649-class-transit",
+  "scenes" : [
+    {
+      "audio" : {
+        "bytes" : 203275,
+        "file" : "s1.m4a",
+        "languageCode" : "fr-CA",
+        "milliseconds" : 7926,
+        "seconds" : 27.76,
+        "sourceBytes" : 1340188,
+        "voiceName" : "Kore"
+      },
+      "id" : "s1",
+      "keyLines" : [
+        {
+          "gloss" : "in room 312 (local is commonly used for classroom in Québec)",
+          "text" : "dans le local trois cent douze"
+        },
+        {
+          "gloss" : "to arrive ten minutes early",
+          "text" : "arriver dix minutes d'avance"
+        },
+        {
+          "gloss" : "a small index card with keywords",
+          "text" : "une petite fiche avec des mots-clés"
+        }
+      ],
+      "kind" : "school",
+      "questions" : [
+        {
+          "answer" : 2,
+          "choices" : [
+            "Mardi le 24 novembre",
+            "Jeudi le 26 novembre",
+            "Mercredi le 25 novembre",
+            "Vendredi le 27 novembre"
+          ],
+          "prompt" : "Quel jour aura lieu l'évaluation orale ?",
+          "why" : "The teacher says, \"Ça va avoir lieu mercredi le vingt-cinq novembre.\""
+        },
+        {
+          "answer" : 0,
+          "choices" : [
+            "Dans le local 312",
+            "Dans le local 212",
+            "Dans le local 302",
+            "À la bibliothèque"
+          ],
+          "prompt" : "Où les étudiants doivent-ils se rendre pour l'examen ?",
+          "why" : "She tells the class the test is \"dans le local trois cent douze au troisième étage.\""
+        },
+        {
+          "answer" : 3,
+          "choices" : [
+            "Leur cahier de grammaire",
+            "Un texte complet de deux minutes",
+            "Leur téléphone cellulaire",
+            "Une petite fiche avec des mots-clés"
+          ],
+          "prompt" : "Qu'est-ce que les étudiants ont le droit d'apporter ?",
+          "why" : "She explains, \"Vous avez le droit d'apporter une petite fiche avec des mots-clés, mais pas de texte complet.\""
+        }
+      ],
+      "situation" : "At the end of an evening adult French class, the teacher gives details about next week's oral exam.",
+      "speaker" : "A female French teacher in an adult education centre",
+      "title" : "Next Week's Oral Test",
+      "transcript" : "Bonsoir tout le monde! Avant de partir, un petit rappel pour notre évaluation orale de la semaine prochaine. Ça va avoir lieu mercredi le vingt-cinq novembre, de dix-huit heures trente à vingt heures, dans le local trois cent douze au troisième étage. N'oubliez pas d'arriver dix minutes d'avance. Pour vous préparer, révisez le vocabulaire du logement et préparez une présentation de deux minutes sur votre quartier à Montréal. Vous avez le droit d'apporter une petite fiche avec des mots-clés, mais pas de texte complet."
+    },
+    {
+      "audio" : {
+        "bytes" : 169990,
+        "file" : "s2.m4a",
+        "languageCode" : "fr-CA",
+        "milliseconds" : 6564,
+        "seconds" : 22.44,
+        "sourceBytes" : 1084828,
+        "voiceName" : "Charon"
+      },
+      "id" : "s2",
+      "keyLines" : [
+        {
+          "gloss" : "Do you feel like meeting up (casual Québec phrasing)",
+          "text" : "Est-ce que ça te tente qu'on se rejoigne"
+        },
+        {
+          "gloss" : "across from Jean-Talon métro station",
+          "text" : "en face du métro Jean-Talon"
+        },
+        {
+          "gloss" : "your workbook and (pis = puis) the vocabulary sheets",
+          "text" : "ton cahier d'exercices pis les feuilles de vocabulaire"
+        }
+      ],
+      "kind" : "voicemail",
+      "questions" : [
+        {
+          "answer" : 1,
+          "choices" : [
+            "À la cafétéria de l'école",
+            "Dans un café en face du métro Jean-Talon",
+            "Chez lui avant le cours",
+            "À la station de métro De Castelnau"
+          ],
+          "prompt" : "Où Marc propose-t-il de se rencontrer ?",
+          "why" : "Marc asks to meet \"au café juste en face du métro Jean-Talon.\""
+        },
+        {
+          "answer" : 0,
+          "choices" : [
+            "À 17 h 45",
+            "À 18 h 30",
+            "À 17 h 15",
+            "À 18 h 15"
+          ],
+          "prompt" : "À quelle heure veut-il commencer la révision ?",
+          "why" : "He suggests meeting \"mardi soir vers dix-sept heures quarante-cinq.\""
+        },
+        {
+          "answer" : 2,
+          "choices" : [
+            "Un ordinateur portable et un dictionnaire",
+            "Une collation et une fiche de mots-clés",
+            "Le cahier d'exercices et les feuilles de vocabulaire",
+            "Le manuel de lecture et des crayons"
+          ],
+          "prompt" : "Que faut-il apporter à la rencontre ?",
+          "why" : "He asks his classmate to bring \"ton cahier d'exercices pis les feuilles de vocabulaire.\""
+        }
+      ],
+      "situation" : "You listen to a voicemail from a classmate who wants to practice together before the oral test.",
+      "speaker" : "Marc, a male classmate from French class",
+      "title" : "Study Session Before the Test",
+      "transcript" : "Salut, c'est Marc de la classe de français! Écoute, je t'appelle pour qu'on révise ensemble avant le test de mercredi. Est-ce que ça te tente qu'on se rejoigne mardi soir vers dix-sept heures quarante-cinq au café juste en face du métro Jean-Talon? Comme ça, on pourra pratiquer nos présentations avant le cours. Apporte ton cahier d'exercices pis les feuilles de vocabulaire que la prof nous a données hier. Laisse-moi un message texte si ça marche pour toi. À demain!"
+    },
+    {
+      "audio" : {
+        "bytes" : 184181,
+        "file" : "s3.m4a",
+        "languageCode" : "fr-CA",
+        "milliseconds" : 6913,
+        "seconds" : 24.48,
+        "sourceBytes" : 1182748,
+        "voiceName" : "Aoede"
+      },
+      "id" : "s3",
+      "keyLines" : [
+        {
+          "gloss" : "before December 4 at 4:00 p.m.",
+          "text" : "avant le quatre décembre à seize heures"
+        },
+        {
+          "gloss" : "285 dollars",
+          "text" : "deux cent quatre-vingt-cinq dollars"
+        },
+        {
+          "gloss" : "your Québec health insurance card (RAMQ card)",
+          "text" : "votre carte d'assurance maladie"
+        }
+      ],
+      "kind" : "school",
+      "questions" : [
+        {
+          "answer" : 3,
+          "choices" : [
+            "Le 14 décembre",
+            "Le 1er janvier",
+            "Le 16 décembre",
+            "Le 4 décembre"
+          ],
+          "prompt" : "Quelle est la date limite pour s'inscrire ?",
+          "why" : "The receptionist says you must register \"avant le quatre décembre à seize heures.\""
+        },
+        {
+          "answer" : 1,
+          "choices" : [
+            "245 dollars",
+            "285 dollars",
+            "295 dollars",
+            "185 dollars"
+          ],
+          "prompt" : "Combien coûte la session d'hiver ?",
+          "why" : "She states that \"Les frais d'inscription sont de deux cent quatre-vingt-cinq dollars.\""
+        },
+        {
+          "answer" : 0,
+          "choices" : [
+            "La carte d'assurance maladie ou le permis de travail",
+            "Un relevé bancaire ou une facture d'électricité",
+            "Le diplôme d'études secondaires",
+            "Une lettre de recommandation de l'employeur"
+          ],
+          "prompt" : "Quel document faut-il apporter pour confirmer son statut ?",
+          "why" : "She asks for \"votre carte d'assurance maladie ou votre permis de travail pour confirmer votre statut.\""
+        }
+      ],
+      "situation" : "At the front desk of a Montréal language school, a receptionist explains how to sign up for the next term.",
+      "speaker" : "A female receptionist at the language school",
+      "title" : "Registering for Winter Session",
+      "transcript" : "Bonjour! Pour vous inscrire à la session d'hiver qui commence en janvier, c'est très simple. Vous devez remplir le formulaire en ligne ou passer ici avant le quatre décembre à seize heures, sinon votre place ne sera pas garantie. Les frais d'inscription sont de deux cent quatre-vingt-cinq dollars pour douze semaines de cours, matériel inclus. Lors de votre passage au bureau, n'oubliez surtout pas d'apporter une pièce d'identité avec photo ainsi que votre carte d'assurance maladie ou votre permis de travail pour confirmer votre statut."
+    },
+    {
+      "audio" : {
+        "bytes" : 203532,
+        "file" : "s4.m4a",
+        "languageCode" : "fr-CA",
+        "milliseconds" : 7647,
+        "seconds" : 27.92,
+        "sourceBytes" : 1347868,
+        "voiceName" : "Puck"
+      },
+      "id" : "s4",
+      "keyLines" : [
+        {
+          "gloss" : "bus 80 northbound",
+          "text" : "l'autobus quatre-vingts en direction nord"
+        },
+        {
+          "gloss" : "are not being served right now (présentement = currently)",
+          "text" : "ne seront pas desservis présentement"
+        },
+        {
+          "gloss" : "on De Maisonneuve Boulevard, right at the corner of Clark Street",
+          "text" : "sur le boulevard De Maisonneuve, juste au coin de la rue Clark"
+        }
+      ],
+      "kind" : "bus",
+      "questions" : [
+        {
+          "answer" : 2,
+          "choices" : [
+            "À cause d'un accident sur le boulevard De Maisonneuve",
+            "À cause d'un événement sportif au centre-ville",
+            "À cause de travaux routiers sur la rue Sainte-Catherine",
+            "À cause d'une panne électrique dans le secteur"
+          ],
+          "prompt" : "Pourquoi l'autobus doit-il faire un détour ?",
+          "why" : "The announcement explains the detour is \"En raison de travaux routiers urgents sur la rue Sainte-Catherine.\""
+        },
+        {
+          "answer" : 1,
+          "choices" : [
+            "Clark et Sainte-Catherine",
+            "Saint-Urbain et Jeanne-Mance",
+            "De Maisonneuve et Saint-Laurent",
+            "Peel et McGill"
+          ],
+          "prompt" : "Quels deux arrêts ne sont pas desservis ?",
+          "why" : "It warns that \"les arrêts Saint-Urbain et Jeanne-Mance ne seront pas desservis présentement.\""
+        },
+        {
+          "answer" : 3,
+          "choices" : [
+            "Au coin de la rue Saint-Urbain",
+            "À la station de métro Place-des-Arts",
+            "Sur la rue Sainte-Catherine",
+            "Sur le boulevard De Maisonneuve, au coin de la rue Clark"
+          ],
+          "prompt" : "Où les passagers doivent-ils descendre à la place ?",
+          "why" : "Passengers are told to \"utiliser l'arrêt temporaire installé sur le boulevard De Maisonneuve, juste au coin de la rue Clark.\""
+        }
+      ],
+      "situation" : "While riding a Montréal bus, you hear the driver announce a route change due to construction.",
+      "speaker" : "A male STM bus driver",
+      "title" : "Bus Detour Downtown",
+      "transcript" : "Mesdames et messieurs, votre attention s'il vous plaît. En raison de travaux routiers urgents sur la rue Sainte-Catherine, l'autobus quatre-vingts en direction nord doit faire un détour jusqu'à la fin de la journée. Par conséquent, les arrêts Saint-Urbain et Jeanne-Mance ne seront pas desservis présentement. Si vous souhaitez descendre dans ce secteur, veuillez utiliser l'arrêt temporaire installé sur le boulevard De Maisonneuve, juste au coin de la rue Clark, à deux minutes de marche. Merci de votre compréhension et bonne fin de journée."
+    },
+    {
+      "audio" : {
+        "bytes" : 204691,
+        "file" : "s5.m4a",
+        "languageCode" : "fr-CA",
+        "milliseconds" : 7516,
+        "seconds" : 27.84,
+        "sourceBytes" : 1344028,
+        "voiceName" : "Kore"
+      },
+      "id" : "s5",
+      "keyLines" : [
+        {
+          "gloss" : "is currently experiencing a delay of about 25 minutes",
+          "text" : "accuse présentement un retard d'environ vingt-cinq minutes"
+        },
+        {
+          "gloss" : "scheduled for 5:40 p.m.",
+          "text" : "prévu pour dix-sept heures quarante"
+        },
+        {
+          "gloss" : "from platform 4 rather than platform 2",
+          "text" : "du quai numéro quatre plutôt que du quai numéro deux"
+        }
+      ],
+      "kind" : "train",
+      "questions" : [
+        {
+          "answer" : 0,
+          "choices" : [
+            "D'environ 25 minutes",
+            "D'environ 15 minutes",
+            "D'environ 40 minutes",
+            "D'environ 35 minutes"
+          ],
+          "prompt" : "De combien de temps le train est-il en retard ?",
+          "why" : "The announcer says the train \"accuse présentement un retard d'environ vingt-cinq minutes.\""
+        },
+        {
+          "answer" : 2,
+          "choices" : [
+            "À 17 h 15",
+            "À 17 h 25",
+            "À 17 h 40",
+            "À 18 h 00"
+          ],
+          "prompt" : "À quelle heure le train va-t-il partir maintenant ?",
+          "why" : "She specifies that \"Le nouveau départ est maintenant prévu pour dix-sept heures quarante.\""
+        },
+        {
+          "answer" : 3,
+          "choices" : [
+            "Du quai numéro 1",
+            "Du quai numéro 2",
+            "Du quai numéro 3",
+            "Du quai numéro 4"
+          ],
+          "prompt" : "De quel quai le train partira-t-il finalement ?",
+          "why" : "She announces that \"le train partira finalement du quai numéro quatre.\""
+        }
+      ],
+      "situation" : "While waiting at a Montréal train station, you hear an update about your commuter train.",
+      "speaker" : "A female train station announcer",
+      "title" : "Commuter Train Delay",
+      "transcript" : "Attention aux voyageurs à destination de Saint-Jérôme. Le train de banlieue numéro mille deux cent quarante, qui devait partir à dix-sept heures quinze, accuse présentement un retard d'environ vingt-cinq minutes en raison d'un problème d'aiguillage sur la voie. Le nouveau départ est maintenant prévu pour dix-sept heures quarante. De plus, veuillez noter un changement de quai important : le train partira finalement du quai numéro quatre plutôt que du quai numéro deux. Nous sommes désolés pour ce contretemps et vous remercions de votre patience."
+    },
+    {
+      "audio" : {
+        "bytes" : 191893,
+        "file" : "s6.m4a",
+        "languageCode" : "fr-CA",
+        "milliseconds" : 7204,
+        "seconds" : 25.76,
+        "sourceBytes" : 1244188,
+        "voiceName" : "Charon"
+      },
+      "id" : "s6",
+      "keyLines" : [
+        {
+          "gloss" : "the orange métro line will be completely closed",
+          "text" : "la ligne orange du métro sera complètement fermée"
+        },
+        {
+          "gloss" : "free shuttle buses will run every five minutes",
+          "text" : "des autobus navettes gratuits circuleront aux cinq minutes"
+        },
+        {
+          "gloss" : "will resume Monday morning as soon as it opens, at 5:30 a.m.",
+          "text" : "reprendra lundi matin dès l'ouverture, à cinq heures trente"
+        }
+      ],
+      "kind" : "metro",
+      "questions" : [
+        {
+          "answer" : 1,
+          "choices" : [
+            "Entre Berri-UQAM et Henri-Bourassa",
+            "Entre Snowdon et Côte-Vertu",
+            "Entre Lionel-Groulx et Snowdon",
+            "Entre Côte-Vertu et Montmorency"
+          ],
+          "prompt" : "Où la ligne orange sera-t-elle fermée cette fin de semaine ?",
+          "why" : "The announcement states the orange line will be closed \"entre les stations Snowdon et Côte-Vertu.\""
+        },
+        {
+          "answer" : 0,
+          "choices" : [
+            "Avec des autobus navettes gratuits aux cinq minutes",
+            "En prenant la ligne verte jusqu'à Snowdon",
+            "Avec des taxis payés par la STM",
+            "Avec des autobus qui passent aux quinze minutes"
+          ],
+          "prompt" : "Comment les passagers pourront-ils se déplacer pendant la fermeture ?",
+          "why" : "Riders are told that \"des autobus navettes gratuits circuleront aux cinq minutes.\""
+        },
+        {
+          "answer" : 2,
+          "choices" : [
+            "Dimanche soir à 23 h 00",
+            "Samedi matin à 5 h 30",
+            "Lundi matin à 5 h 30",
+            "Lundi midi à 12 h 30"
+          ],
+          "prompt" : "Quand le service normal du métro va-t-il reprendre ?",
+          "why" : "Normal service \"reprendra lundi matin dès l'ouverture, à cinq heures trente.\""
+        }
+      ],
+      "situation" : "Inside a Montréal métro station, an announcement informs riders about a service interruption this weekend.",
+      "speaker" : "A male STM announcer",
+      "title" : "Weekend Métro Closure",
+      "transcript" : "Avis à la clientèle de la STM. Cette fin de semaine, la ligne orange du métro sera complètement fermée entre les stations Snowdon et Côte-Vertu pour permettre des travaux d'entretien majeurs. Pendant toute la fermeture, des autobus navettes gratuits circuleront aux cinq minutes juste devant chaque station fermée. Le service normal du métro reprendra lundi matin dès l'ouverture, à cinq heures trente. Merci de planifier vos déplacements en conséquence et bonne fin de semaine!"
+    }
+  ],
+  "theme" : "class-transit",
+  "title" : "French Class and Getting Around Montréal",
+  "voice" : {
+    "calls" : 6,
+    "failures" : 0,
+    "languageCode" : "fr-CA",
+    "model" : "gemini-3.8-flash-tts",
+    "requestedLanguageCode" : "fr-CA",
+    "totalMilliseconds" : 43770
+  },
+  "writer" : {
+    "attempts" : [
+      {
+        "milliseconds" : 31812,
+        "model" : "gemini-4-hydrogen",
+        "outcome" : "ok"
+      }
+    ],
+    "model" : "gemini-4-hydrogen",
+    "project" : "fbailogic26vrt-3049",
+    "requestedModel" : "gemini-4-hydrogen",
+    "servedVersion" : "gemini-4-hydrogen"
+  }
+}

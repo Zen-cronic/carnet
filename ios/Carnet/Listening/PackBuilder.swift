@@ -53,7 +53,9 @@ struct PackBuilder: Sendable {
     let cleaned = PackValidator.clean(written.value.0)
     var scenes = cleaned.scenes
     var checks = cleaned.checks
-    guard !scenes.isEmpty else { throw SceneDraft.DecodeError.noScenes }
+    guard !scenes.isEmpty else {
+      throw SceneDraft.DecodeError.noScenes("\(written.value.0.scenes.count) drafted; " + checks.notes.prefix(4).joined(separator: " | "))
+    }
     let voices = VoicePicker.voices(for: cleaned.voices)
 
     let id = "week-" + Self.idFormatter.string(from: created) + (theme.map { "-" + $0.id } ?? "")
