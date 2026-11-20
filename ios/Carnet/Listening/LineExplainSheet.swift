@@ -49,8 +49,6 @@ struct LineExplainSheet: View {
       .navigationBarTitleDisplayMode(.inline)
     }
     .tint(Theme.pen)
-    // Full height, so the whole explanation is on screen without dragging the sheet up.
-    .presentationDetents([.large])
     .task { await run() }
   }
 
