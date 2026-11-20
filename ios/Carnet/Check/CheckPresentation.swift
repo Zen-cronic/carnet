@@ -235,7 +235,15 @@ struct CheckPresentation: Equatable {
         if mixed {
           let following = Array(correctedTokens[piece.new.upperBound...].prefix(3)).map(\.key)
           let fact = DiffExplainer.explain(wrong: inputTokens[piece.old].map(\.key), right: correctedTokens[piece.new].map(\.key), following: following, lexicon: lexicon)
-          if fact == nil { return false }
+          // In a word-for-word stretch, an adjective or participle changing its agreement stands on its
+          // own ("arrivé à" → "arrivée a" keeps "arrivée"; the agreement check below still applies). A
+          // verb form may only fit the rewrite ("on est" → "nous sommes", "sans payer" → "payé").
+          let wordForWord = hunk.old.count == hunk.new.count
+          let agreementOnly = piece.old.count == 1 && piece.new.count == 1
+            && !lexicon.lemmas(of: inputTokens[piece.old.lowerBound].key).isDisjoint(with: lexicon.lemmas(of: correctedTokens[piece.new.lowerBound].key))
+            && !lexicon.agreements(of: inputTokens[piece.old.lowerBound].key).isEmpty
+            && !lexicon.agreements(of: correctedTokens[piece.new.lowerBound].key).isEmpty
+          if fact == nil, !(wordForWord && agreementOnly) { return false }
         }
         return !RewriteGuard.breaksAgreement(piece, inputTokens: inputTokens, correctedTokens: correctedTokens, corrected: corrected, lexicon: lexicon)
       }
@@ -486,9 +494,13 @@ enum RewriteGuard {
   /// - a word swapped for a different word, including a clipped or informal word written out in full
   ///   ("ciné" → "cinéma" is a change of register, not a mistake);
   /// - a phrase replaced by a phrase built from other words ("à la cantine" → "chez nous").
-  /// Articles, prepositions, pronouns and the forms of avoir and être are grammar, so swapping them is a
-  /// fix ("la" → "le", "a" → "est", "à" → "a"). So is another form of the same word ("allé" → "allée"),
-  /// a word added where nothing was, and a respelling of a word the dictionary doesn't know.
+  /// - one subject pronoun swapped for another person ("on" → "nous", "tu" → "vous");
+  /// - a small word swapped for a form of avoir or être it sounds like ("à" → "a", "et" → "est") where
+  ///   the sentence gives no verb reading: no subject pronoun before it and no past participle after it.
+  /// Articles, prepositions, pronouns and the forms of avoir and être are otherwise grammar, so swapping
+  /// them is a fix ("la" → "le", "a" → "est", "il à fini" → "il a fini"). So is another form of the same
+  /// word ("allé" → "allée"), a word added where nothing was, and a respelling of a word the dictionary
+  /// doesn't know.
   static func changesMeaning(_ piece: Piece, inputTokens: [Tokenizer.Token], correctedTokens: [Tokenizer.Token], lexicon: Lexicon) -> Bool {
     let w = inputTokens[piece.old].map(\.key)
     let r = correctedTokens[piece.new].map(\.key)
@@ -505,6 +517,14 @@ enum RewriteGuard {
     let rl = r.map { lemmaKeys($0, lexicon: lexicon) }
     if w.count == 1, r.count == 1, !wl[0].isDisjoint(with: rl[0]) { return false }
     if w.count == 1, r.count == 1, isClipped(w[0], r[0], lexicon: lexicon) { return true }
+    if w.count == 1, r.count == 1, let a = Lexicon.closedClass[w[0]], let b = Lexicon.closedClass[r[0]], a != b,
+       personalPronouns.contains(a), personalPronouns.contains(b) { return true }
+    if w.count == 1, r.count == 1, Lexicon.isClosedClass(w[0]), !Lexicon.isClosedClass(r[0]), isAuxiliaryForm(r[0], lexicon: lexicon) {
+      let at = piece.new.lowerBound
+      let afterSubject = at > 0 && subjectWords.contains(correctedTokens[at - 1].key)
+      let beforeParticiple = at + 1 < correctedTokens.count && lexicon.isPastParticiple(correctedTokens[at + 1].key)
+      if !afterSubject, !beforeParticiple { return true }
+    }
     let allW = wl.reduce(into: Set<String>()) { $0.formUnion($1) }
     let allR = rl.reduce(into: Set<String>()) { $0.formUnion($1) }
     let unknown = w.filter { !lexicon.knows($0) }
@@ -564,7 +584,8 @@ enum RewriteGuard {
 
   /// A noun with its determiner (and at most one adjective between): "la route", "une petite route".
   static func nounPhrase(endingAt k: Int, tokens: [Tokenizer.Token], text: String, lexicon: Lexicon) -> Lexicon.Agreement? {
-    guard k > 0, !Lexicon.isClosedClass(tokens[k].key), let noun = lexicon.lookupNoun(tokens[k].key) else { return nil }
+    // "est" and "été" are nouns too, but next to a determiner they are far more often the verb.
+    guard k > 0, !isGrammarWord(tokens[k].key, lexicon: lexicon), let noun = lexicon.lookupNoun(tokens[k].key) else { return nil }
     var d = k - 1
     if determiners[tokens[d].key] == nil, !lexicon.agreements(of: tokens[d].key).isEmpty, d > 0,
        !breaks(between: tokens[d], tokens[d + 1], in: text) { d -= 1 }
@@ -589,7 +610,12 @@ enum RewriteGuard {
 
   /// Articles, prepositions, pronouns, conjunctions and the forms of avoir and être.
   static func isGrammarWord(_ word: String, lexicon: Lexicon) -> Bool {
-    Lexicon.isClosedClass(word) || !lexicon.lemmas(of: word).isDisjoint(with: ["être", "avoir"])
+    Lexicon.isClosedClass(word) || isAuxiliaryForm(word, lexicon: lexicon)
+  }
+
+  /// A form of avoir or être ("a", "est", "sont").
+  static func isAuxiliaryForm(_ word: String, lexicon: Lexicon) -> Bool {
+    !lexicon.lemmas(of: word).isDisjoint(with: ["être", "avoir"])
   }
 
   /// A word and the lemmas it is a form of.
@@ -624,6 +650,8 @@ enum RewriteGuard {
     return distance <= 2 && distance < min(x.count, y.count)
   }
 
+  private static let personalPronouns: Set<String> = ["je", "tu", "il", "elle", "on", "nous", "vous"]
+  private static let subjectWords: Set<String> = ["je", "j'", "tu", "il", "elle", "on", "nous", "vous", "ils", "elles", "c'", "ce", "qui"]
   private static let negations: Set<String> = ["pas", "jamais", "plus", "rien", "personne", "aucun", "aucune", "ni"]
   private static let adverbs: Set<String> = ["très", "trop", "assez", "si", "plus", "moins", "aussi", "bien", "vraiment", "toujours", "encore", "déjà", "pas", "jamais", "tellement", "souvent", "parfois", "un", "peu"]
   private static let linkingVerbs: Set<String> = ["être", "sembler", "devenir", "rester", "paraître"]

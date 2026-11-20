@@ -342,8 +342,37 @@ struct CheckPresentationTests {
     #expect(p.corrected == input)
   }
 
+  @Test func leavesOutAPrepositionTurnedIntoAVerbWithNoVerbReading() {
+    let input = "La boulangerie ouvre à sept heures."
+    let p = present(input, corrected: "La boulangerie ouvre a sept heures.")
+    #expect(p.isClean)
+    #expect(p.corrected == input)
+  }
+
+  @Test func keepsTheAgreementFixBesideAPrepositionSwapThatWasLeftOut() {
+    let p = present("Elle est descendu à la cave.", corrected: "Elle est descendue a la cave.")
+    #expect(p.corrected == "Elle est descendue à la cave.")
+    #expect(p.cards.map(\.right) == ["descendue"])
+  }
+
+  @Test func leavesOutASwapOfSubjectPronoun() {
+    // "on" for "nous" is everyday French; the auxiliary change only follows the swap.
+    let input = "On est allés au concert."
+    let p = present(input, corrected: "Nous sommes allés au concert.")
+    #expect(p.isClean)
+    #expect(p.corrected == input)
+  }
+
+  @Test func keepsTheParticipleAgreementAfterAPossessiveAndAVerb() {
+    // "est" next to "amie" is the verb, not a noun the participle could agree with.
+    let p = present("Mon amie a devenu célèbre.", corrected: "Mon amie est devenue célèbre.")
+    #expect(p.corrected == "Mon amie est devenue célèbre.")
+  }
+
   @Test func keepsGrammarWordSwapsAndNonWordFixes() {
     #expect(present("Il à fini.", corrected: "Il a fini.").cards.map(\.right) == ["a"])
+    #expect(present("La vendeuse à fermé la caisse.", corrected: "La vendeuse a fermé la caisse.").cards.map(\.right) == ["a"])
+    #expect(present("Ils son descendus.", corrected: "Ils sont descendus.").cards.map(\.right) == ["sont"])
     #expect(present("Ils ont lisé le journal.", corrected: "Ils ont lu le journal.").cards.map(\.right) == ["lu"])
   }
 
