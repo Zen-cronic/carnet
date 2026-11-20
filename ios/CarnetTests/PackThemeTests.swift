@@ -64,7 +64,60 @@ struct PackThemeTests {
     #expect(loaded.theme == "class-transit")
     #expect(loaded.writer.project == "second-project-test")
     #expect(loaded.themeName == "Class and transit")
-    #expect(ProjectLine.text(for: loaded.writer) == "Made through Firebase project second-project-test")
+    // People see the service, never the project ID; the ID stays in the manifest.
+    #expect(ProjectLine.text(for: loaded.writer) == "Made in the cloud with Firebase AI Logic")
+    #expect(!(ProjectLine.text(for: loaded.writer) ?? "").contains("second-project-test"))
+  }
+
+  /// A themed pack is named by its theme with the week under it; a pack on the default set keeps the week.
+  @Test func aThemedPackIsTitledByItsTheme() throws {
+    let created = try #require(ISO8601DateFormatter().date(from: "2026-11-20T16:49:00Z"))
+    var pack = ListeningPack(format: 1, id: "week-x", title: "A long writer title", createdAt: created,
+                             writer: WriterProvenance(model: "m", requestedModel: "m", attempts: []),
+                             voice: VoiceProvenance(model: "v", requestedLanguageCode: "fr-CA", languageCode: "fr-CA",
+                                                    calls: 0, failures: 0, totalMilliseconds: 0),
+                             checks: PackChecks(keyLinesDropped: 0, questionsDropped: 0, scenesDropped: 0, notes: []),
+                             scenes: [])
+    #expect(pack.displayTitle == pack.shortTitle)
+    #expect(pack.displayTitle.hasPrefix("Week of "))
+    #expect(pack.weekSubtitle == nil)
+
+    for (id, name) in [("class-transit", "Class and transit"), ("work-appointments", "Work and appointments"),
+                       ("errands-friends", "Errands and friends")] {
+      pack.theme = id
+      #expect(pack.displayTitle == name)
+      #expect(pack.weekSubtitle == pack.shortTitle)
+    }
+
+    // An unknown theme id falls back to the week, as before.
+    pack.theme = "no-such-theme"
+    #expect(pack.displayTitle == pack.shortTitle)
+    #expect(pack.weekSubtitle == nil)
+  }
+
+  /// The bundled packs made the same week have different titles in the list.
+  @Test func bundledPacksHaveDistinctTitles() throws {
+    guard let root = PackStore.bundledSeedRoot else { return }
+    let titles = PackStore(root: root).list().map(\.displayTitle)
+    #expect(titles.count > 1)
+    #expect(Set(titles).count == titles.count, "\(titles)")
+  }
+
+  /// Every scene kind the app can ask for, or has shipped, gets its own icon, not the fallback.
+  @Test func everySceneKindHasAnIcon() throws {
+    var kinds = Set(SceneDraft.situations.map(\.kind))
+    for theme in PackTheme.all { kinds.formUnion(theme.situations.map(\.kind)) }
+    if let root = PackStore.bundledSeedRoot {
+      let bundled = PackStore(root: root).list().flatMap { $0.scenes.map(\.kind) }
+      #expect(!bundled.isEmpty)
+      kinds.formUnion(bundled)
+    }
+    for kind in kinds.sorted() {
+      #expect(SceneView.icon(for: kind) != SceneView.fallbackIcon, "no icon for scene kind \(kind)")
+    }
+    #expect(SceneView.icon(for: "something-new") == SceneView.fallbackIcon)
+    #expect(SceneView.icon(for: "store") == "cart.fill")
+    #expect(SceneView.icon(for: "Restaurant") == "fork.knife")
   }
 
   /// When review drops every scene, the error says how many were drafted and why they were dropped.

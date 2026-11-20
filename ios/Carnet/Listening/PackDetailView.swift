@@ -10,6 +10,11 @@ struct PackDetailView: View {
     ScrollView {
       VStack(alignment: .leading, spacing: 18) {
         VStack(alignment: .leading, spacing: 6) {
+          if let week = pack.weekSubtitle {
+            Text(week)
+              .font(.subheadline.weight(.semibold))
+              .foregroundStyle(Theme.muted)
+          }
           Text(pack.summary)
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(Theme.ink)
@@ -84,7 +89,7 @@ struct PackDetailView: View {
     }
     .contentMargins(.bottom, Theme.tabBarClearance, for: .scrollContent)
     .background(Theme.desk.ignoresSafeArea())
-    .navigationTitle(pack.shortTitle)
+    .navigationTitle(pack.displayTitle)
     .navigationBarTitleDisplayMode(.inline)
   }
 

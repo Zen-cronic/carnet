@@ -133,9 +133,14 @@ struct PackRow: View {
     NotebookPage(margin: false) {
       HStack(spacing: 12) {
         VStack(alignment: .leading, spacing: 4) {
-          Text(pack.shortTitle)
+          Text(pack.displayTitle)
             .font(Theme.display(24, weight: 850, relativeTo: .title2))
             .foregroundStyle(Theme.ink)
+          if let week = pack.weekSubtitle {
+            Text(week)
+              .font(.subheadline.weight(.semibold))
+              .foregroundStyle(Theme.muted)
+          }
           Text(pack.summary)
             .font(.subheadline)
             .foregroundStyle(Theme.ink)
@@ -156,6 +161,13 @@ struct PackRow: View {
 extension ListeningPack {
   /// "Week of Nov 18": short enough for a navigation title. The writer's long title stays in the data.
   var shortTitle: String { "Week of \(createdAt.formatted(.dateTime.month(.abbreviated).day()))" }
+
+  /// The pack's name in the list and on its page: the theme ("Class and transit") when it has one, since
+  /// packs made the same week share a date; otherwise the week.
+  var displayTitle: String { themeName ?? shortTitle }
+
+  /// The week under a themed pack's name; nil when the week is already the title.
+  var weekSubtitle: String? { themeName == nil ? nil : shortTitle }
 
   /// "6 scenes, about 3 minutes of audio".
   var summary: String {

@@ -178,19 +178,30 @@ struct SceneView: View {
     return String(format: "%d:%02d", s / 60, s % 60)
   }
 
-  static func icon(for kind: String) -> String {
+  /// The symbol for a scene kind, drawn in ink. Every kind a theme or the default set can ask for has one;
+  /// `fallbackIcon` is only for a kind the writer made up.
+  nonisolated static func icon(for kind: String) -> String {
     switch kind.lowercased() {
     case "metro": "tram.fill"
+    case "train": "tram.fill"
+    case "bus": "bus.fill"
     case "cafe": "cup.and.saucer.fill"
+    case "restaurant": "fork.knife"
+    case "store": "cart.fill"
+    case "event": "ticket.fill"
     case "voicemail": "recordingtape"
     case "clinic": "cross.case.fill"
+    case "salon": "scissors"
     case "meeting": "person.3.fill"
+    case "office": "building.2.fill"
     case "weather": "cloud.snow.fill"
     case "pharmacy": "pills.fill"
     case "school": "backpack.fill"
-    default: "waveform"
+    default: fallbackIcon
     }
   }
+
+  nonisolated static let fallbackIcon = "waveform"
 
   #if DEBUG
     /// `-listenAnswers 1,0` picks answers; `-listenTranscript YES` opens the transcript;

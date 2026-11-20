@@ -1,12 +1,16 @@
 import SwiftUI
 
-/// Which Firebase project a pack's cloud calls went through, from its manifest. Plain text, so it takes
-/// the style of the details block it sits in.
+/// Where a pack's cloud calls ran, for the details block. The manifest keeps the Firebase project ID as
+/// internal provenance; people see only the service, never the ID. Plain text, so it takes the style of
+/// the details block it sits in.
 struct ProjectLine: View {
   let writer: WriterProvenance
 
+  nonisolated static let madeInCloud = "Made in the cloud with Firebase AI Logic"
+
+  /// The line for packs whose manifest records the project; nil for packs saved before that.
   nonisolated static func text(for writer: WriterProvenance) -> String? {
-    writer.project.map { "Made through Firebase project \($0)" }
+    writer.project == nil ? nil : madeInCloud
   }
 
   var body: some View {
