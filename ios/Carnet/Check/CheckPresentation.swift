@@ -6,8 +6,9 @@ import Foundation
 /// and adds a card for any change in the corrected sentence that no mistake explains. Changes the
 /// dictionary shows to be wrong are left out, and the learner's own words stay in the corrected
 /// sentence there: a word the dictionary doesn't know written over one it does ("problème" →
-/// "probléme"), an accent change to a form it doesn't know, and an unexplained swap of one word for
-/// another ("voir" → "regarder"). Pure data: no SwiftUI, so tests can build it from a hand-written answer.
+/// "probléme"), an accent change to a form it doesn't know, a change of meaning the dictionary can't
+/// explain as grammar (see `RewriteGuard`), and an adjective or participle moved out of the agreement
+/// the sentence already had. Pure data: no SwiftUI, so tests can build it from a hand-written answer.
 struct CheckPresentation: Equatable {
   /// A run of the learner's text: unchanged, or a marked change with the words that replace it.
   enum Run: Equatable {
@@ -74,8 +75,10 @@ struct CheckPresentation: Equatable {
 
   init(input: String, checked: CheckResult, report: CheckReport, lexicon: Lexicon = .shared) {
     let inputTokens = Tokenizer.tokens(input)
-    // The learner's words go back where the model wrote a word the dictionary doesn't know.
-    let repaired = Self.keepingKnownWords(input: input, inputTokens: inputTokens, corrected: checked.corrected, lexicon: lexicon)
+    // The learner's words go back where the model wrote a word the dictionary doesn't know, changed
+    // the meaning, or broke an agreement that was right.
+    let known = Self.keepingKnownWords(input: input, inputTokens: inputTokens, corrected: checked.corrected, lexicon: lexicon)
+    let repaired = Self.keepingLearnersMeaning(input: input, inputTokens: inputTokens, corrected: known, lexicon: lexicon)
     let correctedTokens = Tokenizer.tokens(repaired)
     let hunks = WordDiff.hunks(inputTokens.map(\.key), correctedTokens.map(\.key))
 
@@ -110,8 +113,6 @@ struct CheckPresentation: Equatable {
     // their explanation and facts; a change no mistake touches gets what the dictionary can say.
     var cards: [(position: String.Index, card: Card)] = []
     var marks: [(range: Range<String.Index>, right: String)] = []
-    // Changes that are left out, as the place in the corrected sentence and the learner's words for it.
-    var reverts: [(range: Range<String.Index>, with: String)] = []
     var used = Set<Int>()
     for hunk in hunks {
       let wrongTokens = Array(inputTokens[hunk.old])
@@ -125,14 +126,6 @@ struct CheckPresentation: Equatable {
         let at = hunk.old.lowerBound < inputTokens.count ? inputTokens[hunk.old.lowerBound].range.lowerBound : input.endIndex
         range = at ..< at
       }
-      // A change nobody explains that swaps a word for a different one is a change of meaning, not a fix.
-      let swapsWord = Self.swapsForAnotherWord(wrong: wrongTokens.map(\.key), right: rightTokens.map(\.key), lexicon: lexicon)
-      func revert() {
-        if let first = rightTokens.first, let last = rightTokens.last {
-          reverts.append((first.range.lowerBound ..< last.range.upperBound, wrong))
-        }
-      }
-
       let touching = listed.indices.filter { k in
         guard !used.contains(k), let r = listed[k].range else { return false }
         return r.overlaps(range) || (range.isEmpty && (r.contains(range.lowerBound) || r.upperBound == range.lowerBound))
@@ -140,7 +133,6 @@ struct CheckPresentation: Equatable {
       if touching.isEmpty {
         let context = Array(correctedTokens[hunk.new.upperBound...].prefix(3)).map(\.key)
         let fact = DiffExplainer.explain(wrong: wrongTokens.map(\.key), right: rightTokens.map(\.key), following: context, lexicon: lexicon)
-        if fact == nil, swapsWord { revert(); continue }
         marks.append((range, right))
         cards.append((range.lowerBound, Card(id: 0, wrong: wrong, right: right, explanation: nil, facts: fact.map { [FactLine(text: $0, status: .fromDictionary)] } ?? [], source: .diff)))
         continue
@@ -159,7 +151,6 @@ struct CheckPresentation: Equatable {
       }
       let quote = mistakes.filter(\.consistent).min { $0.span.count < $1.span.count }
       let explanation = mistakes.map(\.explanation).first { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
-      if explanation == nil, facts.isEmpty, swapsWord { revert(); continue }
       marks.append((range, right))
       cards.append((range.lowerBound, Card(id: 0, wrong: quote?.span ?? wrong, right: quote?.correction ?? right, explanation: explanation, facts: facts, source: .model)))
     }
@@ -186,7 +177,7 @@ struct CheckPresentation: Equatable {
       let c = item.element.card
       return Card(id: n, wrong: c.wrong, right: c.right, explanation: c.explanation, facts: c.facts, source: c.source)
     }
-    corrected = Self.replacing(reverts, in: repaired)
+    corrected = repaired
     // The verdict follows what the learner can see: "Corrected by dictionary" only when a corrected
     // fact is on a card shown here, never for one on a mistake that was left out.
     let shown = self.cards.flatMap(\.facts)
@@ -225,20 +216,69 @@ struct CheckPresentation: Equatable {
     a != b && a.folding(options: .diacriticInsensitive, locale: nil) == b.folding(options: .diacriticInsensitive, locale: nil)
   }
 
-  /// Whether a change drops a word the dictionary knows and brings in a different noun, adjective or
-  /// verb, not another form of the same one: "allé voir" → "regardé", "à" → "a", but not "mange" →
-  /// "mangé", "la" → "le", or a word added where nothing was.
-  static func swapsForAnotherWord(wrong: [String], right: [String], lexicon: Lexicon) -> Bool {
-    guard !wrong.isEmpty, !right.isEmpty, wrong.allSatisfy({ lexicon.knows($0) }) else { return false }
-    let wrongLemmas = wrong.map { lexicon.lemmas(of: $0) }
-    let rightLemmas = right.map { lexicon.lemmas(of: $0) }
-    let allWrong = wrongLemmas.reduce(into: Set<String>()) { $0.formUnion($1) }
-    let allRight = rightLemmas.reduce(into: Set<String>()) { $0.formUnion($1) }
-    let dropsAWord = wrongLemmas.contains { $0.isDisjoint(with: allRight) }
-    let bringsAWord = zip(right, rightLemmas).contains { word, lemmas in
-      !Lexicon.isClosedClass(word) && !lemmas.isEmpty && lemmas.isDisjoint(with: allWrong)
+  /// The corrected sentence with the learner's own words put back wherever a change is not a fix the
+  /// dictionary can stand behind: a change of meaning (`RewriteGuard.changesMeaning`), or an adjective
+  /// or participle moved away from the agreement the sentence fixes (`RewriteGuard.breaksAgreement`).
+  /// A grammar fix in the same stretch as a change of meaning stays only when the dictionary explains
+  /// it on its own: "le resto a devenu" → "le restaurant est devenu" keeps "est" (devenir takes être)
+  /// and puts "resto" back.
+  static func keepingLearnersMeaning(input: String, inputTokens: [Tokenizer.Token], corrected: String, lexicon: Lexicon) -> String {
+    let correctedTokens = Tokenizer.tokens(corrected)
+    var edits: [(range: Range<String.Index>, with: String)] = []
+    for hunk in WordDiff.hunks(inputTokens.map(\.key), correctedTokens.map(\.key)) {
+      let pieces = RewriteGuard.pieces(old: hunk.old, new: hunk.new, inputTokens: inputTokens, correctedTokens: correctedTokens, lexicon: lexicon)
+      let meaning = pieces.map { RewriteGuard.changesMeaning($0, inputTokens: inputTokens, correctedTokens: correctedTokens, lexicon: lexicon) }
+      let mixed = meaning.contains(true)
+      let keep = pieces.indices.map { k -> Bool in
+        let piece = pieces[k]
+        if meaning[k] { return false }
+        if mixed {
+          let following = Array(correctedTokens[piece.new.upperBound...].prefix(3)).map(\.key)
+          let fact = DiffExplainer.explain(wrong: inputTokens[piece.old].map(\.key), right: correctedTokens[piece.new].map(\.key), following: following, lexicon: lexicon)
+          // In a word-for-word stretch, an adjective or participle changing its agreement stands on its
+          // own ("arrivé à" → "arrivée a" keeps "arrivée"; the agreement check below still applies). A
+          // verb form may only fit the rewrite ("on est" → "nous sommes", "sans payer" → "payé").
+          let wordForWord = hunk.old.count == hunk.new.count
+          let agreementOnly = piece.old.count == 1 && piece.new.count == 1
+            && !lexicon.lemmas(of: inputTokens[piece.old.lowerBound].key).isDisjoint(with: lexicon.lemmas(of: correctedTokens[piece.new.lowerBound].key))
+            && !lexicon.agreements(of: inputTokens[piece.old.lowerBound].key).isEmpty
+            && !lexicon.agreements(of: correctedTokens[piece.new.lowerBound].key).isEmpty
+          if fact == nil, !(wordForWord && agreementOnly) { return false }
+        }
+        return !RewriteGuard.breaksAgreement(piece, inputTokens: inputTokens, correctedTokens: correctedTokens, corrected: corrected, lexicon: lexicon)
+      }
+      guard keep.contains(false) else { continue }
+
+      // The stretch as it will read: the kept fixes, and the learner's words everywhere else.
+      var text = ""
+      if keep.contains(true) {
+        for (k, piece) in pieces.enumerated() {
+          let segment = keep[k] ? Tokenizer.text(of: Array(correctedTokens[piece.new]), in: corrected) : Tokenizer.text(of: Array(inputTokens[piece.old]), in: input)
+          guard !segment.isEmpty else { continue }
+          if !text.isEmpty, !(text.hasSuffix("'") || text.hasSuffix("’")) { text += " " }
+          text += segment
+        }
+      } else {
+        text = Tokenizer.text(of: Array(inputTokens[hunk.old]), in: input)
+      }
+      let right = Array(correctedTokens[hunk.new])
+      if let first = right.first, let last = right.last {
+        edits.append((first.range.lowerBound ..< last.range.upperBound, text))
+      } else if !text.isEmpty {
+        // Words the model deleted go back in front of the word that followed them.
+        let elided = text.hasSuffix("'") || text.hasSuffix("’")
+        if hunk.new.lowerBound < correctedTokens.count {
+          let at = correctedTokens[hunk.new.lowerBound].range.lowerBound
+          edits.append((at ..< at, elided ? text : text + " "))
+        } else if let previous = correctedTokens.last {
+          let at = previous.range.upperBound
+          edits.append((at ..< at, " " + text))
+        } else {
+          return input
+        }
+      }
     }
-    return dropsAWord && bringsAWord
+    return replacing(edits, in: corrected)
   }
 
   /// `text` with each range replaced, keeping the spacing right around an elision ("une heure" → "l'heure").
@@ -397,6 +437,241 @@ enum WordDiff {
     }
     flush()
     return out
+  }
+}
+
+/// Rules that tell a grammar fix from a rewrite. Generic: they read the dictionary and the shape of the
+/// change, nothing about particular sentences.
+enum RewriteGuard {
+  /// One aligned part of a changed stretch, as token positions in the learner's text and the corrected one.
+  struct Piece: Equatable {
+    let old: Range<Int>
+    let new: Range<Int>
+  }
+
+  /// Splits a changed stretch into parts: word for word when both sides have as many words, otherwise
+  /// by matching forms of the same word ("parti sans payer" → "payé" pairs "payer" with "payé"), with
+  /// what is left between the matches as its own part.
+  static func pieces(old: Range<Int>, new: Range<Int>, inputTokens: [Tokenizer.Token], correctedTokens: [Tokenizer.Token], lexicon: Lexicon) -> [Piece] {
+    if old.count == new.count {
+      return zip(old, new).map { Piece(old: $0 ..< $0 + 1, new: $1 ..< $1 + 1) }
+    }
+    let a = old.map { lemmaKeys(inputTokens[$0].key, lexicon: lexicon) }
+    let b = new.map { lemmaKeys(correctedTokens[$0].key, lexicon: lexicon) }
+    let n = a.count, m = b.count
+    var lcs = Array(repeating: Array(repeating: 0, count: m + 1), count: n + 1)
+    for i in stride(from: n - 1, through: 0, by: -1) {
+      for j in stride(from: m - 1, through: 0, by: -1) {
+        lcs[i][j] = !a[i].isDisjoint(with: b[j]) ? lcs[i + 1][j + 1] + 1 : max(lcs[i + 1][j], lcs[i][j + 1])
+      }
+    }
+    var out: [Piece] = []
+    var i = 0, j = 0, gapI = 0, gapJ = 0
+    func flush() {
+      if gapI < i || gapJ < j { out.append(Piece(old: old.lowerBound + gapI ..< old.lowerBound + i, new: new.lowerBound + gapJ ..< new.lowerBound + j)) }
+    }
+    while i < n || j < m {
+      if i < n, j < m, !a[i].isDisjoint(with: b[j]), lcs[i][j] == lcs[i + 1][j + 1] + 1 {
+        flush()
+        out.append(Piece(old: old.lowerBound + i ..< old.lowerBound + i + 1, new: new.lowerBound + j ..< new.lowerBound + j + 1))
+        i += 1
+        j += 1
+        gapI = i
+        gapJ = j
+      } else if j < m, i == n || lcs[i][j + 1] >= lcs[i + 1][j] {
+        j += 1
+      } else {
+        i += 1
+      }
+    }
+    flush()
+    return out
+  }
+
+  /// Whether a part changes what the learner said rather than how it is written. With no grammar fact
+  /// from the dictionary behind it, it is left out:
+  /// - words deleted that carry meaning (a noun, verb, adjective, number, or a negation such as "pas");
+  /// - a word swapped for a different word, including a clipped or informal word written out in full
+  ///   ("ciné" → "cinéma" is a change of register, not a mistake);
+  /// - a phrase replaced by a phrase built from other words ("à la cantine" → "chez nous").
+  /// - one subject pronoun swapped for another person ("on" → "nous", "tu" → "vous");
+  /// - a small word swapped for a form of avoir or être it sounds like ("à" → "a", "et" → "est") where
+  ///   the sentence gives no verb reading: no subject pronoun before it and no past participle after it.
+  /// Articles, prepositions, pronouns and the forms of avoir and être are otherwise grammar, so swapping
+  /// them is a fix ("la" → "le", "a" → "est", "il à fini" → "il a fini"). So is another form of the same
+  /// word ("allé" → "allée"), a word added where nothing was, and a respelling of a word the dictionary
+  /// doesn't know.
+  static func changesMeaning(_ piece: Piece, inputTokens: [Tokenizer.Token], correctedTokens: [Tokenizer.Token], lexicon: Lexicon) -> Bool {
+    let w = inputTokens[piece.old].map(\.key)
+    let r = correctedTokens[piece.new].map(\.key)
+    if w.isEmpty { return false }
+    if r.isEmpty {
+      return piece.old.contains { i in
+        let k = inputTokens[i].key
+        // A word the learner typed twice in a row can go.
+        let repeated = (i > 0 && inputTokens[i - 1].key == k) || (i + 1 < inputTokens.count && inputTokens[i + 1].key == k)
+        return !repeated && (!isGrammarWord(k, lexicon: lexicon) || negations.contains(k))
+      }
+    }
+    let wl = w.map { lemmaKeys($0, lexicon: lexicon) }
+    let rl = r.map { lemmaKeys($0, lexicon: lexicon) }
+    if w.count == 1, r.count == 1, !wl[0].isDisjoint(with: rl[0]) { return false }
+    if w.count == 1, r.count == 1, isClipped(w[0], r[0], lexicon: lexicon) { return true }
+    if w.count == 1, r.count == 1, let a = Lexicon.closedClass[w[0]], let b = Lexicon.closedClass[r[0]], a != b,
+       personalPronouns.contains(a), personalPronouns.contains(b) { return true }
+    if w.count == 1, r.count == 1, Lexicon.isClosedClass(w[0]), !Lexicon.isClosedClass(r[0]), isAuxiliaryForm(r[0], lexicon: lexicon) {
+      let at = piece.new.lowerBound
+      let afterSubject = at > 0 && subjectWords.contains(correctedTokens[at - 1].key)
+      let beforeParticiple = at + 1 < correctedTokens.count && lexicon.isPastParticiple(correctedTokens[at + 1].key)
+      if !afterSubject, !beforeParticiple { return true }
+    }
+    let allW = wl.reduce(into: Set<String>()) { $0.formUnion($1) }
+    let allR = rl.reduce(into: Set<String>()) { $0.formUnion($1) }
+    let unknown = w.filter { !lexicon.knows($0) }
+    // One lower-case word the dictionary doesn't know, replaced by one it does, is a fix of a word that
+    // doesn't exist ("lisé" → "lu"); a capitalised one may be a name, so it only counts when respelt.
+    let fixesANonWord = w.count == 1 && r.count == 1 && unknown.count == 1
+      && inputTokens[piece.old.lowerBound].text.first.map { !$0.isUppercase } == true
+    let drops = zip(w, wl).contains { word, lemmas in
+      guard !isGrammarWord(word, lexicon: lexicon), lemmas.isDisjoint(with: allR) else { return false }
+      return lexicon.knows(word) || !(fixesANonWord || r.contains { isRespelling(word, $0) })
+    }
+    let brings = zip(r, rl).contains { word, lemmas in
+      guard !isGrammarWord(word, lexicon: lexicon), lemmas.isDisjoint(with: allW) else { return false }
+      return !(fixesANonWord || unknown.contains { isRespelling($0, word) })
+    }
+    return drops || brings
+  }
+
+  /// Whether a one-word part moves an adjective or past participle away from the gender and number the
+  /// sentence fixes for it, when the learner's form already agreed: "la route est glacée" → "glacé".
+  /// The head is the noun right before it with its determiner ("une route glacée"), or the subject of
+  /// être, sembler, devenir, rester or paraître ("la route est glacée", "elles sont devenues"). When the
+  /// sentence doesn't settle it (two nouns that disagree, a pronoun like "je", a reflexive), the change stays.
+  static func breaksAgreement(_ piece: Piece, inputTokens: [Tokenizer.Token], correctedTokens: [Tokenizer.Token], corrected: String, lexicon: Lexicon) -> Bool {
+    guard piece.old.count == 1, piece.new.count == 1 else { return false }
+    let w = inputTokens[piece.old.lowerBound].key
+    let r = correctedTokens[piece.new.lowerBound].key
+    guard w != r, !lexicon.lemmas(of: w).isDisjoint(with: lexicon.lemmas(of: r)) else { return false }
+    let had = lexicon.agreements(of: w), now = lexicon.agreements(of: r)
+    guard !had.isEmpty, !now.isEmpty,
+          let head = head(of: piece.new.lowerBound, tokens: correctedTokens, text: corrected, lexicon: lexicon) else { return false }
+    return had.contains(head) && !now.contains(head)
+  }
+
+  /// The gender and number the word at `index` must agree with, when the sentence settles it.
+  static func head(of index: Int, tokens: [Tokenizer.Token], text: String, lexicon: Lexicon) -> Lexicon.Agreement? {
+    guard index > 0 else { return nil }
+    func joined(_ a: Int) -> Bool { !breaks(between: tokens[a], tokens[a + 1], in: text) }
+    // Attributive: right after a noun and its determiner.
+    if joined(index - 1), let np = nounPhrase(endingAt: index - 1, tokens: tokens, text: text, lexicon: lexicon) { return np }
+    // Predicative: after a linking verb, with only adverbs between.
+    var j = index - 1
+    while j >= 0, joined(j), adverbs.contains(tokens[j].key) { j -= 1 }
+    guard j >= 0, joined(j), !lexicon.lemmas(of: tokens[j].key).isDisjoint(with: linkingVerbs) else { return nil }
+    // The subject, past "ne", adverbs and an auxiliary ("n'est pas", "a été", "est devenue").
+    var s = j - 1
+    while s >= 0, joined(s), skippedBeforeVerb(tokens[s].key, lexicon: lexicon) { s -= 1 }
+    guard s >= 0, joined(s) else { return nil }
+    if let pronoun = subjectPronouns[tokens[s].key] { return pronoun }
+    guard nounPhrase(endingAt: s, tokens: tokens, text: text, lexicon: lexicon) != nil else { return nil }
+    // Every noun in the subject must agree the same way: "le chat de ma voisine" doesn't settle it.
+    var start = s
+    while start > 0, joined(start - 1), !clauseWords.contains(tokens[start - 1].key) { start -= 1 }
+    let found = Set((start ... s).compactMap { nounPhrase(endingAt: $0, tokens: tokens, text: text, lexicon: lexicon) })
+    return found.count == 1 ? found.first : nil
+  }
+
+  /// A noun with its determiner (and at most one adjective between): "la route", "une petite route".
+  static func nounPhrase(endingAt k: Int, tokens: [Tokenizer.Token], text: String, lexicon: Lexicon) -> Lexicon.Agreement? {
+    // "est" and "été" are nouns too, but next to a determiner they are far more often the verb.
+    guard k > 0, !isGrammarWord(tokens[k].key, lexicon: lexicon), let noun = lexicon.lookupNoun(tokens[k].key) else { return nil }
+    var d = k - 1
+    if determiners[tokens[d].key] == nil, !lexicon.agreements(of: tokens[d].key).isEmpty, d > 0,
+       !breaks(between: tokens[d], tokens[d + 1], in: text) { d -= 1 }
+    guard !breaks(between: tokens[d], tokens[d + 1], in: text), let det = determiners[tokens[d].key] else { return nil }
+    // An epicene noun takes the determiner's gender; a determiner that disagrees with the dictionary
+    // leaves it unsettled (a gender mistake, or a noun with two genders).
+    let gender: String
+    switch (noun.gender, det.gender) {
+    case ("mf", nil): return nil
+    case let ("mf", g?): gender = g
+    case let (g, nil): gender = g
+    case let (g, dg?): if g != dg { return nil }; gender = g
+    }
+    return Lexicon.Agreement(gender: gender, plural: det.plural)
+  }
+
+  /// Whether punctuation separates two neighbouring tokens.
+  static func breaks(between a: Tokenizer.Token, _ b: Tokenizer.Token, in text: String) -> Bool {
+    guard a.range.upperBound <= b.range.lowerBound else { return true }
+    return text[a.range.upperBound ..< b.range.lowerBound].contains { ",;:.!?()«»\"".contains($0) }
+  }
+
+  /// Articles, prepositions, pronouns, conjunctions and the forms of avoir and être.
+  static func isGrammarWord(_ word: String, lexicon: Lexicon) -> Bool {
+    Lexicon.isClosedClass(word) || isAuxiliaryForm(word, lexicon: lexicon)
+  }
+
+  /// A form of avoir or être ("a", "est", "sont").
+  static func isAuxiliaryForm(_ word: String, lexicon: Lexicon) -> Bool {
+    !lexicon.lemmas(of: word).isDisjoint(with: ["être", "avoir"])
+  }
+
+  /// A word and the lemmas it is a form of.
+  static func lemmaKeys(_ word: String, lexicon: Lexicon) -> Set<String> {
+    lexicon.lemmas(of: word).union([word])
+  }
+
+  /// "ciné" → "cinéma", "appli" → "application": the short form written out.
+  static func isClipped(_ short: String, _ long: String, lexicon: Lexicon) -> Bool {
+    let s = short.folding(options: .diacriticInsensitive, locale: nil)
+    let l = long.folding(options: .diacriticInsensitive, locale: nil)
+    return s.count >= 2 && l.count >= s.count + 2 && l.hasPrefix(s)
+      && !isGrammarWord(short, lexicon: lexicon) && !isGrammarWord(long, lexicon: lexicon)
+  }
+
+  /// A word the dictionary doesn't know, spelt right: the accents, or one or two letters.
+  static func isRespelling(_ a: String, _ b: String) -> Bool {
+    let x = Array(a.folding(options: .diacriticInsensitive, locale: nil))
+    let y = Array(b.folding(options: .diacriticInsensitive, locale: nil))
+    if x == y { return true }
+    guard !x.isEmpty, !y.isEmpty else { return false }
+    // Edit distance, one row at a time.
+    var row = Array(0 ... y.count)
+    for i in 1 ... x.count {
+      var next = [i] + Array(repeating: 0, count: y.count)
+      for j in 1 ... y.count {
+        next[j] = min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (x[i - 1] == y[j - 1] ? 0 : 1))
+      }
+      row = next
+    }
+    let distance = row[y.count]
+    return distance <= 2 && distance < min(x.count, y.count)
+  }
+
+  private static let personalPronouns: Set<String> = ["je", "tu", "il", "elle", "on", "nous", "vous"]
+  private static let subjectWords: Set<String> = ["je", "j'", "tu", "il", "elle", "on", "nous", "vous", "ils", "elles", "c'", "ce", "qui"]
+  private static let negations: Set<String> = ["pas", "jamais", "plus", "rien", "personne", "aucun", "aucune", "ni"]
+  private static let adverbs: Set<String> = ["très", "trop", "assez", "si", "plus", "moins", "aussi", "bien", "vraiment", "toujours", "encore", "déjà", "pas", "jamais", "tellement", "souvent", "parfois", "un", "peu"]
+  private static let linkingVerbs: Set<String> = ["être", "sembler", "devenir", "rester", "paraître"]
+  private static let clauseWords: Set<String> = ["que", "qu'", "qui", "et", "mais", "ou", "car", "quand", "si", "comme", "parce", "puisque", "puisqu'", "lorsque", "lorsqu'", "où", "dont", "donc"]
+  private static let subjectPronouns: [String: Lexicon.Agreement] = [
+    "il": .init(gender: "m", plural: false), "elle": .init(gender: "f", plural: false),
+    "ils": .init(gender: "m", plural: true), "elles": .init(gender: "f", plural: true),
+  ]
+  private static let determiners: [String: (gender: String?, plural: Bool)] = [
+    "le": ("m", false), "la": ("f", false), "l'": (nil, false), "les": (nil, true),
+    "un": ("m", false), "une": ("f", false), "des": (nil, true), "du": ("m", false), "au": ("m", false), "aux": (nil, true),
+    "mon": ("m", false), "ma": ("f", false), "mes": (nil, true), "ton": ("m", false), "ta": ("f", false), "tes": (nil, true),
+    "son": ("m", false), "sa": ("f", false), "ses": (nil, true), "ce": ("m", false), "cet": ("m", false), "cette": ("f", false),
+    "ces": (nil, true), "notre": (nil, false), "votre": (nil, false), "nos": (nil, true), "vos": (nil, true),
+    "leur": (nil, false), "leurs": (nil, true), "chaque": (nil, false), "quelques": (nil, true), "plusieurs": (nil, true),
+  ]
+
+  /// "ne", adverbs and the forms of avoir and être between a subject and a linking verb.
+  private static func skippedBeforeVerb(_ word: String, lexicon: Lexicon) -> Bool {
+    ["ne", "n'"].contains(word) || adverbs.contains(word) || !lexicon.lemmas(of: word).isDisjoint(with: ["être", "avoir"]) && !Lexicon.isClosedClass(word)
   }
 }
 

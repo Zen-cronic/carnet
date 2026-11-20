@@ -196,12 +196,14 @@ struct CheckPresentationTests {
     #expect(p.corrected == input)
   }
 
-  @Test func keepsASwapTheModelExplained() {
-    let p = present("J'aime regarder les oiseaux.", corrected: "J'aime observer les oiseaux.", [
+  @Test func leavesOutASwapEvenWhenTheModelGaveAReason() {
+    // The model's reason is its own unchecked words; the dictionary has no grammar fact behind the swap.
+    let input = "J'aime regarder les oiseaux."
+    let p = present(input, corrected: "J'aime observer les oiseaux.", [
       Mistake(span: "regarder", type: "other", facts: [], correction: "observer", explanation: "Observer means to watch closely."),
     ])
-    #expect(p.cards.map(\.right) == ["observer"])
-    #expect(p.corrected == "J'aime observer les oiseaux.")
+    #expect(p.isClean)
+    #expect(p.corrected == input)
   }
 
   @Test func keepsTheRealFixAndDropsTheNonWordBesideIt() {
@@ -244,6 +246,149 @@ struct CheckPresentationTests {
     let text = "Il ouvre une armoire."
     let range = text.range(of: "une")!
     #expect(CheckPresentation.replacing([(range, "l'")], in: text) == "Il ouvre l'armoire.")
+  }
+
+  // Agreement: a change away from a form that already agreed is left out.
+
+  @Test func leavesOutAnAdjectiveMovedOutOfAgreementWithTheSubject() {
+    let input = "La rivière est très glacée."
+    let p = present(input, corrected: "La rivière est très glacé.", [
+      Mistake(span: "glacée", type: "agreement", facts: [], correction: "glacé", explanation: "The adjective agrees with the subject."),
+    ])
+    #expect(p.isClean)
+    #expect(p.corrected == input)
+  }
+
+  @Test func leavesOutAnAdjectiveMovedOutOfAgreementWithTheNounBeforeIt() {
+    let input = "Elle commande une soupe chaude."
+    let p = present(input, corrected: "Elle commande une soupe chaud.")
+    #expect(p.isClean)
+    #expect(p.corrected == input)
+  }
+
+  @Test func leavesOutAParticipleMovedOutOfAgreementWithAPronounSubject() {
+    let input = "Elles sont fatiguées après le concert."
+    let p = present(input, corrected: "Elles sont fatigués après le concert.")
+    #expect(p.isClean)
+  }
+
+  @Test func keepsARealAgreementFix() {
+    let p = present("La rivière n'est pas glacé.", corrected: "La rivière n'est pas glacée.")
+    #expect(p.cards.map(\.right) == ["glacée"])
+    let q = present("Ils sont fatigué.", corrected: "Ils sont fatigués.")
+    #expect(q.cards.map(\.right) == ["fatigués"])
+  }
+
+  @Test func keepsAnAgreementChangeTheSentenceDoesNotSettle() {
+    // Two nouns of different genders in the subject: the dictionary can't tell which one the adjective follows.
+    let p = present("Le chat de ma voisine est noire.", corrected: "Le chat de ma voisine est noir.")
+    #expect(p.cards.map(\.right) == ["noir"])
+    // "je" has no gender.
+    let q = present("Je suis fatiguée.", corrected: "Je suis fatigué.")
+    #expect(q.cards.map(\.right) == ["fatigué"])
+  }
+
+  // Meaning: rewrites the dictionary can't explain as grammar are left out.
+
+  @Test func leavesOutAPhraseReplacedByOtherWords() {
+    let input = "Nous déjeunons à la cantine."
+    let p = present(input, corrected: "Nous déjeunons chez nous.", [
+      Mistake(span: "à la cantine", type: "other", facts: [], correction: "chez nous", explanation: "More natural."),
+    ])
+    #expect(p.isClean)
+    #expect(p.corrected == input)
+  }
+
+  @Test func leavesOutDeletedWords() {
+    let input = "Elle a quitté la boutique sans ses gants."
+    let p = present(input, corrected: "Elle a quitté la boutique.")
+    #expect(p.isClean)
+    #expect(p.corrected == input)
+  }
+
+  @Test func keepsTheDeletionOfAWordTypedTwice() {
+    let p = present("Il lit lit le journal.", corrected: "Il lit le journal.")
+    #expect(p.cards.count == 1)
+    #expect(p.corrected == "Il lit le journal.")
+  }
+
+  @Test func leavesOutAClippedWordWrittenOutInFull() {
+    let input = "On va au ciné ce week-end."
+    let p = present(input, corrected: "On va au cinéma ce week-end.", [
+      Mistake(span: "ciné", type: "other", facts: [], correction: "cinéma", explanation: "Use the full word."),
+    ])
+    #expect(p.isClean)
+    #expect(p.corrected == input)
+  }
+
+  @Test func keepsTheAuxiliaryFixBesideAWordSwapAndPutsTheWordBack() {
+    let p = present("Le resto a devenu célèbre.", corrected: "Le restaurant est devenu célèbre.", [
+      Mistake(span: "resto", type: "other", facts: [], correction: "restaurant", explanation: "Restaurant is the full word."),
+    ])
+    #expect(p.corrected == "Le resto est devenu célèbre.")
+    #expect(p.cards.map(\.wrong) == ["a"])
+    #expect(p.cards.map(\.right) == ["est"])
+    #expect(p.cards.first?.facts == [.init(text: "devenir takes être in the passé composé", status: .fromDictionary)])
+    #expect(p.runs == [.text("Le resto "), .change(wrong: "a", right: "est"), .text(" devenu célèbre.")])
+  }
+
+  @Test func dropsAFormChangeThatOnlyFitsADeletedPhrase() {
+    // "saluer" → "salué" only makes sense once "ont filé sans" has gone.
+    let input = "Les invités ont filé sans saluer l'hôte."
+    let p = present(input, corrected: "Les invités ont salué l'hôte.", [
+      Mistake(span: "saluer", type: "conjugation", facts: [], correction: "salué", explanation: "Past participle after avoir."),
+    ])
+    #expect(p.isClean)
+    #expect(p.corrected == input)
+  }
+
+  @Test func leavesOutAPrepositionTurnedIntoAVerbWithNoVerbReading() {
+    let input = "La boulangerie ouvre à sept heures."
+    let p = present(input, corrected: "La boulangerie ouvre a sept heures.")
+    #expect(p.isClean)
+    #expect(p.corrected == input)
+  }
+
+  @Test func keepsTheAgreementFixBesideAPrepositionSwapThatWasLeftOut() {
+    let p = present("Elle est descendu à la cave.", corrected: "Elle est descendue a la cave.")
+    #expect(p.corrected == "Elle est descendue à la cave.")
+    #expect(p.cards.map(\.right) == ["descendue"])
+  }
+
+  @Test func leavesOutASwapOfSubjectPronoun() {
+    // "on" for "nous" is everyday French; the auxiliary change only follows the swap.
+    let input = "On est allés au concert."
+    let p = present(input, corrected: "Nous sommes allés au concert.")
+    #expect(p.isClean)
+    #expect(p.corrected == input)
+  }
+
+  @Test func keepsTheParticipleAgreementAfterAPossessiveAndAVerb() {
+    // "est" next to "amie" is the verb, not a noun the participle could agree with.
+    let p = present("Mon amie a devenu célèbre.", corrected: "Mon amie est devenue célèbre.")
+    #expect(p.corrected == "Mon amie est devenue célèbre.")
+  }
+
+  @Test func keepsGrammarWordSwapsAndNonWordFixes() {
+    #expect(present("Il à fini.", corrected: "Il a fini.").cards.map(\.right) == ["a"])
+    #expect(present("La vendeuse à fermé la caisse.", corrected: "La vendeuse a fermé la caisse.").cards.map(\.right) == ["a"])
+    #expect(present("Ils son descendus.", corrected: "Ils sont descendus.").cards.map(\.right) == ["sont"])
+    #expect(present("Ils ont lisé le journal.", corrected: "Ils ont lu le journal.").cards.map(\.right) == ["lu"])
+  }
+
+  @Test func rewriteGuardRules() {
+    let lexicon = Lexicon.shared
+    #expect(RewriteGuard.isClipped("ciné", "cinéma", lexicon: lexicon))
+    #expect(!RewriteGuard.isClipped("la", "laquelle", lexicon: lexicon))
+    #expect(RewriteGuard.isRespelling("lisé", "lise"))
+    #expect(!RewriteGuard.isRespelling("ado", "adolescent"))
+    let a = Tokenizer.tokens("La vitrine est très sale")
+    #expect(RewriteGuard.head(of: 4, tokens: a, text: "La vitrine est très sale", lexicon: lexicon) == .init(gender: "f", plural: false))
+    let b = Tokenizer.tokens("Les gâteaux semblent bons")
+    #expect(RewriteGuard.head(of: 3, tokens: b, text: "Les gâteaux semblent bons", lexicon: lexicon) == .init(gender: "m", plural: true))
+    // A reflexive leaves it unsettled.
+    let c = Tokenizer.tokens("Elle s'est levée tôt")
+    #expect(RewriteGuard.head(of: 3, tokens: c, text: "Elle s'est levée tôt", lexicon: lexicon) == nil)
   }
 
   @Test func tokenizerKeepsElisionsApart() {

@@ -79,6 +79,8 @@ final class Lexicon: Sendable {
   /// Every word form the dictionary has (nouns and their plurals, adjective forms, infinitives,
   /// conjugated forms, participles) to the lemmas it is a form of.
   private let formToLemmas: [String: Set<String>]
+  /// Every adjective form and agreed past participle to the agreements it carries ("froide" → fs).
+  private let formToAgreements: [String: Set<Agreement>]
 
   static let shared: Lexicon = {
     guard let url = Bundle.main.url(forResource: "lexicon-fr", withExtension: "json") else {
@@ -152,6 +154,35 @@ final class Lexicon: Sendable {
       }
     }
     formToLemmas = forms
+    var agreements: [String: Set<Agreement>] = [:]
+    for (_, a) in file.adjectives ?? [:] {
+      for (form, slot) in [(a.ms, Agreement(gender: "m", plural: false)), (a.fs, Agreement(gender: "f", plural: false)),
+                           (a.mp, Agreement(gender: "m", plural: true)), (a.fp, Agreement(gender: "f", plural: true))] {
+        if let form, !form.isEmpty { agreements[Lexicon.formKey(form), default: []].insert(slot) }
+      }
+    }
+    for (_, entry) in file.verbs {
+      guard let pp = entry.pp else { continue }
+      for f in [false, true] {
+        for p in [false, true] {
+          agreements[Lexicon.formKey(Lexicon.agree(participle: pp, auxiliary: "être", feminine: f, plural: p)), default: []]
+            .insert(Agreement(gender: f ? "f" : "m", plural: p))
+        }
+      }
+    }
+    formToAgreements = agreements
+  }
+
+  /// A gender ("m" or "f") and a number.
+  struct Agreement: Hashable, Sendable {
+    let gender: String
+    let plural: Bool
+  }
+
+  /// The genders and numbers an adjective form or past participle agrees with: "froide" → feminine
+  /// singular, "rapide" → masculine and feminine singular. Empty for any other word.
+  func agreements(of word: String) -> Set<Agreement> {
+    formToAgreements[Lexicon.formKey(word)] ?? []
   }
 
   private static let irregularPresentParticiples = ["être": "étant", "avoir": "ayant", "savoir": "sachant"]

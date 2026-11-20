@@ -384,3 +384,59 @@ struct LineExplanationCheckTests {
     #expect(report.chip == .checked)
   }
 }
+
+/// "Explain this line" follows the Why? rule: the model's prose is never shown as the answer on its own.
+@Suite("Listening: what the explain sheet shows")
+struct LineExplainPresentationTests {
+  let line = "La navette est arrivée au terminus."
+  let gloss = "The shuttle has reached the last stop."
+
+  private func present(_ e: LineExplanation, gloss: String? = nil) -> LineExplainPresentation {
+    let (checked, report) = LineExplainer.check(e, line: line)
+    return LineExplainPresentation(line: line, gloss: gloss, explanation: checked, report: report)
+  }
+
+  private func fact(_ kind: String, _ word: String, _ value: String, tense: String = "", person: Int = 0) -> GrammarFact {
+    GrammarFact(kind: kind, word: word, value: value, tense: tense, person: person)
+  }
+
+  @Test func withNothingCheckedTheLessonMeaningLeadsAndTheModelTextIsUnchecked() {
+    // A wrong claim in prose that no dictionary rule can reach.
+    let p = present(LineExplanation(meaning: "'est' is a preposition here.", points: [LinePoint(phrase: "est", note: "Not a verb.")], facts: []), gloss: gloss)
+    #expect(p.facts.isEmpty)
+    #expect(p.modelTextIsUnchecked)
+    #expect(p.gloss == gloss)
+    #expect(p.chip == .unchecked)
+    #expect(p.meaning == "'est' is a preposition here.")
+  }
+
+  @Test func checkedFactsComeFirstAndTheModelTextStaysVisible() {
+    let p = present(LineExplanation(meaning: "The shuttle got to the end of the line.", points: [], facts: [fact("gender", "navette", "féminin")]), gloss: gloss)
+    #expect(p.facts == [.init(text: "navette is feminine", status: .checked)])
+    #expect(!p.modelTextIsUnchecked)
+    #expect(p.chip == .checked)
+  }
+
+  @Test func aCorrectedAuxiliaryIsShownAsTheDictionarysValue() {
+    let p = present(LineExplanation(meaning: "m", points: [], facts: [fact("auxiliary", "arriver", "avoir")]))
+    #expect(p.facts == [.init(text: "arriver takes être in the passé composé", status: .corrected(modelSaid: "avoir"))])
+    #expect(p.overruled)
+    #expect(p.chip == .correctedByDictionary)
+  }
+
+  @Test func leavesOutFactsAboutWordsNotInTheLineAndFormsTheLineDoesNotSay() {
+    let p = present(LineExplanation(meaning: "m", points: [], facts: [
+      fact("gender", "guichet", "masculin"),
+      fact("form", "arriver", "arrive", tense: "present", person: 3),
+      fact("gender", "zzzz", "féminin"),
+    ]))
+    #expect(p.facts.isEmpty)
+    #expect(p.hidden == 3)
+    #expect(p.modelTextIsUnchecked)
+  }
+
+  @Test func aBlankGlossIsNoGloss() {
+    let p = present(LineExplanation(meaning: "m", points: [], facts: []), gloss: "  ")
+    #expect(p.gloss == nil)
+  }
+}

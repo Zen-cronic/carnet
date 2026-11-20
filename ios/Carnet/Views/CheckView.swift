@@ -15,7 +15,7 @@ struct CheckView: View {
   @State private var availability = SentenceChecker.onDeviceAvailability
   @FocusState private var editorFocused: Bool
 
-  static let example = "Hier, j'ai allé voir la problème avec mon propriétaire."
+  static let example = "Je pense que tu as pris la bus ce matin."
 
   private var onDeviceReady: Bool {
     #if DEBUG
