@@ -430,6 +430,7 @@
       }
     ],
     "model" : "gemini-4-hydrogen",
+    "project" : "build-hybrid-ai-2026",
     "requestedModel" : "gemini-4-hydrogen",
     "servedVersion" : "gemini-4-hydrogen"
   }

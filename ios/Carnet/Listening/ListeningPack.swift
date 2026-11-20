@@ -9,6 +9,8 @@ struct ListeningPack: Codable, Sendable, Equatable, Identifiable {
   var id: String
   var title: String
   var createdAt: Date
+  /// The set of situations the pack was written around (see `PackTheme`); nil for the default set.
+  var theme: String? = nil
   /// Which cloud model wrote the scenes, and what happened on the way.
   var writer: WriterProvenance
   /// Which speech model voiced the scenes, and in which locale.
@@ -35,6 +37,8 @@ struct WriterProvenance: Codable, Sendable, Equatable {
   /// The version string the server reported for the answer that was kept.
   var servedVersion: String?
   var attempts: [ModelAttempt]
+  /// The Firebase project the calls went through (nil in packs made before this was recorded).
+  var project: String? = nil
 
   var usedFallback: Bool { model != requestedModel }
   var totalMilliseconds: Int { attempts.reduce(0) { $0 + $1.milliseconds } }

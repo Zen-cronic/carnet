@@ -18,6 +18,10 @@ struct PackBuilder: Sendable {
   var ladder: ModelLadder = .sceneWriter
   var clock: any ClockSleeping = ContinuousClockSleeper()
   var sceneCount = defaultSceneCount
+  /// The situations to write about; nil uses the default Montréal set.
+  var theme: PackTheme?
+  /// The Firebase project the cloud calls go through, saved in the manifest.
+  var project: String? = FirebaseSetup.currentProjectID
   var speechSpareCalls = 1
   var rateLimitWait: Duration = .seconds(30)
   /// Also keep the WAV files as the speech model returned them (next to the store, not in the pack).
@@ -35,7 +39,7 @@ struct PackBuilder: Sendable {
     // Whole seconds, so the manifest (ISO 8601) reads back exactly what was written.
     let created = Date(timeIntervalSince1970: now().timeIntervalSince1970.rounded(.down))
     let week = Self.weekLabel(created)
-    let prompt = SceneDraft.prompt(sceneCount: sceneCount, week: week)
+    let prompt = SceneDraft.prompt(sceneCount: sceneCount, week: week, theme: theme)
 
     // 1. Write the scenes in the cloud, down the model ladder.
     let written = try await ModelLadderRunner.run(ladder, clock: clock) { model in
@@ -52,7 +56,7 @@ struct PackBuilder: Sendable {
     guard !scenes.isEmpty else { throw SceneDraft.DecodeError.noScenes }
     let voices = VoicePicker.voices(for: cleaned.voices)
 
-    let id = "week-" + Self.idFormatter.string(from: created)
+    let id = "week-" + Self.idFormatter.string(from: created) + (theme.map { "-" + $0.id } ?? "")
     let dir = store.folder(for: id)
     try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
     let originals = store.root.deletingLastPathComponent().appendingPathComponent("ListeningOriginals/\(id)", isDirectory: true)
@@ -114,7 +118,9 @@ struct PackBuilder: Sendable {
       id: id,
       title: written.value.0.title.isEmpty ? "Listening, \(week)" : written.value.0.title,
       createdAt: created,
-      writer: WriterProvenance(model: written.model, requestedModel: ladder.primary, servedVersion: written.value.1, attempts: written.attempts),
+      theme: theme?.id,
+      writer: WriterProvenance(model: written.model, requestedModel: ladder.primary, servedVersion: written.value.1,
+                               attempts: written.attempts, project: project),
       voice: VoiceProvenance(model: speechModelName, requestedLanguageCode: Self.requestedLanguageCode, languageCode: language,
                              calls: calls, failures: failures, totalMilliseconds: speechMs),
       checks: checks,

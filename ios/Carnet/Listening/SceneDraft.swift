@@ -46,11 +46,12 @@ enum SceneDraft {
   directions, sound effects or speaker labels inside the transcript.
   """
 
-  static func prompt(sceneCount: Int, week: String) -> String {
-    let picked = situations.prefix(max(1, min(sceneCount, situations.count)))
+  static func prompt(sceneCount: Int, week: String, theme: PackTheme? = nil) -> String {
+    let all = theme?.situations ?? situations
+    let picked = all.prefix(max(1, min(sceneCount, all.count)))
     let list = picked.enumerated().map { i, s in "\(i + 1). kind \"\(s.kind)\": \(s.brief)" }.joined(separator: "\n")
     return """
-    Write this week's listening pack (\(week)) with exactly \(picked.count) scenes, in this order:
+    Write this week's listening pack (\(week))\(theme.map { ", on \($0.summary)," } ?? "") with exactly \(picked.count) scenes, in this order:
     \(list)
     Give the pack a short English title. For each scene: `kind` as given above; `title`, a short \
     English title; `situation`, one English sentence that sets the scene before listening; `speaker`, \

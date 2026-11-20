@@ -12,7 +12,8 @@ struct CarnetApp: App {
     #else
       AppCheck.setAppCheckProviderFactory(CarnetAppCheckProviderFactory())
     #endif
-    FirebaseApp.configure()
+    // The bundled project, or in Debug builds a second project named with -firebaseConfig.
+    FirebaseSetup.configure()
     Theme.styleNavigationBars()
   }
 
@@ -21,6 +22,8 @@ struct CarnetApp: App {
       #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("-autorunKillTest") {
           NavigationStack { KillTestView() }
+        } else if PackRun.isRequested {
+          PackRunView()
         } else {
           MainTabs()
         }

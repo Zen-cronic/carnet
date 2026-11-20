@@ -9,6 +9,7 @@ struct PackDetailView: View {
       Section {
         MadeInCloudChip()
         WriterBadge(writer: pack.writer)
+        ProjectLine(writer: pack.writer)
         LabeledContent("Voice", value: "\(pack.voice.model), \(pack.voice.languageCode)\(pack.voice.usedLocaleFallback ? " (\(pack.voice.requestedLanguageCode) unavailable)" : "")")
           .font(.footnote)
         if pack.writer.attempts.count > 1 {

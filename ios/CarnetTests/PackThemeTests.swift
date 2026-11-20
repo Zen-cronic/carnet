@@ -1,0 +1,100 @@
+import Foundation
+import Testing
+@testable import Carnet
+
+/// Situations stay in daily life: no family members, no deaths.
+let offTopicWords = [
+  "parent", "parents", "mother", "father", "child", "children", "kid", "kids", "daughter", "son", "wife", "husband",
+  "family", "funeral", "death", "died", "baby", "daycare", "grandmother", "grandfather",
+  "mère", "père", "enfant", "enfants", "fils", "fille", "famille", "décès", "funérailles", "mort", "morte",
+  "bébé", "garderie", "grand-mère", "grand-père", "mari",
+]
+
+func offTopic(_ text: String) -> [String] {
+  let words = Set(text.lowercased().components(separatedBy: CharacterSet.letters.union(CharacterSet(charactersIn: "-")).inverted))
+  return offTopicWords.filter(words.contains)
+}
+
+@Suite("Listening pack: themes and provenance")
+struct PackThemeTests {
+  func tempStore() -> PackStore {
+    PackStore(root: FileManager.default.temporaryDirectory.appendingPathComponent("packs-\(UUID().uuidString)/ListeningPacks"))
+  }
+
+  @Test func themesAreDistinctAndFull() {
+    #expect(Set(PackTheme.all.map(\.id)).count == PackTheme.all.count)
+    for theme in PackTheme.all {
+      #expect(theme.situations.count >= PackBuilder.defaultSceneCount, "\(theme.id)")
+      #expect(PackTheme.named(theme.id) == theme)
+    }
+  }
+
+  @Test func themeSituationsStayInDailyLife() {
+    for theme in PackTheme.all {
+      for s in theme.situations { #expect(offTopic(s.brief).isEmpty, "\(theme.id): \(s.brief)") }
+    }
+  }
+
+  @Test func themedPromptListsTheThemesSituations() {
+    let theme = PackTheme.workAndAppointments
+    let prompt = SceneDraft.prompt(sceneCount: 6, week: "week of November 20, 2026", theme: theme)
+    #expect(prompt.contains(theme.summary))
+    for s in theme.situations { #expect(prompt.contains(s.brief)) }
+    #expect(!prompt.contains(SceneDraft.situations[0].brief))
+    // No theme: the default set, as before.
+    #expect(SceneDraft.prompt(sceneCount: 6, week: "w").contains(SceneDraft.situations[0].brief))
+  }
+
+  @Test func aThemedPackRecordsItsThemeAndProject() async throws {
+    let store = tempStore()
+    defer { try? FileManager.default.removeItem(at: store.root.deletingLastPathComponent()) }
+    let writer = Script<String>([.success(sampleDraftJSON)])
+    let speech = Script<Data>([.success(toneWAV())])
+    var b = PackBuilder(writer: FakeWriter(script: writer), speech: FakeSpeech(script: speech), store: store, clock: NoSleep())
+    b.theme = .classAndTransit
+    b.project = "second-project-test"
+    let pack = try await b.build()
+    #expect(pack.id.hasSuffix("-class-transit"))
+    #expect(pack.theme == "class-transit")
+    #expect(pack.writer.project == "second-project-test")
+    let loaded = try store.load(id: pack.id)
+    #expect(loaded.theme == "class-transit")
+    #expect(loaded.writer.project == "second-project-test")
+    #expect(ProjectLine.text(for: loaded.writer) == "Made through Firebase project second-project-test")
+  }
+
+  /// Packs saved before the theme and project were recorded still load.
+  @Test func anOlderManifestWithoutThemeOrProjectLoads() throws {
+    let json = """
+    {"format":1,"id":"week-old","title":"Old","createdAt":"2026-11-18T22:32:00Z",
+     "writer":{"model":"gemini-4-hydrogen","requestedModel":"gemini-4-hydrogen","attempts":[]},
+     "voice":{"model":"gemini-3.8-flash-tts","requestedLanguageCode":"fr-CA","languageCode":"fr-CA","calls":0,"failures":0,"totalMilliseconds":0},
+     "checks":{"keyLinesDropped":0,"questionsDropped":0,"scenesDropped":0,"notes":[]},"scenes":[]}
+    """
+    let pack = try PackStore.decoder.decode(ListeningPack.self, from: Data(json.utf8))
+    #expect(pack.theme == nil)
+    #expect(pack.writer.project == nil)
+    #expect(ProjectLine.text(for: pack.writer) == nil)
+  }
+
+  /// The packs shipped with the app: each names the project that made it, themes don't repeat,
+  /// transcripts stay in daily life, and together they stay small.
+  @Test func bundledPacksAreLabelledVariedAndSmall() throws {
+    guard let root = PackStore.bundledSeedRoot else { return }
+    let packs = PackStore(root: root).list()
+    #expect(!packs.isEmpty)
+    for pack in packs {
+      #expect(!(pack.writer.project ?? "").isEmpty, "\(pack.id) has no project")
+      if let theme = pack.theme { #expect(PackTheme.named(theme) != nil, "\(pack.id): unknown theme \(theme)") }
+      for scene in pack.scenes {
+        #expect(offTopic(scene.transcript).isEmpty, "\(pack.id)/\(scene.id): \(offTopic(scene.transcript))")
+      }
+    }
+    let themes = packs.compactMap(\.theme)
+    #expect(Set(themes).count == themes.count)
+    let bytes = FileManager.default.enumerator(at: root, includingPropertiesForKeys: [.fileSizeKey])?
+      .compactMap { ($0 as? URL).flatMap { try? $0.resourceValues(forKeys: [.fileSizeKey]).fileSize } }
+      .reduce(0, +) ?? 0
+    #expect(bytes <= 6_000_000, "bundled packs are \(bytes) bytes")
+  }
+}
