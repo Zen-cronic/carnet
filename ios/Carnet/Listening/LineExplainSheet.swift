@@ -88,7 +88,7 @@ struct LineExplainAnswer: View {
               DictionaryChip(chip: p.chip)
             }
             ForEach(Array(p.facts.enumerated()), id: \.offset) { _, fact in
-              FactRow(fact: fact)
+              FactRow(fact: fact, prominent: true)
                 .accessibilityIdentifier("explainFact")
             }
             if p.overruled {
@@ -146,16 +146,28 @@ struct LineExplainAnswer: View {
     }
   }
 
-  private var hasModelText: Bool { !presentation.meaning.isEmpty || !presentation.points.isEmpty }
+  private var hasModelText: Bool { !meaning.isEmpty || !presentation.points.isEmpty }
+
+  /// The model's meaning, left out when it only repeats the lesson's.
+  private var meaning: String {
+    let m = presentation.meaning.trimmingCharacters(in: .whitespacesAndNewlines)
+    let g = (presentation.gloss ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+    return m.compare(g, options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame ? "" : m
+  }
 
   /// The model's meaning and "listen for" notes, in muted type: its words, not the app's.
   private var modelText: some View {
     VStack(alignment: .leading, spacing: 8) {
-      if !presentation.meaning.isEmpty {
-        Text(presentation.meaning)
+      if !meaning.isEmpty {
+        Text(meaning)
       }
       ForEach(Array(presentation.points.enumerated()), id: \.offset) { _, point in
-        Text("\(Text(point.phrase).fontWeight(.semibold)): \(point.note)")
+        VStack(alignment: .leading, spacing: 2) {
+          Text(point.phrase)
+            .font(.subheadline.weight(.bold))
+            .foregroundStyle(Theme.ink)
+          Text(point.note)
+        }
       }
     }
     .font(.footnote)

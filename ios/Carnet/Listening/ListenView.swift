@@ -139,11 +139,9 @@ struct PackRow: View {
           Text(pack.summary)
             .font(.subheadline)
             .foregroundStyle(Theme.ink)
-          Text(pack.modelsLine)
+          Label("Made in the cloud, plays offline", systemImage: "icloud.and.arrow.down")
             .font(.caption)
             .foregroundStyle(Theme.muted)
-            .fixedSize(horizontal: false, vertical: true)
-            .accessibilityIdentifier("writerBadge")
         }
         Spacer(minLength: 0)
         Image(systemName: "chevron.right")

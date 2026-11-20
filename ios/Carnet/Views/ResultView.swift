@@ -68,8 +68,9 @@ struct ResultView: View {
       }
 
       ForEach(p.cards) { card in
-        // One change is already marked in the sentence above, so its card doesn't repeat it.
-        MistakeCard(card: card, showsChange: p.cards.count > 1)
+        // The sentence above already marks each change, and a fact names its word ("bus is
+        // masculine"), so only a card without a fact repeats its strike-and-replace.
+        MistakeCard(card: card, showsChange: p.cards.count > 1 && card.facts.isEmpty)
           .id(card.id == 0 ? "cards" : "card-\(card.id)")
       }
 

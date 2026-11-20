@@ -428,6 +428,6 @@ struct OutlinePillStyle: ButtonStyle {
       .foregroundStyle(Theme.ink)
       .frame(maxWidth: .infinity, minHeight: 44)
       .background(Theme.page.opacity(configuration.isPressed ? 0.6 : 1), in: Capsule())
-      .overlay(Capsule().strokeBorder(Theme.ink, lineWidth: 1.5))
+      .overlay(Capsule().strokeBorder(Theme.ink.opacity(0.45), lineWidth: 1))
   }
 }
