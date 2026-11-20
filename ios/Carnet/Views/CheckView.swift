@@ -14,6 +14,7 @@ struct CheckView: View {
   @State private var phase: Phase = .editing
   @State private var availability = SentenceChecker.onDeviceAvailability
   @FocusState private var editorFocused: Bool
+  @State private var showMeasure = false
 
   static let example = "Je pense que tu as pris la bus ce matin."
 
@@ -95,10 +96,15 @@ struct CheckView: View {
           .overlay(alignment: .bottom) { Rectangle().fill(Theme.ink.opacity(0.08)).frame(height: 0.5) }
       }
       // Room for the floating tab bar, so the last button never sits under it.
-      .contentMargins(.bottom, 96, for: .scrollContent)
+      .contentMargins(.bottom, Theme.tabBarClearance, for: .scrollContent)
       .scrollDismissesKeyboard(.interactively)
       .background(Theme.desk.ignoresSafeArea())
       .toolbar(.hidden, for: .navigationBar)
+      .navigationDestination(isPresented: $showMeasure) {
+        #if DEBUG
+          KillTestView()
+        #endif
+      }
       .task { await debugAutoplay() }
     }
     .tint(Theme.ink)
@@ -109,29 +115,14 @@ struct CheckView: View {
     #endif
   }
 
-  /// The wordmark, the offline status and, in debug builds, the measurement screen.
+  /// The wordmark and the offline status. In debug builds a long press on the wordmark opens the
+  /// measurement screen, so no unexplained icon sits in the header.
   private var topBar: some View {
-    HStack(spacing: 10) {
-      Text("Carnet")
-        .font(Theme.display(22, relativeTo: .headline))
-        .foregroundStyle(Theme.ink)
-        .accessibilityAddTraits(.isHeader)
-      Spacer(minLength: 0)
-      OfflineReadyChip(availability: $availability, forceUnavailable: !onDeviceReady && availability == "available")
+    CarnetHeader(availability: $availability, forceUnavailable: !onDeviceReady && availability == "available") {
       #if DEBUG
-        NavigationLink {
-          KillTestView()
-        } label: {
-          Image(systemName: "gauge.with.dots.needle.33percent")
-            .font(.body.weight(.semibold))
-            .foregroundStyle(Theme.muted)
-            .frame(width: 36, height: 36)
-        }
-        .accessibilityLabel("Measure")
-        .accessibilityIdentifier("killTestLink")
+        showMeasure = true
       #endif
     }
-    .padding(.top, 6)
   }
 
   private var header: some View {
@@ -313,6 +304,32 @@ struct CheckedAnswer: Equatable {
   var seconds: Double { Double(latency.components.seconds) + Double(latency.components.attoseconds) / 1e18 }
 }
 
+/// The wordmark and whether checks work offline, at the top of both tabs.
+struct CarnetHeader: View {
+  @Binding var availability: String
+  var forceUnavailable = false
+  /// Debug builds only: a long press on the wordmark opens the measurement screen.
+  var onDebugLongPress: () -> Void = {}
+
+  var body: some View {
+    HStack(spacing: 10) {
+      Text("Carnet")
+        .font(Theme.display(22, relativeTo: .headline))
+        .foregroundStyle(Theme.ink)
+        .accessibilityAddTraits(.isHeader)
+      #if DEBUG
+        .onLongPressGesture(minimumDuration: 0.8) { onDebugLongPress() }
+        .accessibilityAction(named: "Measure (debug build)") { onDebugLongPress() }
+        .accessibilityIdentifier("killTestLink")
+      #endif
+      Spacer(minLength: 0)
+      OfflineReadyChip(availability: $availability, forceUnavailable: forceUnavailable)
+    }
+    .frame(minHeight: 36)
+    .padding(.top, 6)
+  }
+}
+
 /// Shows whether Apple's on-device model is ready, so the learner knows checks work offline.
 struct OfflineReadyChip: View {
   @Binding var availability: String
@@ -399,8 +416,8 @@ struct FilledPillStyle: ButtonStyle {
   func makeBody(configuration: Configuration) -> some View {
     configuration.label
       .foregroundStyle(isEnabled || busy ? Theme.onAction : Theme.muted)
-      // Waiting for text: a pale version of the red button, so it still reads as the main action.
-      .background(isEnabled || busy ? Theme.action.opacity(configuration.isPressed ? 0.8 : 1) : Theme.pen.opacity(0.14), in: Capsule())
+      // Waiting for text: neutral grey, so red stays for the action and the corrections.
+      .background(isEnabled || busy ? Theme.action.opacity(configuration.isPressed ? 0.8 : 1) : Theme.disabled, in: Capsule())
   }
 }
 
