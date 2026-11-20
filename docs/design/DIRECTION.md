@@ -8,7 +8,7 @@ Carnet looks like a French school notebook. Your writing sits on a white page, t
 
 ## Mascot
 
-A drop of black ink, the kind a fountain pen leaves on a school page (*une goutte d'encre*). It has a teardrop body with a pointed tip that can curl, two white oval eyes, short arms and two small feet, and it holds the teacher's red ballpoint pen. It is made of the notebook's own materials: black ink, a white page, the red pen and, for one job, the yellow highlighter. It adds no new colour, and it can't be mistaken for a bird or an owl. It is drawn in code from curves (`ios/Carnet/Design/Goutte.swift`), so it stays sharp at any size and needs no image files.
+A drop of black ink, the kind a fountain pen leaves on a school page (*une goutte d'encre*). It has a teardrop body with a pointed tip that can curl, two white oval eyes, short arms and two small feet, and it holds the teacher's red ballpoint pen. It is made of the notebook's own materials: black ink, a white page, the red pen and, for one job, the yellow highlighter. It adds no new colour, and it can't be mistaken for a bird or an owl. It is drawn in code from curves (`ios/Carnet/Design/InkDrop.swift`, shown through the `Mascot` view in `Mascot.swift`), so it stays sharp at any size and needs no image files.
 
 The tip always keeps its curl, so the outline stays the same character. Each state changes the pose, not just the eyes, so it still reads at 32 pt. On the Write tab the header keeps a fixed slot for it at 84 pt, even when the drop is drawn below, so the text beside it never reflows:
 
@@ -20,14 +20,18 @@ The tip always keeps its curl, so the outline stays the same character. Each sta
 | spotted | fixes found | in the header: the tip stands taller with only a small flick, eyes wide with raised brows, pen raised, a red "!" by its head, one small hop |
 | highlighting | the dictionary corrected a fact the model got wrong ("Corrected by dictionary") | in the header: the tip tall, holding up the yellow highlighter, eyes on it, one small hop |
 | happy | nothing flagged | full size under the sentence, eyes closed in a smile. No tick: nothing flagged is not a promise that nothing is wrong |
-| asleep | Apple's on-device model is unavailable | inside the panel that gives the reason: the same drop lying on its side, tip on the ground, eyes closed, no pen, two "z" |
+| asleep | Apple's on-device model is unavailable | inside the panel that gives the reason: the same drop slumped lower and wider, its curl drooping, eyes closed, feet out front, no pen, two "z" drawn by the curl |
 | failed | the check didn't finish | in the header: the drop leans over, eyes are two x marks, ink has spilled at its feet and the pen lies dropped in front |
 
-The hop is skipped under Reduce Motion. In dark mode the drop stays black and gets a light #F2F2F2 edge, so its outline holds on the dark desk.
+The hop is skipped under Reduce Motion. In dark mode the drop stays black and one light #F2F2F2 edge runs around the whole figure, pen and highlighter included The thinking dots and the "z" turn light so they don't vanish. Below about 44 pt the pen, highlighter and "!" are drawn larger, the eyes grow, and the writing state gets a small page under the pen, so each state keeps one clear cue at about 25 pt.
 
 The Listen tab uses the same drop: small in its header, full size when there is no pack yet, and next to a scene's score (pleased at a full score, tip up and pen raised at a miss).
 
 The mascot's name is used only in code and docs. The interface never names it, so there is no made-up word on screen.
+
+### Shortlist: the ink drop and a young moose
+
+The ink drop is the default. A young Québec moose (*orignal*) is on the shortlist with the same eight moods behind the same `Mascot` view (`ios/Carnet/Design/Moose.swift`). It is pale stone-grey with a heavy outline, flat paddle antlers with three rounded points, a long drooping nose, and the red pen as the only accent. It holds the yellow highlighter for "Corrected by dictionary". Its antlers droop when it is asleep or after a failed check, and its ears go up at a mistake. Debug builds switch between them with the launch flag `-mascot moose` or `-mascot inkdrop`. There is no setting in the app.
 
 ### Why an ink drop
 
@@ -56,7 +60,7 @@ Neutral base and one loud signature colour (the red pen), plus a yellow highligh
 | highlighter | #FAC609 | #FAC609 | only "Corrected by dictionary" |
 | ruling | #DCDAF2 | #2F2D44 | reserved for page ruling (off: lines that don't follow the text look messy) |
 
-Mascot illustration colours: ink #111111, eyes white, pen #D7261E, highlighter #FAC609 (only in the highlighting state). In dark mode the drop gets a #F2F2F2 edge so its outline and feet stay visible.
+Mascot illustration colours: ink #111111, eyes white, pen #D7261E, highlighter #FAC609 (only in the highlighting state). In dark mode the drop gets a #F2F2F2 edge so its outline and feet stay visible. The shortlisted moose adds fur #D6D0C6 and nose #8F887E, with the same ink outline, pen and highlighter.
 
 Contrast (WCAG 2.x, computed): ink on desk 16.1, ink on page 18.9, muted on page 6.5, muted on desk 5.5, pen on page 5.0 (red text appears only on pages), white on the red button 5.0, ink on highlighter 11.8. Dark: ink on page 12.8, muted on page 5.9, muted on desk 6.9, pen on page 4.9, white on the red button 4.8, the red button against the desk 3.5.
 
@@ -127,7 +131,7 @@ The second mascot round (13 images, fal `nano-banana-2` for the 12 direction boa
 | mascot2-c2-inkdrop-strike.jpg | the drop striking a word in red, then stretching into an underline | the drop is part of the marking, not decoration |
 | mascot2-c3-inkdrop-highlighter.jpg | the drop holding the yellow highlighter | source of the highlighting state |
 | mascot2-c4-inkdrop-states.jpg | drop asleep as a puddle, failed as a splat, writing, spotted | the outline carries the state |
-| mascot2-c5-inkdrop-lineup.jpg | the chosen drop in all eight states | drawing reference for `Goutte.swift`. Its asleep puddle looked like a hat brim, so the drawn version lies on its side instead |
+| mascot2-c5-inkdrop-lineup.jpg | the chosen drop in all eight states | drawing reference for `InkDrop.swift`. Its asleep puddle looked like a hat brim, so the drawn version slumps instead |
 
 The final mascot is our own vector drawing in SwiftUI, not a generated image.
 
@@ -152,3 +156,5 @@ Real Simulator captures (iPhone 17 Pro, iOS 26.5 Simulator), with Apple's on-dev
 | screens/listen-scene-graded-light.png, screens/listen-scene-graded-dark.png | a scene with every answer right |
 | screens/listen-scene-miss-light.png, screens/listen-scene-miss-dark.png | a scene with one answer wrong |
 | screens/listen-explain-light.png, screens/listen-explain-dark.png | a line explained on the phone, with its grammar facts checked |
+
+The same set for the shortlisted moose (`-mascot moose`) is in `screens/moose/`, with the same file names: check-empty, check-loading, check-result, check-corrected, check-nothing-flagged, check-unavailable, check-failed, listen-packs, listen-scene-miss and mascot-moods, in light and dark (check-loading in light only).
