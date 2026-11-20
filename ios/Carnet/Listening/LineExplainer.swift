@@ -98,3 +98,71 @@ struct LineExplainer {
     return (out, CheckReport(records: records))
   }
 }
+
+/// What "Explain this line" shows, by the same rule as "Why?": the model's words are never presented
+/// as the explanation on their own. Facts the dictionary confirmed or corrected about words in the line
+/// come first; the lesson's own meaning for the line (the pack gloss) is the reliable part when there
+/// is one. The model's meaning and notes are shown muted under the facts when the dictionary checked
+/// something, and kept behind "The model's unchecked words" when it checked nothing.
+/// Pure data: no SwiftUI, so tests build it from a hand-written explanation.
+struct LineExplainPresentation: Equatable {
+  /// The pack's English meaning for the line, if it has one.
+  let gloss: String?
+  /// Facts the dictionary confirmed or corrected about words in the line.
+  let facts: [CheckPresentation.FactLine]
+  /// The model's meaning for the whole line, after the dictionary check.
+  let meaning: String
+  /// The model's "listen for" notes, after the dictionary check.
+  let points: [LinePoint]
+  /// Facts left out: unchecked, removed by the dictionary, or about words that aren't in the line.
+  let hidden: Int
+
+  /// True when a shown fact is the dictionary's value in place of the model's.
+  var overruled: Bool { facts.contains { $0.status.isCorrection } }
+  /// The model's text sits under checked facts; with none, it goes behind a disclosure.
+  var modelTextIsUnchecked: Bool { facts.isEmpty }
+  var chip: CheckReport.Chip { overruled ? .correctedByDictionary : facts.isEmpty ? .unchecked : .checked }
+
+  init(line: String, gloss: String?, explanation: LineExplanation, report: CheckReport, lexicon: Lexicon = .shared) {
+    let lineWords = Tokenizer.tokens(line).map(\.key)
+    let about = lineWords.reduce(into: Set<String>()) { $0.formUnion(WhyPresentation.keys(for: $1, lexicon: lexicon)) }
+    var lines: [CheckPresentation.FactLine] = []
+    var hidden = 0
+    func add(_ line: CheckPresentation.FactLine) {
+      if !lines.contains(where: { $0.text.lowercased() == line.text.lowercased() }) { lines.append(line) }
+    }
+    for (i, fact) in explanation.facts.enumerated() {
+      let line = CheckPresentation.factLine(fact, record: report.status(mistake: 0, fact: i))
+      guard line.status == .checked || line.status.isCorrection,
+            WhyPresentation.concerns(fact.word, about, lexicon: lexicon) else { hidden += 1; continue }
+      // A verb form is shown only when the line says it. The dictionary "correcting" a form the model
+      // filed under the wrong person would put a form on screen that the speaker never said.
+      let k = Lexicon.normalize(fact.kind)
+      if k == "form" || k == "agreement", FactVerifier.statedAuxiliary(fact.value) == nil,
+         let last = Tokenizer.tokens(fact.value).last?.key, !lineWords.contains(last) { hidden += 1; continue }
+      add(line)
+    }
+    hidden += report.records.filter { $0.source == .fact && $0.status == .dropped }.count
+    for record in report.records where record.source == .explanation {
+      guard WhyPresentation.concerns(record.word, about, lexicon: lexicon) else { continue }
+      let word = Lexicon.normalize(record.word)
+      switch record.status {
+      case .confirmed:
+        add(.init(text: CheckPresentation.claim(kind: record.kind, word: word, value: record.stated), status: .checked))
+      case .corrected:
+        add(.init(
+          text: CheckPresentation.claim(kind: record.kind, word: word, value: record.dictionary ?? record.stated),
+          status: .corrected(modelSaid: CheckPresentation.valueWord(kind: record.kind, value: record.stated))
+        ))
+      case .dropped, .unverified:
+        break
+      }
+    }
+    let trimmedGloss = gloss?.trimmingCharacters(in: .whitespacesAndNewlines)
+    self.gloss = (trimmedGloss?.isEmpty ?? true) ? nil : trimmedGloss
+    facts = lines
+    meaning = explanation.meaning.trimmingCharacters(in: .whitespacesAndNewlines)
+    points = explanation.points
+    self.hidden = hidden
+  }
+}
