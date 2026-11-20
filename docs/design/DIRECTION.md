@@ -4,7 +4,7 @@ Carnet looks like a French school notebook. Your writing sits on a white page, t
 
 ## The signature detail
 
-**The red pen.** Wherever Carnet corrects you, it works like a teacher marking a page. Your wrong words are struck through in red and the fix is written in red right next to them. The page that quotes your sentence has a red margin line set in from the left edge, the main button is the same red, ticks for checked facts are red, the selected tab is red, and the mascot holds the same red pen. This detail appears on every screen. Future screens (the weekly plan, reading and listening) reuse the page, the margin line and the red-pen strike.
+**The red pen.** Wherever Carnet corrects you, it works like a teacher marking a page. Your wrong words are struck through in red and the fix is written in red right next to them. The page that quotes your sentence, the Listen scene and each Listen question have a red margin line set in from the left edge, the main button is the same red, the selected tab is red, and the mascot holds the same red pen. Ticks for checked facts and right answers are ink, so red only marks what was wrong. Light and dark mode each use one red for the button and the corrections. Future screens (the weekly plan, reading) reuse the page, the margin line and the red-pen strike.
 
 ## Mascot
 
@@ -54,15 +54,16 @@ Neutral base and one loud signature colour (the red pen), plus a yellow highligh
 | page | #FFFFFF | #2A2A2A | cards (notebook pages) |
 | ink | #111111 | #F2F2F2 | text, including the learner's own words |
 | muted | #5E5E5E | #A6A6A6 | secondary text |
-| pen (signature) | #D7261E | #FF6157 | strike lines, corrections, page margin, ticks, selected tab |
-| action | #D7261E | #D9302A | primary button fill (a saturated red in both modes) |
+| pen (signature) | #D7261E | #DD3329 | strike lines, corrections, page margin, a wrong answer's cross, selected tab |
+| action | #D7261E | #DD3329 | primary button fill (the same red as the pen in each mode) |
 | onAction | #FFFFFF | #FFFFFF | text on the red button |
+| disabled | #E0E0E0 | #383838 | a button that can't run yet (neutral grey, never a pale red) |
 | highlighter | #FAC609 | #FAC609 | only "Corrected by dictionary" |
-| ruling | #DCDAF2 | #2F2D44 | reserved for page ruling (off: lines that don't follow the text look messy) |
+| ruling | #E3E3E3 | #3A3A3A | neutral lines between rows on a page |
 
 Mascot illustration colours: ink #111111, eyes white, pen #D7261E, highlighter #FAC609 (only in the highlighting state). In dark mode the drop gets a #F2F2F2 edge so its outline and feet stay visible. The shortlisted moose adds fur #D6D0C6 and nose #8F887E, with the same ink outline, pen and highlighter.
 
-Contrast (WCAG 2.x, computed): ink on desk 16.1, ink on page 18.9, muted on page 6.5, muted on desk 5.5, pen on page 5.0 (red text appears only on pages), white on the red button 5.0, ink on highlighter 11.8. Dark: ink on page 12.8, muted on page 5.9, muted on desk 6.9, pen on page 4.9, white on the red button 4.8, the red button against the desk 3.5.
+Contrast (WCAG 2.x, computed): ink on desk 16.1, ink on page 18.9, muted on page 6.5, muted on desk 5.5, pen on page 5.0 (red text appears only on pages), white on the red button 5.0, ink on highlighter 11.8, muted on the disabled grey 4.9. Dark: ink on page 12.8, muted on page 5.9, muted on desk 6.9, white on the red button 4.6, pen on page 3.1 and on the desk 3.6 (red text in dark mode is only the large, bold corrections, where 3 to 1 is the bar), muted on the disabled grey 4.8. One red in dark mode can't reach 4.5 to 1 both as a button behind white text and as small text on the page, so small red text is not used: the "Couldn't make the pack" label is ink with a red icon.
 
 **Why this palette.** It is a neutral grey desk and white pages, one loud colour, and a highlighter yellow that appears only when the dictionary overrules the model. There are no gradients, no purple, indigo or teal, and no tinted "tasteful" neutrals. It is not cream paper with a serif and a rust accent either: the page is pure white on a cool grey desk, the type is a heavy grotesque, and the red is a real red ballpoint. Every colour comes from an object a French learner has handled: a Seyès notebook, a ballpoint pen and a highlighter.
 
@@ -73,11 +74,15 @@ Contrast (WCAG 2.x, computed): ink on desk 16.1, ink on page 18.9, muted on page
 
 ## Layout rules
 
-- The learner's sentence comes back on one page, marked up. That page alone carries the red margin.
-- Each change gets a plain card that leads with the grammar fact, then the model's explanation, then where the change came from.
-- Content always clears the floating tab bar.
-- Ticks for checked facts and right answers are ink. Red marks only what was wrong.
-- Only buttons have outlines or fills. Status lines ("Ready offline", "Checked by dictionary") are plain labels with an icon. The highlighter fill is used only for a fact the dictionary corrected.
+- The learner's sentence comes back on one page, marked up, with the corrected sentence under it in every result. That page carries the red margin, as do the Listen scene and question pages.
+- One source line under the result title says where the fixes came from: "Fixed on this iPhone by Apple Foundation Models, checked against a French dictionary". With nothing flagged it says "Checked on this iPhone by Apple Foundation Models", and when none of the fixes is a fact the dictionary can look up it leaves out the dictionary and the page says so.
+- Each change gets a plain card. Its reason ("bus is masculine") is the largest text on the card, and under it, on the same left edge, a small line says what the dictionary found: "Matches the French dictionary", "Looked up in the French dictionary", or, on the highlighter, "Corrected by dictionary. The model said feminine." With one change the card doesn't repeat the strike-and-replace already marked in the sentence. With several, a small strike-and-replace names the change.
+- The model's own prose is not shown under a checked fact. A card with no fact the dictionary can check shows it under "What the model wrote (not checked)". Why? opens the longer explanation, with the model's words marked the same way.
+- Content always clears the floating tab bar (`Theme.tabBarClearance` under every scroll view).
+- Ticks for checked facts and right answers are ink. Red marks only what was wrong. A Listen answer is marked like a teacher would: an ink tick on the right answer, a red line and cross through a wrong pick, no boxes once answered.
+- Only buttons have outlines or fills. Status lines ("Ready offline") are plain labels with an icon. The highlighter fill is used only for a fact the dictionary corrected.
+- Both tabs share one header: the "Carnet" wordmark and "Ready offline". Debug builds open the measurement screen with a long press on the wordmark, so the header has no unexplained icon.
+- A Listen pack is titled by its week ("Week of Nov 18"). The model names sit in one small details line. The voice reads "Voice: Kore, Canadian French" on the pack page and the player, and durations use the same 0:24 format in both.
 - A failed check explains itself above the Check button, and that button is the retry.
 
 ## Motion
@@ -137,24 +142,25 @@ The final mascot is our own vector drawing in SwiftUI, not a generated image.
 
 ## Screens
 
-Real Simulator captures (iPhone 17 Pro, iOS 26.5 Simulator), with Apple's on-device model running through the host. Every check result is a real check of the sentence shown, with no tool calls (the default). The unavailable, failed and dictionary-correction states are shown with debug-only launch flags. The status bar is overridden to 9:41 with a full, not charging, battery. The Listen captures use the bundled pack.
+Real Simulator captures (iPhone 17 Pro, iOS 26.5 Simulator), with Apple's on-device model running through the host. Every check result is a real check of the sentence shown, with no tool calls (the default). The unavailable, failed and dictionary-correction states are shown with debug-only launch flags. The status bar is overridden to 9:41 with a full, not charging, battery. The Listen captures use the bundled pack. The set was recaptured on 2026-11-20 after the copy and layout round (one source line, one red in dark mode, Listen as notebook pages).
 
 | File | State |
 |---|---|
 | screens/mascot-moods-light.png, screens/mascot-moods-dark.png | every mascot state at 84, 46 and 28 pt (debug-only `-mascotSheet`) |
 | screens/check-empty-light.png, screens/check-empty-dark.png | nothing written yet |
-| screens/check-idle-light.png | text typed, before Check |
+| screens/check-idle-light.png, screens/check-idle-dark.png | text typed, before Check |
 | screens/check-loading-light.png | the model is running |
 | screens/check-result-light.png, screens/check-result-dark.png | one gender fix |
 | screens/check-corrected-light.png, screens/check-corrected-dark.png | the dictionary corrected the model's gender fact (debug-only `-simulateDictionaryCorrection`: a fixed model answer through the real dictionary check) |
-| screens/check-auxiliary-cards-light.png | an auxiliary fix and a gender fix, their cards |
+| screens/check-auxiliary-light.png, screens/check-auxiliary-cards-light.png | an auxiliary fix and a gender fix: the top of the result, then their cards |
 | screens/check-nothing-flagged-light.png, screens/check-nothing-flagged-dark.png | nothing flagged |
 | screens/check-unavailable-light.png, screens/check-unavailable-dark.png | Apple's on-device model can't run |
 | screens/check-failed-light.png, screens/check-failed-dark.png | the check didn't finish |
 | screens/listen-packs-light.png, screens/listen-packs-dark.png | the Listen tab with this week's pack |
 | screens/listen-pack-light.png | one pack's scenes |
+| screens/listen-scene-light.png, screens/listen-scene-dark.png | a scene before any answer |
 | screens/listen-scene-graded-light.png, screens/listen-scene-graded-dark.png | a scene with every answer right |
 | screens/listen-scene-miss-light.png, screens/listen-scene-miss-dark.png | a scene with one answer wrong |
 | screens/listen-explain-light.png, screens/listen-explain-dark.png | a line explained on the phone, with its grammar facts checked |
 
-The same set for the shortlisted moose (`-mascot moose`) is in `screens/moose/`, with the same file names: check-empty, check-loading, check-result, check-corrected, check-nothing-flagged, check-unavailable, check-failed, listen-packs, listen-scene-miss and mascot-moods, in light and dark (check-loading in light only).
+The same set for the shortlisted moose (`-mascot moose`) is in `screens/moose/`. It predates this round, so it still shows the earlier copy and colours, with the same file names: check-empty, check-loading, check-result, check-corrected, check-nothing-flagged, check-unavailable, check-failed, listen-packs, listen-scene-miss and mascot-moods, in light and dark (check-loading in light only).
