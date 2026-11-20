@@ -36,9 +36,9 @@ struct SceneView: View {
               .foregroundStyle(Theme.ink)
               .accessibilityIdentifier("sceneScore")
             Spacer(minLength: 0)
-            // The same ink drop as the Write tab: pleased with a full score, pen raised at a miss.
-            Goutte(mood: right == scene.questions.count ? .happy : .spotted)
-              .frame(width: 58)
+            // The same mascot as the Write tab: pleased with a full score, pen raised at a miss.
+            Mascot(mood: right == scene.questions.count ? .happy : .spotted)
+              .frame(width: 76)
           }
           .id("score")
         }

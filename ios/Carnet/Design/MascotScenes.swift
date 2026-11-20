@@ -1,9 +1,9 @@
 import SwiftUI
 
-/// The ink drop at full size, acting out a state: leaning over a page with the pen ready,
+/// The mascot at full size, acting out a state: leaning over a page with the pen ready,
 /// pleased with a clean sentence, or asleep when the on-device model can't run. Everything is
 /// drawn, nothing is an image.
-struct GoutteScene: View {
+struct MascotScene: View {
   enum Kind {
     /// Nothing written yet: pen ready over a blank page.
     case waiting
@@ -19,24 +19,18 @@ struct GoutteScene: View {
     HStack(alignment: .bottom, spacing: 0) {
       switch kind {
       case .waiting:
-        Goutte(mood: .writing)
+        Mascot(mood: .writing)
           .frame(width: 120)
         BlankSheet()
           .frame(width: 76, height: 94)
           .padding(.leading, -14)
       case .clean:
         // Pleased, but no tick: nothing flagged is not a promise that nothing is wrong.
-        Goutte(mood: .happy)
+        Mascot(mood: .happy)
           .frame(width: 128)
       case .asleep:
-        Goutte(mood: .asleep)
-        VStack(alignment: .leading, spacing: -4) {
-          Text("z").font(Theme.display(22))
-          Text("z").font(Theme.display(16)).padding(.leading, 8)
-        }
-        .foregroundStyle(Theme.muted)
-        .padding(.bottom, 40)
-        .padding(.leading, -8)
+        // The "z" marks are part of the drawing, next to the head.
+        Mascot(mood: .asleep)
       }
     }
     .frame(maxWidth: .infinity)
@@ -44,7 +38,7 @@ struct GoutteScene: View {
   }
 }
 
-/// A blank notebook page with its red margin, for the ink drop to write on.
+/// A blank notebook page with its red margin, for the mascot to write on.
 struct BlankSheet: View {
   var body: some View {
     ZStack(alignment: .topLeading) {
@@ -65,9 +59,9 @@ struct BlankSheet: View {
 
 #Preview {
   VStack(spacing: 40) {
-    GoutteScene(kind: .waiting)
-    GoutteScene(kind: .clean)
-    GoutteScene(kind: .asleep)
+    MascotScene(kind: .waiting)
+    MascotScene(kind: .clean)
+    MascotScene(kind: .asleep)
   }
   .padding()
   .background(Theme.desk)

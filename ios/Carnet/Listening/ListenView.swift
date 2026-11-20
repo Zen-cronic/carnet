@@ -8,7 +8,7 @@ struct ListenView: View {
   var body: some View {
     NavigationStack(path: $path) {
       List {
-        // Same header as the Write tab: a heavy title, one plain line, and the ink drop.
+        // Same header as the Write tab: a heavy title, one plain line, and the mascot.
         Section {
           HStack(alignment: .bottom, spacing: 12) {
             VStack(alignment: .leading, spacing: 6) {
@@ -23,7 +23,7 @@ struct ListenView: View {
             }
             Spacer(minLength: 0)
             if !library.packs.isEmpty {
-              Goutte(mood: .idle).frame(width: 70)
+              Mascot(mood: .idle).frame(width: 70)
             }
           }
           .listRowBackground(Color.clear)
@@ -43,7 +43,7 @@ struct ListenView: View {
             ProgressView()
           } else if library.packs.isEmpty {
             VStack(spacing: 10) {
-              Goutte(mood: .idle)
+              Mascot(mood: .idle)
                 .frame(width: 110)
               Text("No listening pack yet")
                 .font(Theme.display(24, relativeTo: .title2))

@@ -26,12 +26,12 @@ struct CheckView: View {
 
   private var trimmed: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
 
-  private var mood: Goutte.Mood {
+  private var mood: Mascot.Mood {
     switch phase {
     case .editing: onDeviceReady ? .idle : .asleep
     case .checking: .thinking
     case let .done(answer):
-      // When the dictionary overruled the model, the ink drop holds up the highlighter.
+      // When the dictionary overruled the model, the mascot holds up the highlighter.
       if answer.presentation.chip == .correctedByDictionary { .highlighting }
       else if answer.presentation.isClean { .happy }
       else { .spotted }
@@ -58,12 +58,12 @@ struct CheckView: View {
               FailurePanel(message: message)
             }
             actions
-            // Without the on-device model, the cloud button stays in reach; the ink drop sleeps below it.
+            // Without the on-device model, the cloud button stays in reach; the mascot sleeps below it.
             if !onDeviceReady {
               UnavailablePanel(reason: availability)
             }
             if showsWaitingScene {
-              GoutteScene(kind: .waiting)
+              MascotScene(kind: .waiting)
                 .padding(.top, 18)
             }
           }
@@ -104,7 +104,7 @@ struct CheckView: View {
     .tint(Theme.ink)
     #if DEBUG
       .overlay {
-        if ProcessInfo.processInfo.arguments.contains("-mascotSheet") { GoutteSheet() }
+        if ProcessInfo.processInfo.arguments.contains("-mascotSheet") { MascotSheet() }
       }
     #endif
   }
@@ -147,10 +147,10 @@ struct CheckView: View {
           .fixedSize(horizontal: false, vertical: true)
           .padding(.bottom, 6)
         Spacer(minLength: 0)
-        // When the ink drop has the stage below (empty or asleep), it isn't repeated up here,
+        // When the mascot has the stage below (empty or asleep), it isn't repeated up here,
         // but its slot stays, so the line above keeps the same width in every state.
         if onDeviceReady, !showsWaitingScene {
-          Goutte(mood: mood)
+          Mascot(mood: mood)
             .frame(width: 84)
             .padding(.top, -40)
             .padding(.bottom, -2)
@@ -341,8 +341,8 @@ struct UnavailablePanel: View {
 
   var body: some View {
     HStack(alignment: .top, spacing: 12) {
-      // The ink drop asleep, next to the reason: the on-device model isn't running.
-      GoutteScene(kind: .asleep)
+      // The mascot asleep, next to the reason: the on-device model isn't running.
+      MascotScene(kind: .asleep)
         .frame(width: 92)
       VStack(alignment: .leading, spacing: 6) {
         Text("Checking on this iPhone needs Apple Intelligence")
