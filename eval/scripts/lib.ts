@@ -78,6 +78,8 @@ export interface RunItem {
   output?: ModelOutput | null;
   // The same answer after the app's dictionary checker ruled on its facts (newer exports only).
   checked?: ModelOutput | null;
+  // What the check screen shows: its corrected sentence and one entry per card (newer exports only).
+  shown?: ModelOutput | null;
   // What the checker did with each fact (kept for the record; not scored).
   check?: unknown;
   // True when the first answer failed to decode and the app asked once more.
@@ -86,11 +88,16 @@ export interface RunItem {
   error?: string | null;
 }
 
-// "raw" scores the model's own answer; "checked" scores what the app shows after its dictionary check.
-export type View = "raw" | "checked";
+// "raw" scores the model's own answer; "checked" scores it after the app's dictionary check;
+// "shown" scores the check screen (the corrected sentence and cards left after the screen's own rules).
+export type View = "raw" | "checked" | "shown";
 
 export function hasChecked(run: Run): boolean {
   return run.items.some((i) => i.checked !== undefined);
+}
+
+export function hasShown(run: Run): boolean {
+  return run.items.some((i) => i.shown !== undefined);
 }
 
 export interface Run {
@@ -312,7 +319,7 @@ export function scoreRun(gold: GoldSet, run: Run, view: View = "raw"): RunScore 
   for (const s of gold.sentences) {
     const item = byId.get(s.id);
     planted += s.errors.length;
-    const output = view === "checked" ? item?.checked : item?.output;
+    const output = view === "checked" ? item?.checked : view === "shown" ? item?.shown : item?.output;
     if (!item || item.error || !output) {
       failed += 1;
       continue;

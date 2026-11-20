@@ -4,7 +4,7 @@
 // --off <mode> / --on <mode> pick the two runs to compare by name (default tools_off and tools_on),
 // for exports with more variants (for example --on past_mistakes).
 import { readFileSync, writeFileSync } from "node:fs";
-import { scoreRun, verdict, hasChecked, PASS_BAR, type GoldSet, type Run, type RunScore } from "./lib.ts";
+import { scoreRun, verdict, hasChecked, hasShown, PASS_BAR, type GoldSet, type Run, type RunScore } from "./lib.ts";
 
 const args = process.argv.slice(2);
 const flag = (name: string) => {
@@ -42,12 +42,17 @@ const withChecked = hasChecked(off) && hasChecked(on);
 const offChecked = withChecked ? scoreRun(gold, off, "checked") : null;
 const onChecked = withChecked ? scoreRun(gold, on, "checked") : null;
 const vChecked = onChecked ? verdict(offScore, onChecked) : null;
+// Newest exports also carry what the check screen shows (its corrected sentence and cards).
+const withShown = hasShown(off) && hasShown(on);
+const offShown = withShown ? scoreRun(gold, off, "shown") : null;
+const onShown = withShown ? scoreRun(gold, on, "shown") : null;
 
 if (offMode !== "tools_off" || onMode !== "tools_on") console.log(`Comparing ${offMode} (off) with ${onMode} (on).\n`);
 const cols: [string, RunScore][] = [["Tools off", offScore], ["Tools on", onScore]];
 if (offChecked && onChecked) {
   cols.splice(0, 2, ["Off, raw", offScore], ["On, raw", onScore], ["Off, checked", offChecked], ["On, checked", onChecked]);
 }
+if (offShown && onShown) cols.push(["Off, shown", offShown], ["On, shown", onShown]);
 const rows: [string, (r: RunScore) => string][] = [
   ["Wrong grammar facts stated", (r) => String(r.wrongFacts)],
   ["  structured facts (wrong/total)", (r) => `${r.structuredFacts.wrong}/${r.structuredFacts.total}`],
@@ -79,6 +84,7 @@ if (vChecked) {
 }
 const details: [string, RunScore][] = [["off", offScore], ["on", onScore]];
 if (offChecked && onChecked) details.push(["off checked", offChecked], ["on checked", onChecked]);
+if (offShown && onShown) details.push(["off shown", offShown], ["on shown", onShown]);
 if (details.some(([, r]) => r.wrongFactDetails.length)) {
   console.log("\nWrong facts:");
   for (const [tag, r] of details) {
@@ -90,5 +96,6 @@ if (details.some(([, r]) => r.wrongFactDetails.length)) {
 if (outPath) {
   const out: Record<string, unknown> = { offMode, onMode, toolsOff: offScore, toolsOn: onScore, verdict: v };
   if (offChecked && onChecked && vChecked) out.checked = { toolsOff: offChecked, toolsOn: onChecked, verdict: vChecked };
+  if (offShown && onShown) out.shown = { toolsOff: offShown, toolsOn: onShown };
   writeFileSync(outPath, JSON.stringify(out, null, 2) + "\n");
 }

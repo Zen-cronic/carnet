@@ -25,6 +25,8 @@ final class KillTestRunner {
     let output: ExportOutput?
     /// The answer after the dictionary ruled on its facts (scored as "checked").
     let checked: ExportOutput?
+    /// What the check screen shows: its corrected sentence, and one entry per card (scored as "shown").
+    let shown: ExportOutput?
     /// What the dictionary did with each fact.
     let check: CheckReport?
     let retried: Bool
@@ -104,9 +106,10 @@ final class KillTestRunner {
         let start = clock.now
         do {
           let out = try await checker.check(s.text)
-          run.items.append(Item(id: s.id, latencyMs: Self.ms(out.latency), modelVersion: out.modelVersion, output: ExportOutput(out.result), checked: ExportOutput(out.checked), check: out.report, retried: out.retried, toolCalls: out.toolCalls, error: nil))
+          let screen = CheckPresentation(input: s.text, checked: out.checked, report: out.report)
+          run.items.append(Item(id: s.id, latencyMs: Self.ms(out.latency), modelVersion: out.modelVersion, output: ExportOutput(out.result), checked: ExportOutput(out.checked), shown: ExportOutput(screen), check: out.report, retried: out.retried, toolCalls: out.toolCalls, error: nil))
         } catch {
-          run.items.append(Item(id: s.id, latencyMs: Self.ms(clock.now - start), modelVersion: nil, output: nil, checked: nil, check: nil, retried: false, toolCalls: [], error: String(describing: error)))
+          run.items.append(Item(id: s.id, latencyMs: Self.ms(clock.now - start), modelVersion: nil, output: nil, checked: nil, shown: nil, check: nil, retried: false, toolCalls: [], error: String(describing: error)))
         }
         progress.done += 1
       }

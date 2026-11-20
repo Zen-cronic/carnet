@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { checkFact, hasChecked, hasPhrase, isCaught, scoreRun, verdict, textFacts, type GoldSet, type Run } from "../scripts/lib.ts";
+import { checkFact, hasChecked, hasShown, hasPhrase, isCaught, scoreRun, verdict, textFacts, type GoldSet, type Run } from "../scripts/lib.ts";
 
 const gold = JSON.parse(readFileSync("eval/killtest/sentences.json", "utf8")) as GoldSet;
 
@@ -96,4 +96,19 @@ test("the checked view scores the answer after the app's dictionary check", () =
   assert.equal(checked.retries, 1);
   // An export without checked answers has nothing to score in the checked view.
   assert.equal(scoreRun(gold, raw, "checked").failedCalls, 20);
+});
+
+test("the shown view scores what the check screen shows", () => {
+  const raw = perfectRun("tools_off", 0);
+  // The screen left out every card on the first sentence and put the learner's words back.
+  const run: Run = {
+    mode: "tools_off",
+    items: raw.items.map((item, i) => ({ ...item, shown: i === 0 ? { errors: [], corrected: gold.sentences[0].text } : item.output })),
+  };
+  assert.equal(hasShown(run), true);
+  assert.equal(hasShown(raw), false);
+  const shown = scoreRun(gold, run, "shown");
+  assert.equal(shown.view, "shown");
+  assert.equal(shown.caught, 25 - gold.sentences[0].errors.length);
+  assert.equal(scoreRun(gold, run).caught, 25);
 });

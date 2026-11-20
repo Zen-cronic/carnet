@@ -76,6 +76,16 @@ struct ExportMistake: Codable, Sendable {
     explanation = m.explanation
     facts = m.facts.map(ExportFact.init)
   }
+
+  /// A card on the check screen: the change it shows, and the explanation it shows under it. Its fact
+  /// lines are the dictionary's own, so none are exported as model facts.
+  init(card: CheckPresentation.Card) {
+    span = card.wrong
+    type = card.source == .model ? "model" : "diff"
+    correction = card.right
+    explanation = card.facts.contains { $0.status.isCorrection } ? "" : (card.explanation ?? "")
+    facts = []
+  }
 }
 
 struct ExportOutput: Codable, Sendable {
@@ -85,5 +95,11 @@ struct ExportOutput: Codable, Sendable {
   init(_ r: CheckResult) {
     errors = r.mistakes.map(ExportMistake.init)
     corrected = r.corrected
+  }
+
+  /// What the check screen shows for the answer.
+  init(_ p: CheckPresentation) {
+    errors = p.cards.map(ExportMistake.init(card:))
+    corrected = p.corrected
   }
 }
