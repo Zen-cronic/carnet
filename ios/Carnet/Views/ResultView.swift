@@ -18,7 +18,7 @@ struct ResultView: View {
         .accessibilityAddTraits(.isHeader)
         .padding(.top, 14)
       HStack(alignment: .bottom, spacing: 12) {
-        WhereItRanBadge(answer: answer)
+        SourceLine(answer: answer)
           .padding(.bottom, 8)
         Spacer(minLength: 0)
         if !p.isClean {
@@ -32,8 +32,14 @@ struct ResultView: View {
         VStack(alignment: .leading, spacing: 14) {
           MarkedSentence(runs: p.runs)
             .accessibilityIdentifier("markedSentence")
-          // With several changes the marked sentence gets busy, so the clean version follows it.
-          if p.cards.count > 1 {
+          if p.isClean {
+            Text("The model suggested no fixes. The dictionary only checks the fixes it suggests, so a mistake can still slip through.")
+              .font(.footnote)
+              .foregroundStyle(Theme.muted)
+              .fixedSize(horizontal: false, vertical: true)
+              .accessibilityIdentifier("checkChip")
+          } else {
+            // The clean sentence, in every result, so the learner can copy it whole.
             VStack(alignment: .leading, spacing: 4) {
               Text("Corrected")
                 .font(.caption.weight(.bold))
@@ -43,19 +49,27 @@ struct ResultView: View {
                 .font(.body.weight(.medium))
                 .foregroundStyle(Theme.ink)
                 .textSelection(.enabled)
+                .fixedSize(horizontal: false, vertical: true)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.top, 12)
+            .overlay(alignment: .top) { Rectangle().fill(Theme.ruling).frame(height: 1) }
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("correctedSentence")
+            VerdictNote(chip: p.chip)
           }
-          VerdictChip(chip: p.chip, nothingShown: p.isClean)
         }
       }
 
       if p.isClean {
         MascotScene(kind: .clean)
-          .padding(.vertical, 6)
+          .scaleEffect(0.8)
+          .frame(height: 112)
       }
 
       ForEach(p.cards) { card in
-        MistakeCard(card: card)
+        // One change is already marked in the sentence above, so its card doesn't repeat it.
+        MistakeCard(card: card, showsChange: p.cards.count > 1)
           .id(card.id == 0 ? "cards" : "card-\(card.id)")
       }
 
@@ -91,19 +105,29 @@ struct ResultView: View {
   }
 }
 
-/// Where the answer came from, in plain words: this iPhone or the cloud, the model, and how long it took.
-struct WhereItRanBadge: View {
+/// One line for where the answer came from: which model made the fixes, and that a French
+/// dictionary checked them. Each fact on a card then says what the dictionary found.
+struct SourceLine: View {
   let answer: CheckedAnswer
+
+  private var text: String {
+    let p = answer.presentation
+    let place = answer.ranOnDevice ? "on this iPhone by Apple Foundation Models" : "in the cloud by Gemini"
+    if p.isClean { return "Checked \(place)" }
+    if p.chip == .unchecked { return "Fixed \(place)" }
+    return "Fixed \(place), checked against a French dictionary"
+  }
 
   var body: some View {
     Label {
-      Text(answer.ranOnDevice ? "Checked on this iPhone with Apple Foundation Models" : "Checked in the cloud with Gemini (\(answer.modelVersion))")
+      Text(text)
         .fixedSize(horizontal: false, vertical: true)
     } icon: {
       Image(systemName: answer.ranOnDevice ? "iphone" : "cloud")
     }
     .font(.subheadline.weight(.semibold))
     .foregroundStyle(Theme.ink)
+    .accessibilityElement(children: .combine)
     .accessibilityIdentifier("modelBadge")
   }
 }
@@ -155,129 +179,107 @@ struct MarkedSentence: View {
   }
 }
 
-/// The answer's verdict from the dictionary check, with its reason.
-struct VerdictChip: View {
+/// Said only when none of the fixes is a fact the dictionary can look up. Otherwise the source line
+/// and each fact's own mark (a tick, or the highlighter where the dictionary overruled the model)
+/// already say what the dictionary found.
+struct VerdictNote: View {
   let chip: CheckReport.Chip
-  var nothingShown = false
-
-  private var verdictText: (String, String, String) {
-    if nothingShown {
-      return ("Nothing flagged", "The model suggested no fixes here. The dictionary checks only the fixes shown, so a mistake can still slip through.", "minus.circle")
-    }
-    switch chip {
-    case .correctedByDictionary: return ("Corrected by dictionary", "The dictionary fixed a grammar fact the model got wrong.", "highlighter")
-    case .checked: return ("Checked by dictionary", "Every grammar fact shown here matches the French dictionary.", "checkmark")
-    case .unchecked: return ("Unchecked", "Nothing here is a fact the dictionary can look up.", "questionmark.circle")
-    }
-  }
 
   var body: some View {
-    let (title, reason, icon) = verdictText
-    VStack(alignment: .leading, spacing: 4) {
-      Label {
-        Text(title)
-      } icon: {
-        Image(systemName: icon)
-          .foregroundStyle(nothingShown ? Theme.muted : chip == .checked ? Theme.ink : chip == .correctedByDictionary ? Theme.onHighlighter : Theme.muted)
-      }
-        .font(.subheadline.weight(.heavy))
-        .foregroundStyle(chip == .correctedByDictionary ? Theme.onHighlighter : Theme.ink)
-        .padding(.horizontal, chip == .correctedByDictionary ? 8 : 0)
-        .padding(.vertical, chip == .correctedByDictionary ? 3 : 0)
-        .background(chipFill, in: RoundedRectangle(cornerRadius: 3))
-      Text(reason)
+    if chip == .unchecked {
+      Text("The dictionary had nothing to check here. It looks up noun genders, verb forms and être or avoir.")
         .font(.footnote)
         .foregroundStyle(Theme.muted)
         .fixedSize(horizontal: false, vertical: true)
-    }
-    .accessibilityElement(children: .combine)
-    .accessibilityIdentifier("checkChip")
-  }
-
-  private var chipFill: Color {
-    switch chip {
-    case .correctedByDictionary: Theme.highlighter
-    case .checked, .unchecked: .clear
+        .accessibilityIdentifier("checkChip")
     }
   }
 }
 
 struct MistakeCard: View {
   let card: CheckPresentation.Card
+  /// With several changes, each card names its change; with one, the sentence above already shows it.
+  var showsChange = true
 
   var body: some View {
     NotebookPage(margin: false) {
       VStack(alignment: .leading, spacing: 10) {
-        HStack(alignment: .firstTextBaseline, spacing: 10) {
-          if !card.wrong.isEmpty {
-            Text(card.wrong)
-              .font(Theme.display(22, weight: 600, relativeTo: .title3))
-              .foregroundStyle(Theme.muted)
-              .strikethrough(true, color: Theme.pen)
+        if showsChange {
+          HStack(alignment: .firstTextBaseline, spacing: 8) {
+            if !card.wrong.isEmpty {
+              Text(card.wrong)
+                .font(Theme.display(17, weight: 600, relativeTo: .body))
+                .foregroundStyle(Theme.muted)
+                .strikethrough(true, color: Theme.pen)
+            }
+            Text(card.right.isEmpty ? "remove" : card.right)
+              .font(Theme.display(17, weight: 850, relativeTo: .body))
+              .foregroundStyle(Theme.pen)
           }
-          Text(card.right.isEmpty ? "remove" : card.right)
-            .font(Theme.display(22, weight: 850, relativeTo: .title3))
-            .foregroundStyle(Theme.pen)
+          .accessibilityElement(children: .ignore)
+          .accessibilityLabel(card.wrong.isEmpty ? "Add \(card.right)" : "\(card.wrong), corrected to \(card.right)")
         }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(card.wrong.isEmpty ? "Add \(card.right)" : "\(card.wrong), corrected to \(card.right)")
 
-        // The grammar fact leads; the model's own words and where the change came from follow.
+        // The reason leads, in large type; what the dictionary found sits under it.
         ForEach(Array(card.facts.enumerated()), id: \.offset) { _, fact in
-          FactRow(fact: fact)
+          FactRow(fact: fact, prominent: true)
         }
-        if let body = bodyText {
-          Text(body)
-            .font(.callout)
-            .foregroundStyle(Theme.muted)
-            .fixedSize(horizontal: false, vertical: true)
-        }
-        if card.source == .diff {
-          Text("The model made this change without listing it.")
-            .font(.footnote)
-            .foregroundStyle(Theme.muted)
-            .fixedSize(horizontal: false, vertical: true)
+        if card.facts.isEmpty {
+          if let explanation = card.explanation, !explanation.isEmpty {
+            // No fact the dictionary can check: the model's words, marked as its own.
+            VStack(alignment: .leading, spacing: 4) {
+              Text("What the model wrote (not checked)")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(Theme.muted)
+              Text(explanation)
+                .font(.callout)
+                .foregroundStyle(Theme.ink)
+                .fixedSize(horizontal: false, vertical: true)
+            }
+            .accessibilityElement(children: .combine)
+          } else {
+            Text("The model gave no reason for this change.")
+              .font(.callout)
+              .foregroundStyle(Theme.muted)
+              .fixedSize(horizontal: false, vertical: true)
+          }
         }
         WhyButton(card: card)
+          .padding(.top, 2)
       }
     }
     .accessibilityIdentifier("mistakeCard")
   }
-
-  /// One plain sentence under the change. When the dictionary overruled a fact, the model's own
-  /// explanation is likely wrong too, so the corrected fact speaks for itself.
-  private var bodyText: String? {
-    if card.source == .diff {
-      return card.facts.isEmpty ? "Fixed, no explanation given." : nil
-    }
-    if let explanation = card.explanation, !explanation.isEmpty, !card.facts.contains(where: { $0.status.isCorrection }) {
-      return explanation
-    }
-    return card.facts.isEmpty ? "Fixed, no explanation given." : nil
-  }
 }
 
+/// One grammar fact and what the dictionary found, on one left edge: the fact, then a small line
+/// with the dictionary's mark.
 struct FactRow: View {
   let fact: CheckPresentation.FactLine
+  /// On a result card the fact is the reason for the change, so it is the largest text on the card.
+  var prominent = false
 
   var body: some View {
-    HStack(alignment: .firstTextBaseline, spacing: 8) {
-      Image(systemName: icon)
-        .font(.footnote.weight(.bold))
-        .foregroundStyle(iconColor)
-        .frame(width: 16)
-      VStack(alignment: .leading, spacing: 2) {
-        Text(fact.text)
-          .font(.headline)
-          .foregroundStyle(fact.status.isCorrection ? Theme.onHighlighter : Theme.ink)
-          .padding(.horizontal, fact.status.isCorrection ? 4 : 0)
-          .background(fact.status.isCorrection ? Theme.highlighter : .clear, in: RoundedRectangle(cornerRadius: 3))
-          .strikethrough(fact.status == .removed, color: Theme.pen)
+    VStack(alignment: .leading, spacing: 4) {
+      Text(fact.text)
+        .font(prominent ? Theme.display(22, weight: 800, relativeTo: .title3) : .headline)
+        .foregroundStyle(fact.status.isCorrection ? Theme.onHighlighter : Theme.ink)
+        .padding(.horizontal, fact.status.isCorrection ? 4 : 0)
+        .background(fact.status.isCorrection ? Theme.highlighter : .clear, in: RoundedRectangle(cornerRadius: 3))
+        .padding(.leading, fact.status.isCorrection ? -4 : 0)
+        .strikethrough(fact.status == .removed, color: Theme.pen)
+        .fixedSize(horizontal: false, vertical: true)
+      Label {
         Text(label)
-          .font(.caption)
-          .foregroundStyle(fact.status.isCorrection ? Theme.ink : Theme.muted)
           .fixedSize(horizontal: false, vertical: true)
+      } icon: {
+        Image(systemName: icon)
+          .fontWeight(.bold)
+          .foregroundStyle(iconColor)
       }
+      .labelStyle(TightLabelStyle())
+      .font(.caption)
+      .foregroundStyle(fact.status.isCorrection ? Theme.ink : Theme.muted)
     }
     .accessibilityElement(children: .combine)
   }
@@ -294,7 +296,6 @@ struct FactRow: View {
   private var iconColor: Color {
     switch fact.status {
     case .removed: Theme.pen
-    case .checked, .fromDictionary: Theme.ink
     case .unchecked: Theme.muted
     default: Theme.ink
     }
@@ -302,11 +303,21 @@ struct FactRow: View {
 
   private var label: String {
     switch fact.status {
-    case .checked: "Checked by dictionary"
-    case .fromDictionary: "From the dictionary"
+    case .checked: "Matches the French dictionary"
+    case .fromDictionary: "Looked up in the French dictionary"
     case let .corrected(modelSaid): "Corrected by dictionary. The model said \(modelSaid)."
     case .removed: "Removed. The dictionary disagrees and has no single answer."
-    case .unchecked: "Unchecked. This word isn't in the dictionary."
+    case .unchecked: "Not checked. This word isn't in the dictionary."
+    }
+  }
+}
+
+/// An icon and its text with a small gap, so the text starts close to the left edge.
+struct TightLabelStyle: LabelStyle {
+  func makeBody(configuration: Configuration) -> some View {
+    HStack(alignment: .firstTextBaseline, spacing: 5) {
+      configuration.icon
+      configuration.title
     }
   }
 }

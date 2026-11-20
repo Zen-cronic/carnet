@@ -244,7 +244,7 @@ struct WhyAnswer: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 14) {
       Label {
-        Text(outcome.ranOnDevice ? "Explained on this iPhone with Apple Foundation Models" : "Explained by \(outcome.modelVersion)")
+        Text(outcome.ranOnDevice ? "Explained on this iPhone by Apple Foundation Models" : "Explained by \(outcome.modelVersion)")
           .fixedSize(horizontal: false, vertical: true)
       } icon: {
         Image(systemName: outcome.ranOnDevice ? "iphone" : "cloud")
