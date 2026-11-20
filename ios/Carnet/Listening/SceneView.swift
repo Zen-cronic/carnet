@@ -12,7 +12,7 @@ struct SceneView: View {
   @State private var picks: [Int: Int] = [:]
   @State private var showTranscript = false
   @State private var explaining: ExplainRequest?
-  @State private var detent: PresentationDetent = .medium
+  @State private var detent: PresentationDetent = .large
 
   var body: some View {
     ScrollViewReader { scroller in
