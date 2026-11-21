@@ -1,0 +1,74 @@
+{
+  "orders": [
+    {
+      "order": "A",
+      "overturned": 4,
+      "upheld": 5,
+      "wrongFacts": 0,
+      "failed": 0,
+      "medianMs": 9273,
+      "p90Ms": 127210,
+      "modelMix": {
+        "gemini-3.5-flash-lite": 10
+      },
+      "multiModel": 10,
+      "startedAt": "2026-11-21T16:18:23Z",
+      "finishedAt": "2026-11-21T16:25:30Z",
+      "checks": {
+        "a_overturn": true,
+        "b_uphold": true,
+        "c_wrongFacts": true,
+        "d_median": true
+      },
+      "pass": true
+    },
+    {
+      "order": "B",
+      "overturned": 4,
+      "upheld": 5,
+      "wrongFacts": 0,
+      "failed": 0,
+      "medianMs": 1098.5,
+      "p90Ms": 1618,
+      "modelMix": {
+        "gemini-3.5-flash-lite": 10
+      },
+      "multiModel": 10,
+      "startedAt": "2026-11-21T16:26:33Z",
+      "finishedAt": "2026-11-21T16:26:45Z",
+      "checks": {
+        "a_overturn": true,
+        "b_uphold": true,
+        "c_wrongFacts": true,
+        "d_median": true
+      },
+      "pass": true
+    },
+    {
+      "order": "C",
+      "overturned": 5,
+      "upheld": 5,
+      "wrongFacts": 0,
+      "failed": 0,
+      "medianMs": 908,
+      "p90Ms": 1007,
+      "modelMix": {
+        "gemini-3.5-flash-lite": 10
+      },
+      "multiModel": 0,
+      "startedAt": "2026-11-21T16:27:49Z",
+      "finishedAt": "2026-11-21T16:27:59Z",
+      "checks": {
+        "a_overturn": true,
+        "b_uphold": true,
+        "c_wrongFacts": true,
+        "d_median": true
+      },
+      "pass": true
+    }
+  ],
+  "decision": {
+    "adopted": "C",
+    "why": "C passed every bar with the lowest median (0.9 s); B also passed at 1.1 s"
+  }
+}

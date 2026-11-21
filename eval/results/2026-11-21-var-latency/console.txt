@@ -1,0 +1,40 @@
+Project build-hybrid-ai-2026
+CHALLENGE_ORDER A gemini-4-hydrogen > gemini-3.5-flash-lite
+CHALLENGE_CASE A w1 overturned froide gemini-3.5-flash-lite 127910ms
+CHALLENGE_CASE A w2 overturned l'heure gemini-3.5-flash-lite 69407ms
+CHALLENGE_CASE A w3 overturned un nouveau téléphone gemini-3.5-flash-lite 79484ms
+CHALLENGE_CASE A w4 inconclusive avons allé gemini-3.5-flash-lite 15926ms
+CHALLENGE_CASE A w5 overturned viens gemini-3.5-flash-lite 127210ms
+CHALLENGE_CASE A r1 stands le bus gemini-3.5-flash-lite 1039ms
+CHALLENGE_CASE A r2 stands un ordinateur gemini-3.5-flash-lite 2620ms
+CHALLENGE_CASE A r3 stands est arrivé gemini-3.5-flash-lite 1066ms
+CHALLENGE_CASE A r4 stands faites gemini-3.5-flash-lite 1020ms
+CHALLENGE_CASE A r5 stands allées gemini-3.5-flash-lite 1048ms
+CHALLENGE_ORDER_DONE A challenge-A-2026-11-21T16-18-23Z.json
+CHALLENGE_PAUSE 60.0 seconds
+CHALLENGE_ORDER B gemini-4-hydrogen > gemini-3.5-flash-lite
+CHALLENGE_CASE B w1 overturned froide gemini-3.5-flash-lite 1618ms
+CHALLENGE_CASE B w2 overturned l'heure gemini-3.5-flash-lite 1179ms
+CHALLENGE_CASE B w3 overturned un nouveau téléphone gemini-3.5-flash-lite 1062ms
+CHALLENGE_CASE B w4 inconclusive avons allé gemini-3.5-flash-lite 1425ms
+CHALLENGE_CASE B w5 overturned viens gemini-3.5-flash-lite 1639ms
+CHALLENGE_CASE B r1 stands le bus gemini-3.5-flash-lite 904ms
+CHALLENGE_CASE B r2 stands un ordinateur gemini-3.5-flash-lite 986ms
+CHALLENGE_CASE B r3 stands est arrivé gemini-3.5-flash-lite 1120ms
+CHALLENGE_CASE B r4 stands faites gemini-3.5-flash-lite 1066ms
+CHALLENGE_CASE B r5 stands allées gemini-3.5-flash-lite 1077ms
+CHALLENGE_ORDER_DONE B challenge-B-2026-11-21T16-26-33Z.json
+CHALLENGE_PAUSE 60.0 seconds
+CHALLENGE_ORDER C gemini-3.5-flash-lite > gemini-4-hydrogen
+CHALLENGE_CASE C w1 overturned froide gemini-3.5-flash-lite 1066ms
+CHALLENGE_CASE C w2 overturned l'heure gemini-3.5-flash-lite 904ms
+CHALLENGE_CASE C w3 overturned un nouveau téléphone gemini-3.5-flash-lite 824ms
+CHALLENGE_CASE C w4 overturned sommes allés gemini-3.5-flash-lite 962ms
+CHALLENGE_CASE C w5 overturned viens gemini-3.5-flash-lite 881ms
+CHALLENGE_CASE C r1 stands le bus gemini-3.5-flash-lite 877ms
+CHALLENGE_CASE C r2 stands un ordinateur gemini-3.5-flash-lite 873ms
+CHALLENGE_CASE C r3 stands est arrivé gemini-3.5-flash-lite 1007ms
+CHALLENGE_CASE C r4 stands faites gemini-3.5-flash-lite 912ms
+CHALLENGE_CASE C r5 stands allées gemini-3.5-flash-lite 993ms
+CHALLENGE_ORDER_DONE C challenge-C-2026-11-21T16-27-49Z.json
+CHALLENGE_DONE

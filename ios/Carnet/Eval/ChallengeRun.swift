@@ -5,8 +5,21 @@
   /// line with `-runChallengeTest`. Reads `Documents/challenge-cases.json` (a copy of
   /// eval/challenge/cases.json), sends each case through the same `CallReviewer` the Challenge button uses,
   /// one at a time, and writes `Documents/challenge-<time>.json` for `npm run eval:score-challenge`.
+  ///
+  /// With `-reviewOrder A,B,C` (eval/prereg/var-latency-2026-11-21.md) it runs every case through each
+  /// order in turn, waits a minute between orders, and writes `Documents/challenge-<order>-<time>.json`.
   enum ChallengeRun {
     static var isRequested: Bool { ProcessInfo.processInfo.arguments.contains("-runChallengeTest") }
+
+    /// The orders named with `-reviewOrder`, or nil to run the configured order once.
+    static var orders: [CallReviewer.Order]? {
+      guard let value = UserDefaults.standard.string(forKey: "reviewOrder") else { return nil }
+      let orders = value.split(separator: ",").compactMap { CallReviewer.Order(rawValue: $0.trimmingCharacters(in: .whitespaces)) }
+      return orders.isEmpty ? nil : orders
+    }
+
+    /// The wait between two orders, so per-minute rate limits reset.
+    static let pause: Duration = .seconds(60)
 
     static var casesURL: URL { URL.documentsDirectory.appending(path: "challenge-cases.json") }
 
@@ -80,7 +93,11 @@
     }
 
     let project: String?
+    /// "A", "B" or "C".
+    let order: String
     let startedAt: Date
+    var finishedAt: Date?
+    /// Every model the order may ask, in order.
     let ladder: [String]
     var results: [Result] = []
   }
@@ -93,8 +110,7 @@
 
     func run() async {
       UIApplication.shared.isIdleTimerDisabled = true
-      var report = ChallengeReport(project: FirebaseSetup.currentProjectID, startedAt: Date(), ladder: [CallReviewer.ladder.primary] + CallReviewer.ladder.fallbacks)
-      say("Project \(report.project ?? "none")")
+      say("Project \(FirebaseSetup.currentProjectID ?? "none")")
       let cases: [ChallengeRun.CaseFile.Case]
       do {
         cases = try ChallengeRun.loadCases()
@@ -103,9 +119,29 @@
         finished = true
         return
       }
-      let reviewer = CallReviewer()
+      if let orders = ChallengeRun.orders {
+        for (i, order) in orders.enumerated() {
+          if i > 0 {
+            say("CHALLENGE_PAUSE \(ChallengeRun.pause)")
+            try? await Task.sleep(for: ChallengeRun.pause)
+          }
+          await run(cases, order: order, named: true)
+        }
+      } else {
+        await run(cases, order: CallReviewer.configuredOrder, named: false)
+      }
+      say("CHALLENGE_DONE")
+      finished = true
+    }
+
+    private func run(_ cases: [ChallengeRun.CaseFile.Case], order: CallReviewer.Order, named: Bool) async {
+      let plan = CallReviewer.Plan(order)
+      var report = ChallengeReport(project: FirebaseSetup.currentProjectID, order: order.rawValue, startedAt: Date(), ladder: plan.models)
+      say("CHALLENGE_ORDER \(order.rawValue) \(plan.models.joined(separator: " > "))")
+      let reviewer = CallReviewer(plan: plan)
       for c in cases {
         let call = c.reviewCall
+        let start = ContinuousClock.now
         do {
           let r = try await reviewer.review(call)
           let d = r.decision
@@ -118,31 +154,32 @@
             model: r.model, modelVersion: r.modelVersion, attempts: r.attempts, milliseconds: r.milliseconds,
             raw: r.answer, records: d.records, error: nil, prompt: CallReviewer.prompt(call)
           ))
-          say("CHALLENGE_CASE \(c.id) \(d.outcome.rawValue) \(d.settled) \(r.model) \(r.milliseconds)ms")
+          say("CHALLENGE_CASE \(order.rawValue) \(c.id) \(d.outcome.rawValue) \(d.settled) \(r.model) \(r.milliseconds)ms")
         } catch {
           let attempts = (error as? LadderError)?.attempts ?? []
           let failure = (error as? LadderError)?.failure ?? CloudFailure.classify(error)
+          // A failed case counts in the time figures at its elapsed time.
           report.results.append(.init(
             id: c.id, kind: c.kind, outcome: failure == .offline ? "queued" : "failed", reason: nil,
             shownRight: nil, shownFacts: [], shownExplanation: nil, hiddenExplanation: nil,
-            model: nil, modelVersion: nil, attempts: attempts, milliseconds: nil, raw: nil, records: [],
+            model: nil, modelVersion: nil, attempts: attempts, milliseconds: start.millisecondsSince, raw: nil, records: [],
             error: (error as? LadderError)?.underlying ?? String(describing: error), prompt: CallReviewer.prompt(call)
           ))
-          say("CHALLENGE_CASE \(c.id) failed \(failure.label)")
+          say("CHALLENGE_CASE \(order.rawValue) \(c.id) failed \(failure.label)")
         }
       }
+      report.finishedAt = Date()
       let stamp = ISO8601DateFormatter().string(from: report.startedAt).replacingOccurrences(of: ":", with: "-")
-      let url = URL.documentsDirectory.appending(path: "challenge-\(stamp).json")
+      let url = URL.documentsDirectory.appending(path: named ? "challenge-\(order.rawValue)-\(stamp).json" : "challenge-\(stamp).json")
       let encoder = JSONEncoder()
       encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
       encoder.dateEncodingStrategy = .iso8601
       do {
         try encoder.encode(report).write(to: url)
-        say("CHALLENGE_DONE \(url.lastPathComponent)")
+        say("CHALLENGE_ORDER_DONE \(order.rawValue) \(url.lastPathComponent)")
       } catch {
         say("CHALLENGE_ERROR write failed: \(error)")
       }
-      finished = true
     }
 
     private func say(_ line: String) {

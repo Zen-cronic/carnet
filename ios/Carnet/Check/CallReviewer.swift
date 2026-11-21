@@ -4,14 +4,26 @@ import Foundation
 /// Asks one named cloud model for a review and returns its JSON.
 protocol RefereeCalling: Sendable {
   func ask(model: String, prompt: String) async throws -> (text: String, modelVersion: String?)
+  /// The same call with its own request timeout.
+  func ask(model: String, prompt: String, timeout: Duration) async throws -> (text: String, modelVersion: String?)
 }
 
-/// Gemini in the cloud through Firebase AI Logic (cloud only: a review is the one step that needs the
-/// bigger model), with the review's response schema.
+extension RefereeCalling {
+  func ask(model: String, prompt: String, timeout: Duration) async throws -> (text: String, modelVersion: String?) {
+    try await ask(model: model, prompt: prompt)
+  }
+}
+
+/// Gemini in the cloud through Firebase AI Logic (cloud only: a review needs a bigger model than the
+/// one on the iPhone), with the review's response schema.
 struct FirebaseReferee: RefereeCalling {
   var timeout: TimeInterval = 60
 
   func ask(model: String, prompt: String) async throws -> (text: String, modelVersion: String?) {
+    try await ask(model: model, prompt: prompt, timeout: timeout)
+  }
+
+  func ask(model: String, prompt: String, timeout: TimeInterval) async throws -> (text: String, modelVersion: String?) {
     let ai = FirebaseAI.firebaseAI(backend: .googleAI())
     let generativeModel = ai.generativeModel(
       modelName: model,
@@ -23,16 +35,82 @@ struct FirebaseReferee: RefereeCalling {
     guard let text = response.text else { throw SceneDraft.DecodeError.empty }
     return (text, response.modelVersion)
   }
+
+  func ask(model: String, prompt: String, timeout: Duration) async throws -> (text: String, modelVersion: String?) {
+    try await ask(model: model, prompt: prompt, timeout: TimeInterval(timeout.components.seconds) + Double(timeout.components.attoseconds) / 1e18)
+  }
 }
 
 /// The video referee: when the learner challenges one correction, a cloud model reviews that single call
 /// and the dictionary rules on the review before anything is shown (`ReviewGate`).
 struct CallReviewer: Sendable {
-  /// The newest model first, one retry when it is busy, then the fast model (as the listening pack does).
-  static let ladder = ModelLadder(primary: "gemini-4-hydrogen", fallbacks: ["gemini-3.5-flash-lite"])
+  static let newest = "gemini-4-hydrogen"
+  static let fast = "gemini-3.5-flash-lite"
+
+  /// Which models a review asks, in what order (eval/prereg/var-latency-2026-11-21.md).
+  enum Order: String, CaseIterable, Sendable {
+    /// The newest model with a 60 s timeout and one retry when it is busy, then the fast model (as the
+    /// listening pack does).
+    case newestWithRetry = "A"
+    /// The newest model with a 20 s timeout and no retry, then the fast model.
+    case newestShortTimeout = "B"
+    /// The fast model; the newest (20 s, no retry) only when the fast model's review is unsure, fails the
+    /// dictionary gate or does not come back.
+    case fastFirst = "C"
+  }
+
+  /// The order the app uses: C, chosen by the pre-registered test on 2026-11-21
+  /// (eval/results/2026-11-21-var-latency/): same accuracy, median 0.9 s against 9.3 s for A.
+  static let defaultOrder: Order = .fastFirst
+
+  /// The default order, or in Debug builds the one named with `-reviewOrder A|B|C`.
+  static var configuredOrder: Order {
+    #if DEBUG
+      if let value = UserDefaults.standard.string(forKey: "reviewOrder"), let order = Order(rawValue: value) { return order }
+    #endif
+    return defaultOrder
+  }
+
+  /// One order as a ladder, its per-model timeouts and the model asked again when the first review is
+  /// inconclusive.
+  struct Plan: Sendable, Equatable {
+    var order: Order
+    var ladder: ModelLadder
+    /// A model with no entry uses the referee's own timeout (60 s) and no deadline in code.
+    var timeouts: [String: Duration]
+    /// Asked once when the ladder's review is inconclusive or the ladder got no answer it could use.
+    var escalation: String?
+
+    static let shortTimeout: Duration = .seconds(20)
+
+    init(_ order: Order) {
+      self.order = order
+      switch order {
+      case .newestWithRetry:
+        ladder = ModelLadder(primary: CallReviewer.newest, fallbacks: [CallReviewer.fast])
+        timeouts = [:]
+        escalation = nil
+      case .newestShortTimeout:
+        ladder = ModelLadder(primary: CallReviewer.newest, fallbacks: [CallReviewer.fast], primaryRetries: 0)
+        timeouts = [CallReviewer.newest: Self.shortTimeout]
+        escalation = nil
+      case .fastFirst:
+        ladder = ModelLadder(primary: CallReviewer.fast, fallbacks: [], primaryRetries: 0)
+        timeouts = [CallReviewer.newest: Self.shortTimeout]
+        escalation = CallReviewer.newest
+      }
+    }
+
+    /// Every model this order may ask, in order.
+    var models: [String] { [ladder.primary] + ladder.fallbacks + [escalation].compactMap { $0 } }
+  }
+
+  /// The configured order's ladder: its primary is the model asked first.
+  static var ladder: ModelLadder { Plan(configuredOrder).ladder }
 
   var referee: any RefereeCalling = FirebaseReferee()
   var clock: any ClockSleeping = ContinuousClockSleeper()
+  var plan = Plan(CallReviewer.configuredOrder)
 
   static let instructions = """
   You are the video referee for a French grammar checker used by an English-speaking learner. A small \
@@ -93,17 +171,73 @@ struct CallReviewer: Sendable {
     return out
   }
 
-  /// Reviews one call: the ladder of cloud models, then the dictionary gate. Throws `LadderError` when no
+  /// Reviews one call: the plan's cloud models, then the dictionary gate. Throws `LadderError` when no
   /// model answered (its `failure` is `.offline` without a network).
   func review(_ call: ReviewCall) async throws -> ReviewResult {
     let start = ContinuousClock.now
     let prompt = Self.prompt(call)
     let referee = self.referee
-    let (answer, model, attempts) = try await ModelLadderRunner.run(Self.ladder, clock: clock) { model in
-      let reply = try await referee.ask(model: model, prompt: prompt)
+    let timeouts = plan.timeouts
+    let ask: @Sendable (String) async throws -> (RefereeAnswer, String?) = { model in
+      let reply: (text: String, modelVersion: String?)
+      if let timeout = timeouts[model] {
+        reply = try await Self.withDeadline(timeout) { try await referee.ask(model: model, prompt: prompt, timeout: timeout) }
+      } else {
+        reply = try await referee.ask(model: model, prompt: prompt)
+      }
       return (try RefereeAnswer.decode(reply.text), reply.modelVersion)
     }
-    let decision = ReviewGate.decide(call: call, answer: answer.0)
-    return ReviewResult(call: call, answer: answer.0, decision: decision, model: model, modelVersion: answer.1, attempts: attempts, milliseconds: start.millisecondsSince)
+    func result(_ answer: (RefereeAnswer, String?), _ decision: ReviewDecision, _ model: String, _ attempts: [ModelAttempt]) -> ReviewResult {
+      ReviewResult(call: call, answer: answer.0, decision: decision, model: model, modelVersion: answer.1, attempts: attempts, milliseconds: start.millisecondsSince)
+    }
+
+    var attempts: [ModelAttempt] = []
+    var first: (answer: (RefereeAnswer, String?), decision: ReviewDecision, model: String)?
+    var lastError: LadderError?
+    do {
+      let (answer, model, tried) = try await ModelLadderRunner.run(plan.ladder, clock: clock) { try await ask($0) }
+      attempts = tried
+      first = (answer, ReviewGate.decide(call: call, answer: answer.0), model)
+    } catch let error as LadderError {
+      // No network, or a refused request: another model will not help.
+      guard plan.escalation != nil, Self.worthAnotherModel(error.failure) else { throw error }
+      attempts = error.attempts
+      lastError = error
+    }
+
+    if let next = plan.escalation, first == nil || first?.decision.outcome == .inconclusive {
+      do {
+        let (answer, model, tried) = try await ModelLadderRunner.run(ModelLadder(primary: next, fallbacks: [], primaryRetries: 0), clock: clock) { try await ask($0) }
+        attempts += tried
+        return result(answer, ReviewGate.decide(call: call, answer: answer.0), model, attempts)
+      } catch let error as LadderError {
+        attempts += error.attempts
+        lastError = LadderError(failure: error.failure, attempts: attempts, underlying: error.underlying)
+      }
+    }
+    if let first { return result(first.answer, first.decision, first.model, attempts) }
+    throw lastError ?? LadderError(failure: .fatal("no attempt"), attempts: attempts, underlying: "")
+  }
+
+  /// A failure the next model may not share.
+  static func worthAnotherModel(_ failure: CloudFailure) -> Bool {
+    switch failure {
+    case .transient, .modelUnavailable: true
+    case .offline, .fatal: false
+    }
+  }
+
+  /// Runs `operation`, or throws a timeout once `timeout` has passed (the request is cancelled).
+  static func withDeadline<T: Sendable>(_ timeout: Duration, _ operation: @escaping @Sendable () async throws -> T) async throws -> T {
+    try await withThrowingTaskGroup(of: T.self) { group in
+      group.addTask { try await operation() }
+      group.addTask {
+        try await Task.sleep(for: timeout)
+        throw URLError(.timedOut)
+      }
+      defer { group.cancelAll() }
+      guard let value = try await group.next() else { throw URLError(.timedOut) }
+      return value
+    }
   }
 }

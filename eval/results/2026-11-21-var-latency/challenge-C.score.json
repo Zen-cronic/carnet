@@ -1,0 +1,129 @@
+{
+  "project": "build-hybrid-ai-2026",
+  "cases": [
+    {
+      "id": "w1",
+      "kind": "wrong_call",
+      "outcome": "overturned",
+      "shownRight": "froide",
+      "pass": true,
+      "wrongFacts": [],
+      "milliseconds": 1066,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": "gemini-3.5-flash-lite:ok"
+    },
+    {
+      "id": "w2",
+      "kind": "wrong_call",
+      "outcome": "overturned",
+      "shownRight": "l'heure",
+      "pass": true,
+      "wrongFacts": [],
+      "milliseconds": 904,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": "gemini-3.5-flash-lite:ok"
+    },
+    {
+      "id": "w3",
+      "kind": "wrong_call",
+      "outcome": "overturned",
+      "shownRight": "un nouveau téléphone",
+      "pass": true,
+      "wrongFacts": [],
+      "milliseconds": 824,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": "gemini-3.5-flash-lite:ok"
+    },
+    {
+      "id": "w4",
+      "kind": "wrong_call",
+      "outcome": "overturned",
+      "shownRight": "sommes allés",
+      "pass": true,
+      "wrongFacts": [],
+      "milliseconds": 962,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": "gemini-3.5-flash-lite:ok"
+    },
+    {
+      "id": "w5",
+      "kind": "wrong_call",
+      "outcome": "overturned",
+      "shownRight": "viens",
+      "pass": true,
+      "wrongFacts": [],
+      "milliseconds": 881,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": "gemini-3.5-flash-lite:ok"
+    },
+    {
+      "id": "r1",
+      "kind": "right_call",
+      "outcome": "stands",
+      "shownRight": "le bus",
+      "pass": true,
+      "wrongFacts": [],
+      "milliseconds": 877,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": "gemini-3.5-flash-lite:ok"
+    },
+    {
+      "id": "r2",
+      "kind": "right_call",
+      "outcome": "stands",
+      "shownRight": "un ordinateur",
+      "pass": true,
+      "wrongFacts": [],
+      "milliseconds": 873,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": "gemini-3.5-flash-lite:ok"
+    },
+    {
+      "id": "r3",
+      "kind": "right_call",
+      "outcome": "stands",
+      "shownRight": "est arrivé",
+      "pass": true,
+      "wrongFacts": [],
+      "milliseconds": 1007,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": "gemini-3.5-flash-lite:ok"
+    },
+    {
+      "id": "r4",
+      "kind": "right_call",
+      "outcome": "stands",
+      "shownRight": "faites",
+      "pass": true,
+      "wrongFacts": [],
+      "milliseconds": 912,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": "gemini-3.5-flash-lite:ok"
+    },
+    {
+      "id": "r5",
+      "kind": "right_call",
+      "outcome": "stands",
+      "shownRight": "allées",
+      "pass": true,
+      "wrongFacts": [],
+      "milliseconds": 993,
+      "model": "gemini-3.5-flash-lite",
+      "attempts": "gemini-3.5-flash-lite:ok"
+    }
+  ],
+  "overturned": 5,
+  "upheld": 5,
+  "wrongFacts": 0,
+  "rightCallsOverturned": 0,
+  "inconclusive": 0,
+  "failed": 0,
+  "gateActions": 0,
+  "medianMs": 908,
+  "checks": {
+    "a_overturn": true,
+    "b_uphold": true,
+    "c_wrongFacts": true
+  },
+  "pass": true
+}
