@@ -41,9 +41,12 @@ test("a perfect run passes and an empty one fails every bar", () => {
   const perfect = scorePart(set, { engine: "x", locale: "fr-CA", voice: "Amelie", clips: set.questions.map((q) => ({ id: q.id, transcript: q.text, latencyMs: 800 })) });
   assert.equal(perfect.wer, 0);
   assert.equal(perfect.passes?.all, true);
-  const empty = scorePart(set, { engine: "x", locale: "fr-CA", voice: "Amelie", clips: set.questions.map((q) => ({ id: q.id, transcript: "", latencyMs: null, error: "timeout" })) });
+  const empty = scorePart(set, { engine: "x", locale: "fr-CA", voice: "Amelie", clips: set.questions.map((q, i) => ({ id: q.id, transcript: "", latencyMs: i === 0 ? 900 : null, error: i === 0 ? null : "timeout" })) });
   assert.equal(empty.wer, 1);
-  assert.deepEqual(empty.passes, { wer: false, form: false, latency: false, all: false });
+  assert.deepEqual(empty.passes, { wer: false, form: false, latency: true, all: false });
   const missing = scorePart(set, { engine: "x", locale: "fr-CA", voice: "Amelie", unavailable: "no on-device model", clips: [] });
   assert.equal(missing.passes, null);
+  const neverRan = scorePart(set, { engine: "x", locale: "fr-CA", voice: "Amelie", clips: set.questions.map((q) => ({ id: q.id, transcript: "", latencyMs: null, error: "no audio format" })) });
+  assert.equal(neverRan.passes, null);
+  assert.match(neverRan.unavailable!, /every clip failed: no audio format/);
 });

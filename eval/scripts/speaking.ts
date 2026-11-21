@@ -101,8 +101,11 @@ export interface PartScore {
 }
 
 export function scorePart(set: QuestionSet, part: SpeakingRunPart): PartScore {
-  if (part.unavailable || part.clips.length === 0) {
-    return { engine: part.engine, locale: part.locale, voice: part.voice, unavailable: part.unavailable ?? "no clips", wer: null, formPreserved: 0, questionMarks: 0, medianLatencyMs: null, errors: 0, hasWordTimings: false, clips: [], passes: null };
+  // An engine that failed on every clip never ran here (pre-registration: "not measurable"), it didn't score 0.
+  const allFailed = part.clips.length > 0 && part.clips.every((c) => c.error);
+  if (part.unavailable || part.clips.length === 0 || allFailed) {
+    const why = part.unavailable ?? (allFailed ? `every clip failed: ${part.clips[0].error!.slice(0, 80)}` : "no clips");
+    return { engine: part.engine, locale: part.locale, voice: part.voice, unavailable: why, wer: null, formPreserved: 0, questionMarks: 0, medianLatencyMs: null, errors: 0, hasWordTimings: false, clips: [], passes: null };
   }
   let edits = 0;
   let total = 0;
