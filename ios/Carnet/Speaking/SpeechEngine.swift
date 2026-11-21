@@ -366,17 +366,46 @@ final class LegacySession: SpeechSession, @unchecked Sendable {
   }
 }
 
-/// Waits for `operation`, or throws `SpeechEngineError.timedOut` after `seconds`.
-func withSpeechTimeout<T: Sendable>(_ seconds: Double, _ operation: @escaping @Sendable () async throws -> T) async throws -> T {
-  try await withThrowingTaskGroup(of: T.self) { group in
-    group.addTask { try await operation() }
-    group.addTask {
-      try await Task.sleep(for: .seconds(seconds))
-      throw SpeechEngineError.timedOut
+/// Waits for `operation`, or throws `SpeechEngineError.timedOut` after `seconds`, whether or not the
+/// operation stops when cancelled. A task group would wait for its child before returning, and a speech
+/// session's `finish` waits on work that ignores cancellation, so the limit would never fire. On timeout
+/// the operation is cancelled and `onTimeout` runs (stop the session there).
+func withSpeechTimeout<T: Sendable>(
+  _ seconds: Double,
+  onTimeout: @escaping @Sendable () -> Void = {},
+  _ operation: @escaping @Sendable () async throws -> T
+) async throws -> T {
+  let gate = SpeechDeadlineGate()
+  return try await withCheckedThrowingContinuation { (done: CheckedContinuation<T, any Error>) in
+    let work = Task {
+      do {
+        let value = try await operation()
+        if gate.claim() { done.resume(returning: value) }
+      } catch {
+        if gate.claim() { done.resume(throwing: error) }
+      }
     }
-    let first = try await group.next()!
-    group.cancelAll()
-    return first
+    Task {
+      try? await Task.sleep(for: .seconds(seconds))
+      guard gate.claim() else { return }
+      work.cancel()
+      onTimeout()
+      done.resume(throwing: SpeechEngineError.timedOut)
+    }
+  }
+}
+
+/// Lets exactly one of the operation and the timer resume the caller.
+private final class SpeechDeadlineGate: @unchecked Sendable {
+  private let lock = NSLock()
+  private var claimed = false
+
+  func claim() -> Bool {
+    lock.withLock {
+      if claimed { return false }
+      claimed = true
+      return true
+    }
   }
 }
 

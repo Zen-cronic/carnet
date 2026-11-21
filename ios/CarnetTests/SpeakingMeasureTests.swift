@@ -127,6 +127,30 @@ struct SpeakingMeasureTests {
     #expect(SpeakingPace(recordings: [first]) == SpeakingPace(first))
   }
 
+  @Test func theFinishLimitFiresEvenWhenTheWorkIgnoresCancellation() async {
+    // A speech session's finish can wait on work that never ends and doesn't stop when cancelled.
+    final class Flag: @unchecked Sendable { var stopped = false }
+    let flag = Flag()
+    let clock = ContinuousClock()
+    let start = clock.now
+    do {
+      _ = try await withSpeechTimeout(0.2, onTimeout: { flag.stopped = true }) {
+        await withCheckedContinuation { (c: CheckedContinuation<Void, Never>) in
+          DispatchQueue.global().asyncAfter(deadline: .now() + 3) { c.resume() }
+        }
+        return 1
+      }
+      Issue.record("expected a timeout")
+    } catch {
+      if case .timedOut = error as? SpeechEngineError {} else { Issue.record("unexpected error \(error)") }
+    }
+    #expect(clock.now - start < .seconds(1.5))
+    #expect(flag.stopped)
+    // A session that answers in time returns its value.
+    let value = try? await withSpeechTimeout(2) { 7 }
+    #expect(value == 7)
+  }
+
   @Test func noPaceWithoutTimings() {
     #expect(SpeakingPace([]) == nil)
     #expect(SpeakingPace([HeardWord(text: "Bonjour", start: 0, end: 0.4)]) == nil)
