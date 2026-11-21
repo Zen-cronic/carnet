@@ -89,10 +89,12 @@ struct LadderError: Error, CustomStringConvertible {
   let attempts: [ModelAttempt]
   let underlying: String
 
+  /// The ladder runs packs, challenge reviews and weekly plans, so the text names none of them; the
+  /// screen that shows it says which job failed ("Couldn't make the pack").
   var description: String {
     switch failure {
-    case .offline: "You're offline. Making a pack needs the internet once, and saved packs play offline."
-    default: "The cloud models could not write a pack (\(attempts.map { "\($0.model): \($0.outcome)" }.joined(separator: "; ")))."
+    case .offline: "You're offline. This needs the internet; saved packs, checks and notes still work offline."
+    default: "No cloud model could finish this (\(attempts.map { "\($0.model): \($0.outcome)" }.joined(separator: "; ")))."
     }
   }
 }

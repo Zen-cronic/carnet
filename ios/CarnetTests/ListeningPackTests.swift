@@ -190,6 +190,17 @@ struct ListeningFallbackTests {
     }
   }
 
+  @Test func theLadderErrorFitsEveryJobItRuns() {
+    // Packs, challenge reviews and weekly plans share the ladder, so its text names no one job.
+    let attempts = [ModelAttempt(model: "gemini-3.5-flash-lite", outcome: "http 503", milliseconds: 10)]
+    for failure in [CloudFailure.offline, .transient("http 503"), .modelUnavailable("http 429"), .fatal("http 403")] {
+      let text = LadderError(failure: failure, attempts: attempts, underlying: "").description
+      #expect(!text.contains("write a pack"))
+      #expect(!text.contains("Making a pack"))
+    }
+    #expect(LadderError(failure: .transient("http 503"), attempts: attempts, underlying: "").description.contains("gemini-3.5-flash-lite: http 503"))
+  }
+
   @Test func neverMoreThanThreeWriterCalls() async {
     let script = Script<String>(Array(repeating: .failure(backendError(503)), count: 10))
     _ = try? await ModelLadderRunner.run(ladder, clock: NoSleep()) { try await script.next($0) }
