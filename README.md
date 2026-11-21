@@ -142,7 +142,7 @@ The pre-registered accuracy test: 20 learner-style sentences with 25 planted err
 | Median time per sentence, iPhone 17 Pro | 3.3 s | **3.3 s** (the checker takes under a millisecond) |
 
 - iPhone 17 Pro (iOS 26.7.1), on-device route only, 2026-11-18: `eval/results/2026-11-18-past-mistakes/` (run A, `iphone-killtest-2026-11-19T03-58-33Z.json`) and `eval/results/iphone17pro-2026-11-18-checked/`.
-- The current build gives the same answers on the Simulator: 19 of 25 caught, 0 wrong facts and 0 false alarms shown, 3.5 s median (`eval/results/2026-11-20-weekly-plan/simulator-killtest.score.txt`). Display rules added since then keep that one false alarm off the screen.
+- The current build gives the same answers on the Simulator: 19 of 25 caught, 0 wrong facts and 0 false alarms shown, 3.5 s median (`eval/results/2026-11-21-thinking-level/simulator-killtest.score.txt`). Display rules added since then keep that one false alarm off the screen.
 - The 3 wrong facts the model stated on its own: *devoirs* and *parents* called feminine, and an agreement fact that gave the infinitive *trouver*. The checker corrected or removed each one.
 - What the checker can't do: it rules on facts, not on which words the model changes, so it does not raise the catch count: the 6 planted errors the model misses stay missed.
 

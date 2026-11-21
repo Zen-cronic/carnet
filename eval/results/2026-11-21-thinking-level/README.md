@@ -40,6 +40,14 @@ npm run eval:score-thinking -- eval/results/2026-11-21-thinking-level/<run 2>/th
 
 Until a conclusive run picks a level, `hydrogen_thinking_level` stays "" in the app and in `remoteconfig.template.json`.
 
-## The on-device numbers
+## The on-device numbers did not move
 
-The thinking setting touches only cloud requests to hydrogen. The 20-sentence accuracy test is rerun on the branch's final build; see the branch's last results commit.
+The thinking setting touches only cloud requests to hydrogen, and the AI traces only observe. The 20-sentence accuracy test was rerun on the branch's final build after merging main (Remote Config plumbing, AI traces, review fixes and the Speak tab), same Simulator, `-autorunKillTest`, finished at 12:00 EST, scored with `npm run eval:score` (`simulator-killtest-2026-11-21T17-00-19Z.json`, `simulator-killtest.score.txt`). The score table is identical, line for line, to the run on 2026-11-21 in `../2026-11-20-weekly-plan/`:
+
+| Measure (the product path: no tool calls, then the dictionary checker, as shown) | Before | This build |
+|---|---|---|
+| Planted errors caught (of 25) | 19 | **19** |
+| Wrong grammar facts shown | 0 | **0** |
+| False alarms shown on correct sentences | 0 | **0** |
+| Median latency | 3.5 s | **3.5 s** |
+| Wrong facts stated by the model on its own | 3 | **3** |
