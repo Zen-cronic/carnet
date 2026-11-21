@@ -1,0 +1,1244 @@
+{
+  "bar": {
+    "werMax": 0.15,
+    "formMin": 12,
+    "medianLatencyMsMax": 2000
+  },
+  "device": "Mac (Apple M5 Pro)",
+  "availability": [
+    {
+      "detail": "locale=fr_CA assets=supported",
+      "engine": "dictation_transcriber",
+      "installed": false,
+      "locale": "fr-CA",
+      "supported": true
+    },
+    {
+      "detail": "locale=fr_CA assets=installed",
+      "engine": "dictation_transcriber",
+      "installed": true,
+      "locale": "fr-CA",
+      "supported": true
+    },
+    {
+      "detail": "locale=fr_FR assets=supported",
+      "engine": "dictation_transcriber",
+      "installed": false,
+      "locale": "fr-FR",
+      "supported": true
+    },
+    {
+      "detail": "locale=fr_FR assets=installed",
+      "engine": "dictation_transcriber",
+      "installed": true,
+      "locale": "fr-FR",
+      "supported": true
+    },
+    {
+      "detail": "locale=fr_CA assets=installed",
+      "engine": "speech_transcriber",
+      "installed": true,
+      "locale": "fr-CA",
+      "supported": true
+    },
+    {
+      "detail": "locale=fr_FR assets=installed",
+      "engine": "speech_transcriber",
+      "installed": true,
+      "locale": "fr-FR",
+      "supported": true
+    },
+    {
+      "detail": "supportsOnDeviceRecognition=true isAvailable=true",
+      "engine": "sf_speech_recognizer",
+      "installed": true,
+      "locale": "fr-CA",
+      "supported": true
+    },
+    {
+      "detail": "supportsOnDeviceRecognition=true isAvailable=true",
+      "engine": "sf_speech_recognizer",
+      "installed": true,
+      "locale": "fr-FR",
+      "supported": true
+    }
+  ],
+  "parts": [
+    {
+      "engine": "dictation_transcriber",
+      "locale": "fr-CA",
+      "voice": "amelie",
+      "unavailable": null,
+      "wer": 0.031496062992125984,
+      "formPreserved": 12,
+      "questionMarks": 13,
+      "medianLatencyMs": 28,
+      "errors": 0,
+      "hasWordTimings": true,
+      "clips": [
+        {
+          "id": "q01",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 34,
+          "transcript": "Est-ce que le café cherche encore quelqu'un pour les fins de semaine?"
+        },
+        {
+          "id": "q02",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 28,
+          "transcript": "Est-ce qu'il faut réserver une place pour le cours de yoga?"
+        },
+        {
+          "id": "q03",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 21,
+          "transcript": "Est-ce que vous acceptez les cartes de crédit?"
+        },
+        {
+          "id": "q04",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 26,
+          "transcript": "Est-ce que tu as déjà les notes du dernier cours?"
+        },
+        {
+          "id": "q05",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 24,
+          "transcript": "Est-ce que je peux changer mon rendez-vous à jeudi matin?"
+        },
+        {
+          "id": "q06",
+          "wer": 0.14285714285714285,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 74,
+          "transcript": "Avez-vous des places libre samedi soir?"
+        },
+        {
+          "id": "q07",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 46,
+          "transcript": "Pouvez-vous m'expliquer les tâches du poste?"
+        },
+        {
+          "id": "q08",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 24,
+          "transcript": "À quelle heure ouvrez-vous le matin?"
+        },
+        {
+          "id": "q09",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 24,
+          "transcript": "Faut-il apporter une pièce d'identité?"
+        },
+        {
+          "id": "q10",
+          "wer": 0.14285714285714285,
+          "form": false,
+          "questionMark": true,
+          "latencyMs": 39,
+          "transcript": "Offre-vous un rabais pour les étudiants?"
+        },
+        {
+          "id": "q11",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 28,
+          "transcript": "Le cours commence à quelle heure?"
+        },
+        {
+          "id": "q12",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 33,
+          "transcript": "Tu veux qu'on se retrouve où pour réviser?"
+        },
+        {
+          "id": "q13",
+          "wer": 0.25,
+          "form": false,
+          "questionMark": false,
+          "latencyMs": 35,
+          "transcript": "Vous livrer à domicile"
+        },
+        {
+          "id": "q14",
+          "wer": 0.16666666666666666,
+          "form": false,
+          "questionMark": false,
+          "latencyMs": 22,
+          "transcript": "Le poste est temps partiel"
+        },
+        {
+          "id": "q15",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 19,
+          "transcript": "Vous fermez à quelle heure ce soir?"
+        }
+      ],
+      "passes": {
+        "wer": true,
+        "form": true,
+        "latency": true,
+        "all": true
+      }
+    },
+    {
+      "engine": "dictation_transcriber",
+      "locale": "fr-CA",
+      "voice": "thomas",
+      "unavailable": null,
+      "wer": 0.047244094488188976,
+      "formPreserved": 11,
+      "questionMarks": 11,
+      "medianLatencyMs": 24,
+      "errors": 0,
+      "hasWordTimings": true,
+      "clips": [
+        {
+          "id": "q01",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 34,
+          "transcript": "Est-ce que le café cherche encore quelqu'un pour les fins de semaine?"
+        },
+        {
+          "id": "q02",
+          "wer": 0.07692307692307693,
+          "form": false,
+          "questionMark": false,
+          "latencyMs": 24,
+          "transcript": "Ce qu'il faut réserver une place pour le cours de yoga"
+        },
+        {
+          "id": "q03",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 21,
+          "transcript": "Est-ce que vous acceptez les cartes de crédit?"
+        },
+        {
+          "id": "q04",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 22,
+          "transcript": "Est-ce que tu as déjà les notes du dernier cours?"
+        },
+        {
+          "id": "q05",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 24,
+          "transcript": "Est-ce que je peux changer mon rendez-vous à jeudi matin?"
+        },
+        {
+          "id": "q06",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 18,
+          "transcript": "Avez-vous des places libres samedi soir?"
+        },
+        {
+          "id": "q07",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 34,
+          "transcript": "Pouvez-vous m'expliquer les tâches du poste?"
+        },
+        {
+          "id": "q08",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 34,
+          "transcript": "À quelle heure ouvrez-vous le matin?"
+        },
+        {
+          "id": "q09",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 55,
+          "transcript": "Faut-il apporter une pièce d'identité?"
+        },
+        {
+          "id": "q10",
+          "wer": 0.14285714285714285,
+          "form": false,
+          "questionMark": false,
+          "latencyMs": 121,
+          "transcript": "Frais vous un rabais pour les étudiants"
+        },
+        {
+          "id": "q11",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 17,
+          "transcript": "Le cours commence à quelle heure?"
+        },
+        {
+          "id": "q12",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 42,
+          "transcript": "Tu veux qu'on se retrouve où pour réviser?"
+        },
+        {
+          "id": "q13",
+          "wer": 0.25,
+          "form": false,
+          "questionMark": false,
+          "latencyMs": 17,
+          "transcript": "Vous livrer à domicile"
+        },
+        {
+          "id": "q14",
+          "wer": 0.5,
+          "form": false,
+          "questionMark": false,
+          "latencyMs": 61,
+          "transcript": "Le poste est en partielles"
+        },
+        {
+          "id": "q15",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 17,
+          "transcript": "Vous fermez à quelle heure ce soir?"
+        }
+      ],
+      "passes": {
+        "wer": true,
+        "form": false,
+        "latency": true,
+        "all": false
+      }
+    },
+    {
+      "engine": "dictation_transcriber",
+      "locale": "fr-FR",
+      "voice": "amelie",
+      "unavailable": null,
+      "wer": 0.047244094488188976,
+      "formPreserved": 12,
+      "questionMarks": 13,
+      "medianLatencyMs": 34,
+      "errors": 0,
+      "hasWordTimings": true,
+      "clips": [
+        {
+          "id": "q01",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 36,
+          "transcript": "Est-ce que le café cherche encore quelqu'un pour les fins de semaine ?"
+        },
+        {
+          "id": "q02",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 36,
+          "transcript": "Est-ce qu'il faut réserver une place pour le cours de yoga ?"
+        },
+        {
+          "id": "q03",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 32,
+          "transcript": "Est-ce que vous acceptez les cartes de crédit ?"
+        },
+        {
+          "id": "q04",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 27,
+          "transcript": "Est-ce que tu as déjà les notes du dernier cours ?"
+        },
+        {
+          "id": "q05",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 28,
+          "transcript": "Est-ce que je peux changer mon rendez-vous à jeudi matin ?"
+        },
+        {
+          "id": "q06",
+          "wer": 0.42857142857142855,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 60,
+          "transcript": "Avez-vous déplacés libre samedi soir ?"
+        },
+        {
+          "id": "q07",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 35,
+          "transcript": "Pouvez-vous m'expliquer les tâches du poste ?"
+        },
+        {
+          "id": "q08",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 40,
+          "transcript": "À quelle heure ouvrez-vous le matin ?"
+        },
+        {
+          "id": "q09",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 28,
+          "transcript": "Faut-il apporter une pièce d'identité ?"
+        },
+        {
+          "id": "q10",
+          "wer": 0.14285714285714285,
+          "form": false,
+          "questionMark": true,
+          "latencyMs": 40,
+          "transcript": "Offre-vous un rabais pour les étudiants ?"
+        },
+        {
+          "id": "q11",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 34,
+          "transcript": "Le cours commence à quelle heure ?"
+        },
+        {
+          "id": "q12",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 34,
+          "transcript": "Tu veux qu'on se retrouve où pour réviser ?"
+        },
+        {
+          "id": "q13",
+          "wer": 0.25,
+          "form": false,
+          "questionMark": false,
+          "latencyMs": 21,
+          "transcript": "Vous livrer à domicile"
+        },
+        {
+          "id": "q14",
+          "wer": 0.16666666666666666,
+          "form": false,
+          "questionMark": false,
+          "latencyMs": 26,
+          "transcript": "Le poste est temps partiel"
+        },
+        {
+          "id": "q15",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 26,
+          "transcript": "Vous fermez à quelle heure ce soir ?"
+        }
+      ],
+      "passes": {
+        "wer": true,
+        "form": true,
+        "latency": true,
+        "all": true
+      }
+    },
+    {
+      "engine": "dictation_transcriber",
+      "locale": "fr-FR",
+      "voice": "thomas",
+      "unavailable": null,
+      "wer": 0.047244094488188976,
+      "formPreserved": 11,
+      "questionMarks": 11,
+      "medianLatencyMs": 64,
+      "errors": 0,
+      "hasWordTimings": true,
+      "clips": [
+        {
+          "id": "q01",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 67,
+          "transcript": "Est-ce que le café cherche encore quelqu'un pour les fins de semaine ?"
+        },
+        {
+          "id": "q02",
+          "wer": 0.07692307692307693,
+          "form": false,
+          "questionMark": false,
+          "latencyMs": 31,
+          "transcript": "Ce qu'il faut réserver une place pour le cours de yoga"
+        },
+        {
+          "id": "q03",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 73,
+          "transcript": "Est-ce que vous acceptez les cartes de crédit ?"
+        },
+        {
+          "id": "q04",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 39,
+          "transcript": "Est-ce que tu as déjà les notes du dernier cours ?"
+        },
+        {
+          "id": "q05",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 28,
+          "transcript": "Est-ce que je peux changer mon rendez-vous à jeudi matin ?"
+        },
+        {
+          "id": "q06",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 71,
+          "transcript": "Avez-vous des places libres samedi soir ?"
+        },
+        {
+          "id": "q07",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 176,
+          "transcript": "Pouvez-vous m'expliquer les tâches du poste ?"
+        },
+        {
+          "id": "q08",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 57,
+          "transcript": "À quelle heure ouvrez-vous le matin ?"
+        },
+        {
+          "id": "q09",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 102,
+          "transcript": "Faut-il apporter une pièce d'identité ?"
+        },
+        {
+          "id": "q10",
+          "wer": 0.14285714285714285,
+          "form": false,
+          "questionMark": false,
+          "latencyMs": 125,
+          "transcript": "Ferait vous un rabais pour les étudiants"
+        },
+        {
+          "id": "q11",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 25,
+          "transcript": "Le cours commence à quelle heure ?"
+        },
+        {
+          "id": "q12",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 64,
+          "transcript": "Tu veux qu'on se retrouve où pour réviser ?"
+        },
+        {
+          "id": "q13",
+          "wer": 0.25,
+          "form": false,
+          "questionMark": false,
+          "latencyMs": 45,
+          "transcript": "Vous livrer à domicile"
+        },
+        {
+          "id": "q14",
+          "wer": 0.5,
+          "form": false,
+          "questionMark": false,
+          "latencyMs": 107,
+          "transcript": "Le poste est date en partielles"
+        },
+        {
+          "id": "q15",
+          "wer": 0,
+          "form": true,
+          "questionMark": true,
+          "latencyMs": 41,
+          "transcript": "Vous fermez à quelle heure ce soir ?"
+        }
+      ],
+      "passes": {
+        "wer": true,
+        "form": false,
+        "latency": true,
+        "all": false
+      }
+    },
+    {
+      "engine": "speech_transcriber",
+      "locale": "fr-CA",
+      "voice": "amelie",
+      "unavailable": null,
+      "wer": 0,
+      "formPreserved": 13,
+      "questionMarks": 0,
+      "medianLatencyMs": 73,
+      "errors": 0,
+      "hasWordTimings": true,
+      "clips": [
+        {
+          "id": "q01",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 95,
+          "transcript": "Est-ce que le café cherche encore quelqu'un pour les fins de semaine"
+        },
+        {
+          "id": "q02",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 46,
+          "transcript": "Est-ce qu'il faut réserver une place pour le cours de yoga"
+        },
+        {
+          "id": "q03",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 63,
+          "transcript": "Est-ce que vous acceptez les cartes de crédit"
+        },
+        {
+          "id": "q04",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 70,
+          "transcript": "Est-ce que tu as déjà les notes du dernier cours"
+        },
+        {
+          "id": "q05",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 86,
+          "transcript": "Est-ce que je peux changer mon rendez-vous à jeudi matin"
+        },
+        {
+          "id": "q06",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 74,
+          "transcript": "Avez-vous des places libres samedi soir"
+        },
+        {
+          "id": "q07",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 69,
+          "transcript": "Pouvez-vous m'expliquer les tâches du poste"
+        },
+        {
+          "id": "q08",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 78,
+          "transcript": "À quelle heure ouvrez-vous le matin"
+        },
+        {
+          "id": "q09",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 124,
+          "transcript": "Faut-il apporter une pièce d'identité"
+        },
+        {
+          "id": "q10",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 60,
+          "transcript": "Offrez-vous un rabais pour les étudiants"
+        },
+        {
+          "id": "q11",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 35,
+          "transcript": "Le cours commence à quelle heure"
+        },
+        {
+          "id": "q12",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 73,
+          "transcript": "Tu veux qu'on se retrouve où pour réviser"
+        },
+        {
+          "id": "q13",
+          "wer": 0,
+          "form": false,
+          "questionMark": false,
+          "latencyMs": 85,
+          "transcript": "Vous livrez à domicile"
+        },
+        {
+          "id": "q14",
+          "wer": 0,
+          "form": false,
+          "questionMark": false,
+          "latencyMs": 35,
+          "transcript": "Le poste est à temps partiel"
+        },
+        {
+          "id": "q15",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 99,
+          "transcript": "Vous fermez à quelle heure ce soir"
+        }
+      ],
+      "passes": {
+        "wer": true,
+        "form": true,
+        "latency": true,
+        "all": true
+      }
+    },
+    {
+      "engine": "speech_transcriber",
+      "locale": "fr-CA",
+      "voice": "thomas",
+      "unavailable": null,
+      "wer": 0.03937007874015748,
+      "formPreserved": 9,
+      "questionMarks": 0,
+      "medianLatencyMs": 88,
+      "errors": 0,
+      "hasWordTimings": true,
+      "clips": [
+        {
+          "id": "q01",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 101,
+          "transcript": "Est-ce que le café cherche encore quelqu'un pour les fins de semaine"
+        },
+        {
+          "id": "q02",
+          "wer": 0.07692307692307693,
+          "form": false,
+          "questionMark": false,
+          "latencyMs": 148,
+          "transcript": "ce qu'il faut réserver une place pour le cours de yoga"
+        },
+        {
+          "id": "q03",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 37,
+          "transcript": "Est-ce que vous acceptez les cartes de crédit"
+        },
+        {
+          "id": "q04",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 116,
+          "transcript": "Est-ce que tu as déjà les notes du dernier cours"
+        },
+        {
+          "id": "q05",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 92,
+          "transcript": "Est-ce que je peux changer mon rendez-vous à jeudi matin"
+        },
+        {
+          "id": "q06",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 90,
+          "transcript": "Avez-vous des places libres samedi soir"
+        },
+        {
+          "id": "q07",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 55,
+          "transcript": "Pouvez-vous m'expliquer les tâches du poste"
+        },
+        {
+          "id": "q08",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 88,
+          "transcript": "À quelle heure ouvrez-vous le matin"
+        },
+        {
+          "id": "q09",
+          "wer": 0.2857142857142857,
+          "form": false,
+          "questionMark": false,
+          "latencyMs": 86,
+          "transcript": "Il faut y apporter une pièce d'identité"
+        },
+        {
+          "id": "q10",
+          "wer": 0.14285714285714285,
+          "form": false,
+          "questionMark": false,
+          "latencyMs": 60,
+          "transcript": "Reffrez-vous un rabais pour les étudiants"
+        },
+        {
+          "id": "q11",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 88,
+          "transcript": "Le cours commence à quelle heure"
+        },
+        {
+          "id": "q12",
+          "wer": 0.1111111111111111,
+          "form": false,
+          "questionMark": false,
+          "latencyMs": 98,
+          "transcript": "Tu veux qu'on se retrouve ou pour réviser"
+        },
+        {
+          "id": "q13",
+          "wer": 0,
+          "form": false,
+          "questionMark": false,
+          "latencyMs": 125,
+          "transcript": "Vous livrez à domicile"
+        },
+        {
+          "id": "q14",
+          "wer": 0,
+          "form": false,
+          "questionMark": false,
+          "latencyMs": 75,
+          "transcript": "Le poste est à temps partiel"
+        },
+        {
+          "id": "q15",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 45,
+          "transcript": "Vous fermez à quelle heure ce soir"
+        }
+      ],
+      "passes": {
+        "wer": true,
+        "form": false,
+        "latency": true,
+        "all": false
+      }
+    },
+    {
+      "engine": "speech_transcriber",
+      "locale": "fr-FR",
+      "voice": "amelie",
+      "unavailable": null,
+      "wer": 0,
+      "formPreserved": 13,
+      "questionMarks": 0,
+      "medianLatencyMs": 104,
+      "errors": 0,
+      "hasWordTimings": true,
+      "clips": [
+        {
+          "id": "q01",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 162,
+          "transcript": "Est-ce que le café cherche encore quelqu'un pour les fins de semaine"
+        },
+        {
+          "id": "q02",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 405,
+          "transcript": "Est-ce qu'il faut réserver une place pour le cours de yoga"
+        },
+        {
+          "id": "q03",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 96,
+          "transcript": "Est-ce que vous acceptez les cartes de crédit"
+        },
+        {
+          "id": "q04",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 126,
+          "transcript": "Est-ce que tu as déjà les notes du dernier cours"
+        },
+        {
+          "id": "q05",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 398,
+          "transcript": "Est-ce que je peux changer mon rendez-vous à jeudi matin"
+        },
+        {
+          "id": "q06",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 207,
+          "transcript": "Avez-vous des places libres samedi soir"
+        },
+        {
+          "id": "q07",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 104,
+          "transcript": "Pouvez-vous m'expliquer les tâches du poste"
+        },
+        {
+          "id": "q08",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 237,
+          "transcript": "À quelle heure ouvrez-vous le matin"
+        },
+        {
+          "id": "q09",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 48,
+          "transcript": "Faut-il apporter une pièce d'identité"
+        },
+        {
+          "id": "q10",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 321,
+          "transcript": "Offrez-vous un rabais pour les étudiants"
+        },
+        {
+          "id": "q11",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 100,
+          "transcript": "Le cours commence à quelle heure"
+        },
+        {
+          "id": "q12",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 68,
+          "transcript": "Tu veux qu'on se retrouve où pour réviser"
+        },
+        {
+          "id": "q13",
+          "wer": 0,
+          "form": false,
+          "questionMark": false,
+          "latencyMs": 40,
+          "transcript": "Vous livrez à domicile"
+        },
+        {
+          "id": "q14",
+          "wer": 0,
+          "form": false,
+          "questionMark": false,
+          "latencyMs": 82,
+          "transcript": "Le poste est à temps partiel"
+        },
+        {
+          "id": "q15",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 90,
+          "transcript": "Vous fermez à quelle heure ce soir"
+        }
+      ],
+      "passes": {
+        "wer": true,
+        "form": true,
+        "latency": true,
+        "all": true
+      }
+    },
+    {
+      "engine": "speech_transcriber",
+      "locale": "fr-FR",
+      "voice": "thomas",
+      "unavailable": null,
+      "wer": 0.03937007874015748,
+      "formPreserved": 9,
+      "questionMarks": 0,
+      "medianLatencyMs": 94,
+      "errors": 0,
+      "hasWordTimings": true,
+      "clips": [
+        {
+          "id": "q01",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 210,
+          "transcript": "Est-ce que le café cherche encore quelqu'un pour les fins de semaine"
+        },
+        {
+          "id": "q02",
+          "wer": 0.07692307692307693,
+          "form": false,
+          "questionMark": false,
+          "latencyMs": 54,
+          "transcript": "ce qu'il faut réserver une place pour le cours de yoga"
+        },
+        {
+          "id": "q03",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 241,
+          "transcript": "Est-ce que vous acceptez les cartes de crédit"
+        },
+        {
+          "id": "q04",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 66,
+          "transcript": "Est-ce que tu as déjà les notes du dernier cours"
+        },
+        {
+          "id": "q05",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 89,
+          "transcript": "Est-ce que je peux changer mon rendez-vous à jeudi matin"
+        },
+        {
+          "id": "q06",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 230,
+          "transcript": "Avez-vous des places libres samedi soir"
+        },
+        {
+          "id": "q07",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 80,
+          "transcript": "Pouvez-vous m'expliquer les tâches du poste"
+        },
+        {
+          "id": "q08",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 148,
+          "transcript": "À quelle heure ouvrez-vous le matin"
+        },
+        {
+          "id": "q09",
+          "wer": 0.2857142857142857,
+          "form": false,
+          "questionMark": false,
+          "latencyMs": 90,
+          "transcript": "Il faut y apporter une pièce d'identité"
+        },
+        {
+          "id": "q10",
+          "wer": 0.14285714285714285,
+          "form": false,
+          "questionMark": false,
+          "latencyMs": 364,
+          "transcript": "Reffrez-vous un rabais pour les étudiants"
+        },
+        {
+          "id": "q11",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 37,
+          "transcript": "Le cours commence à quelle heure"
+        },
+        {
+          "id": "q12",
+          "wer": 0.1111111111111111,
+          "form": false,
+          "questionMark": false,
+          "latencyMs": 92,
+          "transcript": "Tu veux qu'on se retrouve ou pour réviser"
+        },
+        {
+          "id": "q13",
+          "wer": 0,
+          "form": false,
+          "questionMark": false,
+          "latencyMs": 94,
+          "transcript": "Vous livrez à domicile"
+        },
+        {
+          "id": "q14",
+          "wer": 0,
+          "form": false,
+          "questionMark": false,
+          "latencyMs": 407,
+          "transcript": "Le poste est à temps partiel"
+        },
+        {
+          "id": "q15",
+          "wer": 0,
+          "form": true,
+          "questionMark": false,
+          "latencyMs": 141,
+          "transcript": "Vous fermez à quelle heure ce soir"
+        }
+      ],
+      "passes": {
+        "wer": true,
+        "form": false,
+        "latency": true,
+        "all": false
+      }
+    },
+    {
+      "engine": "sf_speech_recognizer",
+      "locale": "fr-CA",
+      "voice": "amelie",
+      "unavailable": "not authorized on the Mac",
+      "wer": null,
+      "formPreserved": 0,
+      "questionMarks": 0,
+      "medianLatencyMs": null,
+      "errors": 0,
+      "hasWordTimings": false,
+      "clips": [],
+      "passes": null
+    },
+    {
+      "engine": "sf_speech_recognizer",
+      "locale": "fr-CA",
+      "voice": "thomas",
+      "unavailable": "not authorized on the Mac",
+      "wer": null,
+      "formPreserved": 0,
+      "questionMarks": 0,
+      "medianLatencyMs": null,
+      "errors": 0,
+      "hasWordTimings": false,
+      "clips": [],
+      "passes": null
+    },
+    {
+      "engine": "sf_speech_recognizer",
+      "locale": "fr-FR",
+      "voice": "amelie",
+      "unavailable": "not authorized on the Mac",
+      "wer": null,
+      "formPreserved": 0,
+      "questionMarks": 0,
+      "medianLatencyMs": null,
+      "errors": 0,
+      "hasWordTimings": false,
+      "clips": [],
+      "passes": null
+    },
+    {
+      "engine": "sf_speech_recognizer",
+      "locale": "fr-FR",
+      "voice": "thomas",
+      "unavailable": "not authorized on the Mac",
+      "wer": null,
+      "formPreserved": 0,
+      "questionMarks": 0,
+      "medianLatencyMs": null,
+      "errors": 0,
+      "hasWordTimings": false,
+      "clips": [],
+      "passes": null
+    }
+  ]
+}

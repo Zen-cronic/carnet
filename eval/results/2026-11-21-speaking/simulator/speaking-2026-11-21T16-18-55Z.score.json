@@ -1,0 +1,236 @@
+{
+  "bar": {
+    "werMax": 0.15,
+    "formMin": 12,
+    "medianLatencyMsMax": 2000
+  },
+  "device": "iPhone (Simulator: carnet-speak)",
+  "availability": [
+    {
+      "detail": "locale=fr_CA assets=supported",
+      "engine": "dictation_transcriber",
+      "installed": false,
+      "locale": "fr-CA",
+      "supported": true
+    },
+    {
+      "detail": "locale=fr_CA assets=installed",
+      "engine": "dictation_transcriber",
+      "installed": true,
+      "locale": "fr-CA",
+      "supported": true
+    },
+    {
+      "detail": "locale=fr_FR assets=supported",
+      "engine": "dictation_transcriber",
+      "installed": false,
+      "locale": "fr-FR",
+      "supported": true
+    },
+    {
+      "detail": "locale=fr_FR assets=installed",
+      "engine": "dictation_transcriber",
+      "installed": true,
+      "locale": "fr-FR",
+      "supported": true
+    },
+    {
+      "detail": "SpeechTranscriber.isAvailable=false",
+      "engine": "speech_transcriber",
+      "installed": false,
+      "locale": "fr-CA",
+      "supported": false
+    },
+    {
+      "detail": "SpeechTranscriber.isAvailable=false",
+      "engine": "speech_transcriber",
+      "installed": false,
+      "locale": "fr-FR",
+      "supported": false
+    },
+    {
+      "detail": "supportsOnDeviceRecognition=true isAvailable=true",
+      "engine": "sf_speech_recognizer",
+      "installed": true,
+      "locale": "fr-CA",
+      "supported": true
+    },
+    {
+      "detail": "supportsOnDeviceRecognition=true isAvailable=true",
+      "engine": "sf_speech_recognizer",
+      "installed": true,
+      "locale": "fr-FR",
+      "supported": true
+    }
+  ],
+  "parts": [
+    {
+      "engine": "dictation_transcriber",
+      "locale": "fr-CA",
+      "voice": "amelie",
+      "unavailable": "every clip failed: no audio format",
+      "wer": null,
+      "formPreserved": 0,
+      "questionMarks": 0,
+      "medianLatencyMs": null,
+      "errors": 0,
+      "hasWordTimings": false,
+      "clips": [],
+      "passes": null
+    },
+    {
+      "engine": "dictation_transcriber",
+      "locale": "fr-CA",
+      "voice": "thomas",
+      "unavailable": "every clip failed: no audio format",
+      "wer": null,
+      "formPreserved": 0,
+      "questionMarks": 0,
+      "medianLatencyMs": null,
+      "errors": 0,
+      "hasWordTimings": false,
+      "clips": [],
+      "passes": null
+    },
+    {
+      "engine": "dictation_transcriber",
+      "locale": "fr-FR",
+      "voice": "amelie",
+      "unavailable": "every clip failed: no audio format",
+      "wer": null,
+      "formPreserved": 0,
+      "questionMarks": 0,
+      "medianLatencyMs": null,
+      "errors": 0,
+      "hasWordTimings": false,
+      "clips": [],
+      "passes": null
+    },
+    {
+      "engine": "dictation_transcriber",
+      "locale": "fr-FR",
+      "voice": "thomas",
+      "unavailable": "every clip failed: no audio format",
+      "wer": null,
+      "formPreserved": 0,
+      "questionMarks": 0,
+      "medianLatencyMs": null,
+      "errors": 0,
+      "hasWordTimings": false,
+      "clips": [],
+      "passes": null
+    },
+    {
+      "engine": "speech_transcriber",
+      "locale": "fr-CA",
+      "voice": "amelie",
+      "unavailable": "SpeechTranscriber.isAvailable=false",
+      "wer": null,
+      "formPreserved": 0,
+      "questionMarks": 0,
+      "medianLatencyMs": null,
+      "errors": 0,
+      "hasWordTimings": false,
+      "clips": [],
+      "passes": null
+    },
+    {
+      "engine": "speech_transcriber",
+      "locale": "fr-CA",
+      "voice": "thomas",
+      "unavailable": "SpeechTranscriber.isAvailable=false",
+      "wer": null,
+      "formPreserved": 0,
+      "questionMarks": 0,
+      "medianLatencyMs": null,
+      "errors": 0,
+      "hasWordTimings": false,
+      "clips": [],
+      "passes": null
+    },
+    {
+      "engine": "speech_transcriber",
+      "locale": "fr-FR",
+      "voice": "amelie",
+      "unavailable": "SpeechTranscriber.isAvailable=false",
+      "wer": null,
+      "formPreserved": 0,
+      "questionMarks": 0,
+      "medianLatencyMs": null,
+      "errors": 0,
+      "hasWordTimings": false,
+      "clips": [],
+      "passes": null
+    },
+    {
+      "engine": "speech_transcriber",
+      "locale": "fr-FR",
+      "voice": "thomas",
+      "unavailable": "SpeechTranscriber.isAvailable=false",
+      "wer": null,
+      "formPreserved": 0,
+      "questionMarks": 0,
+      "medianLatencyMs": null,
+      "errors": 0,
+      "hasWordTimings": false,
+      "clips": [],
+      "passes": null
+    },
+    {
+      "engine": "sf_speech_recognizer",
+      "locale": "fr-CA",
+      "voice": "amelie",
+      "unavailable": "every clip failed: Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo",
+      "wer": null,
+      "formPreserved": 0,
+      "questionMarks": 0,
+      "medianLatencyMs": null,
+      "errors": 0,
+      "hasWordTimings": false,
+      "clips": [],
+      "passes": null
+    },
+    {
+      "engine": "sf_speech_recognizer",
+      "locale": "fr-CA",
+      "voice": "thomas",
+      "unavailable": "every clip failed: Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo",
+      "wer": null,
+      "formPreserved": 0,
+      "questionMarks": 0,
+      "medianLatencyMs": null,
+      "errors": 0,
+      "hasWordTimings": false,
+      "clips": [],
+      "passes": null
+    },
+    {
+      "engine": "sf_speech_recognizer",
+      "locale": "fr-FR",
+      "voice": "amelie",
+      "unavailable": "every clip failed: Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo",
+      "wer": null,
+      "formPreserved": 0,
+      "questionMarks": 0,
+      "medianLatencyMs": null,
+      "errors": 0,
+      "hasWordTimings": false,
+      "clips": [],
+      "passes": null
+    },
+    {
+      "engine": "sf_speech_recognizer",
+      "locale": "fr-FR",
+      "voice": "thomas",
+      "unavailable": "every clip failed: Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo",
+      "wer": null,
+      "formPreserved": 0,
+      "questionMarks": 0,
+      "medianLatencyMs": null,
+      "errors": 0,
+      "hasWordTimings": false,
+      "clips": [],
+      "passes": null
+    }
+  ]
+}

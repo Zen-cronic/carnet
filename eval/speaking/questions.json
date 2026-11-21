@@ -1,0 +1,20 @@
+{
+  "about": "TCF Canada speaking task 2 style questions (the candidate asks for information in an everyday role-play). Daily life only. Written for the pre-registered dictation measurement eval/prereg/speaking-2026-11-21.md. `marker` is what must survive in a transcript for the question form to count as preserved (see the pre-registration).",
+  "questions": [
+    { "id": "q01", "scenario": "part-time job at a café", "form": "est_ce_que", "marker": "est-ce que", "text": "Est-ce que le café cherche encore quelqu'un pour les fins de semaine ?" },
+    { "id": "q02", "scenario": "gym membership", "form": "est_ce_que", "marker": "est-ce qu", "text": "Est-ce qu'il faut réserver une place pour le cours de yoga ?" },
+    { "id": "q03", "scenario": "shopping", "form": "est_ce_que", "marker": "est-ce que", "text": "Est-ce que vous acceptez les cartes de crédit ?" },
+    { "id": "q04", "scenario": "study group", "form": "est_ce_que", "marker": "est-ce que", "text": "Est-ce que tu as déjà les notes du dernier cours ?" },
+    { "id": "q05", "scenario": "appointment", "form": "est_ce_que", "marker": "est-ce que", "text": "Est-ce que je peux changer mon rendez-vous à jeudi matin ?" },
+    { "id": "q06", "scenario": "restaurant", "form": "inversion", "marker": "avez-vous", "text": "Avez-vous des places libres samedi soir ?" },
+    { "id": "q07", "scenario": "part-time job at a café", "form": "inversion", "marker": "pouvez-vous", "text": "Pouvez-vous m'expliquer les tâches du poste ?" },
+    { "id": "q08", "scenario": "gym membership", "form": "inversion", "marker": "ouvrez-vous", "text": "À quelle heure ouvrez-vous le matin ?" },
+    { "id": "q09", "scenario": "appointment", "form": "inversion", "marker": "faut-il", "text": "Faut-il apporter une pièce d'identité ?" },
+    { "id": "q10", "scenario": "gym membership", "form": "inversion", "marker": "offrez-vous", "text": "Offrez-vous un rabais pour les étudiants ?" },
+    { "id": "q11", "scenario": "study group", "form": "intonation_wh", "marker": "quelle heure", "text": "Le cours commence à quelle heure ?" },
+    { "id": "q12", "scenario": "study group", "form": "intonation_wh", "marker": "où", "text": "Tu veux qu'on se retrouve où pour réviser ?" },
+    { "id": "q13", "scenario": "shopping", "form": "intonation_yesno", "marker": "?", "text": "Vous livrez à domicile ?" },
+    { "id": "q14", "scenario": "part-time job at a café", "form": "intonation_yesno", "marker": "?", "text": "Le poste est à temps partiel ?" },
+    { "id": "q15", "scenario": "going out", "form": "intonation_wh", "marker": "quelle heure", "text": "Vous fermez à quelle heure ce soir ?" }
+  ]
+}
