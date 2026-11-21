@@ -1,0 +1,23 @@
+Project: build-hybrid-ai-2026
+Case  Expected    Outcome       Words shown               Pass  Wrong facts  Time (s)  Model attempts
+w1    overturned  overturned    froide                    yes   0            109.9     gemini-4-hydrogen:timeout, gemini-4-hydrogen:ok
+w2    overturned  overturned    l'heure                   yes   0            36.7      gemini-4-hydrogen:ok
+w3    overturned  overturned    un nouveau téléphone      yes   0            127.2     gemini-4-hydrogen:timeout, gemini-4-hydrogen:timeout, gemini-3.5-flash-lite:ok
+w4    overturned  inconclusive  avons allé                no    0            127.1     gemini-4-hydrogen:timeout, gemini-4-hydrogen:timeout, gemini-3.5-flash-lite:ok
+w5    overturned  overturned    viens                     yes   0            5.2       gemini-4-hydrogen:ok
+r1    stands      stands        le bus                    yes   0            27.6      gemini-4-hydrogen:ok
+r2    stands      stands        un ordinateur             yes   0            1.2       gemini-4-hydrogen:http 429, gemini-3.5-flash-lite:ok
+r3    stands      stands        est arrivé                yes   0            66.1      gemini-4-hydrogen:timeout, gemini-4-hydrogen:http 429, gemini-3.5-flash-lite:ok
+r4    stands      stands        faites                    yes   0            1.2       gemini-4-hydrogen:http 429, gemini-3.5-flash-lite:ok
+r5    stands      stands        allées                    yes   0            1.1       gemini-4-hydrogen:http 429, gemini-3.5-flash-lite:ok
+
+Wrong calls overturned with the right words: 4/5 (bar ≥4)
+Right calls upheld: 5/5 (bar ≥4)
+Wrong grammar facts shown: 0 (bar 0)
+Right calls wrongly overturned: 0; inconclusive: 1; failed or missing: 0
+Cloud facts the dictionary corrected or removed: 1
+Median challenge time: 32.1 s
+  PASS a_overturn
+  PASS b_uphold
+  PASS c_wrongFacts
+VERDICT: PASS

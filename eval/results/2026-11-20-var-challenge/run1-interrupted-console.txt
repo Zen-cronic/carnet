@@ -1,0 +1,7 @@
+Project build-hybrid-ai-2026
+CHALLENGE_CASE w1 overturned froide gemini-4-hydrogen 25629ms
+CHALLENGE_CASE w2 overturned l'heure gemini-3.5-flash-lite 127232ms
+CHALLENGE_CASE w3 overturned un nouveau téléphone gemini-3.5-flash-lite 127231ms
+CHALLENGE_CASE w4 inconclusive avons allé gemini-3.5-flash-lite 127523ms
+CHALLENGE_CASE w5 overturned viens gemini-3.5-flash-lite 127174ms
+CHALLENGE_CASE r1 stands le bus gemini-4-hydrogen 47211ms
