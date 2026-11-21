@@ -462,6 +462,31 @@ struct LedgerTests {
     #expect(resumed == 1)
   }
 
+  @Test func aCardWhoseReviewLosesTheSignalMidCallRunsAgainOnTheTimer() async {
+    // The card's review starts online, then the call fails as offline while the network path stays up.
+    let store = LocalLedgerStore()
+    let ledger = MistakeLedger(store: store)
+    let queue = ChallengeQueue(ledger: ledger)
+    let clock = ManualClock()
+    queue.clock = clock
+    queue.isOnline = { true }
+    queue.whenOnline = { _ in }
+    let referee = CallReviewTests.ScriptedReferee([
+      .failure(URLError(.cannotConnectToHost)),
+      .success(#"{"facts":[{"kind":"gender","word":"garage","value":"masculin","tense":"","person":0}],"verdict":"overturned","correction":"le garage","explanation":"Garage is masculine."}"#),
+    ])
+    let model = ChallengeModel(queue: queue)
+    model.reviewer = CallReviewer(referee: referee, clock: NoSleep(), plan: .init(.fastFirst))
+    model.challenge(call)
+    await eventually { if case .waitingForSignal = model.phase { true } else { false } }
+    await eventually { clock.requested.count == 1 }
+    // The timer fires: the queue hands the challenge back to its card, which reviews it again.
+    clock.advance()
+    await eventually { if case .decided = model.phase { true } else { false } }
+    #expect(referee.asked.count == 2)
+    #expect(store.challenges[model.id]?.status == .decided)
+  }
+
   @Test func aChangeTheDictionaryTurnedDownIsNotNoted() {
     // Write and Speak both note a check through `noteCheck`: the learner's words were right, so nothing goes in.
     let ledger = MistakeLedger(store: LocalLedgerStore())

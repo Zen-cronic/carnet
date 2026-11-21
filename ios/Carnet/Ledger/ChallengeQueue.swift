@@ -55,6 +55,8 @@ final class ChallengeQueue {
   /// No signal: the challenge is saved as queued; `resume` hands it back to the card when it can run.
   func enqueue(id: String, call: ReviewCall, mistakeId: String, resume: @escaping @MainActor () -> Bool) {
     waiting[id] = resume
+    // A card whose review lost the signal mid-call was running; it waits now, so a drain can hand it back.
+    running.remove(id)
     save(id: id, call: call, mistakeId: mistakeId, status: .queued)
     scheduleDrain()
   }
