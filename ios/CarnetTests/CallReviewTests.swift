@@ -100,6 +100,21 @@ struct CallReviewTests {
     #expect(!d.showsExplanation)
   }
 
+  @Test func anOverturnTheDictionaryContradictsIsInconclusive() {
+    // The dictionary backs "la fromage → le fromage" on its own: a review that puts "la fromage" back
+    // without a fact doesn't count, and neither does one with a fact about another word.
+    let bare = decide(rightCall, "overturned", "la fromage", [], "The learner was right.")
+    #expect(bare.outcome == .inconclusive)
+    #expect(bare.reason == .dictionaryDisagreed("fromage is masculine"))
+    #expect(bare.settled == "le fromage")
+    #expect(ReviewGate.dictionaryBacking(rightCall) == "fromage is masculine")
+    // Avoir for être is backed the same way.
+    let aux = ReviewCall(sentence: "Le bus a arrivé à la gare.", corrected: "Le bus est arrivé à la gare.", wrong: "a arrivé", right: "est arrivé")
+    #expect(decide(aux, "overturned", "a arrivé", []).outcome == .inconclusive)
+    // A call the dictionary does not back can still be overturned to the learner's words.
+    #expect(ReviewGate.dictionaryBacking(wrongCall) == nil)
+  }
+
   @Test func aReviewThatReliesOnAWrongFactIsInconclusive() {
     // The referee upholds the wrong call by calling garage feminine; the dictionary says masculine.
     let d = decide(wrongCall, "stands", "la garage", [fact("gender", "garage", "féminin")])

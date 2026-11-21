@@ -109,8 +109,11 @@ final class ChallengeQueue {
 
   /// Runs every queued challenge once.
   func drain() async {
-    for c in queued where !running.contains(c.id) {
+    for id in queued.map(\.id) {
       if waitingForNetwork { break }
+      // Read it again: while this loop waited on a review, another drain (started by a notebook update)
+      // may have reviewed it already, and a decided challenge must not go to the cloud twice.
+      guard !running.contains(id), let c = queued.first(where: { $0.id == id }) else { continue }
       // The card is still on screen: its own machine runs the review and shows it.
       if let resume = waiting.removeValue(forKey: c.id), resume() { continue }
       await runHere(c)
