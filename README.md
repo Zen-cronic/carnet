@@ -15,6 +15,8 @@ Carnet checks your French on the phone with Apple's on-device model through Fire
 | Check one sentence or short answer | On the device (Apple Foundation Models via Firebase AI Logic `HybridModel`) | Small, frequent, must work offline and cost nothing |
 | Grammar facts inside each explanation | The dictionary checker, in code, after the model answers | A gender or conjugation the dictionary contradicts is corrected or dropped before it is shown |
 | Plan next week from a month of mistakes | Cloud (Gemini via Firebase AI Logic) | Too long for the on-device context window |
+| Turn spoken task-2 questions into text | On the device (Apple `SpeechTranscriber`, `fr-CA`) | Picked by a pre-registered measurement; the voice never leaves the phone |
+| Count questions, question forms, tu or vous, pace and pauses | On the device, in code | Numbers a learner can trust should not come from a model |
 | Score a recorded speaking answer | Cloud (Gemini audio input) | Audio is not supported on the device |
 | Write the weekly listening scenes | Cloud (`gemini-4-hydrogen`, falls back to `gemini-3.5-flash-lite`) | Writing six natural Canadian French scenes with exam questions is a job for a large model |
 | Voice the scenes in Canadian French | Cloud (`gemini-3.8-flash-tts`, `fr-CA`) | The phone has no comparable French voice |
@@ -33,6 +35,16 @@ The Listen tab holds a weekly pack of six short everyday Canadian scenes, like T
 4. **Offline.** The phone plays the scene, grades the answers in code, and "Explain this line" runs on Apple's on-device model. Every grammar fact it states goes through the same dictionary checker as the writing check, and the badge says "Explained on this iPhone by Apple Foundation Models".
 
 One pack costs at most 3 text calls and 7 speech calls. The app ships four real packs (`ios/Carnet/Resources/ListeningSeed/`, 4.5 MB), so it has something to play before it is ever online. Screens: `docs/screens/listening/`.
+
+## Speaking: TCF task 2, ask the questions
+
+In TCF Canada speaking task 2 the candidate asks the examiner questions to get information in an everyday role-play. The Speak tab gives a role-play card in French (a part-time job at a café, a gym membership, a study group, a library card, an apartment) and the learner asks their questions out loud or types them.
+
+1. **Heard on the phone.** The microphone feeds Apple's on-device `SpeechTranscriber` (iOS 26, `fr-CA`). Nothing is recorded to a file or sent anywhere. Where that model isn't available, the screen says so and points to the keyboard's own dictation key.
+2. **Measured by code.** How many questions; which form each uses (*est-ce que*, inversion, intonation); *tu* or *vous* against the role-play (a classmate takes *tu*, the café manager *vous*); and, for the in-app microphone only, words per minute and the longest pause, from the model's word timings. Typed or keyboard-dictated text has no timings, so those two lines are hidden, never estimated. Inversions are confirmed against the dictionary's verb forms, so *Vous avez* never counts as one.
+3. **Checked like the Write tab.** The same on-device check and dictionary checker mark the grammar, and each correction goes into the mistake notebook.
+
+**Why `SpeechTranscriber`, measured first.** Fifteen task-2 questions were synthesised with two French voices and fed in real time to three on-device engines (`eval/prereg/speaking-2026-11-21.md`). The iOS Simulator can't run any of them, so the Mac ran the same code. On the primary voice in `fr-CA`, `SpeechTranscriber` had 0.0% word errors and `DictationTranscriber` 3.1%, both under 0.1 s after the audio ended. The dictation model's errors fell on verb endings (*livrez* heard as *livrer*), which a grammar check would then blame on the learner (`eval/results/2026-11-21-speaking/`). Screens: `docs/screens/speaking/`.
 
 ## The mistake notebook: Cloud Firestore, offline first
 
@@ -117,6 +129,10 @@ Carnet pins firebase-ios-sdk 12.19.3 because it is the last release where Fireba
 - Each scene has one speaker: firebase-ios-sdk 12.19.3 has no per-turn speaker metadata for the speech model, so two-person dialogues are not voiced yet.
 - In "Explain this line", only grammar facts are checked. The English notes on meaning come from the on-device model and can be wrong (on the Simulator it called the imperative *arrivez* a question); the pack's own gloss is given to the model to keep it on track.
 - On a heard line the on-device model sometimes names a fact the dictionary cannot check (a word it does not hold, such as *accrochage*); those facts are shown as "not in the dictionary", never as checked.
+
+- The speech numbers come from synthetic voices on a Mac, not from learners on an iPhone. The Simulator can't run Apple's speech models, and a real learner's accent and microphone will do worse than a clean synthetic voice.
+- A question carried only by the rising tone counts only if the speech model writes a question mark. On short clips `SpeechTranscriber` often doesn't, so the learner may have to add "?".
+- Pace and pauses come from the speech model's word timings. When it gives one time for several words, the time is split evenly between them.
 
 - The notebook belongs to an anonymous account per install. There is no sign-in to carry it to a new phone, and deleting the app loses it.
 - The rule on a notebook entry is decided in code from the change and the dictionary. A change the dictionary can't explain is filed under "Other fixes" by its words, so two different wordings of the same slip can be two entries.

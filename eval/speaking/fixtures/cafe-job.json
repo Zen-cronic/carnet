@@ -1,0 +1,178 @@
+{
+  "engine" : "speech_transcriber",
+  "latencyMs" : 47,
+  "locale" : "fr-CA",
+  "text" : "Bonjour, est-ce que le poste est encore libre ? Quels sont les horaires de travail ? Tu payes combien de l'heure ? Est-ce que je dois porter une uniforme ? Faut-il avoir de l'expérience",
+  "words" : [
+    {
+      "end" : 0.9,
+      "start" : 0,
+      "text" : "Bonjour,"
+    },
+    {
+      "end" : 1.6800000000000002,
+      "start" : 0.9,
+      "text" : "est-ce"
+    },
+    {
+      "end" : 1.74,
+      "start" : 1.68,
+      "text" : "que"
+    },
+    {
+      "end" : 1.8599999999999999,
+      "start" : 1.74,
+      "text" : "le"
+    },
+    {
+      "end" : 2.04,
+      "start" : 1.86,
+      "text" : "poste"
+    },
+    {
+      "end" : 2.34,
+      "start" : 2.04,
+      "text" : "est"
+    },
+    {
+      "end" : 2.58,
+      "start" : 2.34,
+      "text" : "encore"
+    },
+    {
+      "end" : 2.94,
+      "start" : 2.58,
+      "text" : "libre"
+    },
+    {
+      "end" : 3.54,
+      "start" : 2.94,
+      "text" : "?"
+    },
+    {
+      "end" : 4.5,
+      "start" : 3.54,
+      "text" : "Quels"
+    },
+    {
+      "end" : 4.68,
+      "start" : 4.5,
+      "text" : "sont"
+    },
+    {
+      "end" : 4.8,
+      "start" : 4.68,
+      "text" : "les"
+    },
+    {
+      "end" : 5.1,
+      "start" : 4.8,
+      "text" : "horaires"
+    },
+    {
+      "end" : 5.34,
+      "start" : 5.1,
+      "text" : "de"
+    },
+    {
+      "end" : 5.52,
+      "start" : 5.34,
+      "text" : "travail"
+    },
+    {
+      "end" : 6.119999999999999,
+      "start" : 5.52,
+      "text" : "?"
+    },
+    {
+      "end" : 8.52,
+      "start" : 7.92,
+      "text" : "Tu"
+    },
+    {
+      "end" : 8.76,
+      "start" : 8.52,
+      "text" : "payes"
+    },
+    {
+      "end" : 9,
+      "start" : 8.76,
+      "text" : "combien"
+    },
+    {
+      "end" : 9.3,
+      "start" : 9,
+      "text" : "de"
+    },
+    {
+      "end" : 9.540000000000001,
+      "start" : 9.3,
+      "text" : "l'heure"
+    },
+    {
+      "end" : 9.959999999999999,
+      "start" : 9.54,
+      "text" : "?"
+    },
+    {
+      "end" : 10.680000000000001,
+      "start" : 9.96,
+      "text" : "Est-ce"
+    },
+    {
+      "end" : 10.74,
+      "start" : 10.68,
+      "text" : "que"
+    },
+    {
+      "end" : 10.86,
+      "start" : 10.74,
+      "text" : "je"
+    },
+    {
+      "end" : 10.979999999999999,
+      "start" : 10.86,
+      "text" : "dois"
+    },
+    {
+      "end" : 11.22,
+      "start" : 10.98,
+      "text" : "porter"
+    },
+    {
+      "end" : 11.4,
+      "start" : 11.22,
+      "text" : "une"
+    },
+    {
+      "end" : 12.120000000000001,
+      "start" : 11.4,
+      "text" : "uniforme"
+    },
+    {
+      "end" : 12.719999999999999,
+      "start" : 12.12,
+      "text" : "?"
+    },
+    {
+      "end" : 13.8,
+      "start" : 12.72,
+      "text" : "Faut-il"
+    },
+    {
+      "end" : 14.040000000000001,
+      "start" : 13.8,
+      "text" : "avoir"
+    },
+    {
+      "end" : 14.219999999999999,
+      "start" : 14.04,
+      "text" : "de"
+    },
+    {
+      "end" : 14.700000000000001,
+      "start" : 14.22,
+      "text" : "l'expérience"
+    }
+  ]
+}

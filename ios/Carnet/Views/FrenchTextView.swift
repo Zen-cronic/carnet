@@ -7,6 +7,8 @@ import UIKit
 struct FrenchTextView: UIViewRepresentable {
   @Binding var text: String
   var accessibilityLabel = ""
+  /// Grows with its text instead of scrolling inside itself (the Speak tab's transcript).
+  var grows = false
 
   func makeUIView(context: Context) -> UITextView {
     let view = UITextView()
@@ -28,7 +30,14 @@ struct FrenchTextView: UIViewRepresentable {
     view.accessibilityIdentifier = "learnerText"
     view.accessibilityLabel = accessibilityLabel
     view.delegate = context.coordinator
+    if grows { view.isScrollEnabled = false }
     return view
+  }
+
+  func sizeThatFits(_ proposal: ProposedViewSize, uiView: UITextView, context: Context) -> CGSize? {
+    guard grows, let width = proposal.width, width.isFinite else { return nil }
+    let fitted = uiView.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude))
+    return CGSize(width: width, height: fitted.height)
   }
 
   func updateUIView(_ view: UITextView, context: Context) {

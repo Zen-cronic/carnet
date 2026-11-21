@@ -56,6 +56,8 @@ targets:
         UIFileSharingEnabled: true
         LSSupportsOpeningDocumentsInPlace: true
         ITSAppUsesNonExemptEncryption: false
+        NSMicrophoneUsageDescription: Carnet listens while you say your French questions, so it can write them down and check them.
+        NSSpeechRecognitionUsageDescription: Carnet turns your spoken French into text on this iPhone. Your voice is not sent anywhere.
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
     settings:
