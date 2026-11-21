@@ -349,7 +349,8 @@ struct StoredChallenge: Codable, Equatable, Sendable, Identifiable {
       wrong: LedgerMapping.clip(call.wrong, LedgerEntry.Limit.short),
       right: LedgerMapping.clip(call.right, LedgerEntry.Limit.short),
       reasons: LedgerMapping.clip(call.reasons.joined(separator: "\n"), Limit.reasons).split(separator: "\n").map(String.init),
-      explanation: call.explanation.map { LedgerMapping.clip($0, Limit.explanation) }
+      explanation: call.explanation.map { LedgerMapping.clip($0, Limit.explanation) },
+      at: call.at
     )
   }
 }

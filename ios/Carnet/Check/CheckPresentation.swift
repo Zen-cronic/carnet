@@ -53,6 +53,9 @@ struct CheckPresentation: Equatable {
     let explanation: String?
     let facts: [FactLine]
     let source: Source
+    /// Where `wrong` starts in the learner's sentence, as a word index (`Tokenizer.tokens`), so a
+    /// challenge edits this place even when the same words appear twice.
+    var at: Int? = nil
   }
 
   let runs: [Run]
@@ -134,7 +137,7 @@ struct CheckPresentation: Equatable {
         let context = Array(correctedTokens[hunk.new.upperBound...].prefix(3)).map(\.key)
         let fact = DiffExplainer.explain(wrong: wrongTokens.map(\.key), right: rightTokens.map(\.key), following: context, lexicon: lexicon)
         marks.append((range, right))
-        cards.append((range.lowerBound, Card(id: 0, wrong: wrong, right: right, explanation: nil, facts: fact.map { [FactLine(text: $0, status: .fromDictionary)] } ?? [], source: .diff)))
+        cards.append((range.lowerBound, Card(id: 0, wrong: wrong, right: right, explanation: nil, facts: fact.map { [FactLine(text: $0, status: .fromDictionary)] } ?? [], source: .diff, at: hunk.old.lowerBound)))
         continue
       }
       used.formUnion(touching)
@@ -152,7 +155,8 @@ struct CheckPresentation: Equatable {
       let quote = mistakes.filter(\.consistent).min { $0.span.count < $1.span.count }
       let explanation = mistakes.map(\.explanation).first { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
       marks.append((range, right))
-      cards.append((range.lowerBound, Card(id: 0, wrong: quote?.span ?? wrong, right: quote?.correction ?? right, explanation: explanation, facts: facts, source: .model)))
+      let at = quote.map { Self.start(of: $0.span, in: inputTokens, near: hunk.old) } ?? hunk.old.lowerBound
+      cards.append((range.lowerBound, Card(id: 0, wrong: quote?.span ?? wrong, right: quote?.correction ?? right, explanation: explanation, facts: facts, source: .model, at: at)))
     }
 
     // A listed mistake that touches no change is one the model's own corrected sentence did not make
@@ -175,7 +179,7 @@ struct CheckPresentation: Equatable {
     // Cards follow the order of the sentence.
     self.cards = cards.enumerated().sorted { ($0.element.position, $0.offset) < ($1.element.position, $1.offset) }.enumerated().map { n, item in
       let c = item.element.card
-      return Card(id: n, wrong: c.wrong, right: c.right, explanation: c.explanation, facts: c.facts, source: c.source)
+      return Card(id: n, wrong: c.wrong, right: c.right, explanation: c.explanation, facts: c.facts, source: c.source, at: c.at)
     }
     corrected = repaired
     // The verdict follows what the learner can see: "Corrected by dictionary" only when a corrected
@@ -188,6 +192,19 @@ struct CheckPresentation: Equatable {
     } else {
       chip = .unchecked
     }
+  }
+
+  /// The word index where `phrase` starts in the learner's text at the change `near` covers (the same
+  /// words can appear twice); the change's own start when no occurrence touches it.
+  static func start(of phrase: String, in tokens: [Tokenizer.Token], near change: Range<Int>) -> Int {
+    let needle = Tokenizer.tokens(phrase).map(\.key)
+    guard !needle.isEmpty, tokens.count >= needle.count else { return change.lowerBound }
+    let starts = (0 ... tokens.count - needle.count).filter { tokens[$0 ..< $0 + needle.count].map(\.key) == needle }
+    let touches = { (s: Int) -> Bool in
+      let r = s ..< s + needle.count
+      return change.isEmpty ? (r.contains(change.lowerBound) || r.upperBound == change.lowerBound) : r.overlaps(change)
+    }
+    return starts.first(where: touches) ?? change.lowerBound
   }
 
   /// The corrected sentence with the learner's words put back wherever the model wrote a word the

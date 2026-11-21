@@ -170,6 +170,31 @@ struct CallReviewTests {
     #expect(bare.reason == .noCheckedFact)
   }
 
+  @Test func theSettledSentenceEditsTheChallengedPlaceWhenTheWordsAppearTwice() throws {
+    // "la" appears twice; the call changed the second one ("la bureau" → "le bureau").
+    let sentence = "Je pose la tasse sur la bureau."
+    let corrected = "Je pose la tasse sur le bureau."
+    // The card records where its change starts, and the challenge carries it.
+    let (checked, report) = AnswerChecker.check(CheckResult(corrected: corrected, mistakes: [
+      Mistake(span: "la", type: "gender", facts: [], correction: "le", explanation: ""),
+    ]))
+    let p = CheckPresentation(input: sentence, checked: checked, report: report)
+    let card = try #require(p.cards.first)
+    #expect(card.wrong == "la")
+    #expect(card.at == 5)
+    let call = ReviewCall(card: card, context: WhyContext(sentence: sentence, corrected: p.corrected))
+    #expect(call.at == 5)
+    #expect(ReviewGate.replacing(call.wrong, with: "mon", in: sentence, at: call.at, corrected: call.corrected, fallback: corrected) == "Je pose la tasse sur mon bureau.")
+    // A challenge kept in Firestore has no position: where the corrected sentence differs decides.
+    #expect(ReviewGate.replacing("la", with: "mon", in: sentence, corrected: corrected, fallback: corrected) == "Je pose la tasse sur mon bureau.")
+    // A recorded position that doesn't hold the words falls back to the same rule.
+    #expect(ReviewGate.replacing("la", with: "mon", in: sentence, at: 4, corrected: corrected, fallback: corrected) == "Je pose la tasse sur mon bureau.")
+    // With nothing to go on, the first place the words appear.
+    #expect(ReviewGate.replacing("la", with: "mon", in: sentence, fallback: corrected) == "Je pose mon tasse sur la bureau.")
+    // The stored copy of the call keeps its position.
+    #expect(StoredChallenge.fitted(call).at == 5)
+  }
+
   @Test func refereeJSONDecodesWithOrWithoutAFence() throws {
     let json = #"{"facts":[{"kind":"gender","word":"garage","value":"masculin","tense":"","person":0}],"verdict":"overturned","correction":"le garage","explanation":"x"}"#
     let a = try RefereeAnswer.decode(json)

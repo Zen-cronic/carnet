@@ -14,14 +14,19 @@ struct ReviewCall: Codable, Sendable, Equatable, Hashable {
   let reasons: [String]
   /// The model's explanation on the card, if any.
   let explanation: String?
+  /// Where `wrong` starts in the sentence, as a word index (`Tokenizer.tokens`), when the card recorded it.
+  /// The notebook's copy in Firestore doesn't keep it; `ReviewGate.spanRange` then finds the place from
+  /// where the corrected sentence differs.
+  let at: Int?
 
-  init(sentence: String, corrected: String, wrong: String, right: String, reasons: [String] = [], explanation: String? = nil) {
+  init(sentence: String, corrected: String, wrong: String, right: String, reasons: [String] = [], explanation: String? = nil, at: Int? = nil) {
     self.sentence = sentence
     self.corrected = corrected
     self.wrong = wrong
     self.right = right
     self.reasons = reasons
     self.explanation = explanation
+    self.at = at
   }
 
   /// The call on a mistake card, in the sentence it belongs to.
@@ -32,7 +37,8 @@ struct ReviewCall: Codable, Sendable, Equatable, Hashable {
       wrong: card.wrong,
       right: card.right,
       reasons: card.facts.map(\.text),
-      explanation: card.explanation
+      explanation: card.explanation,
+      at: card.at
     )
   }
 }
@@ -140,7 +146,7 @@ enum ReviewGate {
     let correction = answer.correction.trimmingCharacters(in: .whitespacesAndNewlines)
     let overturning = verdict == "overturned"
     let settled = overturning ? correction : call.right
-    let settledSentence = overturning ? replacing(call.wrong, with: correction, in: call.sentence, fallback: call.corrected) : call.corrected
+    let settledSentence = overturning ? replacing(call.wrong, with: correction, in: call.sentence, at: call.at, corrected: call.corrected, fallback: call.corrected) : call.corrected
 
     // The dictionary checker the "Why?" sheet uses, on the review's facts and explanation.
     let (checked, report) = WhyExplainer.check(
@@ -249,12 +255,31 @@ enum ReviewGate {
     Tokenizer.tokens(a).map(\.key) == Tokenizer.tokens(b).map(\.key)
   }
 
-  /// The learner's sentence with the span replaced by the review's words.
-  static func replacing(_ span: String, with words: String, in sentence: String, fallback: String) -> String {
-    guard !span.isEmpty, let range = Tokenizer.find(span, in: sentence) else { return fallback }
+  /// The learner's sentence with the challenged span replaced by the review's words, at the place the
+  /// call changed it (see `spanRange`), not wherever the same words first appear.
+  static func replacing(_ span: String, with words: String, in sentence: String, at: Int? = nil, corrected: String? = nil, fallback: String) -> String {
+    guard !span.isEmpty, let range = spanRange(span, in: sentence, at: at, corrected: corrected) else { return fallback }
     var out = sentence
     out.replaceSubrange(range, with: words)
     return out
+  }
+
+  /// Where the challenged words are in the learner's sentence. In order: the word index the card recorded,
+  /// when the words are there; else the place the corrected sentence changed ("la tasse … la bureau" →
+  /// "… le bureau" is the second "la"); else the first place they appear.
+  static func spanRange(_ span: String, in sentence: String, at: Int? = nil, corrected: String? = nil) -> Range<String.Index>? {
+    let needle = Tokenizer.tokens(span).map(\.key)
+    let hay = Tokenizer.tokens(sentence)
+    guard !needle.isEmpty, hay.count >= needle.count else { return nil }
+    let starts = (0 ... hay.count - needle.count).filter { hay[$0 ..< $0 + needle.count].map(\.key) == needle }
+    func range(_ start: Int) -> Range<String.Index> { hay[start].range.lowerBound ..< hay[start + needle.count - 1].range.upperBound }
+    guard let first = starts.first else { return nil }
+    if let at, starts.contains(at) { return range(at) }
+    if let corrected, starts.count > 1 {
+      let changed = WordDiff.hunks(hay.map(\.key), Tokenizer.tokens(corrected).map(\.key)).map(\.old).filter { !$0.isEmpty }
+      if let start = starts.first(where: { s in changed.contains { $0.overlaps(s ..< s + needle.count) } }) { return range(start) }
+    }
+    return range(first)
   }
 }
 
