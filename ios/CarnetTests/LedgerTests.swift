@@ -281,6 +281,21 @@ struct LedgerTests {
     #expect(LedgerRules.applyReview(one, outcome: .inconclusive, learnersWords: false, settled: "le bus", fact: nil) == nil)
   }
 
+  @Test func aFreshMistakeAfterAnOverturnCountsOnlyItself() throws {
+    // Last week a review said the learner was right; today they write the same slip for real.
+    let one = LedgerRules.merge(nil, draft: busDraft("J'attends la bus."), now: days(8))
+    let marked = try #require(LedgerRules.applyReview(one, outcome: .overturned, learnersWords: true, settled: "la bus", fact: nil))
+    let fresh = LedgerRules.merge(marked, draft: busDraft(), now: now)
+    #expect(fresh.count == 1)
+    #expect(fresh.seen == [now])
+    // The weekly plan reads the same count as "My mistakes".
+    #expect(PlanSummary.build([fresh], now: now, calendar: calendar).items.first?.count == 1)
+    // And the next time, "seen before" counts two sightings, not three.
+    let again = LedgerRules.merge(fresh, draft: busDraft("Je prends la bus demain."), now: now.addingTimeInterval(3600))
+    #expect(again.count == 2)
+    #expect(again.seen.count == 2)
+  }
+
   @Test func aCheckNotesItsCardsAndReadsTheNotebookAsItWasBefore() {
     let store = LocalLedgerStore()
     let ledger = MistakeLedger(store: store)

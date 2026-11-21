@@ -260,8 +260,11 @@ enum LedgerRules {
     }
     if isRecheck(e, draft: draft, now: now) { return e }
     if e.overturned {
-      // The review put the learner's words back last time; this is a fresh mistake on the same word.
+      // The review put the learner's words back last time; this is a fresh mistake on the same word. The
+      // overturned sighting leaves the list too, so the times seen (the weekly plan's counts, "You've
+      // written this 3 times") agree with the count.
       e.overturned = false
+      if !e.seen.isEmpty { e.seen.removeLast() }
     } else {
       e.count += 1
     }
