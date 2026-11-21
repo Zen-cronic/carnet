@@ -109,6 +109,7 @@ struct ChallengeButton: View {
   @Environment(\.whyContext) private var context
   @State private var model = ChallengeModel()
   @State private var showing = false
+  @State private var detent: PresentationDetent = .medium
 
   var body: some View {
     if let context, ChallengeFeature.enabled {
@@ -129,7 +130,7 @@ struct ChallengeButton: View {
       .accessibilityIdentifier("challengeButton")
       .sheet(isPresented: $showing) {
         ChallengeSheet(card: card, context: context, model: model)
-          .presentationDetents([.medium, .large])
+          .presentationDetents([.medium, .large], selection: $detent)
       }
       #if DEBUG
       .task { await debugAuto(context) }
@@ -168,6 +169,8 @@ struct ChallengeButton: View {
       UIApplication.shared.isIdleTimerDisabled = true
       try? await Task.sleep(for: .seconds(1))
       if case .idle = model.phase { model.challenge(ReviewCall(card: card, context: context)) }
+      // `-challengeShot` opens the sheet full height, so the whole review is in the picture.
+      if UserDefaults.standard.string(forKey: "challengeShot") != nil { detent = .large }
       // `-challengeSheet NO` leaves the sheet closed, for a shot of the card's stamp.
       if UserDefaults.standard.object(forKey: "challengeSheet") as? Bool != false { showing = true }
     }
@@ -183,7 +186,16 @@ struct ChallengeSheet: View {
     NavigationStack {
       ScrollView {
         VStack(alignment: .leading, spacing: 14) {
-          CallLine(heading: ReviewCopy.callHeading, wrong: card.wrong, right: card.right, struck: overturned)
+          HStack(alignment: .top, spacing: 12) {
+            CallLine(heading: ReviewCopy.callHeading, wrong: card.wrong, right: card.right, overturned: overturned, restored: restored)
+            Spacer(minLength: 0)
+            // The ink drop raises the highlighter when the review overturns the call.
+            if overturned {
+              Mascot(mood: .highlighting)
+                .frame(width: 64)
+                .accessibilityHidden(true)
+            }
+          }
           content
         }
         .padding(16)
@@ -224,6 +236,12 @@ struct ChallengeSheet: View {
     return false
   }
 
+  /// The review put the learner's own words back.
+  private var restored: Bool {
+    if case let .decided(r) = model.phase { return r.decision.outcome == .overturned && r.decision.learnersWords }
+    return false
+  }
+
   @ViewBuilder private var content: some View {
     switch model.phase {
     case .idle, .reviewing:
@@ -260,12 +278,14 @@ struct ChallengeSheet: View {
   }
 }
 
-/// A change in red pen under a small heading. When the review overturns it, the whole call is struck.
+/// A change in red pen under a small heading. When the review overturns it, the call's fix is struck in
+/// ink, and the learner's words lose their strike when the review puts them back.
 private struct CallLine: View {
   let heading: String
   let wrong: String
   let right: String
-  var struck = false
+  var overturned = false
+  var restored = false
 
   var body: some View {
     VStack(alignment: .leading, spacing: 4) {
@@ -276,18 +296,18 @@ private struct CallLine: View {
       HStack(alignment: .firstTextBaseline, spacing: 10) {
         if !wrong.isEmpty {
           Text(wrong)
-            .font(Theme.display(24, weight: 600, relativeTo: .title3))
-            .foregroundStyle(Theme.muted)
-            .strikethrough(true, color: Theme.pen)
+            .font(Theme.display(24, weight: restored ? 850 : 600, relativeTo: .title3))
+            .foregroundStyle(restored ? Theme.ink : Theme.muted)
+            .strikethrough(!restored, color: Theme.pen)
         }
         Text(right.isEmpty ? "remove" : right)
-          .font(Theme.display(24, weight: 850, relativeTo: .title3))
-          .foregroundStyle(struck ? Theme.muted : Theme.pen)
-          .strikethrough(struck, color: Theme.ink)
+          .font(Theme.display(24, weight: overturned ? 600 : 850, relativeTo: .title3))
+          .foregroundStyle(overturned ? Theme.muted : Theme.pen)
+          .strikethrough(overturned, color: Theme.ink)
       }
     }
     .accessibilityElement(children: .ignore)
-    .accessibilityLabel("\(heading): \(wrong.isEmpty ? "add \(right)" : "\(wrong), corrected to \(right)")\(struck ? ", overturned" : "")")
+    .accessibilityLabel("\(heading): \(wrong.isEmpty ? "add \(right)" : "\(wrong), corrected to \(right)")\(overturned ? ", overturned" : "")")
   }
 }
 
@@ -302,8 +322,7 @@ struct ReviewVerdictView: View {
     VStack(alignment: .leading, spacing: 14) {
       NotebookPage(margin: false) {
         VStack(alignment: .leading, spacing: 12) {
-          HStack(alignment: .top, spacing: 12) {
-            VStack(alignment: .leading, spacing: 6) {
+          VStack(alignment: .leading, spacing: 6) {
               Label {
                 Text(ReviewCopy.title(d.outcome))
               } icon: {
@@ -316,14 +335,6 @@ struct ReviewVerdictView: View {
                 .font(.callout)
                 .foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
-            }
-            Spacer(minLength: 0)
-            if d.outcome == .overturned {
-              Mascot(mood: .highlighting)
-                .frame(width: 64)
-                .padding(.top, -8)
-                .accessibilityHidden(true)
-            }
           }
           if d.outcome == .overturned {
             VStack(alignment: .leading, spacing: 4) {
