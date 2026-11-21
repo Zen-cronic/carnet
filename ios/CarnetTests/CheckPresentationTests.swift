@@ -207,6 +207,69 @@ struct CheckPresentationTests {
     #expect(lemma != "autre")
   }
 
+  @Test func aChangeWhoseFactTheDictionaryCorrectsKeepsTheLearnersWords() throws {
+    // The model wrote "le salle", saying salle is masculine; the dictionary says feminine.
+    let p = present("Je range la salle.", corrected: "Je range le salle.", [
+      Mistake(span: "la salle", type: "gender", facts: [fact("gender", "salle", "masculin")], correction: "le salle", explanation: "Salle is masculine."),
+    ])
+    #expect(p.corrected == "Je range la salle.")
+    #expect(p.cards.isEmpty)
+    let item = try #require(p.upheld.first)
+    #expect(p.upheld.count == 1)
+    #expect(item.words == "la salle")
+    #expect(item.rejected == "le salle")
+    #expect(item.fact == .init(text: "salle is feminine", status: .corrected(modelSaid: "masculine")))
+    #expect(item.sentence == "Your words were right: salle is feminine. The model said masculine.")
+    // The learner's words are highlighted, not struck; no correction was applied there.
+    #expect(p.runs == [.text("Je range "), .kept("la salle"), .text(".")])
+    #expect(p.chip == .checked)
+    // Not the learner's mistake: nothing goes in the notebook, and the export counts no fix.
+    #expect(LedgerMapping.drafts(for: p, sentence: "Je range la salle.").isEmpty)
+    let shown = ExportOutput(p)
+    #expect(shown.errors.isEmpty)
+    #expect(shown.upheld?.map(\.span) == ["la salle"])
+  }
+
+  @Test func aTurnedDownChangeLeavesTheRealFixBesideIt() {
+    // The auxiliary fix stands; the article change, backed only by a wrong claim in the explanation, goes.
+    let p = present("Hier, j'ai entré dans la salle.", corrected: "Hier, je suis entré dans le salle.", [
+      Mistake(span: "j'ai entré", type: "auxiliary", facts: [fact("auxiliary", "entrer", "être")], correction: "je suis entré", explanation: ""),
+      Mistake(span: "la salle", type: "gender", facts: [], correction: "le salle", explanation: "Salle is masculine, so it takes le."),
+    ])
+    #expect(p.corrected == "Hier, je suis entré dans la salle.")
+    #expect(p.cards.map(\.right) == ["je suis entré"])
+    #expect(p.upheld.map(\.fact.text) == ["salle is feminine"])
+    // The verdict follows the fix shown, which the dictionary confirmed.
+    #expect(p.chip == .checked)
+    #expect(LedgerMapping.drafts(for: p, sentence: "Hier, j'ai entré dans la salle.").map(\.draft.rule) == [.auxiliary])
+  }
+
+  @Test func aTurnedDownAuxiliarySwapKeepsTheLearnersAuxiliary() {
+    let p = present("Le colis est arrivé hier.", corrected: "Le colis a arrivé hier.", [
+      Mistake(span: "est arrivé", type: "auxiliary", facts: [fact("auxiliary", "arriver", "avoir")], correction: "a arrivé", explanation: ""),
+    ])
+    #expect(p.corrected == "Le colis est arrivé hier.")
+    #expect(p.cards.isEmpty)
+    #expect(p.upheld.first?.words == "est arrivé")
+    #expect(p.upheld.first?.sentence == "Your words were right: arriver takes être in the passé composé. The model said avoir.")
+  }
+
+  @Test func aCorrectedFactIsNotATrustMomentWhenTheLearnerWasWrongToo() {
+    // "un salle" → "le salle": both articles are masculine, so the learner's words don't fit either.
+    let wrong = present("Je range un salle.", corrected: "Je range le salle.", [
+      Mistake(span: "un salle", type: "gender", facts: [fact("gender", "salle", "masculin")], correction: "le salle", explanation: ""),
+    ])
+    #expect(wrong.upheld.isEmpty)
+    #expect(wrong.corrected == "Je range le salle.")
+    // A corrected fact that backs the change is an ordinary dictionary correction on the card.
+    let fix = present("Je coupe la fromage.", corrected: "Je coupe le fromage.", [
+      Mistake(span: "la fromage", type: "gender", facts: [fact("gender", "fromage", "féminin")], correction: "le fromage", explanation: ""),
+    ])
+    #expect(fix.upheld.isEmpty)
+    #expect(fix.cards.first?.facts == [.init(text: "fromage is masculine", status: .corrected(modelSaid: "feminine"))])
+    #expect(fix.chip == .correctedByDictionary)
+  }
+
   @Test func leavesOutAnAccentChangeToAWordTheDictionaryDoesNotKnow() {
     let input = "Il ouvre la fenêtre."
     let p = present(input, corrected: "Il ouvre la fenétre.", [Mistake(span: "fenêtre", type: "other", facts: [], correction: "fenétre", explanation: "")])

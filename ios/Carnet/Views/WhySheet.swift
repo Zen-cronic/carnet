@@ -262,7 +262,14 @@ struct WhyAnswer: View {
               .fixedSize(horizontal: false, vertical: true)
               .accessibilityIdentifier("whyExplanation")
           }
-          if presentation.overruled {
+          if let line = presentation.upholdsLine {
+            // The corrected fact shows the change itself is wrong: say so, as the check screen does.
+            Text(line)
+              .font(.callout.weight(.semibold))
+              .foregroundStyle(Theme.ink)
+              .fixedSize(horizontal: false, vertical: true)
+              .accessibilityIdentifier("whyUpholds")
+          } else if presentation.overruled {
             Text("The dictionary overruled the model on the highlighted fact.")
               .font(.callout)
               .foregroundStyle(Theme.ink)

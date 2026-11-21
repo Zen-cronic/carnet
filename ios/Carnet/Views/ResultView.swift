@@ -13,7 +13,7 @@ struct ResultView: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 14) {
-      Text(p.isClean ? "Nothing flagged" : (p.cards.count == 1 ? "1 thing to fix" : "\(p.cards.count) things to fix"))
+      Text(p.isClean ? (p.upheld.isEmpty ? "Nothing flagged" : "Nothing to fix") : (p.cards.count == 1 ? "1 thing to fix" : "\(p.cards.count) things to fix"))
         .font(Theme.display(34))
         .foregroundStyle(Theme.ink)
         .fixedSize(horizontal: false, vertical: true)
@@ -23,7 +23,7 @@ struct ResultView: View {
         SourceLine(answer: answer)
           .padding(.bottom, 8)
         Spacer(minLength: 0)
-        if !p.isClean {
+        if !p.isClean || !p.upheld.isEmpty {
           Mascot(mood: mood)
             .frame(width: 84)
             .padding(.top, -40)
@@ -35,7 +35,9 @@ struct ResultView: View {
           MarkedSentence(runs: p.runs)
             .accessibilityIdentifier("markedSentence")
           if p.isClean {
-            Text("The model suggested no fixes. The dictionary only checks the fixes it suggests, so a mistake can still slip through.")
+            Text(p.upheld.isEmpty
+              ? "The model suggested no fixes. The dictionary only checks the fixes it suggests, so a mistake can still slip through."
+              : "The dictionary turned down the model's change, so your sentence stays as you wrote it. It only checks the fixes the model suggests, so a mistake can still slip through.")
               .font(.footnote)
               .foregroundStyle(Theme.muted)
               .fixedSize(horizontal: false, vertical: true)
@@ -63,7 +65,7 @@ struct ResultView: View {
         }
       }
 
-      if p.isClean {
+      if p.isClean, p.upheld.isEmpty {
         MascotScene(kind: .clean)
           .scaleEffect(0.8)
           .frame(height: 112)
@@ -74,6 +76,12 @@ struct ResultView: View {
         // masculine"), so only a card without a fact repeats its strike-and-replace.
         MistakeCard(card: card, showsChange: p.cards.count > 1 && card.facts.isEmpty, seenNote: seenNotes[card.id])
           .id(card.id == 0 ? "cards" : "card-\(card.id)")
+      }
+
+      // Changes the dictionary turned down: the learner's words stand, with the fact that settles it.
+      ForEach(p.upheld) { item in
+        UpheldCard(item: item)
+          .id(item.id == 0 && p.cards.isEmpty ? "cards" : "upheld-\(item.id)")
       }
 
       DisclosureGroup(isExpanded: $showDetails) {
@@ -116,7 +124,7 @@ struct SourceLine: View {
   private var text: String {
     let p = answer.presentation
     let place = answer.ranOnDevice ? "on this iPhone by Apple Foundation Models" : "in the cloud by Gemini"
-    if p.isClean { return "Checked \(place)" }
+    if p.isClean { return p.upheld.isEmpty ? "Checked \(place)" : "Checked \(place), then against a French dictionary" }
     if p.chip == .unchecked { return "Fixed \(place)" }
     return "Fixed \(place), checked against a French dictionary"
   }
@@ -155,6 +163,12 @@ struct MarkedSentence: View {
         var a = AttributedString(t)
         a.foregroundColor = Theme.ink
         out += a
+      case let .kept(t):
+        // The learner's words the dictionary kept, on the highlighter like the fact that kept them.
+        var a = AttributedString(t)
+        a.foregroundColor = Theme.onHighlighter
+        a.backgroundColor = Theme.highlighter
+        out += a
       case let .change(wrong, right):
         if !wrong.isEmpty {
           var w = AttributedString(wrong)
@@ -176,6 +190,7 @@ struct MarkedSentence: View {
     runs.map {
       switch $0 {
       case let .text(t): t
+      case let .kept(t): " \(t), kept "
       case let .change(wrong, right): wrong.isEmpty ? " add \(right) " : " \(wrong), corrected to \(right) "
       }
     }.joined()
@@ -261,6 +276,63 @@ struct MistakeCard: View {
       }
     }
     .accessibilityIdentifier("mistakeCard")
+  }
+}
+
+/// A change the dictionary turned down. The model's fact was wrong and the learner's words fit the
+/// dictionary, so the sentence keeps them: "Your words were right: salle is feminine. The model said
+/// masculine." Not a fix, so it has no Why or Challenge and is not noted in the notebook.
+struct UpheldCard: View {
+  let item: CheckPresentation.Upheld
+
+  private var modelSaid: String? {
+    if case let .corrected(said) = item.fact.status { return said }
+    return nil
+  }
+
+  var body: some View {
+    NotebookPage(margin: false) {
+      VStack(alignment: .leading, spacing: 10) {
+        Text("Your words were right")
+          .font(Theme.display(20, weight: 850, relativeTo: .title3))
+          .foregroundStyle(Theme.ink)
+          .fixedSize(horizontal: false, vertical: true)
+        // The learner's words in ink; the model's change struck through.
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+          Text(item.words)
+            .font(Theme.display(17, weight: 850, relativeTo: .body))
+            .foregroundStyle(Theme.ink)
+          Text(item.rejected)
+            .font(Theme.display(17, weight: 600, relativeTo: .body))
+            .foregroundStyle(Theme.muted)
+            .strikethrough(true, color: Theme.ink)
+        }
+        VStack(alignment: .leading, spacing: 4) {
+          Text(item.fact.text)
+            .font(Theme.display(22, weight: 800, relativeTo: .title3))
+            .foregroundStyle(Theme.onHighlighter)
+            .padding(.horizontal, 4)
+            .background(Theme.highlighter, in: RoundedRectangle(cornerRadius: 3))
+            .padding(.leading, -4)
+            .fixedSize(horizontal: false, vertical: true)
+          if let modelSaid {
+            Label {
+              Text("The model said \(modelSaid).")
+                .fixedSize(horizontal: false, vertical: true)
+            } icon: {
+              Image(systemName: "highlighter")
+                .fontWeight(.bold)
+            }
+            .labelStyle(TightLabelStyle())
+            .font(.caption)
+            .foregroundStyle(Theme.ink)
+          }
+        }
+      }
+    }
+    .accessibilityElement(children: .ignore)
+    .accessibilityLabel("\(item.sentence) \(item.words) stays; the change to \(item.rejected) was turned down.")
+    .accessibilityIdentifier("upheldCard")
   }
 }
 

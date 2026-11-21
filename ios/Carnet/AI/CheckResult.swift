@@ -86,20 +86,34 @@ struct ExportMistake: Codable, Sendable {
     explanation = card.facts.contains { $0.status.isCorrection } ? "" : (card.explanation ?? "")
     facts = []
   }
+
+  /// A change the dictionary turned down: the learner's words, the model's rejected change, and the line
+  /// the screen shows. Not a fix, so it is kept apart from `errors`.
+  init(upheld u: CheckPresentation.Upheld) {
+    span = u.words
+    type = "upheld"
+    correction = u.rejected
+    explanation = u.sentence
+    facts = []
+  }
 }
 
 struct ExportOutput: Codable, Sendable {
   let errors: [ExportMistake]
   let corrected: String
+  /// Shown view only: changes the dictionary turned down, with the learner's words kept.
+  let upheld: [ExportMistake]?
 
   init(_ r: CheckResult) {
     errors = r.mistakes.map(ExportMistake.init)
     corrected = r.corrected
+    upheld = nil
   }
 
   /// What the check screen shows for the answer.
   init(_ p: CheckPresentation) {
     errors = p.cards.map(ExportMistake.init(card:))
     corrected = p.corrected
+    upheld = p.upheld.isEmpty ? nil : p.upheld.map(ExportMistake.init(upheld:))
   }
 }

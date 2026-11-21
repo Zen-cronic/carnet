@@ -12,6 +12,9 @@ struct WhyPresentation: Equatable {
   let overruled: Bool
   /// Facts left out because the dictionary could not check them, or they were about other words.
   let hidden: Int
+  /// The corrected fact, when it shows this change wrong and the learner's words right (the same rule as
+  /// the check screen, `ChangeRefutation`): "la salle → le salle" explained with "salle is masculine".
+  let upholdsLearner: CheckPresentation.FactLine?
 
   /// The model's words are shown as the explanation only when the dictionary confirmed a fact about
   /// this change and overruled none. With nothing checked they are unchecked; when the dictionary
@@ -27,6 +30,12 @@ struct WhyPresentation: Equatable {
     let rightWords = Set(Tokenizer.tokens(right).map(\.key))
     var lines: [CheckPresentation.FactLine] = []
     var hidden = 0
+    var upholds: CheckPresentation.FactLine?
+    let after = Self.following(right, in: corrected ?? "")
+    func refutes(kind: String, word: String, dictionary: String?) -> Bool {
+      guard let dictionary else { return false }
+      return ChangeRefutation.refutes(kind: kind, word: word, dictionary: dictionary, wrong: Tokenizer.tokens(wrong).map(\.key), right: Tokenizer.tokens(right).map(\.key), following: after, lexicon: lexicon)
+    }
     func add(_ line: CheckPresentation.FactLine) {
       if !lines.contains(where: { $0.text.lowercased() == line.text.lowercased() }) { lines.append(line) }
     }
@@ -43,6 +52,8 @@ struct WhyPresentation: Equatable {
       if k == "form" || k == "agreement", FactVerifier.statedAuxiliary(fact.value) == nil,
          let last = Tokenizer.tokens(fact.value).last?.key, !written.contains(last) { hidden += 1; continue }
       add(line)
+      if upholds == nil, let record = report.status(mistake: 0, fact: i), record.status == .corrected,
+         refutes(kind: record.kind, word: record.word, dictionary: record.dictionary) { upholds = line }
     }
     // Removed facts were never kept, so they count as hidden too.
     hidden += report.records.filter { $0.source == .fact && $0.status == .dropped }.count
@@ -54,10 +65,12 @@ struct WhyPresentation: Equatable {
       case .confirmed:
         add(.init(text: CheckPresentation.claim(kind: record.kind, word: word, value: record.stated), status: .checked))
       case .corrected:
-        add(.init(
+        let line = CheckPresentation.FactLine(
           text: CheckPresentation.claim(kind: record.kind, word: word, value: record.dictionary ?? record.stated),
           status: .corrected(modelSaid: CheckPresentation.valueWord(kind: record.kind, value: record.stated))
-        ))
+        )
+        add(line)
+        if upholds == nil, refutes(kind: record.kind, word: record.word, dictionary: record.dictionary) { upholds = line }
       case .dropped, .unverified:
         break
       }
@@ -66,6 +79,14 @@ struct WhyPresentation: Equatable {
     facts = lines
     overruled = lines.contains { $0.status.isCorrection }
     self.hidden = hidden
+    upholdsLearner = upholds
+  }
+
+  /// "This change goes against the dictionary. Your words were right: salle is feminine. The model said masculine."
+  var upholdsLine: String? {
+    guard let fact = upholdsLearner else { return nil }
+    let said: String = if case let .corrected(modelSaid) = fact.status { " The model said \(modelSaid)." } else { "" }
+    return "This change goes against the dictionary. Your words were right: \(fact.text).\(said)"
   }
 
   /// The words a fact must be about to belong to this change: the changed words, the two words after

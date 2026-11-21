@@ -30,6 +30,19 @@ struct WhyPresentationTests {
     #expect(!p.showsExplanation)
   }
 
+  @Test func saysTheLearnerWasRightWhenTheCorrectedFactGoesAgainstTheChange() {
+    // "la salle → le salle" explained with "salle is masculine": the dictionary says feminine, so the
+    // change itself is wrong, as the check screen says.
+    let p = present(sentence: "Je range la salle.", corrected: "Je range le salle.", wrong: "la", right: "le", facts: [fact("gender", "salle", "masculin")])
+    #expect(p.upholdsLearner == .init(text: "salle is feminine", status: .corrected(modelSaid: "masculine")))
+    #expect(p.upholdsLine == "This change goes against the dictionary. Your words were right: salle is feminine. The model said masculine.")
+    #expect(!p.showsExplanation)
+    // A corrected fact that still backs the change is only an overruled fact.
+    let fix = present(sentence: "Je coupe la fromage.", wrong: "la fromage", right: "le fromage", facts: [fact("gender", "fromage", "féminin")])
+    #expect(fix.overruled)
+    #expect(fix.upholdsLearner == nil)
+  }
+
   @Test func correctsAnAuxiliaryForTheParticipleAfterTheChange() {
     let p = present(sentence: "Hier, j'ai entré dans le garage.", corrected: "Hier, je suis entré dans le garage.", wrong: "j'ai", right: "je suis", facts: [fact("auxiliary", "entrer", "avoir")])
     #expect(p.facts == [.init(text: "entrer takes être in the passé composé", status: .corrected(modelSaid: "avoir"))])

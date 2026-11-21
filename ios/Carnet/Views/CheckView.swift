@@ -36,7 +36,7 @@ struct CheckView: View {
     case .checking: .thinking
     case let .done(answer):
       // When the dictionary overruled the model, the mascot holds up the highlighter.
-      if answer.presentation.chip == .correctedByDictionary { .highlighting }
+      if answer.presentation.chip == .correctedByDictionary || !answer.presentation.upheld.isEmpty { .highlighting }
       else if answer.presentation.isClean { .happy }
       else { .spotted }
     case .failed: .failed
@@ -280,6 +280,23 @@ struct CheckView: View {
         let answer = CheckResult(corrected: "Hier, j'ai réparé le garage.", mistakes: [
           Mistake(span: "la garage", type: "gender", facts: [GrammarFact(kind: "gender", word: "garage", value: "féminin", tense: "", person: 0)], correction: "le garage", explanation: ""),
         ])
+        let (checked, report) = AnswerChecker.check(answer)
+        text = input
+        show(CheckedAnswer(input: input, outcome: .init(result: answer, checked: checked, report: report, modelVersion: SentenceChecker.onDeviceModelVersion, toolCalls: [], latency: .seconds(2), retried: false)))
+        return
+      }
+      // `-simulateTurnedDown` (or `-simulateTurnedDown mixed`) renders a change the dictionary turns down:
+      // a fixed model answer calls "salle" masculine and writes "le salle", through the real check.
+      if let i = args.firstIndex(of: "-simulateTurnedDown") {
+        let mixed = i + 1 < args.count && args[i + 1] == "mixed"
+        let salle = Mistake(span: "la salle", type: "gender", facts: [GrammarFact(kind: "gender", word: "salle", value: "masculin", tense: "", person: 0)], correction: "le salle", explanation: "Salle is masculine.")
+        let input = mixed ? "Hier, j'ai entré dans la salle de classe." : "Après le cours, je range la salle."
+        let answer = mixed
+          ? CheckResult(corrected: "Hier, je suis entré dans le salle de classe.", mistakes: [
+            Mistake(span: "j'ai entré", type: "auxiliary", facts: [GrammarFact(kind: "auxiliary", word: "entrer", value: "être", tense: "", person: 0)], correction: "je suis entré", explanation: "Entrer takes être."),
+            salle,
+          ])
+          : CheckResult(corrected: "Après le cours, je range le salle.", mistakes: [salle])
         let (checked, report) = AnswerChecker.check(answer)
         text = input
         show(CheckedAnswer(input: input, outcome: .init(result: answer, checked: checked, report: report, modelVersion: SentenceChecker.onDeviceModelVersion, toolCalls: [], latency: .seconds(2), retried: false)))
