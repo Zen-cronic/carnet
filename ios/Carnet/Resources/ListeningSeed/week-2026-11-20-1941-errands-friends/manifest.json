@@ -1,0 +1,438 @@
+{
+  "checks" : {
+    "keyLinesDropped" : 0,
+    "notes" : [
+
+    ],
+    "questionsDropped" : 0,
+    "scenesDropped" : 0
+  },
+  "createdAt" : "2026-11-21T00:41:15Z",
+  "format" : 1,
+  "id" : "week-2026-11-20-1941-errands-friends",
+  "scenes" : [
+    {
+      "audio" : {
+        "bytes" : 197090,
+        "file" : "s1.m4a",
+        "languageCode" : "fr-CA",
+        "milliseconds" : 7749,
+        "seconds" : 26.76,
+        "sourceBytes" : 1292188,
+        "voiceName" : "Kore"
+      },
+      "id" : "s1",
+      "keyLines" : [
+        {
+          "gloss" : "take advantage of our specials until Sunday evening",
+          "text" : "profitez de nos spéciaux jusqu'à dimanche soir"
+        },
+        {
+          "gloss" : "the three-pound bag",
+          "text" : "le sac de trois livres"
+        },
+        {
+          "gloss" : "will close earlier than usual, at 6:00 p.m.",
+          "text" : "fermera plus tôt qu'à l'habitude, soit à dix-huit heures"
+        }
+      ],
+      "kind" : "store",
+      "questions" : [
+        {
+          "answer" : 1,
+          "choices" : [
+            "Le sac de pommes",
+            "Le fromage cheddar fort",
+            "Le café moulu",
+            "Un sac de trois livres de café"
+          ],
+          "prompt" : "Quel produit coûte quatre dollars cinquante cette semaine ?",
+          "why" : "The announcer states \"le fromage cheddar fort est à quatre dollars cinquante.\""
+        },
+        {
+          "answer" : 2,
+          "choices" : [
+            "À l'allée trois",
+            "Près des caisses",
+            "À l'allée quatre",
+            "À l'entrée du magasin"
+          ],
+          "prompt" : "Où les clients peuvent-ils trouver le café moulu ?",
+          "why" : "The announcement says \"Vous trouverez aussi le café moulu à sept dollars vingt-cinq à l'allée quatre.\""
+        },
+        {
+          "answer" : 0,
+          "choices" : [
+            "À dix-huit heures",
+            "À dix-neuf heures",
+            "À vingt heures",
+            "À vingt-et-une heures"
+          ],
+          "prompt" : "À quelle heure le magasin fermera-t-il ce dimanche ?",
+          "why" : "The speaker says \"dimanche, notre magasin fermera plus tôt qu'à l'habitude, soit à dix-huit heures au lieu de vingt-et-une heures.\""
+        }
+      ],
+      "situation" : "You are shopping in a grocery store in Sudbury and hear an announcement over the speakers.",
+      "speaker" : "Store announcer",
+      "title" : "Grocery Specials in Sudbury",
+      "transcript" : "Bonjour et bienvenue chez Marché Boréal à Sudbury. Cette semaine, profitez de nos spéciaux jusqu'à dimanche soir. Les pommes McIntosh de l'Ontario sont à deux dollars quatre-vingt-dix-neuf le sac de trois livres, et le fromage cheddar fort est à quatre dollars cinquante. Vous trouverez aussi le café moulu à sept dollars vingt-cinq à l'allée quatre. Veuillez noter que dimanche, notre magasin fermera plus tôt qu'à l'habitude, soit à dix-huit heures au lieu de vingt-et-une heures. Bon magasinage!"
+    },
+    {
+      "audio" : {
+        "bytes" : 170960,
+        "file" : "s2.m4a",
+        "languageCode" : "fr-CA",
+        "milliseconds" : 6535,
+        "seconds" : 22.2,
+        "sourceBytes" : 1073308,
+        "voiceName" : "Charon"
+      },
+      "id" : "s2",
+      "keyLines" : [
+        {
+          "gloss" : "at the very back of the store, in aisle twelve",
+          "text" : "tout au fond du magasin, à l'allée douze"
+        },
+        {
+          "gloss" : "Right now, the four-litre gallon is on sale",
+          "text" : "Présentement, le gallon de quatre litres est en rabais"
+        },
+        {
+          "gloss" : "plus tax",
+          "text" : "taxes en sus"
+        },
+        {
+          "gloss" : "with your original receipt in order to get a full refund",
+          "text" : "avec votre reçu original afin d'obtenir un remboursement complet"
+        }
+      ],
+      "kind" : "store",
+      "questions" : [
+        {
+          "answer" : 3,
+          "choices" : [
+            "À l'entrée, à l'allée deux",
+            "Près des caisses, à l'allée dix",
+            "Au deuxième étage",
+            "Au fond du magasin, à l'allée douze"
+          ],
+          "prompt" : "Où se trouve la peinture d'intérieur blanche ?",
+          "why" : "The clerk says \"vous allez la trouver tout au fond du magasin, à l'allée douze\"."
+        },
+        {
+          "answer" : 1,
+          "choices" : [
+            "38,95 $, taxes incluses",
+            "38,95 $, avant taxes",
+            "42,95 $, avant taxes",
+            "30,00 $, taxes incluses"
+          ],
+          "prompt" : "Quel est le prix actuel du gallon de peinture de quatre litres ?",
+          "why" : "The clerk explains \"le gallon de quatre litres est en rabais à trente-huit dollars quatre-vingt-quinze, taxes en sus.\""
+        },
+        {
+          "answer" : 2,
+          "choices" : [
+            "Rapporter les articles dans les sept jours",
+            "Échanger contre un autre produit",
+            "Rapporter les articles non ouverts avec le reçu dans les trente jours",
+            "Avoir une carte de membre du magasin"
+          ],
+          "prompt" : "Quelle est la condition pour obtenir un remboursement complet ?",
+          "why" : "The clerk states \"vous avez trente jours pour rapporter les articles non ouverts avec votre reçu original afin d'obtenir un remboursement complet.\""
+        }
+      ],
+      "situation" : "You ask a clerk in a hardware store in Moncton for help finding paint and supplies.",
+      "speaker" : "Hardware store clerk",
+      "title" : "Finding Paint at the Hardware Store",
+      "transcript" : "Bonjour! Pour la peinture d'intérieur blanche, vous allez la trouver tout au fond du magasin, à l'allée douze, juste à côté des rouleaux et des pinceaux. Présentement, le gallon de quatre litres est en rabais à trente-huit dollars quatre-vingt-quinze, taxes en sus. Si jamais vous achetez trop de matériel ou si vous changez d'idée, vous avez trente jours pour rapporter les articles non ouverts avec votre reçu original afin d'obtenir un remboursement complet."
+    },
+    {
+      "audio" : {
+        "bytes" : 197780,
+        "file" : "s3.m4a",
+        "languageCode" : "fr-CA",
+        "milliseconds" : 7658,
+        "seconds" : 26.8,
+        "sourceBytes" : 1294108,
+        "voiceName" : "Aoede"
+      },
+      "id" : "s3",
+      "keyLines" : [
+        {
+          "gloss" : "around 10:15 a.m.",
+          "text" : "vers dix heures quinze"
+        },
+        {
+          "gloss" : "at 240 Rideau Street",
+          "text" : "au deux cent quarante, rue Rideau"
+        },
+        {
+          "gloss" : "a piece of photo ID, such as your driver's licence or your health card",
+          "text" : "une pièce d'identité avec photo, comme votre permis de conduire ou votre carte santé"
+        }
+      ],
+      "kind" : "voicemail",
+      "questions" : [
+        {
+          "answer" : 0,
+          "choices" : [
+            "Au comptoir postal d'une pharmacie sur la rue Rideau",
+            "À l'entrepôt de Rapido",
+            "À la poste centrale du centre-ville",
+            "Chez un voisin"
+          ],
+          "prompt" : "Où le client doit-il aller chercher son colis ?",
+          "why" : "The message says \"Votre paquet a été déposé au comptoir postal de la pharmacie située au deux cent quarante, rue Rideau.\""
+        },
+        {
+          "answer" : 2,
+          "choices" : [
+            "Tous les jours de neuf heures à dix-huit heures",
+            "Du lundi au vendredi de huit heures à vingt heures",
+            "Du lundi au samedi de huit heures à vingt heures",
+            "Le samedi seulement de dix heures à quinze heures"
+          ],
+          "prompt" : "Quand le comptoir postal est-il ouvert ?",
+          "why" : "The representative states \"Le comptoir est ouvert du lundi au samedi, de huit heures à vingt heures.\""
+        },
+        {
+          "answer" : 1,
+          "choices" : [
+            "Le numéro de suivi imprimé",
+            "Une pièce d'identité avec photo",
+            "Une facture d'électricité récente",
+            "Un paiement en argent comptant"
+          ],
+          "prompt" : "Que faut-il apporter pour récupérer le paquet ?",
+          "why" : "The message reminds the listener \"N'oubliez pas d'apporter une pièce d'identité avec photo, comme votre permis de conduire ou votre carte santé.\""
+        }
+      ],
+      "situation" : "You listen to a voicemail from a delivery company in Ottawa about a package that arrived while you were out.",
+      "speaker" : "Delivery company representative",
+      "title" : "Missed Parcel Delivery",
+      "transcript" : "Bonjour, ici le service de livraison Rapido à Ottawa. Nous avons tenté de livrer votre colis ce matin vers dix heures quinze, mais personne n'a répondu à la porte. Votre paquet a été déposé au comptoir postal de la pharmacie située au deux cent quarante, rue Rideau. Vous pourrez le récupérer dès demain matin. Le comptoir est ouvert du lundi au samedi, de huit heures à vingt heures. N'oubliez pas d'apporter une pièce d'identité avec photo, comme votre permis de conduire ou votre carte santé."
+    },
+    {
+      "audio" : {
+        "bytes" : 165754,
+        "file" : "s4.m4a",
+        "languageCode" : "fr-CA",
+        "milliseconds" : 6218,
+        "seconds" : 21.96,
+        "sourceBytes" : 1061788,
+        "voiceName" : "Puck"
+      },
+      "id" : "s4",
+      "keyLines" : [
+        {
+          "gloss" : "our supper this weekend",
+          "text" : "notre souper de cette fin de semaine"
+        },
+        {
+          "gloss" : "Amélie might join us around 8:00 p.m.",
+          "text" : "Amélie va peut-être nous rejoindre vers vingt heures"
+        },
+        {
+          "gloss" : "send me back an email or a text before Friday noon",
+          "text" : "me renvoyer un courriel ou un texto avant vendredi midi"
+        }
+      ],
+      "kind" : "voicemail",
+      "questions" : [
+        {
+          "answer" : 3,
+          "choices" : [
+            "À dix-huit heures trente",
+            "À dix-neuf heures",
+            "À vingt heures",
+            "À dix-neuf heures trente"
+          ],
+          "prompt" : "À quelle heure le groupe prévoit-il souper samedi ?",
+          "why" : "Marc says \"On pensait aller au nouveau bistro du centre-ville vers dix-neuf heures trente.\""
+        },
+        {
+          "answer" : 1,
+          "choices" : [
+            "Elle a déjà confirmé qu'elle viendra à dix-neuf heures trente.",
+            "Elle va peut-être arriver vers vingt heures après son cours de yoga.",
+            "Elle ne peut pas venir cette fin de semaine.",
+            "Elle doit travailler samedi soir."
+          ],
+          "prompt" : "Que sait-on de la venue d'Amélie ?",
+          "why" : "Marc explains \"Amélie va peut-être nous rejoindre vers vingt heures après son cours de yoga.\""
+        },
+        {
+          "answer" : 0,
+          "choices" : [
+            "Avant vendredi midi",
+            "Avant samedi matin",
+            "Avant jeudi soir",
+            "Dès ce soir"
+          ],
+          "prompt" : "Quand Marc souhaite-t-il recevoir une réponse ?",
+          "why" : "Marc asks \"Peux-tu me renvoyer un courriel ou un texto avant vendredi midi pour me dire si ça te convient?\""
+        }
+      ],
+      "situation" : "A friend leaves you a voicemail to organize getting together for dinner this weekend.",
+      "speaker" : "A friend named Marc",
+      "title" : "Plans for Saturday Night Supper",
+      "transcript" : "Salut, c'est Marc! Je t'appelle pour organiser notre souper de cette fin de semaine, samedi soir. On pensait aller au nouveau bistro du centre-ville vers dix-neuf heures trente. Julie et Maxime ont déjà confirmé qu'ils viennent, et Amélie va peut-être nous rejoindre vers vingt heures après son cours de yoga. Peux-tu me renvoyer un courriel ou un texto avant vendredi midi pour me dire si ça te convient? J'aimerais réserver la table assez vite. À bientôt!"
+    },
+    {
+      "audio" : {
+        "bytes" : 187355,
+        "file" : "s5.m4a",
+        "languageCode" : "fr-CA",
+        "milliseconds" : 6983,
+        "seconds" : 24.84,
+        "sourceBytes" : 1200028,
+        "voiceName" : "Kore"
+      },
+      "id" : "s5",
+      "keyLines" : [
+        {
+          "gloss" : "this Saturday, November 21, at 6:45 p.m.",
+          "text" : "ce samedi vingt-et-un novembre à dix-huit heures quarante-cinq"
+        },
+        {
+          "gloss" : "a table for eight people in the main dining room",
+          "text" : "une table pour huit personnes dans la salle principale"
+        },
+        {
+          "gloss" : "a fifty-dollar deposit by credit card",
+          "text" : "un dépôt de cinquante dollars par carte de crédit"
+        }
+      ],
+      "kind" : "restaurant",
+      "questions" : [
+        {
+          "answer" : 1,
+          "choices" : [
+            "Six personnes",
+            "Huit personnes",
+            "Dix personnes",
+            "Douze personnes"
+          ],
+          "prompt" : "Pour combien de personnes la table est-elle réservée ?",
+          "why" : "Claire says \"Nous avons bien noté une table pour huit personnes dans la salle principale.\""
+        },
+        {
+          "answer" : 2,
+          "choices" : [
+            "À dix-sept heures",
+            "À dix-huit heures trente",
+            "À dix-huit heures quarante-cinq",
+            "À dix-neuf heures quarante-cinq"
+          ],
+          "prompt" : "À quelle heure la réservation est-elle prévue samedi ?",
+          "why" : "Claire says \"votre réservation pour ce samedi vingt-et-un novembre à dix-huit heures quarante-cinq.\""
+        },
+        {
+          "answer" : 0,
+          "choices" : [
+            "Un dépôt de cinquante dollars par carte de crédit",
+            "Un paiement complet en argent comptant",
+            "Le choix des plats à l'avance",
+            "Un dépôt de cent dollars par virement"
+          ],
+          "prompt" : "Que demande le restaurant pour garantir la table ?",
+          "why" : "Claire states \"nous demandons un dépôt de cinquante dollars par carte de crédit afin de garantir la réservation.\""
+        }
+      ],
+      "situation" : "A restaurant in Saint-Boniface, Winnipeg, calls to confirm a group reservation.",
+      "speaker" : "Restaurant host",
+      "title" : "Table Confirmation in Saint-Boniface",
+      "transcript" : "Bonjour, ici Claire du restaurant La Rivière Rouge à Saint-Boniface, à Winnipeg. Je vous appelle pour confirmer votre réservation pour ce samedi vingt-et-un novembre à dix-huit heures quarante-cinq. Nous avons bien noté une table pour huit personnes dans la salle principale. Comme il s'agit d'un grand groupe, nous demandons un dépôt de cinquante dollars par carte de crédit afin de garantir la réservation. Merci de nous rappeler avant demain, dix-sept heures, pour régler ce paiement."
+    },
+    {
+      "audio" : {
+        "bytes" : 175226,
+        "file" : "s6.m4a",
+        "languageCode" : "fr-CA",
+        "milliseconds" : 6805,
+        "seconds" : 23.04,
+        "sourceBytes" : 1113628,
+        "voiceName" : "Charon"
+      },
+      "id" : "s6",
+      "keyLines" : [
+        {
+          "gloss" : "next Friday, November 27",
+          "text" : "vendredi prochain, le vingt-sept novembre"
+        },
+        {
+          "gloss" : "starting at thirty-five dollars in the upper stands",
+          "text" : "à partir de trente-cinq dollars dans les gradins supérieurs"
+        },
+        {
+          "gloss" : "simply get off at Union Station by subway or commuter train",
+          "text" : "descendez simplement à la station Union en métro ou en train de banlieue"
+        }
+      ],
+      "kind" : "event",
+      "questions" : [
+        {
+          "answer" : 3,
+          "choices" : [
+            "Le samedi vingt-huit novembre",
+            "Le vendredi vingt novembre",
+            "Le dimanche vingt-neuf novembre",
+            "Le vendredi vingt-sept novembre"
+          ],
+          "prompt" : "Quand aura lieu le match de hockey ?",
+          "why" : "The announcement says \"ne manquez pas le grand match de vendredi prochain, le vingt-sept novembre\"."
+        },
+        {
+          "answer" : 1,
+          "choices" : [
+            "À partir de vingt-sept dollars",
+            "À partir de trente-cinq dollars",
+            "À partir de soixante-dix dollars",
+            "À partir de quarante-cinq dollars"
+          ],
+          "prompt" : "Combien coûte un billet dans les gradins supérieurs ?",
+          "why" : "The announcer states \"Les billets sont en vente présentement à partir de trente-cinq dollars dans les gradins supérieurs\"."
+        },
+        {
+          "answer" : 2,
+          "choices" : [
+            "En voiture pour profiter du stationnement gratuit",
+            "En vélo par la piste du bord de l'eau",
+            "En transport en commun jusqu'à la station Union",
+            "En taxi jusqu'à l'entrée principale"
+          ],
+          "prompt" : "Comment l'annonce conseille-t-elle de se rendre à l'aréna ?",
+          "why" : "The announcement advises \"prenez le transport en commun : descendez simplement à la station Union en métro ou en train de banlieue.\""
+        }
+      ],
+      "situation" : "You hear a radio advertisement for an upcoming hockey game in downtown Toronto.",
+      "speaker" : "Radio announcer",
+      "title" : "Downtown Hockey Game on the Radio",
+      "transcript" : "Amateurs de hockey, ne manquez pas le grand match de vendredi prochain, le vingt-sept novembre, à l'aréna du centre-ville de Toronto! La partie commence à dix-neuf heures pile. Les billets sont en vente présentement à partir de trente-cinq dollars dans les gradins supérieurs et soixante-dix dollars près de la patinoire. Pour éviter les embouteillages et les frais de stationnement, prenez le transport en commun : descendez simplement à la station Union en métro ou en train de banlieue."
+    }
+  ],
+  "theme" : "errands-friends",
+  "title" : "Shopping, Errands & Going Out",
+  "voice" : {
+    "calls" : 6,
+    "failures" : 0,
+    "languageCode" : "fr-CA",
+    "model" : "gemini-3.8-flash-tts",
+    "requestedLanguageCode" : "fr-CA",
+    "totalMilliseconds" : 41948
+  },
+  "writer" : {
+    "attempts" : [
+      {
+        "milliseconds" : 50848,
+        "model" : "gemini-4-hydrogen",
+        "outcome" : "ok"
+      }
+    ],
+    "model" : "gemini-4-hydrogen",
+    "project" : "fbailogic26vrt-3049",
+    "requestedModel" : "gemini-4-hydrogen",
+    "servedVersion" : "gemini-4-hydrogen"
+  }
+}

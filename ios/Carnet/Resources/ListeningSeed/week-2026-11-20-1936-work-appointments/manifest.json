@@ -1,0 +1,434 @@
+{
+  "checks" : {
+    "keyLinesDropped" : 0,
+    "notes" : [
+
+    ],
+    "questionsDropped" : 0,
+    "scenesDropped" : 0
+  },
+  "createdAt" : "2026-11-21T00:36:00Z",
+  "format" : 1,
+  "id" : "week-2026-11-20-1936-work-appointments",
+  "scenes" : [
+    {
+      "audio" : {
+        "bytes" : 197364,
+        "file" : "s1.m4a",
+        "languageCode" : "fr-CA",
+        "milliseconds" : 7574,
+        "seconds" : 26.44,
+        "sourceBytes" : 1276828,
+        "voiceName" : "Kore"
+      },
+      "id" : "s1",
+      "keyLines" : [
+        {
+          "gloss" : "a nice weekend",
+          "text" : "une belle fin de semaine"
+        },
+        {
+          "gloss" : "the deadline for the financial report has been moved to Friday at 4:00 p.m.",
+          "text" : "la date limite pour le rapport financier a été déplacée à vendredi 16 h"
+        },
+        {
+          "gloss" : "by email shortly",
+          "text" : "par courriel tantôt"
+        }
+      ],
+      "kind" : "meeting",
+      "questions" : [
+        {
+          "answer" : 2,
+          "choices" : [
+            "Mercredi à 16 h",
+            "Jeudi à 10 h",
+            "Vendredi à 16 h",
+            "Lundi prochain"
+          ],
+          "prompt" : "Quelle est la nouvelle date limite pour le rapport financier ?",
+          "why" : "The speaker says, \"la date limite pour le rapport financier a été déplacée à vendredi 16 h, au lieu de mercredi.\""
+        },
+        {
+          "answer" : 1,
+          "choices" : [
+            "Ouvrir un bureau à Moncton",
+            "Lancer son site web",
+            "Publier un rapport financier",
+            "Organiser une réunion"
+          ],
+          "prompt" : "Que veut faire le nouveau client en janvier ?",
+          "why" : "She mentions the new client, \"la boulangerie Acadienne, qui lance son site web en janvier.\""
+        },
+        {
+          "answer" : 0,
+          "choices" : [
+            "Marc-André",
+            "Le nouveau client",
+            "La gérante",
+            "Toute l'équipe"
+          ],
+          "prompt" : "Qui va présenter le calendrier du projet jeudi ?",
+          "why" : "She states, \"jeudi à 10 h, c'est Marc-André qui présente le calendrier du projet.\""
+        }
+      ],
+      "situation" : "A manager opens the Monday team meeting at an office in Moncton.",
+      "speaker" : "A team manager in Moncton",
+      "title" : "Monday Morning Team Update",
+      "transcript" : "Bonjour tout le monde, j'espère que vous avez passé une belle fin de semaine. J'ai trois points rapides pour notre bureau de Moncton. D'abord, la date limite pour le rapport financier a été déplacée à vendredi 16 h, au lieu de mercredi. Ensuite, nous accueillons un nouveau client cette semaine, la boulangerie Acadienne, qui lance son site web en janvier. Finalement, jeudi à 10 h, c'est Marc-André qui présente le calendrier du projet. Vous recevrez les détails par courriel tantôt."
+    },
+    {
+      "audio" : {
+        "bytes" : 210902,
+        "file" : "s2.m4a",
+        "languageCode" : "fr-CA",
+        "milliseconds" : 7728,
+        "seconds" : 29.04,
+        "sourceBytes" : 1401628,
+        "voiceName" : "Charon"
+      },
+      "id" : "s2",
+      "keyLines" : [
+        {
+          "gloss" : "from IT support",
+          "text" : "du soutien informatique"
+        },
+        {
+          "gloss" : "your new laptop is ready",
+          "text" : "votre nouvel ordinateur portable est prêt"
+        },
+        {
+          "gloss" : "from 7:30 a.m. to 4:30 p.m.",
+          "text" : "de 7 h 30 à 16 h 30"
+        }
+      ],
+      "kind" : "voicemail",
+      "questions" : [
+        {
+          "answer" : 1,
+          "choices" : [
+            "Pour commander un ordinateur",
+            "Pour réinitialiser son mot de passe",
+            "Pour prendre rendez-vous",
+            "Pour vérifier ses heures de travail"
+          ],
+          "prompt" : "Pourquoi l'employé doit-il utiliser le portail interne aujourd'hui ?",
+          "why" : "Karim explains that the password expires tomorrow at noon and says, \"Vous devez le réinitialiser aujourd'hui sur le portail interne.\""
+        },
+        {
+          "answer" : 2,
+          "choices" : [
+            "À la réception principale",
+            "Dans la salle 2218",
+            "Au comptoir de la salle 304",
+            "Sur le bureau de Karim"
+          ],
+          "prompt" : "Où se trouve le nouvel ordinateur portable ?",
+          "why" : "He tells the employee, \"Vous pouvez passer le chercher au comptoir de la salle 304.\""
+        },
+        {
+          "answer" : 3,
+          "choices" : [
+            "À 7 h 30",
+            "À midi",
+            "À 16 h",
+            "À 16 h 30"
+          ],
+          "prompt" : "À quelle heure ferme le comptoir du soutien informatique ?",
+          "why" : "He specifies, \"Nos heures d'ouverture sont de 7 h 30 à 16 h 30, du lundi au vendredi.\""
+        }
+      ],
+      "situation" : "An IT specialist leaves a voicemail for an employee at an Ottawa office.",
+      "speaker" : "An IT help desk technician in Ottawa",
+      "title" : "IT Help Desk Message",
+      "transcript" : "Bonjour Mathieu, ici Karim du soutien informatique à notre bureau d'Ottawa. Je vous laisse un message parce que votre mot de passe expire demain à midi. Vous devez le réinitialiser aujourd'hui sur le portail interne. Aussi, votre nouvel ordinateur portable est prêt. Vous pouvez passer le chercher au comptoir de la salle 304. Nos heures d'ouverture sont de 7 h 30 à 16 h 30, du lundi au vendredi. Si vous avez un problème, rappelez-nous au poste 2218. Merci et bonne journée."
+    },
+    {
+      "audio" : {
+        "bytes" : 213682,
+        "file" : "s3.m4a",
+        "languageCode" : "fr-CA",
+        "milliseconds" : 8218,
+        "seconds" : 29.8,
+        "sourceBytes" : 1438108,
+        "voiceName" : "Aoede"
+      },
+      "id" : "s3",
+      "keyLines" : [
+        {
+          "gloss" : "a fire drill will take place at 2:15 p.m.",
+          "text" : "un exercice d'incendie aura lieu à 14 h 15"
+        },
+        {
+          "gloss" : "close your office door without locking it",
+          "text" : "fermer la porte de votre bureau sans la verrouiller"
+        },
+        {
+          "gloss" : "the assembly point",
+          "text" : "le point de rassemblement"
+        }
+      ],
+      "kind" : "office",
+      "questions" : [
+        {
+          "answer" : 0,
+          "choices" : [
+            "Mercredi à 14 h 15",
+            "Mercredi à 15 h 15",
+            "Vendredi à 14 h 15",
+            "Mardi à 14 h 30"
+          ],
+          "prompt" : "Quand aura lieu l'exercice d'incendie ?",
+          "why" : "The announcement states, \"Ce mercredi 25 novembre, un exercice d'incendie aura lieu à 14 h 15.\""
+        },
+        {
+          "answer" : 2,
+          "choices" : [
+            "La laisser grande ouverte",
+            "La verrouiller à clé",
+            "La fermer sans la verrouiller",
+            "Prendre l'ascenseur juste à côté"
+          ],
+          "prompt" : "Que faut-il faire avec la porte du bureau avant de sortir ?",
+          "why" : "Employees are instructed to \"fermer la porte de votre bureau sans la verrouiller et utiliser les escaliers de secours.\""
+        },
+        {
+          "answer" : 1,
+          "choices" : [
+            "Dans le stationnement arrière",
+            "Devant l'entrée du parc",
+            "Sur le trottoir devant la tour",
+            "À l'arrêt d'autobus"
+          ],
+          "prompt" : "Où le personnel doit-il se rassembler dehors ?",
+          "why" : "The speaker directs everyone to \"le point de rassemblement situé devant l'entrée du parc, de l'autre côté de la rue.\""
+        }
+      ],
+      "situation" : "A public address announcement informs staff in a Toronto office tower about an upcoming safety drill.",
+      "speaker" : "A building safety coordinator in Toronto",
+      "title" : "Building Fire Drill Notice",
+      "transcript" : "Attention à tout le personnel de la tour Wellington à Toronto. Ce mercredi 25 novembre, un exercice d'incendie aura lieu à 14 h 15. Dès que l'alarme sonne, veuillez arrêter votre travail, fermer la porte de votre bureau sans la verrouiller et utiliser les escaliers de secours. N'utilisez jamais les ascenseurs. Une fois à l'extérieur, dirigez-vous vers le point de rassemblement situé devant l'entrée du parc, de l'autre côté de la rue. L'exercice durera environ quinze minutes. Merci de votre collaboration."
+    },
+    {
+      "audio" : {
+        "bytes" : 178728,
+        "file" : "s4.m4a",
+        "languageCode" : "fr-CA",
+        "milliseconds" : 6937,
+        "seconds" : 23.44,
+        "sourceBytes" : 1132828,
+        "voiceName" : "Puck"
+      },
+      "id" : "s4",
+      "keyLines" : [
+        {
+          "gloss" : "your dental cleaning",
+          "text" : "votre nettoyage de dents"
+        },
+        {
+          "gloss" : "a $65 fee to be paid on the spot",
+          "text" : "des frais de 65 dollars à payer sur place"
+        },
+        {
+          "gloss" : "at least 48 hours in advance",
+          "text" : "au moins 48 heures d'avance"
+        }
+      ],
+      "kind" : "clinic",
+      "questions" : [
+        {
+          "answer" : 1,
+          "choices" : [
+            "Mardi 24 novembre à 9 h 15",
+            "Mardi 24 novembre à 9 h 45",
+            "Mercredi 25 novembre à 9 h 45",
+            "Mardi prochain à 10 h 45"
+          ],
+          "prompt" : "Quand aura lieu le rendez-vous de nettoyage ?",
+          "why" : "The receptionist says, \"Je vous appelle pour confirmer votre nettoyage de dents mardi prochain, le 24 novembre, à 9 h 45.\""
+        },
+        {
+          "answer" : 2,
+          "choices" : [
+            "48 dollars",
+            "50 dollars",
+            "65 dollars",
+            "95 dollars"
+          ],
+          "prompt" : "Combien coûtent les radiographies non couvertes par l'assurance ?",
+          "why" : "He notes that the X-rays are not covered and add \"des frais de 65 dollars à payer sur place.\""
+        },
+        {
+          "answer" : 3,
+          "choices" : [
+            "Payer les frais en ligne",
+            "Apporter sa carte d'assurance",
+            "Prévenir au moins 24 heures d'avance",
+            "Prévenir au moins 48 heures d'avance"
+          ],
+          "prompt" : "Que faut-il faire pour éviter les frais d'annulation de 50 dollars ?",
+          "why" : "He warns, \"veuillez nous prévenir au moins 48 heures d'avance pour éviter des frais de 50 dollars.\""
+        }
+      ],
+      "situation" : "A receptionist from a dental clinic in Saint-Boniface calls to confirm an upcoming appointment.",
+      "speaker" : "A dental clinic receptionist in Winnipeg",
+      "title" : "Dental Cleaning Confirmation",
+      "transcript" : "Bonjour madame Gagnon, c'est Nicolas de la clinique dentaire Saint-Boniface à Winnipeg. Je vous appelle pour confirmer votre nettoyage de dents mardi prochain, le 24 novembre, à 9 h 45. Notez que les radiographies prévues cette année ne sont pas couvertes par votre assurance, ce qui représente des frais de 65 dollars à payer sur place. Aussi, si vous devez annuler, veuillez nous prévenir au moins 48 heures d'avance pour éviter des frais de 50 dollars. À mardi !"
+    },
+    {
+      "audio" : {
+        "bytes" : 181717,
+        "file" : "s5.m4a",
+        "languageCode" : "fr-CA",
+        "milliseconds" : 6451,
+        "seconds" : 23.76,
+        "sourceBytes" : 1148188,
+        "voiceName" : "Kore"
+      },
+      "id" : "s5",
+      "keyLines" : [
+        {
+          "gloss" : "your winter tires are now installed",
+          "text" : "vos pneus d'hiver sont maintenant posés"
+        },
+        {
+          "gloss" : "115 dollars, taxes included",
+          "text" : "115 dollars, taxes comprises"
+        },
+        {
+          "gloss" : "starting at 3:30 p.m.",
+          "text" : "à partir de 15 h 30"
+        }
+      ],
+      "kind" : "voicemail",
+      "questions" : [
+        {
+          "answer" : 0,
+          "choices" : [
+            "La pose des pneus d'hiver",
+            "Un changement d'huile",
+            "La réparation des freins",
+            "Le lavage complet"
+          ],
+          "prompt" : "Quel service a été effectué sur la voiture ?",
+          "why" : "Julie says, \"vos pneus d'hiver sont maintenant posés sur votre voiture et que la pression a été vérifiée.\""
+        },
+        {
+          "answer" : 2,
+          "choices" : [
+            "105 dollars avant taxes",
+            "115 dollars avant taxes",
+            "115 dollars, taxes comprises",
+            "150 dollars, taxes comprises"
+          ],
+          "prompt" : "Quel est le montant total à payer ?",
+          "why" : "She states, \"Le total pour l'installation et l'équilibrage s'élève à 115 dollars, taxes comprises.\""
+        },
+        {
+          "answer" : 1,
+          "choices" : [
+            "À partir de 8 h",
+            "À partir de 15 h 30",
+            "À partir de 16 h 30",
+            "À partir de 18 h"
+          ],
+          "prompt" : "À partir de quelle heure peut-on récupérer la voiture aujourd'hui ?",
+          "why" : "She says, \"Vous pouvez venir chercher votre auto dès aujourd'hui à partir de 15 h 30\"."
+        }
+      ],
+      "situation" : "An auto repair shop in Sudbury leaves a voicemail letting a customer know their car is ready.",
+      "speaker" : "An auto garage receptionist in Sudbury",
+      "title" : "Winter Tires Ready",
+      "transcript" : "Bonjour monsieur Tremblay, ici Julie du garage Nord-Auto à Sudbury. Je vous appelle pour vous dire que vos pneus d'hiver sont maintenant posés sur votre voiture et que la pression a été vérifiée. Le total pour l'installation et l'équilibrage s'élève à 115 dollars, taxes comprises. Vous pouvez venir chercher votre auto dès aujourd'hui à partir de 15 h 30, ou bien demain matin dès 8 h. Le garage ferme à 18 h ce soir. Passez une belle fin de journée !"
+    },
+    {
+      "audio" : {
+        "bytes" : 195016,
+        "file" : "s6.m4a",
+        "languageCode" : "fr-CA",
+        "milliseconds" : 7354,
+        "seconds" : 26.36,
+        "sourceBytes" : 1272988,
+        "voiceName" : "Charon"
+      },
+      "id" : "s6",
+      "keyLines" : [
+        {
+          "gloss" : "Currently, we have an opening available",
+          "text" : "Présentement, nous avons une place disponible"
+        },
+        {
+          "gloss" : "58 dollars, before tax",
+          "text" : "58 dollars, avant taxes"
+        },
+        {
+          "gloss" : "which time suits you best",
+          "text" : "quel moment vous convient le mieux"
+        }
+      ],
+      "kind" : "salon",
+      "questions" : [
+        {
+          "answer" : 1,
+          "choices" : [
+            "Vendredi à 13 h ou samedi à 10 h 15",
+            "Samedi à 10 h 15 ou lundi à 17 h",
+            "Samedi à 13 h ou lundi à 17 h",
+            "Vendredi à 17 h ou samedi à 10 h 15"
+          ],
+          "prompt" : "Quelles nouvelles plages horaires le salon propose-t-il ?",
+          "why" : "Éric offers, \"nous avons une place disponible samedi matin à 10 h 15, ou lundi prochain à 17 h.\""
+        },
+        {
+          "answer" : 2,
+          "choices" : [
+            "48 dollars avant taxes",
+            "58 dollars taxes comprises",
+            "58 dollars avant taxes",
+            "68 dollars avant taxes"
+          ],
+          "prompt" : "Combien coûte la coupe de cheveux ?",
+          "why" : "He says, \"votre coupe de cheveux coûte 58 dollars, avant taxes.\""
+        },
+        {
+          "answer" : 3,
+          "choices" : [
+            "Avant 10 h 15",
+            "Avant 13 h",
+            "Avant 16 h",
+            "Avant 17 h"
+          ],
+          "prompt" : "Avant quelle heure Sophie doit-elle rappeler le salon aujourd'hui ?",
+          "why" : "He asks, \"Pouvez-vous nous rappeler avant 17 h aujourd'hui pour confirmer quel moment vous convient le mieux ?\""
+        }
+      ],
+      "situation" : "A hair salon calls a client to move her Friday appointment to a new day and time.",
+      "speaker" : "A hair salon receptionist in a Canadian city",
+      "title" : "Rescheduling a Haircut",
+      "transcript" : "Bonjour Sophie, c'est Éric du salon de coiffure Éclat. Malheureusement, votre coiffeuse est absente ce vendredi, donc nous devons déplacer votre rendez-vous de 13 h. Présentement, nous avons une place disponible samedi matin à 10 h 15, ou lundi prochain à 17 h. Comme prévu, votre coupe de cheveux coûte 58 dollars, avant taxes. Pouvez-vous nous rappeler avant 17 h aujourd'hui pour confirmer quel moment vous convient le mieux ? Merci beaucoup et à bientôt !"
+    }
+  ],
+  "theme" : "work-appointments",
+  "title" : "Office Life and Appointments",
+  "voice" : {
+    "calls" : 6,
+    "failures" : 0,
+    "languageCode" : "fr-CA",
+    "model" : "gemini-3.8-flash-tts",
+    "requestedLanguageCode" : "fr-CA",
+    "totalMilliseconds" : 44262
+  },
+  "writer" : {
+    "attempts" : [
+      {
+        "milliseconds" : 47613,
+        "model" : "gemini-4-hydrogen",
+        "outcome" : "ok"
+      }
+    ],
+    "model" : "gemini-4-hydrogen",
+    "project" : "fbailogic26vrt-3049",
+    "requestedModel" : "gemini-4-hydrogen",
+    "servedVersion" : "gemini-4-hydrogen"
+  }
+}

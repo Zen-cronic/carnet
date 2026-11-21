@@ -49,18 +49,36 @@ struct PackThemeTests {
     for place in ["Ottawa", "Moncton", "Sudbury", "Saint-Boniface"] { #expect(SceneDraft.instructions.contains(place)) }
   }
 
-  /// The shipped packs' titles, scene set-ups, speakers and glosses don't advertise one city or province.
-  /// (A transcript may still name a place; the audio is left as it was recorded.)
-  @Test func bundledPackLabelsStayCanadian() throws {
+  /// Everything the shipped packs say, in French or English, stays Canadian rather than pointing at one
+  /// province: titles, set-ups, speakers, transcripts, questions, choices, explanations, key lines and glosses.
+  @Test func bundledPacksStayCanadian() throws {
     guard let root = PackStore.bundledSeedRoot else { return }
     let packs = PackStore(root: root).list()
     #expect(!packs.isEmpty)
     for pack in packs {
-      let labels = [pack.title] + pack.scenes.flatMap { [$0.title, $0.situation, $0.speaker] + $0.keyLines.map(\.gloss) }
-      for text in labels {
-        for word in ["Québec", "Quebec", "Montréal", "Montreal", "STM", "RAMQ"] { #expect(!text.contains(word), "\(pack.id): \(text)") }
+      for (field, text) in bundledText(pack) {
+        for place in ["Québec", "Quebec", "Montréal", "Montreal"] {
+          #expect(!text.localizedCaseInsensitiveContains(place), "\(pack.id) \(field): \(text)")
+        }
+        let words = Set(text.components(separatedBy: CharacterSet.alphanumerics.inverted))
+        for acronym in ["STM", "RAMQ"] { #expect(!words.contains(acronym), "\(pack.id) \(field): \(text)") }
       }
     }
+  }
+
+  /// Every string a pack shows or plays, labelled by where it comes from.
+  func bundledText(_ pack: ListeningPack) -> [(String, String)] {
+    var out = [("title", pack.title)]
+    for scene in pack.scenes {
+      let at = scene.id
+      out += [("\(at) title", scene.title), ("\(at) set-up", scene.situation), ("\(at) speaker", scene.speaker),
+              ("\(at) transcript", scene.transcript)]
+      for q in scene.questions {
+        out += [("\(at) question", q.prompt), ("\(at) why", q.why)] + q.choices.map { ("\(at) choice", $0) }
+      }
+      for line in scene.keyLines { out += [("\(at) key line", line.text), ("\(at) gloss", line.gloss)] }
+    }
+    return out
   }
 
   @Test func themedPromptListsTheThemesSituations() {
@@ -145,6 +163,15 @@ struct PackThemeTests {
     #expect(SceneView.icon(for: "Restaurant") == "fork.knife")
   }
 
+  #if DEBUG
+    /// `-packThemes` takes theme ids and `default` (the everyday set, no theme); unknown names are skipped.
+    @Test func packRunThemesAcceptTheDefaultSet() {
+      let picked = PackRun.themes(count: 4, listed: "class-transit, default,nope,errands-friends")
+      #expect(picked.map { $0?.id } == ["class-transit", nil, "errands-friends"])
+      #expect(PackRun.themes(count: 2, listed: nil).map { $0?.id } == PackTheme.all.prefix(2).map(\.id))
+    }
+  #endif
+
   /// When review drops every scene, the error says how many were drafted and why they were dropped.
   @Test func aPackWithNoUsableScenesSaysWhy() async throws {
     let store = tempStore()
@@ -176,7 +203,7 @@ struct PackThemeTests {
   }
 
   /// The packs shipped with the app: each names the project that made it, themes don't repeat,
-  /// transcripts stay in daily life, and together they stay small.
+  /// everything they say stays in daily life (no family members, no deaths), and together they stay small.
   @Test func bundledPacksAreLabelledVariedAndSmall() throws {
     guard let root = PackStore.bundledSeedRoot else { return }
     let packs = PackStore(root: root).list()
@@ -185,7 +212,11 @@ struct PackThemeTests {
       #expect(!(pack.writer.project ?? "").isEmpty, "\(pack.id) has no project")
       if let theme = pack.theme { #expect(PackTheme.named(theme) != nil, "\(pack.id): unknown theme \(theme)") }
       for scene in pack.scenes {
-        #expect(offTopic(scene.transcript, words: offTopicFrench).isEmpty, "\(pack.id)/\(scene.id): \(offTopic(scene.transcript, words: offTopicFrench))")
+        // `why` is English but quotes the transcript, so it is checked with the French words.
+        let french = [scene.transcript] + scene.keyLines.map(\.text) + scene.questions.flatMap { [$0.prompt, $0.why] + $0.choices }
+        for text in french { #expect(offTopic(text, words: offTopicFrench).isEmpty, "\(pack.id)/\(scene.id): \(text)") }
+        let english = [scene.title, scene.situation, scene.speaker] + scene.keyLines.map(\.gloss)
+        for text in english { #expect(offTopic(text, words: offTopicEnglish).isEmpty, "\(pack.id)/\(scene.id): \(text)") }
       }
     }
     let themes = packs.compactMap(\.theme)

@@ -1,0 +1,438 @@
+{
+  "checks" : {
+    "keyLinesDropped" : 0,
+    "notes" : [
+
+    ],
+    "questionsDropped" : 0,
+    "scenesDropped" : 0
+  },
+  "createdAt" : "2026-11-21T00:34:01Z",
+  "format" : 1,
+  "id" : "week-2026-11-20-1934-class-transit",
+  "scenes" : [
+    {
+      "audio" : {
+        "bytes" : 215648,
+        "file" : "s1.m4a",
+        "languageCode" : "fr-CA",
+        "milliseconds" : 8350,
+        "seconds" : 29.76,
+        "sourceBytes" : 1436188,
+        "voiceName" : "Kore"
+      },
+      "id" : "s1",
+      "keyLines" : [
+        {
+          "gloss" : "will take place on Thursday, November 26, from 6:30 p.m. to 8:00 p.m.",
+          "text" : "aura lieu jeudi le 26 novembre, de 18 h 30 à 20 h"
+        },
+        {
+          "gloss" : "in room 304, on the third floor",
+          "text" : "dans la salle 304, au troisième étage"
+        },
+        {
+          "gloss" : "send me an email (courriel is standard Canadian French for email)",
+          "text" : "envoyez-moi un courriel"
+        }
+      ],
+      "kind" : "school",
+      "questions" : [
+        {
+          "answer" : 0,
+          "choices" : [
+            "Jeudi 26 novembre à 18 h 30, dans la salle 304",
+            "Mardi 24 novembre à 18 h 30, dans la salle 304",
+            "Jeudi 26 novembre à 20 h, au deuxième étage",
+            "Jeudi 26 novembre à 18 h 30, dans la salle habituelle"
+          ],
+          "prompt" : "Quand et où aura lieu l'évaluation orale ?",
+          "why" : "The teacher says, \"notre évaluation orale aura lieu jeudi le 26 novembre, de 18 h 30 à 20 h\" and \"le test se passera dans la salle 304\"."
+        },
+        {
+          "answer" : 2,
+          "choices" : [
+            "Écrire un article de deux pages pour mardi soir",
+            "Lire un journal entier pendant trois minutes",
+            "Résumer en trois minutes un article de journal d'environ deux pages",
+            "Préparer des questions pour le centre communautaire"
+          ],
+          "prompt" : "Que doivent préparer les étudiants pour le test ?",
+          "why" : "She explains, \"vous devez choisir un article de journal d'environ deux pages et résumer les idées principales pendant trois minutes.\""
+        },
+        {
+          "answer" : 1,
+          "choices" : [
+            "Jeudi matin",
+            "Mardi soir",
+            "Lundi après-midi",
+            "Mercredi soir"
+          ],
+          "prompt" : "Quelle est la date limite pour poser des questions par courriel ?",
+          "why" : "She concludes, \"Si vous avez des questions, envoyez-moi un courriel avant mardi soir.\""
+        }
+      ],
+      "situation" : "You are in an evening French class for adults at the Saint-Boniface community centre in Winnipeg as the teacher makes an announcement.",
+      "speaker" : "A French teacher",
+      "title" : "Oral Test Announcement",
+      "transcript" : "Bonjour tout le monde, j'ai une annonce importante avant de commencer le cours. La semaine prochaine, notre évaluation orale aura lieu jeudi le 26 novembre, de 18 h 30 à 20 h. Attention, nous ne serons pas ici : le test se passera dans la salle 304, au troisième étage du centre communautaire de Saint-Boniface. Pour vous préparer, vous devez choisir un article de journal d'environ deux pages et résumer les idées principales pendant trois minutes. Si vous avez des questions, envoyez-moi un courriel avant mardi soir."
+    },
+    {
+      "audio" : {
+        "bytes" : 180329,
+        "file" : "s2.m4a",
+        "languageCode" : "fr-CA",
+        "milliseconds" : 6641,
+        "seconds" : 23.96,
+        "sourceBytes" : 1157788,
+        "voiceName" : "Charon"
+      },
+      "id" : "s2",
+      "keyLines" : [
+        {
+          "gloss" : "We could meet up on Monday evening",
+          "text" : "On pourrait se retrouver lundi soir"
+        },
+        {
+          "gloss" : "I can be there at 5:45 p.m., just before dinner (souper means dinner in Canadian French)",
+          "text" : "je peux être là à 17 h 45, juste avant le souper"
+        },
+        {
+          "gloss" : "your notebook",
+          "text" : "ton cahier de notes"
+        }
+      ],
+      "kind" : "voicemail",
+      "questions" : [
+        {
+          "answer" : 3,
+          "choices" : [
+            "À la bibliothèque publique",
+            "Dans une salle de classe à Moncton",
+            "Au travail de Marc",
+            "Au café sur la rue Main"
+          ],
+          "prompt" : "Où Marc propose-t-il de se retrouver pour réviser ?",
+          "why" : "Marc suggests meeting \"au café sur la rue Main, juste à côté de la bibliothèque publique.\""
+        },
+        {
+          "answer" : 1,
+          "choices" : [
+            "À 17 h",
+            "À 17 h 45",
+            "À 18 h 30",
+            "Juste après le souper"
+          ],
+          "prompt" : "À quelle heure Marc peut-il arriver ?",
+          "why" : "He says, \"Je finis de travailler à 17 h, donc je peux être là à 17 h 45\"."
+        },
+        {
+          "answer" : 0,
+          "choices" : [
+            "Un cahier de notes et l'article choisi",
+            "Un dictionnaire et un ordinateur",
+            "Des exercices de grammaire et un journal",
+            "Seulement l'article de journal"
+          ],
+          "prompt" : "Que faut-il apporter à cette séance de révision ?",
+          "why" : "He reminds his classmate: \"N'oublie pas d'apporter ton cahier de notes et l'article que tu as choisi pour ta présentation.\""
+        }
+      ],
+      "situation" : "You check your phone in Moncton, New Brunswick, and listen to a voicemail from a classmate in your French course.",
+      "speaker" : "Marc, a classmate",
+      "title" : "Planning a Study Session",
+      "transcript" : "Salut, c'est Marc de ton cours de français à Moncton. J'espère que tu vas bien. Est-ce que tu veux réviser avec moi pour l'examen oral avant jeudi ? On pourrait se retrouver lundi soir au café sur la rue Main, juste à côté de la bibliothèque publique. Je finis de travailler à 17 h, donc je peux être là à 17 h 45, juste avant le souper. N'oublie pas d'apporter ton cahier de notes et l'article que tu as choisi pour ta présentation. Rappelle-moi dès que tu peux !"
+    },
+    {
+      "audio" : {
+        "bytes" : 213702,
+        "file" : "s3.m4a",
+        "languageCode" : "fr-CA",
+        "milliseconds" : 8200,
+        "seconds" : 29.44,
+        "sourceBytes" : 1420828,
+        "voiceName" : "Aoede"
+      },
+      "id" : "s3",
+      "keyLines" : [
+        {
+          "gloss" : "the deadline to register is Friday, December 4 at 4:00 p.m.",
+          "text" : "la date limite pour vous inscrire est vendredi le 4 décembre à 16 h"
+        },
+        {
+          "gloss" : "Currently, the regular rate for twelve weeks is $385, textbooks included.",
+          "text" : "Présentement, le tarif régulier pour douze semaines est de 385 $, manuels inclus."
+        },
+        {
+          "gloss" : "your driver's licence or your provincial health card (carte santé)",
+          "text" : "votre permis de conduire ou votre carte santé"
+        }
+      ],
+      "kind" : "school",
+      "questions" : [
+        {
+          "answer" : 1,
+          "choices" : [
+            "En janvier",
+            "Vendredi le 4 décembre à 16 h",
+            "Jeudi le 3 décembre à 16 h",
+            "Vendredi le 4 décembre à 18 h"
+          ],
+          "prompt" : "Quelle est la date limite pour s'inscrire à la session d'hiver ?",
+          "why" : "The receptionist states, \"la date limite pour vous inscrire est vendredi le 4 décembre à 16 h.\""
+        },
+        {
+          "answer" : 2,
+          "choices" : [
+            "350 $, sans les manuels",
+            "385 $, sans les manuels",
+            "385 $, avec les manuels",
+            "485 $, manuels inclus"
+          ],
+          "prompt" : "Combien coûte la session de douze semaines ?",
+          "why" : "She says, \"le tarif régulier pour douze semaines est de 385 $, manuels inclus.\""
+        },
+        {
+          "answer" : 3,
+          "choices" : [
+            "Seulement un permis de conduire",
+            "Une carte de débit et un passeport",
+            "Une photo récente et un formulaire signé",
+            "Une pièce d'identité avec photo et l'attestation du niveau précédent"
+          ],
+          "prompt" : "Quels documents faut-il apporter pour finaliser l'inscription ?",
+          "why" : "She explains, \"vous devez apporter une pièce d'identité avec photo, comme votre permis de conduire ou votre carte santé, ainsi que votre attestation du niveau précédent.\""
+        }
+      ],
+      "situation" : "You stop by the front desk of a language school in Sudbury to ask how to sign up for the next French session.",
+      "speaker" : "A language school receptionist",
+      "title" : "Winter Session Registration",
+      "transcript" : "Bonjour, je peux vous renseigner pour la session d'hiver à notre école de langues de Sudbury. Les cours recommencent en janvier, mais la date limite pour vous inscrire est vendredi le 4 décembre à 16 h. Présentement, le tarif régulier pour douze semaines est de 385 $, manuels inclus. Pour finaliser votre dossier au comptoir, vous devez apporter une pièce d'identité avec photo, comme votre permis de conduire ou votre carte santé, ainsi que votre attestation du niveau précédent. Vous pouvez payer par carte de débit."
+    },
+    {
+      "audio" : {
+        "bytes" : 214399,
+        "file" : "s4.m4a",
+        "languageCode" : "fr-CA",
+        "milliseconds" : 8014,
+        "seconds" : 29.64,
+        "sourceBytes" : 1430428,
+        "voiceName" : "Puck"
+      },
+      "id" : "s4",
+      "keyLines" : [
+        {
+          "gloss" : "Due to road work",
+          "text" : "En raison de travaux routiers"
+        },
+        {
+          "gloss" : "is currently detoured toward Elgin Street until 11:00 p.m.",
+          "text" : "est présentement dévié vers la rue Elgin jusqu'à 23 h"
+        },
+        {
+          "gloss" : "are not served today",
+          "text" : "ne sont pas desservis aujourd'hui"
+        },
+        {
+          "gloss" : "right after the traffic light",
+          "text" : "juste après le feu de circulation"
+        }
+      ],
+      "kind" : "bus",
+      "questions" : [
+        {
+          "answer" : 1,
+          "choices" : [
+            "À cause d'un accident sur la rue Elgin",
+            "En raison de travaux routiers sur la rue Bank",
+            "À cause d'une manifestation sur l'avenue Laurier",
+            "Parce que le parc est fermé jusqu'à 23 h"
+          ],
+          "prompt" : "Pourquoi l'autobus numéro 7 suit-il un trajet différent ?",
+          "why" : "The announcement states, \"En raison de travaux routiers sur la rue Bank au centre-ville d'Ottawa, l'autobus numéro 7 est présentement dévié\"."
+        },
+        {
+          "answer" : 2,
+          "choices" : [
+            "Elgin et Laurier",
+            "Bank et Elgin",
+            "Somerset et Gladstone",
+            "Somerset et Laurier"
+          ],
+          "prompt" : "Quels sont les deux arrêts qui ne sont pas desservis aujourd'hui ?",
+          "why" : "It says, \"les arrêts situés aux intersections de la rue Somerset et de la rue Gladstone ne sont pas desservis aujourd'hui.\""
+        },
+        {
+          "answer" : 0,
+          "choices" : [
+            "À l'arrêt temporaire devant le parc sur l'avenue Laurier",
+            "À l'intersection des rues Bank et Gladstone",
+            "Juste avant le feu de circulation sur la rue Elgin",
+            "À la gare centrale d'Ottawa"
+          ],
+          "prompt" : "Où doivent descendre les passagers pour ce secteur ?",
+          "why" : "Passengers are told they \"doivent utiliser l'arrêt temporaire devant le parc, juste après le feu de circulation sur l'avenue Laurier.\""
+        }
+      ],
+      "situation" : "You are riding a city bus in downtown Ottawa when an announcement explains a detour.",
+      "speaker" : "A bus driver",
+      "title" : "Downtown Bus Detour",
+      "transcript" : "Mesdames et messieurs, votre attention s'il vous plaît. En raison de travaux routiers sur la rue Bank au centre-ville d'Ottawa, l'autobus numéro 7 est présentement dévié vers la rue Elgin jusqu'à 23 h ce soir. Par conséquent, les arrêts situés aux intersections de la rue Somerset et de la rue Gladstone ne sont pas desservis aujourd'hui. Les passagers qui souhaitent descendre dans ce secteur doivent utiliser l'arrêt temporaire devant le parc, juste après le feu de circulation sur l'avenue Laurier. Merci de votre compréhension et bonne journée."
+    },
+    {
+      "audio" : {
+        "bytes" : 213373,
+        "file" : "s5.m4a",
+        "languageCode" : "fr-CA",
+        "milliseconds" : 8175,
+        "seconds" : 29.64,
+        "sourceBytes" : 1430428,
+        "voiceName" : "Kore"
+      },
+      "id" : "s5",
+      "keyLines" : [
+        {
+          "gloss" : "Commuter train number 412",
+          "text" : "Le train de banlieue numéro 412"
+        },
+        {
+          "gloss" : "will be delayed by about 25 minutes",
+          "text" : "aura un retard d'environ 25 minutes"
+        },
+        {
+          "gloss" : "please note a platform change",
+          "text" : "veuillez noter un changement de quai"
+        }
+      ],
+      "kind" : "train",
+      "questions" : [
+        {
+          "answer" : 2,
+          "choices" : [
+            "17 h 20",
+            "17 h 25",
+            "17 h 45",
+            "18 h 05"
+          ],
+          "prompt" : "Quelle est la nouvelle heure de départ du train 412 pour Oshawa ?",
+          "why" : "The announcer says, \"Le nouveau départ est maintenant prévu à 17 h 45.\""
+        },
+        {
+          "answer" : 0,
+          "choices" : [
+            "À cause d'un problème technique sur la voie",
+            "À cause des travaux routiers",
+            "À cause de la météo à Oshawa",
+            "À cause d'un changement d'horaire hebdomadaire"
+          ],
+          "prompt" : "Pourquoi le train est-il en retard ?",
+          "why" : "The announcement explains the delay is \"en raison d'un problème technique sur la voie.\""
+        },
+        {
+          "answer" : 3,
+          "choices" : [
+            "Au quai numéro 3",
+            "Au quai numéro 4",
+            "Au quai numéro 12",
+            "Au quai numéro 9"
+          ],
+          "prompt" : "À quel quai les passagers doivent-ils se rendre ?",
+          "why" : "She announces, \"le train n'embarquera plus au quai numéro 3, mais au quai numéro 9.\""
+        }
+      ],
+      "situation" : "You are waiting at Union Station in Toronto for your evening commuter train when a station announcement comes on.",
+      "speaker" : "A station announcer",
+      "title" : "Delayed Commuter Train",
+      "transcript" : "Attention aux voyageurs à la gare Union de Toronto. Le train de banlieue numéro 412 à destination d'Oshawa, prévu initialement à 17 h 20, aura un retard d'environ 25 minutes en raison d'un problème technique sur la voie. Le nouveau départ est maintenant prévu à 17 h 45. De plus, veuillez noter un changement de quai : le train n'embarquera plus au quai numéro 3, mais au quai numéro 9. Nous vous invitons à suivre les écrans d'affichage dans le hall principal."
+    },
+    {
+      "audio" : {
+        "bytes" : 193298,
+        "file" : "s6.m4a",
+        "languageCode" : "fr-CA",
+        "milliseconds" : 7628,
+        "seconds" : 25.96,
+        "sourceBytes" : 1253788,
+        "voiceName" : "Charon"
+      },
+      "id" : "s6",
+      "keyLines" : [
+        {
+          "gloss" : "this weekend (fin de semaine is standard Canadian French for weekend)",
+          "text" : "cette fin de semaine"
+        },
+        {
+          "gloss" : "Free shuttle buses will run every eight minutes",
+          "text" : "Des autobus navettes gratuits circuleront toutes les huit minutes"
+        },
+        {
+          "gloss" : "will resume Monday morning starting at 5:30 a.m.",
+          "text" : "reprendra lundi matin dès 5 h 30"
+        }
+      ],
+      "kind" : "metro",
+      "questions" : [
+        {
+          "answer" : 1,
+          "choices" : [
+            "Toute la ligne dans la ville",
+            "Entre les stations Université et Centre-Ville",
+            "Seulement la station Université",
+            "Entre les stations Centre-Ville et Gare"
+          ],
+          "prompt" : "Quelle section de la ligne de train léger est fermée cette fin de semaine ?",
+          "why" : "The message announces, \"la ligne sera complètement fermée cette fin de semaine, entre les stations Université et Centre-Ville\"."
+        },
+        {
+          "answer" : 2,
+          "choices" : [
+            "Toutes les cinq minutes",
+            "Toutes les quinze minutes",
+            "Toutes les huit minutes",
+            "Toutes les trente minutes"
+          ],
+          "prompt" : "À quelle fréquence passent les autobus navettes gratuits ?",
+          "why" : "It states, \"Des autobus navettes gratuits circuleront toutes les huit minutes entre les deux stations\"."
+        },
+        {
+          "answer" : 0,
+          "choices" : [
+            "Lundi matin à 5 h 30",
+            "Dimanche soir à 20 h",
+            "Lundi matin à 5 h",
+            "Samedi soir à 23 h"
+          ],
+          "prompt" : "Quand le service normal reprendra-t-il ?",
+          "why" : "The announcement ends with, \"Le service normal du train léger reprendra lundi matin dès 5 h 30.\""
+        }
+      ],
+      "situation" : "You are entering a light-rail station in a Canadian city and hear a service notice about the upcoming weekend.",
+      "speaker" : "A transit service announcer",
+      "title" : "Weekend Light-Rail Closure",
+      "transcript" : "Avis important aux usagers du train léger. En raison d'une inspection annuelle des rails, la ligne sera complètement fermée cette fin de semaine, entre les stations Université et Centre-Ville, du samedi 21 novembre à 5 h du matin jusqu'au dimanche soir. Des autobus navettes gratuits circuleront toutes les huit minutes entre les deux stations pendant toute la durée des travaux. Le service normal du train léger reprendra lundi matin dès 5 h 30. Merci de prévoir plus de temps pour vos déplacements."
+    }
+  ],
+  "theme" : "class-transit",
+  "title" : "French Class and City Transit",
+  "voice" : {
+    "calls" : 6,
+    "failures" : 0,
+    "languageCode" : "fr-CA",
+    "model" : "gemini-3.8-flash-tts",
+    "requestedLanguageCode" : "fr-CA",
+    "totalMilliseconds" : 47008
+  },
+  "writer" : {
+    "attempts" : [
+      {
+        "milliseconds" : 51405,
+        "model" : "gemini-4-hydrogen",
+        "outcome" : "ok"
+      }
+    ],
+    "model" : "gemini-4-hydrogen",
+    "project" : "fbailogic26vrt-3049",
+    "requestedModel" : "gemini-4-hydrogen",
+    "servedVersion" : "gemini-4-hydrogen"
+  }
+}

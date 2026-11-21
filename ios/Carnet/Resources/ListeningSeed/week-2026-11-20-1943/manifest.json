@@ -1,0 +1,434 @@
+{
+  "checks" : {
+    "keyLinesDropped" : 0,
+    "notes" : [
+
+    ],
+    "questionsDropped" : 0,
+    "scenesDropped" : 0
+  },
+  "createdAt" : "2026-11-21T00:43:04Z",
+  "format" : 1,
+  "id" : "week-2026-11-20-1943",
+  "scenes" : [
+    {
+      "audio" : {
+        "bytes" : 189401,
+        "file" : "s1.m4a",
+        "languageCode" : "fr-CA",
+        "milliseconds" : 7313,
+        "seconds" : 25.32,
+        "sourceBytes" : 1223068,
+        "voiceName" : "Kore"
+      },
+      "id" : "s1",
+      "keyLines" : [
+        {
+          "gloss" : "service is currently suspended (présentement = currently)",
+          "text" : "le service est présentement interrompu"
+        },
+        {
+          "gloss" : "Free shuttle buses run every six minutes",
+          "text" : "Des autobus navettes gratuits circulent toutes les six minutes"
+        },
+        {
+          "gloss" : "should resume around 2:30 p.m.",
+          "text" : "devrait reprendre vers quatorze heures trente"
+        }
+      ],
+      "kind" : "metro",
+      "questions" : [
+        {
+          "answer" : 1,
+          "choices" : [
+            "À cause d'une tempête de neige",
+            "En raison d'un problème électrique",
+            "Pour des travaux sur les rails",
+            "À cause d'un accident sur la voie"
+          ],
+          "prompt" : "Pourquoi le service de train est-il interrompu ?",
+          "why" : "The announcer says, \"En raison d'un problème électrique, le service est présentement interrompu\"."
+        },
+        {
+          "answer" : 0,
+          "choices" : [
+            "Toutes les six minutes",
+            "Toutes les dix minutes",
+            "Toutes les quinze minutes",
+            "Toutes les trente minutes"
+          ],
+          "prompt" : "À quelle fréquence passent les autobus navettes ?",
+          "why" : "The announcement states, \"Des autobus navettes gratuits circulent toutes les six minutes\"."
+        },
+        {
+          "answer" : 2,
+          "choices" : [
+            "À midi trente",
+            "À treize heures",
+            "À quatorze heures trente",
+            "À seize heures"
+          ],
+          "prompt" : "Vers quelle heure le service régulier devrait-il reprendre ?",
+          "why" : "The speaker says, \"le service régulier devrait reprendre vers quatorze heures trente aujourd'hui\"."
+        }
+      ],
+      "situation" : "You are waiting on the platform at an Ottawa O-Train station when a recorded announcement plays.",
+      "speaker" : "Transit system announcer",
+      "title" : "Ottawa Transit Service Update",
+      "transcript" : "Attention, usagers de l'O-Train à Ottawa. En raison d'un problème électrique, le service est présentement interrompu sur la ligne un entre les stations Tunney's Pasture et Rideau. Des autobus navettes gratuits circulent toutes les six minutes devant chaque station fermée pour vous aider à vous déplacer. Nos équipes travaillent sur place et le service régulier devrait reprendre vers quatorze heures trente aujourd'hui. Pour le reste du réseau, les trains circulent normalement. Merci de votre patience."
+    },
+    {
+      "audio" : {
+        "bytes" : 180235,
+        "file" : "s2.m4a",
+        "languageCode" : "fr-CA",
+        "milliseconds" : 6929,
+        "seconds" : 24.24,
+        "sourceBytes" : 1171228,
+        "voiceName" : "Charon"
+      },
+      "id" : "s2",
+      "keyLines" : [
+        {
+          "gloss" : "large drip coffee for $3.25",
+          "text" : "le café filtre grand format à trois dollars vingt-cinq"
+        },
+        {
+          "gloss" : "If you're hungry for lunch later (dîner = lunch in Canadian French)",
+          "text" : "Si vous avez faim pour le dîner plus tard"
+        },
+        {
+          "gloss" : "for $6.75",
+          "text" : "à six dollars soixante-quinze"
+        }
+      ],
+      "kind" : "cafe",
+      "questions" : [
+        {
+          "answer" : 1,
+          "choices" : [
+            "Trois dollars vingt-cinq",
+            "Quatre dollars cinquante",
+            "Cinq dollars vingt-cinq",
+            "Six dollars soixante-quinze"
+          ],
+          "prompt" : "Combien coûte le croissant aux amandes aujourd'hui ?",
+          "why" : "The barista mentions, \"notre fameux croissant aux amandes à quatre dollars cinquante\"."
+        },
+        {
+          "answer" : 3,
+          "choices" : [
+            "Un croissant aux amandes",
+            "Une salade verte",
+            "Un café filtre",
+            "Un petit pain chaud"
+          ],
+          "prompt" : "Qu'est-ce qui est servi avec la soupe aux légumes maison ?",
+          "why" : "The speaker says, \"une soupe aux légumes maison à six dollars soixante-quinze avec un petit pain chaud\"."
+        },
+        {
+          "answer" : 1,
+          "choices" : [
+            "Si le client veut payer par carte",
+            "Si le client veut un café maintenant ou regarder le menu",
+            "Si le client prend la soupe pour emporter",
+            "Si le client veut un grand ou un petit format"
+          ],
+          "prompt" : "Que demande le serveur à la fin ?",
+          "why" : "He asks, \"Est-ce que je peux vous préparer un café tout de suite, ou vous préférez regarder le menu encore quelques minutes?\""
+        }
+      ],
+      "situation" : "You walk up to the counter of a neighborhood café in a Canadian city on a Friday morning.",
+      "speaker" : "A café barista",
+      "title" : "Morning Specials at the Café",
+      "transcript" : "Bonjour, bienvenue chez nous ce vendredi matin! Aujourd'hui, nos spéciaux du jour sont le café filtre grand format à trois dollars vingt-cinq et notre fameux croissant aux amandes à quatre dollars cinquante. Si vous avez faim pour le dîner plus tard, nous préparons aussi une soupe aux légumes maison à six dollars soixante-quinze avec un petit pain chaud. Est-ce que je peux vous préparer un café tout de suite, ou vous préférez regarder le menu encore quelques minutes?"
+    },
+    {
+      "audio" : {
+        "bytes" : 179552,
+        "file" : "s3.m4a",
+        "languageCode" : "fr-CA",
+        "milliseconds" : 6586,
+        "seconds" : 23.88,
+        "sourceBytes" : 1153948,
+        "voiceName" : "Puck"
+      },
+      "id" : "s3",
+      "keyLines" : [
+        {
+          "gloss" : "this Tuesday, November 24",
+          "text" : "ce mardi vingt-quatre novembre"
+        },
+        {
+          "gloss" : "between 9:00 and 11:30 a.m.",
+          "text" : "entre neuf heures et onze heures trente du matin"
+        },
+        {
+          "gloss" : "please clear out the space under the sink",
+          "text" : "merci de dégager le dessous de l'évier"
+        },
+        {
+          "gloss" : "send me an email before Monday at noon (courriel = email)",
+          "text" : "envoyez-moi un courriel avant lundi midi"
+        }
+      ],
+      "kind" : "voicemail",
+      "questions" : [
+        {
+          "answer" : 1,
+          "choices" : [
+            "Lundi matin avant midi",
+            "Mardi entre neuf heures et onze heures trente",
+            "Mardi après-midi après quatorze heures",
+            "Mercredi matin à neuf heures"
+          ],
+          "prompt" : "Quand le plombier va-t-il entrer dans l'appartement ?",
+          "why" : "The landlord says, \"ce mardi vingt-quatre novembre. Il va entrer dans votre appartement entre neuf heures et onze heures trente du matin.\""
+        },
+        {
+          "answer" : 2,
+          "choices" : [
+            "Rester à la maison pour ouvrir la porte",
+            "Couper l'eau dans la salle de bain",
+            "Dégager le dessous de l'évier",
+            "Laisser la clé chez un voisin"
+          ],
+          "prompt" : "Que doit faire le locataire avant de partir travailler ?",
+          "why" : "He asks, \"merci de dégager le dessous de l'évier avant de partir\"."
+        },
+        {
+          "answer" : 0,
+          "choices" : [
+            "Par courriel avant lundi midi",
+            "Par téléphone avant mardi matin",
+            "En passant à son bureau lundi soir",
+            "Par message texte avant vendredi"
+          ],
+          "prompt" : "Comment contacter le propriétaire si l'horaire ne convient pas ?",
+          "why" : "He explains, \"envoyez-moi un courriel avant lundi midi\"."
+        }
+      ],
+      "situation" : "You check your phone and listen to a voicemail from your landlord in Moncton, New Brunswick.",
+      "speaker" : "A landlord",
+      "title" : "Plumbing Repair Notice",
+      "transcript" : "Bonjour, c'est Marc Leblanc, votre propriétaire à Moncton. Je vous laisse ce message pour vous prévenir que le plombier doit réparer le robinet de votre salle de bain ce mardi vingt-quatre novembre. Il va entrer dans votre appartement entre neuf heures et onze heures trente du matin. Comme vous travaillez sûrement, vous n'avez pas besoin d'être sur place, mais merci de dégager le dessous de l'évier avant de partir. Si cet horaire ne convient pas, envoyez-moi un courriel avant lundi midi."
+    },
+    {
+      "audio" : {
+        "bytes" : 221104,
+        "file" : "s4.m4a",
+        "languageCode" : "fr-CA",
+        "milliseconds" : 8342,
+        "seconds" : 30.8,
+        "sourceBytes" : 1486108,
+        "voiceName" : "Aoede"
+      },
+      "id" : "s4",
+      "keyLines" : [
+        {
+          "gloss" : "the Sudbury walk-in clinic",
+          "text" : "la clinique sans rendez-vous de Sudbury"
+        },
+        {
+          "gloss" : "at 1:45 p.m.",
+          "text" : "à treize heures quarante-cinq"
+        },
+        {
+          "gloss" : "arrive 15 minutes early",
+          "text" : "arrivez quinze minutes d'avance"
+        },
+        {
+          "gloss" : "bring your valid health card (carte santé = health card)",
+          "text" : "apporter votre carte santé valide"
+        }
+      ],
+      "kind" : "clinic",
+      "questions" : [
+        {
+          "answer" : 1,
+          "choices" : [
+            "Demain matin à dix heures",
+            "Jeudi vingt-six novembre à treize heures quarante-cinq",
+            "Jeudi vingt-six novembre à quinze heures",
+            "Vendredi matin à huit heures quarante-cinq"
+          ],
+          "prompt" : "À quel moment le nouveau rendez-vous est-il fixé ?",
+          "why" : "The receptionist says, \"nous devons déplacer votre rendez-vous à jeudi vingt-six novembre à treize heures quarante-cinq\"."
+        },
+        {
+          "answer" : 2,
+          "choices" : [
+            "Pour passer un test avant la consultation",
+            "Pour payer les frais de la clinique",
+            "Pour mettre à jour le dossier à l'accueil",
+            "Pour rencontrer un autre médecin"
+          ],
+          "prompt" : "Pourquoi faut-il arriver quinze minutes d'avance ?",
+          "why" : "She states, \"arrivez quinze minutes d'avance pour mettre à jour votre dossier à l'accueil\"."
+        },
+        {
+          "answer" : 2,
+          "choices" : [
+            "Une pièce d'identité avec photo seulement",
+            "Les résultats de la dernière prise de sang",
+            "La liste des médicaments actuels",
+            "Une lettre de l'employeur"
+          ],
+          "prompt" : "Que faut-il apporter avec la carte santé valide ?",
+          "why" : "She reminds the patient, \"N'oubliez surtout pas d'apporter votre carte santé valide ainsi que la liste de vos médicaments actuels\"."
+        }
+      ],
+      "situation" : "A receptionist from a walk-in clinic in Sudbury calls you to change your appointment time.",
+      "speaker" : "A clinic receptionist",
+      "title" : "Rescheduled Clinic Appointment",
+      "transcript" : "Bonjour, ici Julie de la clinique sans rendez-vous de Sudbury. Je vous appelle au sujet de votre consultation prévue demain matin. Malheureusement, le médecin doit s'absenter, donc nous devons déplacer votre rendez-vous à jeudi vingt-six novembre à treize heures quarante-cinq. S'il vous plaît, arrivez quinze minutes d'avance pour mettre à jour votre dossier à l'accueil. N'oubliez surtout pas d'apporter votre carte santé valide ainsi que la liste de vos médicaments actuels. Rappelez-nous au sept zéro cinq, cinq cinq cinq, zéro un quatre deux pour confirmer."
+    },
+    {
+      "audio" : {
+        "bytes" : 203072,
+        "file" : "s5.m4a",
+        "languageCode" : "fr-CA",
+        "milliseconds" : 7383,
+        "seconds" : 27.6,
+        "sourceBytes" : 1332508,
+        "voiceName" : "Charon"
+      },
+      "id" : "s5",
+      "keyLines" : [
+        {
+          "gloss" : "our weekly Wednesday meeting is moved to Friday at 10:00 a.m.",
+          "text" : "notre réunion hebdomadaire du mercredi est déplacée à vendredi dix heures"
+        },
+        {
+          "gloss" : "fill out the online form rather than sending an email",
+          "text" : "remplir le formulaire en ligne plutôt que d'envoyer un courriel"
+        },
+        {
+          "gloss" : "let me know about any scheduling conflict",
+          "text" : "me signaler tout conflit"
+        }
+      ],
+      "kind" : "meeting",
+      "questions" : [
+        {
+          "answer" : 3,
+          "choices" : [
+            "Lundi à neuf heures",
+            "Mercredi à dix heures",
+            "Jeudi à quatorze heures",
+            "Vendredi à dix heures"
+          ],
+          "prompt" : "Quel jour aura lieu la réunion hebdomadaire à partir de la semaine prochaine ?",
+          "why" : "The manager announces, \"notre réunion hebdomadaire du mercredi est déplacée à vendredi dix heures à partir de la semaine prochaine\"."
+        },
+        {
+          "answer" : 0,
+          "choices" : [
+            "Remplir le formulaire en ligne",
+            "Envoyer un courriel au gestionnaire",
+            "Remettre une feuille au bureau",
+            "Faire la demande pendant la réunion"
+          ],
+          "prompt" : "Quelle est la nouvelle procédure pour demander des vacances ?",
+          "why" : "He explains, \"vous devez maintenant remplir le formulaire en ligne plutôt que d'envoyer un courriel\"."
+        }
+      ],
+      "situation" : "Your team manager opens a short morning meeting at your workplace in Toronto's francophone community.",
+      "speaker" : "A team manager",
+      "title" : "Weekly Team Briefing",
+      "transcript" : "Bonjour à tous, merci d'être là ce matin dans nos bureaux de Toronto. Avant de commencer les dossiers de la semaine, j'ai deux points rapides. D'abord, notre réunion hebdomadaire du mercredi est déplacée à vendredi dix heures à partir de la semaine prochaine. Ensuite, pour toute nouvelle demande de vacances, vous devez maintenant remplir le formulaire en ligne plutôt que d'envoyer un courriel. Merci de vérifier votre horaire avant la fin de la journée et de me signaler tout conflit."
+    },
+    {
+      "audio" : {
+        "bytes" : 203108,
+        "file" : "s6.m4a",
+        "languageCode" : "fr-CA",
+        "milliseconds" : 7929,
+        "seconds" : 27.72,
+        "sourceBytes" : 1338268,
+        "voiceName" : "Kore"
+      },
+      "id" : "s6",
+      "keyLines" : [
+        {
+          "gloss" : "minus 4°C, but it feels like minus 9",
+          "text" : "moins quatre degrés Celsius, mais le ressenti est de moins neuf"
+        },
+        {
+          "gloss" : "Freezing rain is expected starting at 5:00 p.m.",
+          "text" : "De la pluie verglaçante est attendue dès dix-sept heures"
+        },
+        {
+          "gloss" : "is blocking two out of three lanes and causing a 20-minute delay",
+          "text" : "bloque deux voies sur trois et cause vingt minutes de retard"
+        },
+        {
+          "gloss" : "to get home for dinner (souper = dinner/supper in Canadian French)",
+          "text" : "pour rentrer pour le souper"
+        }
+      ],
+      "kind" : "weather",
+      "questions" : [
+        {
+          "answer" : 2,
+          "choices" : [
+            "Moins quatre degrés Celsius",
+            "Moins cinq degrés Celsius",
+            "Moins neuf degrés Celsius",
+            "Moins dix-sept degrés Celsius"
+          ],
+          "prompt" : "Quelle est la température ressentie en ce moment ?",
+          "why" : "The announcer reports, \"Il fait présentement moins quatre degrés Celsius, mais le ressenti est de moins neuf avec le vent du nord\"."
+        },
+        {
+          "answer" : 1,
+          "choices" : [
+            "Une forte tempête de grêle",
+            "De la pluie verglaçante",
+            "Cinq centimètres de neige",
+            "Un épais brouillard"
+          ],
+          "prompt" : "Quel phénomène météo commence dès dix-sept heures ?",
+          "why" : "She says, \"De la pluie verglaçante est attendue dès dix-sept heures\"."
+        },
+        {
+          "answer" : 2,
+          "choices" : [
+            "Des travaux ferment tout le pont",
+            "La glace oblige la police à fermer la route",
+            "Un accident bloque deux voies sur trois",
+            "Une panne électrique éteint les feux"
+          ],
+          "prompt" : "Pourquoi faut-il éviter le pont Provencher vers Saint-Boniface ?",
+          "why" : "She warns, \"un accident bloque deux voies sur trois et cause vingt minutes de retard\"."
+        }
+      ],
+      "situation" : "You listen to the afternoon radio forecast while getting ready to leave work in Winnipeg.",
+      "speaker" : "A radio announcer",
+      "title" : "Friday Weather and Traffic Report",
+      "transcript" : "Voici votre bulletin météo et circulation de ce vendredi à Winnipeg. Il fait présentement moins quatre degrés Celsius, mais le ressenti est de moins neuf avec le vent du nord. De la pluie verglaçante est attendue dès dix-sept heures, suivie d'environ cinq centimètres de neige cette nuit. Côté circulation, évitez absolument le pont Provencher en direction de Saint-Boniface, où un accident bloque deux voies sur trois et cause vingt minutes de retard. Prévoyez plus de temps pour rentrer pour le souper."
+    }
+  ],
+  "title" : "Everyday Listening: Week of November 20, 2026",
+  "voice" : {
+    "calls" : 6,
+    "failures" : 0,
+    "languageCode" : "fr-CA",
+    "model" : "gemini-3.8-flash-tts",
+    "requestedLanguageCode" : "fr-CA",
+    "totalMilliseconds" : 44482
+  },
+  "writer" : {
+    "attempts" : [
+      {
+        "milliseconds" : 30897,
+        "model" : "gemini-4-hydrogen",
+        "outcome" : "ok"
+      }
+    ],
+    "model" : "gemini-4-hydrogen",
+    "project" : "fbailogic26vrt-3049",
+    "requestedModel" : "gemini-4-hydrogen",
+    "servedVersion" : "gemini-4-hydrogen"
+  }
+}

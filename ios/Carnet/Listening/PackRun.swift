@@ -6,7 +6,8 @@
   ///
   /// - `-cloudPing YES`: one tiny text call to check that the configured project and App Check accept the app.
   /// - `-generatePacks N`: checks the same way, then makes N listening packs, one per theme in `PackTheme.all`
-  ///   (or the themes listed in `-packThemes a,b,c`), keeping the speech model's WAV files.
+  ///   (or the themes listed in `-packThemes a,b,c`, where `default` is the everyday set with no theme),
+  ///   keeping the speech model's WAV files.
   enum PackRun {
     static let pingModel = "gemini-3.5-flash-lite"
 
@@ -15,9 +16,16 @@
       return d.bool(forKey: "cloudPing") || d.integer(forKey: "generatePacks") > 0
     }
 
-    static func themes(count: Int, listed: String?) -> [PackTheme] {
-      let named = (listed ?? "").split(separator: ",").compactMap { PackTheme.named(String($0).trimmingCharacters(in: .whitespaces)) }
-      return Array((named.isEmpty ? PackTheme.all : named).prefix(max(0, count)))
+    /// Name for the everyday set in `-packThemes`; nil in the returned list.
+    static let defaultSetName = "default"
+
+    static func themes(count: Int, listed: String?) -> [PackTheme?] {
+      let named: [PackTheme?] = (listed ?? "").split(separator: ",").compactMap { part in
+        let id = String(part).trimmingCharacters(in: .whitespaces)
+        if id == defaultSetName { return .some(nil) }
+        return PackTheme.named(id).map { .some($0) }
+      }
+      return Array((named.isEmpty ? PackTheme.all.map { .some($0) } : named).prefix(max(0, count)))
     }
   }
 
@@ -111,8 +119,9 @@
       return report.ping?.outcome == "ok"
     }
 
-    private func make(_ theme: PackTheme) async {
-      say("Pack \(theme.id): writing…")
+    private func make(_ theme: PackTheme?) async {
+      let label = theme?.id ?? PackRun.defaultSetName
+      say("Pack \(label): writing…")
       var builder = PackBuilder()
       builder.theme = theme
       builder.keepOriginalWAV = true
@@ -121,7 +130,7 @@
         let pack = try await builder.build()
         let audio = pack.scenes.compactMap(\.audio)
         report.packs.append(.init(
-          theme: theme.id, packID: pack.id, error: nil, wallMilliseconds: start.millisecondsSince,
+          theme: label, packID: pack.id, error: nil, wallMilliseconds: start.millisecondsSince,
           writerModel: pack.writer.model, usedFallback: pack.writer.usedFallback, attempts: pack.writer.attempts,
           voiceModel: pack.voice.model, languageCode: pack.voice.languageCode, voiceCalls: pack.voice.calls,
           voiceFailures: pack.voice.failures, voiceMilliseconds: pack.voice.totalMilliseconds,
@@ -133,12 +142,12 @@
       } catch {
         let attempts = (error as? LadderError)?.attempts ?? []
         report.packs.append(.init(
-          theme: theme.id, packID: nil, error: String(String(describing: error).prefix(600)), wallMilliseconds: start.millisecondsSince,
+          theme: label, packID: nil, error: String(String(describing: error).prefix(600)), wallMilliseconds: start.millisecondsSince,
           writerModel: nil, usedFallback: nil, attempts: attempts, voiceModel: nil, languageCode: nil, voiceCalls: 0,
           voiceFailures: 0, voiceMilliseconds: 0, scenes: 0, voicedScenes: 0, audioBytes: 0, sourceAudioBytes: 0,
           audioSeconds: 0, notes: []
         ))
-        say("Pack \(theme.id) failed: \(error)")
+        say("Pack \(label) failed: \(error)")
       }
       save()
     }
