@@ -126,6 +126,23 @@ struct LedgerTests {
     #expect(LedgerMapping.draft(card: card("la", "le"), sentence: sentence, corrected: corrected).lemma != "stylo")
   }
 
+  @Test func anExplainedLineIsFiledUnderAFactTheSheetShows() {
+    // The model also named "train", which isn't in the line, so the sheet hides that fact. The notebook
+    // entry must be about "gare", the fact it shows, not about "train".
+    let line = "Le bus arrive à la gare."
+    let e = LineExplanation(meaning: "", points: [], facts: [
+      GrammarFact(kind: "gender", word: "train", value: "masculin", tense: "", person: 0),
+      GrammarFact(kind: "gender", word: "gare", value: "féminin", tense: "", person: 0),
+    ])
+    let (checked, report) = LineExplainer.check(e, line: line)
+    let shown = LineExplainPresentation(line: line, gloss: nil, explanation: checked, report: report).facts
+    #expect(shown.map(\.text) == ["gare is feminine"])
+    let d = LedgerMapping.explainedLine(line, facts: checked.facts, report: report, shown: shown)
+    #expect(d.rule == .gender)
+    #expect(d.lemma == "gare")
+    #expect(d.fact == "gare is feminine")
+  }
+
   @Test func anAgreementFactFilesTheCardUnderAgreement() {
     // The card's fact line for an agreement reads like a verb form ("aller: allées"); it is agreement.
     let agreed = [CheckPresentation.FactLine(text: "aller: allées", status: .checked)]

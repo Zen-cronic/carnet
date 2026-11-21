@@ -142,12 +142,16 @@ enum LedgerMapping {
   }
 
   /// A heard line the learner asked to have explained. The rule comes from the first fact the dictionary
-  /// confirmed or corrected about a word in the line; with none, it is filed under other fixes.
+  /// confirmed or corrected about a word in the line, and shown on the sheet (`shown`), so the entry's
+  /// word and its fact are the same; with none, it is filed under other fixes.
   static func explainedLine(_ line: String, facts: [GrammarFact], report: CheckReport, shown: [CheckPresentation.FactLine]) -> MistakeDraft {
     var rule = RuleKind.other
     var lemma = ""
+    let shownTexts = Set(shown.map { $0.text.lowercased() })
     for (i, fact) in facts.enumerated() {
-      guard let status = report.status(mistake: 0, fact: i)?.status, status == .confirmed || status == .corrected,
+      let record = report.status(mistake: 0, fact: i)
+      guard let status = record?.status, status == .confirmed || status == .corrected,
+            shownTexts.contains(CheckPresentation.factLine(fact, record: record).text.lowercased()),
             let kind = RuleKind(rawValue: Lexicon.normalize(fact.kind)), kind != .other else { continue }
       rule = kind
       lemma = Lexicon.normalize(fact.word)
