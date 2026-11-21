@@ -1,0 +1,147 @@
+import Foundation
+import Observation
+
+/// Challenges kept in the notebook, so one sent with no signal still runs after the app is closed.
+///
+/// A card's own `ChallengeModel` keeps the review state machine (`ReviewMachine`); this queue only
+/// stores each challenge and its result. When the signal comes back, a queued challenge whose card is
+/// still on screen is handed back to that card's machine; one whose card is gone (the app was closed)
+/// is reviewed here, and its result goes into the notebook all the same.
+@MainActor
+@Observable
+final class ChallengeQueue {
+  static let shared = ChallengeQueue(ledger: .shared)
+
+  let ledger: MistakeLedger
+  /// The cloud review. Replaced by a scripted one in tests.
+  var review: @Sendable (ReviewCall) async throws -> ReviewResult = { try await CallReviewer().review($0) }
+  var isOnline: @MainActor () -> Bool = { Connectivity.shared.online }
+  /// Runs the closure the next time the phone is online.
+  var whenOnline: @MainActor (@escaping @MainActor () -> Void) -> Void = { action in Connectivity.shared.whenOnline(action) }
+  var now: () -> Date = Date.init
+
+  /// Cards on screen waiting for a signal: returns false once the card is gone.
+  private var waiting: [String: @MainActor () -> Bool] = [:]
+  private var running: Set<String> = []
+  private var drainScheduled = false
+  /// A review that was running when the app closed is stale after this long, and is queued again.
+  static let staleReview: TimeInterval = 120
+
+  init(ledger: MistakeLedger) {
+    self.ledger = ledger
+    ledger.onChallenges = { [weak self] _ in self?.scheduleDrain() }
+  }
+
+  /// Challenges still waiting for a review.
+  var queued: [StoredChallenge] {
+    let at = now()
+    return ledger.challenges.values
+      .filter { $0.status == .queued || ($0.status == .reviewing && at.timeIntervalSince($0.updatedAt) > Self.staleReview && !running.contains($0.id)) }
+      .sorted { $0.createdAt < $1.createdAt }
+  }
+
+  // Calls from a card's ChallengeModel
+
+  /// No signal: the challenge is saved as queued; `resume` hands it back to the card when it can run.
+  func enqueue(id: String, call: ReviewCall, mistakeId: String, resume: @escaping @MainActor () -> Bool) {
+    waiting[id] = resume
+    save(id: id, call: call, mistakeId: mistakeId, status: .queued)
+    scheduleDrain()
+  }
+
+  /// The card's review started.
+  func started(id: String, call: ReviewCall, mistakeId: String) {
+    waiting[id] = nil
+    running.insert(id)
+    save(id: id, call: call, mistakeId: mistakeId, status: .reviewing)
+  }
+
+  /// The card's review finished: the result is saved and an overturned call updates the notebook.
+  func finished(id: String, result: ReviewResult, mistakeId: String) {
+    running.remove(id)
+    var c = ledger.challenges[id] ?? StoredChallenge(id: id, call: result.call, mistakeId: mistakeId, status: .decided, outcome: nil, settled: "", model: "", createdAt: now(), updatedAt: now())
+    c.status = .decided
+    c.outcome = result.decision.outcome
+    c.settled = result.decision.settled
+    c.model = result.model
+    c.updatedAt = now()
+    ledger.put(c)
+    if !c.mistakeId.isEmpty { ledger.applyReview(mistakeId: c.mistakeId, decision: result.decision) }
+  }
+
+  /// The review could not finish for a reason other than the signal (a lost signal queues it again).
+  func failed(id: String) {
+    running.remove(id)
+    guard var c = ledger.challenges[id] else { return }
+    c.status = .failed
+    c.updatedAt = now()
+    ledger.put(c)
+  }
+
+  // Running queued challenges
+
+  /// Set when a review failed for lack of signal: the queue then waits for the network to come back
+  /// rather than trusting a stale "online", so it never loops on a dead connection.
+  private var waitingForNetwork = false
+
+  private func scheduleDrain() {
+    guard !queued.isEmpty, !drainScheduled else { return }
+    drainScheduled = true
+    if isOnline(), !waitingForNetwork {
+      Task { @MainActor in
+        drainScheduled = false
+        await drain()
+      }
+    } else {
+      whenOnline { [weak self] in
+        guard let self else { return }
+        drainScheduled = false
+        waitingForNetwork = false
+        Task { @MainActor in await self.drain() }
+      }
+    }
+  }
+
+  /// A card's review lost the signal: wait for the network before trying again.
+  func lostSignal() {
+    waitingForNetwork = true
+  }
+
+  /// Runs every queued challenge once.
+  func drain() async {
+    for c in queued where !running.contains(c.id) {
+      if waitingForNetwork { break }
+      // The card is still on screen: its own machine runs the review and shows it.
+      if let resume = waiting.removeValue(forKey: c.id), resume() { continue }
+      await runHere(c)
+    }
+  }
+
+  /// Reviews a challenge whose card is gone, and saves the result.
+  private func runHere(_ c: StoredChallenge) async {
+    running.insert(c.id)
+    save(id: c.id, call: c.call, mistakeId: c.mistakeId, status: .reviewing)
+    do {
+      let result = try await review(c.call)
+      finished(id: c.id, result: result, mistakeId: c.mistakeId)
+    } catch {
+      running.remove(c.id)
+      let failure = (error as? LadderError)?.failure ?? CloudFailure.classify(error)
+      if failure == .offline {
+        waitingForNetwork = true
+        save(id: c.id, call: c.call, mistakeId: c.mistakeId, status: .queued)
+        scheduleDrain()
+      } else {
+        failed(id: c.id)
+      }
+    }
+  }
+
+  private func save(id: String, call: ReviewCall, mistakeId: String, status: StoredChallenge.Status) {
+    let at = now()
+    var c = ledger.challenges[id] ?? StoredChallenge(id: id, call: StoredChallenge.fitted(call), mistakeId: mistakeId, status: status, outcome: nil, settled: "", model: "", createdAt: at, updatedAt: at)
+    c.status = status
+    c.updatedAt = max(at, c.createdAt)
+    ledger.put(c)
+  }
+}

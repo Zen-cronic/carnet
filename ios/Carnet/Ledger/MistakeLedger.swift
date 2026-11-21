@@ -1,0 +1,130 @@
+import Foundation
+import Observation
+
+/// The learner's mistake notebook: every correction card, missed listening question and explained line,
+/// counted by lemma and rule. It is used in code only (the "seen before" line, the "My mistakes" list)
+/// and never goes into a model's prompt: the past-mistakes experiment showed the model copies history.
+@MainActor
+@Observable
+final class MistakeLedger {
+  static let shared = MistakeLedger()
+
+  enum Account: Equatable {
+    case starting
+    case signingIn
+    case signedIn
+    /// The first sign-in needs a signal; the notebook waits on this iPhone until then.
+    case waitingForSignal
+    /// The Firebase project has anonymous sign-in turned off.
+    case signInDisabled
+  }
+
+  private(set) var entries: [String: LedgerEntry] = [:]
+  private(set) var challenges: [String: StoredChallenge] = [:]
+  /// Some writes are on this iPhone and not yet in the cloud.
+  private(set) var pendingSync = false
+  var account: Account = .starting
+  private(set) var place: LedgerPlace = .device
+  /// Called whenever the challenges change (the queue resumes from here after a launch).
+  var onChallenges: (([StoredChallenge]) -> Void)?
+
+  private var store: LedgerStore?
+  var now: () -> Date = Date.init
+
+  init(store: LedgerStore? = nil) {
+    if let store { attach(store) }
+  }
+
+  /// Switches to a store, moving anything noted in the previous one (the pre-sign-in file) into it.
+  func attach(_ next: LedgerStore) {
+    let previous = store
+    previous?.stop()
+    store = next
+    place = next.place
+    if next.place == .firestore { account = .signedIn }
+    if let local = previous as? LocalLedgerStore, next !== local {
+      // A new anonymous account starts empty, so the file's notes go in as they are.
+      for entry in local.mistakes.values { next.put(entry) }
+      for challenge in local.challenges.values { next.put(challenge) }
+      local.clear()
+    }
+    next.start(
+      onMistakes: { [weak self] list, pending in
+        self?.entries = Dictionary(list.map { ($0.id, $0) }, uniquingKeysWith: { $1 })
+        self?.pendingSync = pending
+      },
+      onChallenges: { [weak self] list in
+        guard let self else { return }
+        challenges = Dictionary(list.map { ($0.id, $0) }, uniquingKeysWith: { $1 })
+        onChallenges?(list)
+      }
+    )
+  }
+
+  // Noting mistakes
+
+  /// Notes one check's cards and returns the "seen before" line for each card that has one, worked out
+  /// from the notebook as it was before this check.
+  @discardableResult
+  func noteCheck(_ presentation: CheckPresentation, sentence: String) -> [Int: String] {
+    let at = now()
+    var notes: [Int: String] = [:]
+    for (card, draft) in LedgerMapping.drafts(for: presentation, sentence: sentence) {
+      let before = entries[draft.id]
+      if let line = LedgerRules.seenBefore(before, draft: draft, now: at) { notes[card] = line }
+      note(draft, at: at)
+    }
+    return notes
+  }
+
+  func note(_ draft: MistakeDraft, at: Date? = nil) {
+    let at = at ?? now()
+    let before = entries[draft.id]
+    let after = LedgerRules.merge(before, draft: draft, now: at)
+    guard after != before else { return }
+    entries[after.id] = after
+    store?.put(after)
+  }
+
+  /// A finished challenge review of a card noted under `mistakeId`.
+  func applyReview(mistakeId: String, decision: ReviewDecision) {
+    guard let entry = entries[mistakeId] else { return }
+    let fact = decision.facts.first { $0.line.status == .checked || $0.line.status.isCorrection }?.line.text
+    guard let updated = LedgerRules.applyReview(entry, outcome: decision.outcome, learnersWords: decision.learnersWords, settled: decision.settled, fact: fact) else { return }
+    entries[updated.id] = updated
+    store?.put(updated)
+  }
+
+  /// Writes an entry as it is (the Debug seed for screenshots).
+  func put(_ entry: LedgerEntry) {
+    entries[entry.id] = entry
+    store?.put(entry)
+  }
+
+  func put(_ challenge: StoredChallenge) {
+    challenges[challenge.id] = challenge
+    store?.put(challenge)
+  }
+
+  // Reading the notebook
+
+  /// The entries that count as mistakes (an overturned one was the learner being right).
+  var mistakes: [LedgerEntry] { entries.values.filter { !$0.overturned } }
+
+  /// Sections for "My mistakes": by rule, most-seen first, each with its total.
+  var groups: [(rule: RuleKind, total: Int, entries: [LedgerEntry])] {
+    RuleKind.allCases.compactMap { rule in
+      let list = mistakes.filter { $0.rule == rule }
+        .sorted { ($0.count, $0.lastSeenAt) > ($1.count, $1.lastSeenAt) }
+      return list.isEmpty ? nil : (rule, list.reduce(0) { $0 + $1.count }, list)
+    }
+  }
+
+  /// Corrections the learner was right about, after a review.
+  var overturned: [LedgerEntry] { entries.values.filter(\.overturned).sorted { $0.lastSeenAt > $1.lastSeenAt } }
+}
+
+/// Whether the app is running its unit tests, where nothing signs in or touches the network.
+enum RunContext {
+  static var isTesting: Bool { ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil || NSClassFromString("XCTestCase") != nil }
+}

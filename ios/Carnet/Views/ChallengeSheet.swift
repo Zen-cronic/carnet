@@ -26,7 +26,7 @@ final class Connectivity {
 
   private(set) var online = true
   private let monitor = NWPathMonitor()
-  private var waiting: [() -> Void] = []
+  private var waiting: [@MainActor () -> Void] = []
 
   private init() {
     #if DEBUG
@@ -52,44 +52,68 @@ final class Connectivity {
   }
 
   /// Runs `action` the next time the phone is online.
-  func whenOnline(_ action: @escaping () -> Void) {
+  func whenOnline(_ action: @escaping @MainActor () -> Void) {
     waiting.append(action)
   }
 }
 
-/// One card's challenge: the state machine plus the cloud call it starts.
+/// One card's challenge: the state machine plus the cloud call it starts. Each challenge is kept in the
+/// notebook (`ChallengeQueue`), so one queued with no signal survives closing the app.
 @MainActor
 @Observable
 final class ChallengeModel {
   private(set) var phase: ReviewPhase = .idle
   var reviewer = CallReviewer()
+  let queue: ChallengeQueue
+  /// The challenge's document id in the notebook.
+  let id = UUID().uuidString
+  /// The notebook entry of the challenged card, so an overturned call updates it.
+  private(set) var mistakeId = ""
 
-  func challenge(_ call: ReviewCall) {
-    send(.challenge(online: Connectivity.shared.online), call)
+  init(queue: ChallengeQueue = .shared) {
+    self.queue = queue
+  }
+
+  func challenge(_ call: ReviewCall, mistakeId: String = "") {
+    if !mistakeId.isEmpty { self.mistakeId = mistakeId }
+    send(.challenge(online: queue.isOnline()), call)
   }
 
   private func send(_ event: ReviewEvent, _ call: ReviewCall) {
     let (next, effect) = ReviewMachine.next(phase, event)
     phase = next
     if case .waitingForSignal = next {
-      Connectivity.shared.whenOnline { [weak self] in self?.send(.connectivity(online: true), call) }
+      if case .failed(.offline, _) = event { queue.lostSignal() }
+      // Saved as queued; the queue hands it back here when the signal returns, or reviews it itself if
+      // this card is gone by then.
+      queue.enqueue(id: id, call: call, mistakeId: mistakeId) { [weak self] in
+        guard let self else { return false }
+        send(.connectivity(online: true), call)
+        return true
+      }
     }
     if effect == .startReview { start(call) }
   }
 
   private func start(_ call: ReviewCall) {
     let reviewer = reviewer
+    queue.started(id: id, call: call, mistakeId: mistakeId)
     Task {
       do {
         let result = try await reviewer.review(call)
+        queue.finished(id: id, result: result, mistakeId: mistakeId)
         send(.finished(result), call)
       } catch let error as LadderError {
-        send(.failed(error.failure, message: Self.plain(error.failure)), call)
+        fail(error.failure, call)
       } catch {
-        let failure = CloudFailure.classify(error)
-        send(.failed(failure, message: Self.plain(failure)), call)
+        fail(CloudFailure.classify(error), call)
       }
     }
+  }
+
+  private func fail(_ failure: CloudFailure, _ call: ReviewCall) {
+    if failure != .offline { queue.failed(id: id) }
+    send(.failed(failure, message: Self.plain(failure)), call)
   }
 
   nonisolated static func plain(_ failure: CloudFailure) -> String {
@@ -114,7 +138,7 @@ struct ChallengeButton: View {
   var body: some View {
     if let context, ChallengeFeature.enabled {
       Button {
-        if case .idle = model.phase { model.challenge(ReviewCall(card: card, context: context)) }
+        if case .idle = model.phase { model.challenge(ReviewCall(card: card, context: context), mistakeId: mistakeId(context)) }
         showing = true
       } label: {
         Label(label, systemImage: icon)
@@ -136,6 +160,11 @@ struct ChallengeButton: View {
       .task { await debugAuto(context) }
       #endif
     }
+  }
+
+  /// The notebook entry this card was noted under.
+  private func mistakeId(_ context: WhyContext) -> String {
+    LedgerMapping.draft(card: card, sentence: context.sentence, corrected: context.corrected).id
   }
 
   private var label: String {
@@ -168,7 +197,7 @@ struct ChallengeButton: View {
       guard let flag = UserDefaults.standard.string(forKey: "autoChallenge"), Int(flag) == card.id else { return }
       UIApplication.shared.isIdleTimerDisabled = true
       try? await Task.sleep(for: .seconds(1))
-      if case .idle = model.phase { model.challenge(ReviewCall(card: card, context: context)) }
+      if case .idle = model.phase { model.challenge(ReviewCall(card: card, context: context), mistakeId: mistakeId(context)) }
       // `-challengeShot` opens the sheet full height, so the whole review is in the picture.
       if UserDefaults.standard.string(forKey: "challengeShot") != nil { detent = .large }
       // `-challengeSheet NO` leaves the sheet closed, for a shot of the card's stamp.

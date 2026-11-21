@@ -1,0 +1,365 @@
+import Foundation
+import Testing
+@testable import Carnet
+
+/// The mistake notebook: what a card becomes, the "seen before" line, the stored fields, the challenge
+/// queue that survives closing the app, and that the notebook never reaches a model. Daily-life sentences;
+/// none come from the eval set.
+@Suite("Mistake notebook")
+@MainActor
+struct LedgerTests {
+  private let now = Date(timeIntervalSince1970: 1_795_000_000) // a fixed Wednesday
+  private var calendar: Calendar {
+    var c = Calendar(identifier: .gregorian)
+    c.timeZone = TimeZone(identifier: "America/Toronto")!
+    return c
+  }
+
+  private func days(_ n: Double) -> Date { now.addingTimeInterval(-n * 86400) }
+
+  private func card(_ wrong: String, _ right: String, facts: [CheckPresentation.FactLine] = []) -> CheckPresentation.Card {
+    CheckPresentation.Card(id: 0, wrong: wrong, right: right, explanation: nil, facts: facts, source: .model)
+  }
+
+  private func present(_ input: String, corrected: String, _ mistakes: [Mistake]) -> CheckPresentation {
+    let (checked, report) = AnswerChecker.check(CheckResult(corrected: corrected, mistakes: mistakes))
+    return CheckPresentation(input: input, checked: checked, report: report)
+  }
+
+  private func busDraft(_ sentence: String = "Je pense que tu as pris la bus ce matin.") -> MistakeDraft {
+    LedgerMapping.draft(card: card("la bus", "le bus", facts: [.init(text: "bus is masculine", status: .checked)]), sentence: sentence, corrected: sentence.replacingOccurrences(of: "la bus", with: "le bus"))
+  }
+
+  // Mapping a card
+
+  @Test func aGenderCardBecomesAGenderEntryForItsNoun() {
+    let d = busDraft()
+    #expect(d.source == .write)
+    #expect(d.rule == .gender)
+    #expect(d.lemma == "bus")
+    #expect(d.wrong == "la bus")
+    #expect(d.right == "le bus")
+    #expect(d.fact == "bus is masculine")
+    #expect(d.sentence == "Je pense que tu as pris la bus ce matin.")
+    #expect(d.id.range(of: #"^w_[0-9a-f]{16}$"#, options: .regularExpression) != nil)
+  }
+
+  @Test func theRuleComesFromTheChangeWhenNoFactIsShown() {
+    func classify(_ wrong: String, _ right: String, _ corrected: String) -> (RuleKind, String) {
+      LedgerMapping.classify(wrong: wrong, right: right, facts: [], corrected: corrected)
+    }
+    #expect(classify("une", "un", "J'ai acheté un ordinateur pour le travail.") == (.gender, "ordinateur"))
+    #expect(classify("a arrivé", "est arrivé", "Le train est arrivé en retard.") == (.auxiliary, "arriver"))
+    #expect(classify("prend", "prennent", "Mes collègues prennent le métro.") == (.form, "prendre"))
+    #expect(classify("froid", "froide", "La soupe est froide ce midi.") == (.agreement, "froid"))
+    #expect(classify("en retard", "à l'heure", "Le bus est à l'heure.").0 == .other)
+  }
+
+  @Test func aFactTheDictionaryStandsBehindDecidesTheRule() {
+    let corrected = [CheckPresentation.FactLine(text: "arriver takes être in the passé composé", status: .corrected(modelSaid: "avoir"))]
+    #expect(LedgerMapping.classify(wrong: "a", right: "est", facts: corrected, corrected: "") == (.auxiliary, "arriver"))
+    // A claim the dictionary could not check doesn't count.
+    let unchecked = [CheckPresentation.FactLine(text: "zorg is feminine", status: .unchecked)]
+    #expect(LedgerMapping.classify(wrong: "en retard", right: "à l'heure", facts: unchecked, corrected: "").0 == .other)
+  }
+
+  @Test func theSameNounAndRuleShareOneEntryAcrossSentences() {
+    let a = busDraft("Je pense que tu as pris la bus ce matin.")
+    let b = LedgerMapping.draft(card: card("une bus", "un bus"), sentence: "Il y a une bus toutes les dix minutes.", corrected: "Il y a un bus toutes les dix minutes.")
+    #expect(a.id == b.id)
+    // Listening keeps its own entries.
+    let heard = MistakeDraft(source: .listen, wrong: "", right: "", rule: .gender, lemma: "bus", fact: "", sentence: "Le bus arrive.")
+    #expect(heard.id != a.id)
+    #expect(heard.id.hasPrefix("l_"))
+  }
+
+  @Test func twoCardsAboutTheSameWordCountOnceInACheck() {
+    let p = present("La bus et la bus.", corrected: "Le bus et le bus.", [
+      Mistake(span: "La bus", type: "gender", facts: [], correction: "Le bus", explanation: ""),
+      Mistake(span: "la bus", type: "gender", facts: [], correction: "le bus", explanation: ""),
+    ])
+    #expect(p.cards.count == 2)
+    #expect(LedgerMapping.drafts(for: p, sentence: "La bus et la bus.").count == 1)
+  }
+
+  @Test func listeningMissesAndExplainedLines() {
+    let q = LedgerMapping.missedQuestion(prompt: "Le magasin ouvre à quelle heure ?", picked: "À huit heures", answer: "À neuf heures")
+    #expect(q.source == .listen)
+    #expect(q.rule == .other)
+    #expect(q.sentence == "Le magasin ouvre à quelle heure ?")
+    let records = [FactCheckRecord(mistake: 0, factIndex: 0, source: .fact, kind: "gender", word: "pharmacie", stated: "féminin", status: .confirmed, dictionary: "f")]
+    let line = LedgerMapping.explainedLine(
+      "On se rejoint devant la pharmacie vers midi.",
+      facts: [GrammarFact(kind: "gender", word: "pharmacie", value: "féminin", tense: "", person: 0)],
+      report: CheckReport(records: records),
+      shown: [.init(text: "pharmacie is feminine", status: .checked)]
+    )
+    #expect(line.rule == .gender)
+    #expect(line.lemma == "pharmacie")
+    #expect(line.fact == "pharmacie is feminine")
+    // Two lines with no fact stay two entries.
+    let a = LedgerMapping.explainedLine("On se voit demain.", facts: [], report: CheckReport(records: []), shown: [])
+    let b = LedgerMapping.explainedLine("Le café ferme à six heures.", facts: [], report: CheckReport(records: []), shown: [])
+    #expect(a.id != b.id)
+  }
+
+  @Test func longTextIsCutToTheRulesLimits() {
+    let d = LedgerMapping.draft(card: card(String(repeating: "a", count: 300), "b"), sentence: String(repeating: "c ", count: 400), corrected: "")
+    #expect(d.wrong.count == 200)
+    #expect(d.sentence.count <= 600)
+  }
+
+  // Stored fields
+
+  @Test func entryFieldsMatchTheSecurityRulesAndRoundTrip() throws {
+    let e = LedgerRules.merge(nil, draft: busDraft(), now: now)
+    let f = LedgerCoding.fields(e)
+    #expect(Set(f.keys) == ["source", "wrong", "right", "rule", "lemma", "fact", "sentence", "createdAt", "lastSeenAt", "count", "seen", "overturned"])
+    #expect(f["source"] as? String == "write")
+    #expect(f["rule"] as? String == "gender")
+    #expect(f["count"] as? Int == 1)
+    #expect(try #require(LedgerCoding.entry(id: e.id, f)) == e)
+    // Nothing that names a person.
+    #expect(!f.keys.contains { ["name", "email", "phone", "uid"].contains($0) })
+  }
+
+  @Test func challengeFieldsMatchTheSecurityRulesAndRoundTrip() throws {
+    let call = ReviewCall(sentence: "Le bus a arrivé à la gare.", corrected: "Le bus est arrivé à la gare.", wrong: "a arrivé", right: "est arrivé", reasons: ["arriver takes être in the passé composé"], explanation: "Arriver uses être.")
+    let c = StoredChallenge(id: "8F0E2B4C-1D3A-4E5F-9A8B-7C6D5E4F3A2B", call: call, mistakeId: "w_0123456789abcdef", status: .queued, outcome: nil, settled: "", model: "", createdAt: now, updatedAt: now)
+    let f = LedgerCoding.fields(c)
+    #expect(Set(f.keys) == ["sentence", "corrected", "wrong", "right", "reasons", "explanation", "mistakeId", "status", "outcome", "settled", "model", "createdAt", "updatedAt"])
+    #expect(f["outcome"] as? String == "")
+    #expect(try #require(LedgerCoding.challenge(id: c.id, f)) == c)
+  }
+
+  // Merging and the "seen before" line
+
+  @Test func seeingItAgainCountsOnceAndKeepsTheLast30Times() {
+    var e = LedgerRules.merge(nil, draft: busDraft(), now: days(40))
+    for d in stride(from: 39.0, through: 1, by: -1) {
+      e = LedgerRules.merge(e, draft: busDraft("Sentence \(d)."), now: days(d))
+    }
+    #expect(e.count == 40)
+    #expect(e.seen.count == 30)
+    #expect(e.createdAt == days(40))
+    #expect(e.lastSeenAt == days(1))
+    #expect(e.sentence == "Sentence 1.0.")
+  }
+
+  @Test func checkingTheSameSentenceAgainIsNotANewMistake() {
+    let e = LedgerRules.merge(nil, draft: busDraft(), now: now)
+    let again = LedgerRules.merge(e, draft: busDraft(), now: now.addingTimeInterval(120))
+    #expect(again == e)
+    #expect(LedgerRules.seenBefore(e, draft: busDraft(), now: now.addingTimeInterval(120), calendar: calendar) == nil)
+  }
+
+  @Test func seenBeforeSaysWhen() {
+    func line(_ seen: [Date]) -> String? {
+      var e = LedgerRules.merge(nil, draft: busDraft("J'attends la bus devant le café."), now: seen[0])
+      for d in seen.dropFirst() { e = LedgerRules.merge(e, draft: busDraft("Autre phrase \(d)."), now: d) }
+      return LedgerRules.seenBefore(e, draft: busDraft(), now: now, calendar: calendar)
+    }
+    #expect(LedgerRules.seenBefore(nil, draft: busDraft(), now: now, calendar: calendar) == nil)
+    #expect(line([days(8)]) == "You wrote this last week too")
+    #expect(line([days(1)]) == "You wrote this yesterday too")
+    #expect(line([days(4)]) == "You wrote this a few days ago too")
+    #expect(line([now.addingTimeInterval(-3 * 3600)]) == "You wrote this earlier today too")
+    #expect(line([days(20)]) == "You wrote this a few weeks ago too")
+    #expect(line([days(90)]) == "You wrote this before too")
+    #expect(line([days(20), days(9)]) == "You've written this 3 times this month")
+    #expect(line([days(60), days(9)]) == "You wrote this last week too")
+  }
+
+  @Test func noSeenBeforeLineForListeningOrAnOverturnedCall() {
+    var e = LedgerRules.merge(nil, draft: busDraft("J'attends la bus devant le café."), now: days(8))
+    e.overturned = true
+    #expect(LedgerRules.seenBefore(e, draft: busDraft(), now: now, calendar: calendar) == nil)
+    e.overturned = false
+    e.source = .listen
+    #expect(LedgerRules.seenBefore(e, draft: busDraft(), now: now, calendar: calendar) == nil)
+  }
+
+  @Test func anOverturnedReviewUpdatesTheEntry() {
+    let one = LedgerRules.merge(nil, draft: busDraft(), now: now)
+    // Count 1 and the learner was right: the entry is marked, not counted.
+    let marked = LedgerRules.applyReview(one, outcome: .overturned, learnersWords: true, settled: "la bus", fact: nil)
+    #expect(marked?.overturned == true)
+    // Seen before too: only this sighting is taken back.
+    let two = LedgerRules.merge(LedgerRules.merge(nil, draft: busDraft("J'attends la bus."), now: days(8)), draft: busDraft(), now: now)
+    let back = LedgerRules.applyReview(two, outcome: .overturned, learnersWords: true, settled: "la bus", fact: nil)
+    #expect(back?.count == 1)
+    #expect(back?.overturned == false)
+    #expect(back?.lastSeenAt == days(8))
+    // A different fix replaces the card's.
+    let replaced = LedgerRules.applyReview(one, outcome: .overturned, learnersWords: false, settled: "ce bus", fact: "bus is masculine")
+    #expect(replaced?.source == .challenge)
+    #expect(replaced?.right == "ce bus")
+    // A call that stands changes nothing.
+    #expect(LedgerRules.applyReview(one, outcome: .stands, learnersWords: false, settled: "le bus", fact: nil) == nil)
+    #expect(LedgerRules.applyReview(one, outcome: .inconclusive, learnersWords: false, settled: "le bus", fact: nil) == nil)
+  }
+
+  @Test func aCheckNotesItsCardsAndReadsTheNotebookAsItWasBefore() {
+    let store = LocalLedgerStore()
+    let ledger = MistakeLedger(store: store)
+    var clock = days(8)
+    ledger.now = { clock }
+    let p1 = present("J'attends la bus devant le café.", corrected: "J'attends le bus devant le café.", [Mistake(span: "la bus", type: "gender", facts: [], correction: "le bus", explanation: "")])
+    #expect(ledger.noteCheck(p1, sentence: "J'attends la bus devant le café.").isEmpty)
+    #expect(store.mistakes.count == 1)
+    clock = now
+    let p2 = present("Je pense que tu as pris la bus ce matin.", corrected: "Je pense que tu as pris le bus ce matin.", [Mistake(span: "la bus", type: "gender", facts: [], correction: "le bus", explanation: "")])
+    let notes = ledger.noteCheck(p2, sentence: "Je pense que tu as pris la bus ce matin.")
+    #expect(notes.count == 1)
+    #expect(notes[0]?.hasPrefix("You wrote this") == true)
+    #expect(store.mistakes.values.first?.count == 2)
+    #expect(ledger.groups.map(\.rule) == [.gender])
+  }
+
+  // The challenge queue
+
+  private let call = ReviewCall(sentence: "J'ai réparé le garage hier.", corrected: "J'ai réparé la garage hier.", wrong: "le garage", right: "la garage", reasons: [], explanation: nil)
+
+  private nonisolated static func overturned(_ call: ReviewCall) -> ReviewResult {
+    let answer = RefereeAnswer(verdict: "overturned", correction: "le garage", facts: [RefereeFact(kind: "gender", word: "garage", value: "masculin")], explanation: "Garage is masculine.")
+    return ReviewResult(call: call, answer: answer, decision: ReviewGate.decide(call: call, answer: answer), model: "gemini-4-hydrogen", modelVersion: nil, attempts: [], milliseconds: 10)
+  }
+
+  private final class Calls: @unchecked Sendable {
+    var count = 0
+  }
+
+  @Test func aChallengeWithNoSignalIsSavedAsQueued() {
+    let store = LocalLedgerStore()
+    let ledger = MistakeLedger(store: store)
+    let queue = ChallengeQueue(ledger: ledger)
+    var waiters = 0
+    queue.isOnline = { false }
+    queue.whenOnline = { _ in waiters += 1 }
+    queue.enqueue(id: "challenge-0001", call: call, mistakeId: "w_0123456789abcdef") { true }
+    let saved = store.challenges["challenge-0001"]
+    #expect(saved?.status == .queued)
+    #expect(saved?.call == call)
+    #expect(saved?.mistakeId == "w_0123456789abcdef")
+    #expect(waiters == 1)
+  }
+
+  @Test func aQueuedChallengeRunsAfterTheAppIsReopened() async throws {
+    let store = LocalLedgerStore()
+    // First launch: a card noted "le garage → la garage", then the learner challenged it with no signal.
+    let first = MistakeLedger(store: store)
+    let draft = LedgerMapping.draft(card: card("le garage", "la garage"), sentence: call.sentence, corrected: call.corrected)
+    first.note(draft, at: now)
+    let firstQueue = ChallengeQueue(ledger: first)
+    firstQueue.isOnline = { false }
+    firstQueue.whenOnline = { _ in }
+    firstQueue.enqueue(id: "challenge-0002", call: call, mistakeId: draft.id) { true }
+
+    // The app closes. Next launch: a new notebook and queue over the same store, back online.
+    let calls = Calls()
+    let ledger = MistakeLedger()
+    let queue = ChallengeQueue(ledger: ledger)
+    queue.isOnline = { false } // drain by hand below
+    queue.whenOnline = { _ in }
+    queue.review = { c in
+      calls.count += 1
+      return Self.overturned(c)
+    }
+    ledger.attach(store)
+    #expect(queue.queued.map(\.id) == ["challenge-0002"])
+    queue.isOnline = { true }
+    await queue.drain()
+    #expect(calls.count == 1)
+    let done = try #require(store.challenges["challenge-0002"])
+    #expect(done.status == .decided)
+    #expect(done.outcome == .overturned)
+    #expect(done.settled == "le garage")
+    #expect(done.model == "gemini-4-hydrogen")
+    // The overturned call updates the notebook entry it came from.
+    #expect(store.mistakes[draft.id]?.overturned == true)
+    #expect(queue.queued.isEmpty)
+  }
+
+  @Test func losingTheSignalAgainKeepsItQueued() async throws {
+    let store = LocalLedgerStore()
+    let ledger = MistakeLedger(store: store)
+    let queue = ChallengeQueue(ledger: ledger)
+    let calls = Calls()
+    var waiters: [@MainActor () -> Void] = []
+    queue.isOnline = { false }
+    queue.whenOnline = { waiters.append($0) }
+    queue.review = { _ in
+      calls.count += 1
+      throw LadderError(failure: .offline, attempts: [], underlying: "offline")
+    }
+    queue.enqueue(id: "challenge-0003", call: call, mistakeId: "") { false }
+    #expect(waiters.count == 1)
+    // The signal comes back for a moment, and the review fails offline again.
+    queue.isOnline = { true }
+    waiters[0]()
+    for _ in 0 ..< 50 where calls.count == 0 { try await Task.sleep(for: .milliseconds(10)) }
+    try await Task.sleep(for: .milliseconds(50))
+    #expect(calls.count == 1)
+    #expect(store.challenges["challenge-0003"]?.status == .queued)
+    // It waits for the network to come back rather than retrying at once, even though "online" says yes.
+    #expect(waiters.count == 2)
+  }
+
+  @Test func aCardStillOnScreenRunsItsOwnReview() async {
+    let store = LocalLedgerStore()
+    let ledger = MistakeLedger(store: store)
+    let queue = ChallengeQueue(ledger: ledger)
+    let calls = Calls()
+    queue.isOnline = { false }
+    queue.whenOnline = { _ in }
+    queue.review = { c in
+      calls.count += 1
+      return Self.overturned(c)
+    }
+    var resumed = 0
+    queue.enqueue(id: "challenge-0004", call: call, mistakeId: "") {
+      resumed += 1
+      return true
+    }
+    queue.isOnline = { true }
+    await queue.drain()
+    #expect(resumed == 1)
+    #expect(calls.count == 0)
+  }
+
+  // The notebook never reaches a model
+
+  @Test func theEverydayCheckReadsNoHistory() {
+    #expect(!SentenceChecker.Tools.default.contains(.pastMistakes))
+    let checker = SentenceChecker(route: .onDeviceOnly)
+    #expect(!checker.instructions.contains("pastMistakes"))
+    #expect(!checker.instructions.localizedCaseInsensitiveContains("past mistakes"))
+  }
+
+  @Test func promptsAreTheSameWithAFullNotebook() {
+    let empty = (CallReviewer.prompt(call), WhyExplainer.prompt(sentence: call.sentence, corrected: call.corrected, wrong: call.wrong, right: call.right))
+    let ledger = MistakeLedger(store: LocalLedgerStore())
+    for entry in LedgerSeed.entries(now: now) { ledger.put(entry) }
+    let full = (CallReviewer.prompt(call), WhyExplainer.prompt(sentence: call.sentence, corrected: call.corrected, wrong: call.wrong, right: call.right))
+    #expect(empty == full)
+    for entry in ledger.entries.values where !entry.sentence.isEmpty {
+      #expect(!full.0.contains(entry.sentence))
+      #expect(!full.1.contains(entry.sentence))
+    }
+  }
+
+  @Test func noModelCallingCodeMentionsTheNotebook() throws {
+    let app = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Carnet")
+    let files = [
+      "AI/SentenceChecker.swift", "AI/LexiconTools.swift", "AI/PastMistakes.swift", "AI/CheckResult.swift",
+      "Check/CallReviewer.swift", "Check/WhyExplainer.swift",
+      "Listening/LineExplainer.swift", "Listening/PackCloud.swift", "Listening/SceneDraft.swift", "Listening/PackBuilder.swift",
+    ]
+    for file in files {
+      let text = try String(contentsOf: app.appendingPathComponent(file), encoding: .utf8)
+      for name in ["MistakeLedger", "LedgerEntry", "LedgerStore", "ChallengeQueue", "LedgerMapping", "Firestore"] {
+        #expect(!text.contains(name), "\(file) mentions \(name)")
+      }
+    }
+  }
+}

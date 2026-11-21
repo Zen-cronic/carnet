@@ -55,11 +55,13 @@ struct LineExplainSheet: View {
   private func run() async {
     guard LineExplainer.onDeviceReady else {
       errorText = "Explanations need Apple Intelligence on this iPhone, and its on-device model isn't ready yet. The transcript and the English meanings still work."
+      noteLine(nil)
       return
     }
     do {
       let o = try await LineExplainer().explain(line: line, gloss: gloss, scene: scene)
       outcome = o
+      noteLine(o)
       ListeningLibrary.log("explain on \(o.modelVersion) \(o.latency) facts \(o.report.records.map { "\($0.kind) \($0.word): \($0.stated) -> \($0.status.rawValue) \($0.dictionary ?? "")" })")
       #if DEBUG
         let p = LineExplainPresentation(line: o.line, gloss: gloss, explanation: o.explanation, report: o.report)
@@ -67,7 +69,21 @@ struct LineExplainSheet: View {
       #endif
     } catch {
       errorText = "Couldn't explain this line: \(error)"
+      noteLine(nil)
     }
+  }
+
+  /// Asking about a line means it was missed: it goes into the notebook, filed under the rule of the first
+  /// fact the dictionary stands behind.
+  private func noteLine(_ o: LineExplainer.Outcome?) {
+    let draft: MistakeDraft
+    if let o {
+      let shown = LineExplainPresentation(line: o.line, gloss: gloss, explanation: o.explanation, report: o.report).facts
+      draft = LedgerMapping.explainedLine(line, facts: o.explanation.facts, report: o.report, shown: shown)
+    } else {
+      draft = LedgerMapping.explainedLine(line, facts: [], report: CheckReport(records: []), shown: [])
+    }
+    MistakeLedger.shared.note(draft)
   }
 }
 

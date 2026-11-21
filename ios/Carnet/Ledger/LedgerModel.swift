@@ -1,0 +1,337 @@
+import CryptoKit
+import Foundation
+
+/// Where a mistake was noted.
+enum MistakeSource: String, Codable, Sendable, CaseIterable {
+  /// A correction card on a sentence the learner wrote.
+  case write
+  /// A missed listening question, or a line the learner asked to have explained.
+  case listen
+  /// A correction a challenge review replaced with a different fix.
+  case challenge
+}
+
+/// The kind of rule a mistake broke, decided in code from the change and the dictionary.
+enum RuleKind: String, Codable, Sendable, CaseIterable {
+  case gender
+  case auxiliary
+  case form
+  case agreement
+  case other
+
+  /// Section titles in "My mistakes".
+  var title: String {
+    switch self {
+    case .gender: "Noun gender"
+    case .auxiliary: "être or avoir"
+    case .form: "Verb forms"
+    case .agreement: "Agreement"
+    case .other: "Other fixes"
+    }
+  }
+}
+
+/// One mistake as it is kept in the notebook (`users/{uid}/mistakes/{id}`). The same lemma and rule share
+/// one entry, so the count says how often it came back. It never holds a name or an email.
+struct LedgerEntry: Codable, Equatable, Sendable, Identifiable {
+  var id: String
+  var source: MistakeSource
+  var wrong: String
+  var right: String
+  var rule: RuleKind
+  /// The word the rule is about ("bus", "arriver"); for other fixes, the fix itself.
+  var lemma: String
+  /// The dictionary fact shown on the card, if any ("bus is masculine").
+  var fact: String
+  /// The learner's own sentence (Write) or the heard line (Listen), the latest time it was seen.
+  var sentence: String
+  var createdAt: Date
+  var lastSeenAt: Date
+  var count: Int
+  /// When it was seen, oldest first, the last `LedgerEntry.seenLimit` times.
+  var seen: [Date]
+  /// A challenge review put the learner's own words back.
+  var overturned: Bool
+
+  static let seenLimit = 30
+
+  /// Size limits, the same as the security rules.
+  enum Limit {
+    static let short = 200
+    static let lemma = 80
+    static let sentence = 600
+  }
+}
+
+/// A mistake about to be noted: what a card, a missed question or an explained line says, before it is
+/// merged into the notebook.
+struct MistakeDraft: Equatable, Sendable {
+  var source: MistakeSource
+  var wrong: String
+  var right: String
+  var rule: RuleKind
+  var lemma: String
+  var fact: String
+  var sentence: String
+
+  /// The notebook entry this draft belongs to: one per source group, rule and lemma (or, for other fixes,
+  /// per change). Write and challenge share the Write group, so an overturned card finds its entry.
+  var id: String { LedgerKey.id(source: source, rule: rule, lemma: lemma, wrong: wrong, right: right, sentence: sentence) }
+}
+
+enum LedgerKey {
+  /// "w_" or "l_" and 16 hex digits of a SHA-256: no slashes or dots, and the same on every launch.
+  /// An explained line with no fact has no change to key on, so its line is the key.
+  static func id(source: MistakeSource, rule: RuleKind, lemma: String, wrong: String, right: String, sentence: String = "") -> String {
+    let group = source == .listen ? "l" : "w"
+    let subject: String
+    if rule != .other, !lemma.isEmpty {
+      subject = Lexicon.normalize(lemma)
+    } else if wrong.isEmpty, right.isEmpty {
+      subject = "line:" + Lexicon.normalize(sentence)
+    } else {
+      subject = "\(Lexicon.normalize(wrong))>\(Lexicon.normalize(right))"
+    }
+    let digest = SHA256.hash(data: Data("\(group)|\(rule.rawValue)|\(subject)".utf8))
+    return group + "_" + digest.prefix(8).map { String(format: "%02x", $0) }.joined()
+  }
+}
+
+/// Turns what the screens show into drafts. Pure: it reads the card, the line or the question and the
+/// dictionary, never a model.
+enum LedgerMapping {
+  /// One draft per correction card. `corrected` is the corrected sentence, for the words after the change.
+  static func draft(card: CheckPresentation.Card, sentence: String, corrected: String, lexicon: Lexicon = .shared) -> MistakeDraft {
+    let (rule, lemma) = classify(wrong: card.wrong, right: card.right, facts: card.facts, corrected: corrected, lexicon: lexicon)
+    let fact = card.facts.first { $0.status == .checked || $0.status.isCorrection || $0.status == .fromDictionary }?.text ?? ""
+    return MistakeDraft(
+      source: .write, wrong: clip(card.wrong, LedgerEntry.Limit.short), right: clip(card.right, LedgerEntry.Limit.short),
+      rule: rule, lemma: clip(lemma, LedgerEntry.Limit.lemma), fact: clip(fact, LedgerEntry.Limit.short),
+      sentence: clip(sentence, LedgerEntry.Limit.sentence)
+    )
+  }
+
+  /// The cards of one check, one draft per notebook entry (two cards about "bus" count once).
+  static func drafts(for presentation: CheckPresentation, sentence: String, lexicon: Lexicon = .shared) -> [(card: Int, draft: MistakeDraft)] {
+    var seen = Set<String>()
+    var out: [(Int, MistakeDraft)] = []
+    for card in presentation.cards {
+      let d = draft(card: card, sentence: sentence, corrected: presentation.corrected, lexicon: lexicon)
+      if seen.insert(d.id).inserted { out.append((card.id, d)) }
+    }
+    return out
+  }
+
+  /// A listening question answered wrong: the pick and the right choice, with the question as the line.
+  static func missedQuestion(prompt: String, picked: String, answer: String) -> MistakeDraft {
+    MistakeDraft(
+      source: .listen, wrong: clip(picked, LedgerEntry.Limit.short), right: clip(answer, LedgerEntry.Limit.short),
+      rule: .other, lemma: "", fact: "", sentence: clip(prompt, LedgerEntry.Limit.sentence)
+    )
+  }
+
+  /// A heard line the learner asked to have explained. The rule comes from the first fact the dictionary
+  /// confirmed or corrected about a word in the line; with none, it is filed under other fixes.
+  static func explainedLine(_ line: String, facts: [GrammarFact], report: CheckReport, shown: [CheckPresentation.FactLine]) -> MistakeDraft {
+    var rule = RuleKind.other
+    var lemma = ""
+    for (i, fact) in facts.enumerated() {
+      guard let status = report.status(mistake: 0, fact: i)?.status, status == .confirmed || status == .corrected,
+            let kind = RuleKind(rawValue: Lexicon.normalize(fact.kind)), kind != .other else { continue }
+      rule = kind
+      lemma = Lexicon.normalize(fact.word)
+      break
+    }
+    let fact = shown.first { $0.status == .checked || $0.status.isCorrection }?.text ?? ""
+    return MistakeDraft(
+      source: .listen, wrong: "", right: "", rule: rule, lemma: clip(lemma, LedgerEntry.Limit.lemma),
+      fact: clip(fact, LedgerEntry.Limit.short), sentence: clip(line, LedgerEntry.Limit.sentence)
+    )
+  }
+
+  /// The rule and the word it is about. A fact the dictionary stands behind decides first (its sentence
+  /// is one `CheckPresentation.claim` wrote); otherwise the change itself is read against the dictionary.
+  static func classify(wrong: String, right: String, facts: [CheckPresentation.FactLine], corrected: String, lexicon: Lexicon = .shared) -> (RuleKind, String) {
+    for line in facts where line.status == .checked || line.status.isCorrection || line.status == .fromDictionary {
+      if let parsed = parse(claim: line.text) { return parsed }
+    }
+    let w = Tokenizer.tokens(wrong).map(\.key)
+    let r = Tokenizer.tokens(right).map(\.key)
+    var following: [String] = []
+    if !right.isEmpty, let range = Tokenizer.find(right, in: corrected) {
+      following = Array(Tokenizer.tokens(String(corrected[range.upperBound...])).prefix(3).map(\.key))
+    }
+    let ws = Set(w), rs = Set(r)
+
+    // Gender: the article or possessive switched in front of a noun the dictionary knows.
+    let masculine: Set<String> = ["le", "un", "mon", "ton", "son", "ce", "cet", "du", "au"]
+    let feminine: Set<String> = ["la", "une", "ma", "ta", "sa", "cette"]
+    let articles = masculine.union(feminine)
+    if !ws.isDisjoint(with: articles) || !rs.isDisjoint(with: articles) {
+      for candidate in r + following {
+        guard let noun = lexicon.lookupNoun(candidate), noun.gender != "mf" else { continue }
+        let rightGender = noun.gender == "m" ? !rs.isDisjoint(with: masculine) : !rs.isDisjoint(with: feminine)
+        let otherGender = noun.gender == "m" ? !ws.isDisjoint(with: feminine) : !ws.isDisjoint(with: masculine)
+        if rightGender, otherGender { return (.gender, noun.lemma) }
+      }
+    }
+
+    // Auxiliary: avoir became être, or the other way, before a past participle.
+    let avoir: Set<String> = ["ai", "as", "a", "avons", "avez", "ont"]
+    let etre: Set<String> = ["suis", "es", "est", "sommes", "êtes", "sont"]
+    if (!ws.isDisjoint(with: avoir) && !rs.isDisjoint(with: etre)) || (!ws.isDisjoint(with: etre) && !rs.isDisjoint(with: avoir)) {
+      for candidate in r + following {
+        if let verb = lexicon.verb(forParticiple: candidate) { return (.auxiliary, verb) }
+      }
+    }
+
+    // Agreement or a verb form: a word swapped for another form of the same lemma.
+    for old in w where !rs.contains(old) {
+      for new in r where !ws.contains(new) {
+        let shared = lexicon.lemmas(of: old).intersection(lexicon.lemmas(of: new))
+        guard let lemma = shared.sorted().first else { continue }
+        if lexicon.isPastParticiple(new) || lexicon.adjectiveForms(of: new) != nil { return (.agreement, lemma) }
+        if lexicon.auxiliary(of: lemma) != nil { return (.form, lemma) }
+      }
+    }
+    let subject = right.isEmpty ? wrong : right
+    return (.other, Lexicon.normalize(subject))
+  }
+
+  /// Reads back a fact sentence: "bus is masculine", "arriver takes être in the passé composé",
+  /// "venir: veniez (subjonctif)".
+  static func parse(claim text: String) -> (RuleKind, String)? {
+    if let r = text.range(of: " is masculine", options: .anchored.union(.backwards)) ?? text.range(of: " is feminine", options: .anchored.union(.backwards)) {
+      return (.gender, Lexicon.normalize(String(text[..<r.lowerBound])))
+    }
+    if let r = text.range(of: " takes ") , text.hasSuffix("in the passé composé") {
+      return (.auxiliary, Lexicon.normalize(String(text[..<r.lowerBound])))
+    }
+    if let colon = text.firstIndex(of: ":") {
+      return (.form, Lexicon.normalize(String(text[..<colon])))
+    }
+    return nil
+  }
+
+  static func clip(_ s: String, _ max: Int) -> String {
+    let t = s.trimmingCharacters(in: .whitespacesAndNewlines)
+    return t.count <= max ? t : String(t.prefix(max))
+  }
+}
+
+/// Merging a draft into the notebook, and the small "seen before" line. Pure, so tests pass the clock.
+enum LedgerRules {
+  /// A re-check of the same sentence soon after is the same moment, not a new mistake.
+  static let recheckWindow: TimeInterval = 30 * 60
+
+  static func isRecheck(_ entry: LedgerEntry, draft: MistakeDraft, now: Date) -> Bool {
+    entry.sentence == draft.sentence && now.timeIntervalSince(entry.lastSeenAt) < recheckWindow && !entry.overturned
+  }
+
+  /// The entry after this draft is seen: a new entry, or the old one with one more sighting.
+  static func merge(_ existing: LedgerEntry?, draft: MistakeDraft, now: Date) -> LedgerEntry {
+    guard var e = existing else {
+      return LedgerEntry(
+        id: draft.id, source: draft.source, wrong: draft.wrong, right: draft.right, rule: draft.rule,
+        lemma: draft.lemma, fact: draft.fact, sentence: draft.sentence,
+        createdAt: now, lastSeenAt: now, count: 1, seen: [now], overturned: false
+      )
+    }
+    if isRecheck(e, draft: draft, now: now) { return e }
+    if e.overturned {
+      // The review put the learner's words back last time; this is a fresh mistake on the same word.
+      e.overturned = false
+    } else {
+      e.count += 1
+    }
+    e.source = draft.source
+    e.wrong = draft.wrong
+    e.right = draft.right
+    if !draft.fact.isEmpty { e.fact = draft.fact }
+    e.sentence = draft.sentence
+    e.lastSeenAt = max(now, e.createdAt)
+    e.seen = Array((e.seen + [now]).suffix(LedgerEntry.seenLimit))
+    return e
+  }
+
+  /// The entry after a challenge review of the card it came from. Nil when nothing changes.
+  static func applyReview(_ entry: LedgerEntry, outcome: ReviewDecision.Outcome, learnersWords: Bool, settled: String, fact: String?) -> LedgerEntry? {
+    guard outcome == .overturned else { return nil }
+    var e = entry
+    if learnersWords {
+      // This time the learner was right. Earlier sightings stay; only this one is taken back.
+      if e.count > 1 {
+        e.count -= 1
+        if e.seen.count > 1 { e.seen.removeLast() }
+        e.lastSeenAt = max(e.seen.last ?? e.lastSeenAt, e.createdAt)
+      } else {
+        e.overturned = true
+      }
+    } else {
+      e.source = .challenge
+      e.right = LedgerMapping.clip(settled, LedgerEntry.Limit.short)
+      if let fact, !fact.isEmpty { e.fact = LedgerMapping.clip(fact, LedgerEntry.Limit.short) }
+    }
+    return e
+  }
+
+  /// The line under a new card when the same lemma and rule were seen before: "You wrote this last week
+  /// too", or "You've written this 3 times this month". `previous` is the entry before this check.
+  static func seenBefore(_ previous: LedgerEntry?, draft: MistakeDraft, now: Date, calendar: Calendar = .current) -> String? {
+    guard let previous, !previous.overturned, previous.source != .listen else { return nil }
+    var earlier = previous.seen.filter { $0 <= now }
+    // A re-check of the same sentence: its last sighting is this same moment.
+    if isRecheck(previous, draft: draft, now: now) { earlier = Array(earlier.dropLast()) }
+    guard let last = earlier.last else { return nil }
+    let monthAgo = now.addingTimeInterval(-30 * 86400)
+    let thisMonth = earlier.filter { $0 > monthAgo }.count + 1
+    if thisMonth >= 3 { return "You've written this \(thisMonth) times this month" }
+    let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: last), to: calendar.startOfDay(for: now)).day ?? 0
+    switch days {
+    case ..<1: return "You wrote this earlier today too"
+    case 1: return "You wrote this yesterday too"
+    case 2 ... 6: return "You wrote this a few days ago too"
+    case 7 ... 13: return "You wrote this last week too"
+    case 14 ... 31: return "You wrote this a few weeks ago too"
+    default: return "You wrote this before too"
+    }
+  }
+}
+
+/// A challenge kept in the notebook (`users/{uid}/challenges/{id}`) so a queued one survives closing the app.
+struct StoredChallenge: Codable, Equatable, Sendable, Identifiable {
+  enum Status: String, Codable, Sendable {
+    case queued
+    case reviewing
+    case decided
+    case failed
+  }
+
+  var id: String
+  var call: ReviewCall
+  /// The notebook entry of the challenged card ("" when there is none).
+  var mistakeId: String
+  var status: Status
+  var outcome: ReviewDecision.Outcome?
+  var settled: String
+  var model: String
+  var createdAt: Date
+  var updatedAt: Date
+
+  enum Limit {
+    static let reasons = 1000
+    static let explanation = 1000
+  }
+
+  /// A call with its text cut to the security rules' limits.
+  static func fitted(_ call: ReviewCall) -> ReviewCall {
+    ReviewCall(
+      sentence: LedgerMapping.clip(call.sentence, LedgerEntry.Limit.sentence),
+      corrected: LedgerMapping.clip(call.corrected, LedgerEntry.Limit.sentence),
+      wrong: LedgerMapping.clip(call.wrong, LedgerEntry.Limit.short),
+      right: LedgerMapping.clip(call.right, LedgerEntry.Limit.short),
+      reasons: LedgerMapping.clip(call.reasons.joined(separator: "\n"), Limit.reasons).split(separator: "\n").map(String.init),
+      explanation: call.explanation.map { LedgerMapping.clip($0, Limit.explanation) }
+    )
+  }
+}

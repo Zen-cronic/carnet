@@ -42,6 +42,10 @@ targets:
         product: FirebaseAppCheck
       - package: Firebase
         product: FirebasePerformance
+      - package: Firebase
+        product: FirebaseAuth
+      - package: Firebase
+        product: FirebaseFirestore
     info:
       path: Carnet/Info.plist
       properties:

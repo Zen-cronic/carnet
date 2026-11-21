@@ -15,6 +15,9 @@ struct CheckView: View {
   @State private var availability = SentenceChecker.onDeviceAvailability
   @FocusState private var editorFocused: Bool
   @State private var showMeasure = false
+  @State private var showMistakes = false
+  /// The "seen before" line for each card of the current result, from the notebook as it was before it.
+  @State private var seenNotes: [Int: String] = [:]
 
   static let example = "Je pense que tu as pris la bus ce matin."
 
@@ -47,7 +50,7 @@ struct CheckView: View {
         VStack(alignment: .leading, spacing: 18) {
           if case let .done(answer) = phase {
             // After a check the learner's own sentence, marked up, takes the editor's place.
-            ResultView(answer: answer, mood: mood)
+            ResultView(answer: answer, mood: mood, seenNotes: seenNotes)
               .transition(.opacity)
             resultActions
               .id("bottom")
@@ -100,6 +103,7 @@ struct CheckView: View {
       .scrollDismissesKeyboard(.interactively)
       .background(Theme.desk.ignoresSafeArea())
       .toolbar(.hidden, for: .navigationBar)
+      .navigationDestination(isPresented: $showMistakes) { MistakesView() }
       .navigationDestination(isPresented: $showMeasure) {
         #if DEBUG
           KillTestView()
@@ -118,7 +122,7 @@ struct CheckView: View {
   /// The wordmark and the offline status. In debug builds a long press on the wordmark opens the
   /// measurement screen, so no unexplained icon sits in the header.
   private var topBar: some View {
-    CarnetHeader(availability: $availability, forceUnavailable: !onDeviceReady && availability == "available") {
+    CarnetHeader(availability: $availability, forceUnavailable: !onDeviceReady && availability == "available", onMistakes: { showMistakes = true }) {
       #if DEBUG
         showMeasure = true
       #endif
@@ -233,10 +237,17 @@ struct CheckView: View {
     phase = .checking
     do {
       let outcome = try await SentenceChecker(route: route, tools: .default).check(input)
-      phase = .done(CheckedAnswer(input: input, outcome: outcome))
+      show(CheckedAnswer(input: input, outcome: outcome))
     } catch {
       phase = .failed(Self.plainError(error))
     }
+  }
+
+  /// Shows a finished check. Each card is noted in the notebook; a card whose lemma and rule were seen
+  /// before gets a small line saying when. The notebook is read here, in code, and never sent to a model.
+  private func show(_ answer: CheckedAnswer) {
+    seenNotes = MistakeLedger.shared.noteCheck(answer.presentation, sentence: answer.input)
+    phase = .done(answer)
   }
 
   /// One plain sentence for the learner; the full error stays in the console.
@@ -269,7 +280,7 @@ struct CheckView: View {
         ])
         let (checked, report) = AnswerChecker.check(answer)
         text = input
-        phase = .done(CheckedAnswer(input: input, outcome: .init(result: answer, checked: checked, report: report, modelVersion: SentenceChecker.onDeviceModelVersion, toolCalls: [], latency: .seconds(2), retried: false)))
+        show(CheckedAnswer(input: input, outcome: .init(result: answer, checked: checked, report: report, modelVersion: SentenceChecker.onDeviceModelVersion, toolCalls: [], latency: .seconds(2), retried: false)))
         return
       }
       // `-challengeFixture w4` shows a case from Documents/challenge-cases.json as if the on-device check
@@ -279,7 +290,7 @@ struct CheckView: View {
          let c = try? ChallengeRun.loadCases().first(where: { $0.id == args[i + 1] }) {
         let (checked, report) = AnswerChecker.check(c.answer)
         text = c.sentence
-        phase = .done(CheckedAnswer(input: c.sentence, outcome: .init(result: c.answer, checked: checked, report: report, modelVersion: SentenceChecker.onDeviceModelVersion, toolCalls: [], latency: .seconds(3), retried: false)))
+        show(CheckedAnswer(input: c.sentence, outcome: .init(result: c.answer, checked: checked, report: report, modelVersion: SentenceChecker.onDeviceModelVersion, toolCalls: [], latency: .seconds(3), retried: false)))
         return
       }
       if args.contains("-autoCheck") {
@@ -318,6 +329,8 @@ struct CheckedAnswer: Equatable {
 struct CarnetHeader: View {
   @Binding var availability: String
   var forceUnavailable = false
+  /// The Write tab's link to "My mistakes"; nil on tabs without it.
+  var onMistakes: (() -> Void)? = nil
   /// Debug builds only: a long press on the wordmark opens the measurement screen.
   var onDebugLongPress: () -> Void = {}
 
@@ -333,6 +346,20 @@ struct CarnetHeader: View {
         .accessibilityIdentifier("killTestLink")
       #endif
       Spacer(minLength: 0)
+      if let onMistakes {
+        Button(action: onMistakes) {
+          Label("My mistakes", systemImage: "book.closed")
+            .font(.caption.weight(.bold))
+            .foregroundStyle(Theme.ink)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 6)
+            .overlay(Capsule().strokeBorder(Theme.ink.opacity(0.45), lineWidth: 1))
+            .contentShape(Capsule())
+            .fixedSize()
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("myMistakesButton")
+      }
       OfflineReadyChip(availability: $availability, forceUnavailable: forceUnavailable)
     }
     .frame(minHeight: 36)

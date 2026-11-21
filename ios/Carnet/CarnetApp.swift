@@ -14,6 +14,16 @@ struct CarnetApp: App {
     #endif
     // The bundled project, or in Debug builds a second project named with -firebaseConfig.
     FirebaseSetup.configure()
+    // Firestore's local cache (and the emulators with -ledgerEmulator), before anything reads it.
+    LedgerFirebase.configure()
+    if !RunContext.isTesting {
+      // The queue listens to the notebook first, so a challenge queued before the app closed resumes.
+      _ = ChallengeQueue.shared
+      LedgerAccount.start(MistakeLedger.shared)
+      #if DEBUG
+        LedgerSeed.applyIfRequested(MistakeLedger.shared)
+      #endif
+    }
     Theme.styleNavigationBars()
   }
 

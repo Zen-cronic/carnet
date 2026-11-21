@@ -5,6 +5,8 @@ import SwiftUI
 struct ResultView: View {
   let answer: CheckedAnswer
   var mood: Mascot.Mood = .spotted
+  /// "You wrote this last week too", by card id.
+  var seenNotes: [Int: String] = [:]
   @State private var showDetails = false
 
   private var p: CheckPresentation { answer.presentation }
@@ -70,7 +72,7 @@ struct ResultView: View {
       ForEach(p.cards) { card in
         // The sentence above already marks each change, and a fact names its word ("bus is
         // masculine"), so only a card without a fact repeats its strike-and-replace.
-        MistakeCard(card: card, showsChange: p.cards.count > 1 && card.facts.isEmpty)
+        MistakeCard(card: card, showsChange: p.cards.count > 1 && card.facts.isEmpty, seenNote: seenNotes[card.id])
           .id(card.id == 0 ? "cards" : "card-\(card.id)")
       }
 
@@ -201,6 +203,8 @@ struct MistakeCard: View {
   let card: CheckPresentation.Card
   /// With several changes, each card names its change; with one, the sentence above already shows it.
   var showsChange = true
+  /// From the notebook, when the same word and rule came up before: "You wrote this last week too".
+  var seenNote: String? = nil
 
   var body: some View {
     NotebookPage(margin: false) {
@@ -245,6 +249,9 @@ struct MistakeCard: View {
               .fixedSize(horizontal: false, vertical: true)
           }
         }
+        if let seenNote {
+          SeenBeforeLine(text: seenNote)
+        }
         HStack(spacing: 8) {
           WhyButton(card: card)
           // Sends this one correction to a cloud model for review; its answer passes the dictionary too.
@@ -254,6 +261,27 @@ struct MistakeCard: View {
       }
     }
     .accessibilityIdentifier("mistakeCard")
+  }
+}
+
+/// A small line on a card: this word and rule are in the notebook already.
+struct SeenBeforeLine: View {
+  let text: String
+
+  var body: some View {
+    Label {
+      Text(text)
+        .fixedSize(horizontal: false, vertical: true)
+    } icon: {
+      Image(systemName: "book.closed")
+        .fontWeight(.bold)
+    }
+    .labelStyle(TightLabelStyle())
+    .font(.footnote.weight(.semibold))
+    .foregroundStyle(Theme.ink)
+    .padding(.top, 2)
+    .accessibilityElement(children: .combine)
+    .accessibilityIdentifier("seenBefore")
   }
 }
 

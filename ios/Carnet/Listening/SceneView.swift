@@ -35,7 +35,7 @@ struct SceneView: View {
           sectionTitle("Questions")
           ForEach(Array(scene.questions.enumerated()), id: \.offset) { qi, q in
             NotebookPage {
-              QuestionBlock(question: q, picked: picks[qi]) { picks[qi] = $0 }
+              QuestionBlock(question: q, picked: picks[qi]) { pick(qi, $0) }
             }
             .id("q\(qi)")
           }
@@ -126,6 +126,15 @@ struct SceneView: View {
   }
 
   private var allAnswered: Bool { picks.count == scene.questions.count }
+
+  /// Grades a pick in code; a wrong one goes into the notebook with the right answer.
+  private func pick(_ question: Int, _ choice: Int) {
+    guard picks[question] == nil else { return }
+    picks[question] = choice
+    let q = scene.questions[question]
+    guard choice != q.answer, q.choices.indices.contains(choice), q.choices.indices.contains(q.answer) else { return }
+    MistakeLedger.shared.note(LedgerMapping.missedQuestion(prompt: q.prompt, picked: q.choices[choice], answer: q.choices[q.answer]))
+  }
 
   @ViewBuilder private var playerRow: some View {
     if player.isLoaded {
