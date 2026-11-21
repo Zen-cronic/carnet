@@ -178,8 +178,8 @@ enum LedgerMapping {
     let feminine: Set<String> = ["la", "une", "ma", "ta", "sa", "cette"]
     let articles = masculine.union(feminine)
     if !ws.isDisjoint(with: articles) || !rs.isDisjoint(with: articles) {
-      for candidate in r + following {
-        guard let noun = lexicon.lookupNoun(candidate), noun.gender != "mf" else { continue }
+      // The first noun after the article decides, as on the card (`DiffExplainer.firstNoun`).
+      if let noun = DiffExplainer.firstNoun(in: r + following, lexicon: lexicon) {
         let rightGender = noun.gender == "m" ? !rs.isDisjoint(with: masculine) : !rs.isDisjoint(with: feminine)
         let otherGender = noun.gender == "m" ? !ws.isDisjoint(with: feminine) : !ws.isDisjoint(with: masculine)
         if rightGender, otherGender { return (.gender, noun.lemma) }

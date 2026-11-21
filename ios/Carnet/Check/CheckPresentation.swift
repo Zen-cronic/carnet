@@ -687,8 +687,9 @@ enum DiffExplainer {
     let w = Set(wrong), r = Set(right)
     // Gender: the corrected words switch the article or possessive in front of the next noun.
     if !w.isDisjoint(with: masculine.union(feminine)) || !r.isDisjoint(with: masculine.union(feminine)) {
-      for candidate in following {
-        guard let noun = lexicon.lookupNoun(candidate), noun.gender != "mf" else { continue }
+      // The first noun after the article is the one it goes with: "la salle de bain" → "le salle de bain"
+      // is not backed by "bain is masculine" further on.
+      if let noun = firstNoun(in: following, lexicon: lexicon) {
         let usesRightGender = noun.gender == "m" ? !r.isDisjoint(with: masculine) : !r.isDisjoint(with: feminine)
         // Only a fix of the other gender (or a missing article) is about gender: "la garage" → "le garage",
         // not "l'heure" → "une heure".
@@ -706,6 +707,18 @@ enum DiffExplainer {
           return "\(verb) takes \(aux) in the passé composé"
         }
       }
+    }
+    return nil
+  }
+
+  /// The noun an article goes with: the first noun among `words`, so a later noun never speaks for the
+  /// article. An adjective of either gender before it (jeune) is passed over; a noun of either gender
+  /// (élève, livre) settles nothing, so there is none.
+  static func firstNoun(in words: [String], lexicon: Lexicon) -> Lexicon.NounFact? {
+    for word in words {
+      guard let noun = lexicon.lookupNoun(word) else { continue }
+      if noun.gender != "mf" { return noun }
+      if lexicon.adjectiveForms(of: word) == nil { return nil }
     }
     return nil
   }

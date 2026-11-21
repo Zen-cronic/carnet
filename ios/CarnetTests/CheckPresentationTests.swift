@@ -164,6 +164,23 @@ struct CheckPresentationTests {
     return CheckPresentation(input: input, checked: checked, report: report)
   }
 
+  @Test func onlyTheNounTheArticleGoesWithBacksAnArticleSwap() {
+    let lexicon = Lexicon.shared
+    // "la salle de bain" → "le salle de bain" is a wrong fix: "bain is masculine" further on doesn't back it.
+    #expect(DiffExplainer.explain(wrong: ["la"], right: ["le"], following: ["salle", "de", "bain"], lexicon: lexicon) == nil)
+    #expect(DiffExplainer.explain(wrong: ["une"], right: ["un"], following: ["carte", "de", "crédit"], lexicon: lexicon) == nil)
+    // A noun of either gender settles nothing, so a later noun doesn't speak for it either.
+    #expect(DiffExplainer.explain(wrong: ["le"], right: ["la"], following: ["livre", "de", "cuisine"], lexicon: lexicon) == nil)
+    // The noun right after still decides, also past an adjective of either gender.
+    #expect(DiffExplainer.explain(wrong: ["la"], right: ["le"], following: ["bus", "de", "nuit"], lexicon: lexicon) == "bus is masculine")
+    #expect(DiffExplainer.explain(wrong: ["un"], right: ["une"], following: ["jeune", "fille", "du"], lexicon: lexicon) == "fille is feminine")
+
+    let p = present("Je range la salle de bain.", corrected: "Je range le salle de bain.")
+    #expect(p.cards.map(\.right) == ["le"])
+    #expect(p.cards.first?.facts == [])
+    #expect(p.chip == .unchecked)
+  }
+
   @Test func leavesOutAnAccentChangeToAWordTheDictionaryDoesNotKnow() {
     let input = "Il ouvre la fenêtre."
     let p = present(input, corrected: "Il ouvre la fenétre.", [Mistake(span: "fenêtre", type: "other", facts: [], correction: "fenétre", explanation: "")])

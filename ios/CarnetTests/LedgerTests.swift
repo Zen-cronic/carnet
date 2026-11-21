@@ -62,6 +62,13 @@ struct LedgerTests {
     #expect(classify("en retard", "à l'heure", "Le bus est à l'heure.").0 == .other)
   }
 
+  @Test func aLaterNounDoesNotDecideAnArticleSwap() {
+    // "la salle de bain" → "le salle de bain" is not a mistake about "bain".
+    let (rule, lemma) = LedgerMapping.classify(wrong: "la", right: "le", facts: [], corrected: "Je range le salle de bain.")
+    #expect(rule != .gender)
+    #expect(lemma != "bain")
+  }
+
   @Test func aFactTheDictionaryStandsBehindDecidesTheRule() {
     let corrected = [CheckPresentation.FactLine(text: "arriver takes être in the passé composé", status: .corrected(modelSaid: "avoir"))]
     #expect(LedgerMapping.classify(wrong: "a", right: "est", facts: corrected, corrected: "") == (.auxiliary, "arriver"))
