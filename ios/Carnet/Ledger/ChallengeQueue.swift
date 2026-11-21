@@ -73,13 +73,16 @@ final class ChallengeQueue {
     running.remove(id)
     retry.succeeded()
     var c = ledger.challenges[id] ?? StoredChallenge(id: id, call: result.call, mistakeId: mistakeId, status: .decided, outcome: nil, settled: "", model: "", createdAt: now(), updatedAt: now())
+    // The same challenge can be reviewed again ("Try again" in My mistakes, then on its card): an overturn
+    // already applied to the notebook is not applied a second time.
+    let alreadyApplied = c.outcome == .overturned
     c.status = .decided
     c.outcome = result.decision.outcome
     c.settled = result.decision.settled
     c.model = result.model
     c.updatedAt = now()
     ledger.put(c)
-    if !c.mistakeId.isEmpty { ledger.applyReview(mistakeId: c.mistakeId, decision: result.decision) }
+    if !c.mistakeId.isEmpty, !alreadyApplied { ledger.applyReview(mistakeId: c.mistakeId, decision: result.decision) }
   }
 
   /// The review could not finish for a reason other than the signal (a lost signal queues it again).

@@ -487,6 +487,37 @@ struct LedgerTests {
     #expect(store.challenges[model.id]?.status == .decided)
   }
 
+  @Test func aChallengeReviewedTwiceTakesBackItsSightingOnce() async {
+    // The card's review couldn't finish; the learner sent it again from "My mistakes", then from the card.
+    let store = LocalLedgerStore()
+    let ledger = MistakeLedger(store: store)
+    var clock = days(8)
+    ledger.now = { clock }
+    let card = card("le garage", "la garage")
+    let draft = { (s: String) in LedgerMapping.draft(card: card, sentence: s, corrected: s.replacingOccurrences(of: "le garage", with: "la garage")) }
+    ledger.note(draft("Le garage ferme tôt."))
+    clock = days(4)
+    ledger.note(draft("Je passe au garage demain."))
+    clock = now
+    ledger.note(draft(call.sentence))
+    let id = draft(call.sentence).id
+    #expect(store.mistakes[id]?.count == 3)
+    let queue = ChallengeQueue(ledger: ledger)
+    queue.isOnline = { true }
+    queue.whenOnline = { _ in }
+    let learnerWasRight = Self.overturned(call)
+    #expect(learnerWasRight.decision.learnersWords)
+    queue.started(id: "challenge-0013", call: call, mistakeId: id)
+    queue.failed(id: "challenge-0013")
+    // "Try again" in My mistakes: the queue reviews it.
+    queue.finished(id: "challenge-0013", result: learnerWasRight, mistakeId: id)
+    #expect(store.mistakes[id]?.count == 2)
+    // "Try again" on the card, still on screen in its failed state: the same challenge comes back the same way.
+    queue.started(id: "challenge-0013", call: call, mistakeId: id)
+    queue.finished(id: "challenge-0013", result: learnerWasRight, mistakeId: id)
+    #expect(store.mistakes[id]?.count == 2)
+  }
+
   @Test func aChangeTheDictionaryTurnedDownIsNotNoted() {
     // Write and Speak both note a check through `noteCheck`: the learner's words were right, so nothing goes in.
     let ledger = MistakeLedger(store: LocalLedgerStore())
