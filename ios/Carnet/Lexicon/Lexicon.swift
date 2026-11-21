@@ -30,6 +30,7 @@ final class Lexicon: Sendable {
     let adjectives: [String: Adjective]?
     let verbs: [String: Verb]
     let etreVerbs: [String]
+    let modifiers: [String]?
   }
 
   enum Tense: String, CaseIterable, Sendable {
@@ -71,6 +72,8 @@ final class Lexicon: Sendable {
   let adjectives: [String: Adjective]
   let verbs: [String: Verb]
   let etreVerbs: Set<String>
+  /// Noun entries Lexique uses more often as an adjective or determiner ("autre", "seul", "petite").
+  let modifiers: Set<String>
   private let pluralToLemma: [String: String]
   /// Every agreed past participle form (allé, allée, allés, allées) to the infinitives that have it.
   private let participleToVerbs: [String: [String]]
@@ -99,6 +102,7 @@ final class Lexicon: Sendable {
     adjectives = file.adjectives ?? [:]
     verbs = file.verbs
     etreVerbs = Set(file.etreVerbs)
+    modifiers = Set(file.modifiers ?? [])
     var plurals: [String: String] = [:]
     for (lemma, noun) in file.nouns {
       if let pl = noun.pl, pl != lemma, plurals[pl] == nil { plurals[pl] = lemma }
@@ -288,6 +292,14 @@ final class Lexicon: Sendable {
       }
     }
     return nil
+  }
+
+  /// Whether this noun is mostly used as an adjective or determiner ("autre", "seules"). In front of a
+  /// noun it is that noun's adjective, so it never says which article the phrase takes, and its own
+  /// gender is not a fact about a noun.
+  func isModifier(_ word: String) -> Bool {
+    if modifiers.contains(Lexicon.normalize(word)) { return true }
+    return lookupNoun(word).map { modifiers.contains($0.lemma) } ?? false
   }
 
   /// All four forms of the adjective this word is a form of (heureux, heureuse, heureuses).

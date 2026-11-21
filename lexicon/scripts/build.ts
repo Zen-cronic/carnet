@@ -438,6 +438,23 @@ function buildVerbs(rows: Row[]) {
   return { verbs, etreVerbs, missing };
 }
 
+// Nouns that Lexique tags more often as an adjective or determiner (ADJ, ADJ:ind, ADJ:pos, ADJ:num...)
+// than as a noun, by the summed film and book frequency of the same spelling: "autre", "seul", "propre",
+// "petite". In front of a noun they are its adjective, so the app takes the gender an article needs from
+// the noun after them, never from their own noun entry ("une autre fois" is about "fois").
+function buildModifiers(rows: Row[], nouns: Record<string, Noun>): string[] {
+  const asNoun = new Map<string, number>();
+  const asModifier = new Map<string, number>();
+  for (const r of rows) {
+    if (!(r.ortho in nouns)) continue;
+    if (r.cgram === 'NOM') asNoun.set(r.ortho, (asNoun.get(r.ortho) ?? 0) + r.freqForm);
+    else if (r.cgram.startsWith('ADJ')) asModifier.set(r.ortho, (asModifier.get(r.ortho) ?? 0) + r.freqForm);
+  }
+  return Object.keys(nouns)
+    .filter((w) => (asModifier.get(w) ?? 0) > (asNoun.get(w) ?? 0))
+    .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+}
+
 // Compact JSON with one entry per line so diffs stay readable.
 function serialise(data: {
   meta: unknown;
@@ -445,6 +462,7 @@ function serialise(data: {
   adjectives: Record<string, Adjective>;
   verbs: Record<string, Verb>;
   etreVerbs: string[];
+  modifiers: string[];
 }): string {
   const section = (obj: Record<string, unknown>) =>
     '{\n' + Object.entries(obj).map(([k, v]) => JSON.stringify(k) + ':' + JSON.stringify(v)).join(',\n') + '\n}';
@@ -453,7 +471,8 @@ function serialise(data: {
     '"nouns":' + section(data.nouns) + ',\n' +
     '"adjectives":' + section(data.adjectives) + ',\n' +
     '"verbs":' + section(data.verbs) + ',\n' +
-    '"etreVerbs":' + JSON.stringify(data.etreVerbs) + '\n}\n';
+    '"etreVerbs":' + JSON.stringify(data.etreVerbs) + ',\n' +
+    '"modifiers":' + JSON.stringify(data.modifiers) + '\n}\n';
 }
 
 function main() {
@@ -465,6 +484,7 @@ function main() {
   const { nouns, unresolved } = buildNouns(rows);
   const adjectives = buildAdjectives(rows);
   const { verbs, etreVerbs, missing } = buildVerbs(rows);
+  const modifiers = buildModifiers(rows, nouns);
 
   if (unresolved.length) {
     // Every selected noun needs a reviewed gender; add these to noun-genders.ts.
@@ -497,9 +517,10 @@ function main() {
       adjectives: Object.keys(adjectives).length,
       verbs: Object.keys(verbs).length,
       etreVerbs: etreVerbs.length,
+      modifiers: modifiers.length,
     },
   };
-  const text = serialise({ meta, nouns, adjectives, verbs, etreVerbs });
+  const text = serialise({ meta, nouns, adjectives, verbs, etreVerbs, modifiers });
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, text);
   console.log(`Wrote ${out} (${Buffer.byteLength(text)} bytes)`);

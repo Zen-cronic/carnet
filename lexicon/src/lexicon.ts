@@ -27,12 +27,14 @@ export type LexiconData = {
     version: string;
     built: string;
     sources: { name: string; url: string; licence: string; sha256?: string }[];
-    counts: { nouns: number; adjectives: number; verbs: number; etreVerbs: number };
+    counts: { nouns: number; adjectives: number; verbs: number; etreVerbs: number; modifiers?: number };
   };
   nouns: Record<string, NounEntry>;
   adjectives: Record<string, AdjectiveEntry>;
   verbs: Record<string, VerbEntry>;
   etreVerbs: string[];
+  // Nouns Lexique uses more often as an adjective or determiner ("autre", "seul").
+  modifiers?: string[];
 };
 
 export type NounResult = { lemma: string; gender: Gender; plural: string | null; source: string };

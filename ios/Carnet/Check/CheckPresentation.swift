@@ -730,10 +730,17 @@ enum DiffExplainer {
 
   /// The noun an article goes with: the first noun among `words`, so a later noun never speaks for the
   /// article. An adjective of either gender before it (jeune) is passed over; a noun of either gender
-  /// (élève, livre) settles nothing, so there is none.
+  /// (élève, livre) settles nothing, so there is none. A noun Lexique uses mostly as an adjective or
+  /// determiner (`Lexicon.isModifier`: autre, seul, petite) is the adjective of the word after it, so
+  /// "une autre fois" is about "fois"; with no noun or adjective after it, nothing settles the article.
   static func firstNoun(in words: [String], lexicon: Lexicon) -> Lexicon.NounFact? {
-    for word in words {
+    for (i, word) in words.enumerated() {
       guard let noun = lexicon.lookupNoun(word) else { continue }
+      if lexicon.isModifier(word) {
+        let next = i + 1 < words.count ? words[i + 1] : nil
+        if let next, lexicon.lookupNoun(next) != nil || lexicon.adjectiveForms(of: next) != nil { continue }
+        return nil
+      }
       if noun.gender != "mf" { return noun }
       if lexicon.adjectiveForms(of: word) == nil { return nil }
     }

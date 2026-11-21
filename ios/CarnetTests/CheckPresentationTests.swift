@@ -181,6 +181,32 @@ struct CheckPresentationTests {
     #expect(p.chip == .unchecked)
   }
 
+  @Test func aWordMostlyUsedAsAnAdjectiveNeverBacksAnArticleSwap() {
+    let lexicon = Lexicon.shared
+    // Lexique lists "autre" as a masculine noun, but "une autre fois" is about "fois".
+    #expect(lexicon.isModifier("autre"))
+    #expect(lexicon.isModifier("seules"))
+    #expect(!lexicon.isModifier("salle"))
+    #expect(DiffExplainer.explain(wrong: ["une"], right: ["un"], following: ["autre", "fois"], lexicon: lexicon) == nil)
+    #expect(DiffExplainer.explain(wrong: ["un"], right: ["une"], following: ["autre", "chose"], lexicon: lexicon) == "chose is feminine")
+    #expect(DiffExplainer.explain(wrong: ["la"], right: ["le"], following: ["seule", "chose", "qui"], lexicon: lexicon) == nil)
+    #expect(DiffExplainer.firstNoun(in: ["propre", "chambre"], lexicon: lexicon)?.lemma == "chambre")
+    // With no noun after it ("j'en veux une autre"), nothing settles the article.
+    #expect(DiffExplainer.firstNoun(in: ["autre"], lexicon: lexicon) == nil)
+    // Its noun entry is not a gender fact the dictionary stands behind.
+    #expect(FactVerifier.gender(word: "autre", value: "masculin", lexicon: lexicon) == .unverifiable)
+
+    // The model's own fact can't back the wrong fix either, on the card or in the notebook.
+    let p = present("Je reviens une autre fois.", corrected: "Je reviens un autre fois.", [
+      Mistake(span: "une autre", type: "gender", facts: [fact("gender", "autre", "masculin")], correction: "un autre", explanation: ""),
+    ])
+    #expect(p.cards.count == 1)
+    #expect(p.cards.first?.facts == [])
+    let (rule, lemma) = LedgerMapping.classify(wrong: "une", right: "un", facts: [], corrected: p.corrected)
+    #expect(rule != .gender)
+    #expect(lemma != "autre")
+  }
+
   @Test func leavesOutAnAccentChangeToAWordTheDictionaryDoesNotKnow() {
     let input = "Il ouvre la fenêtre."
     let p = present(input, corrected: "Il ouvre la fenétre.", [Mistake(span: "fenêtre", type: "other", facts: [], correction: "fenétre", explanation: "")])

@@ -10,7 +10,7 @@ The dictionary the on-device model must call for every grammar fact, and the ora
     "version": "1",
     "built": "2026-11-16",
     "sources": [ { "name": "Lexique 3.83", "url": "...", "licence": "CC BY-SA 4.0", "sha256": "..." } ],
-    "counts": { "nouns": 0, "adjectives": 0, "verbs": 0, "etreVerbs": 0 }
+    "counts": { "nouns": 0, "adjectives": 0, "verbs": 0, "etreVerbs": 0, "modifiers": 0 }
   },
   // lemma -> gender ("m", "f" or "mf" when both are attested) and plural form
   "nouns": { "maison": { "g": "f", "pl": "maisons" } },
@@ -36,7 +36,10 @@ The dictionary the on-device model must call for every grammar fact, and the ora
   },
   // Verbs conjugated with être in the passé composé (non-reflexive use).
   // Any reflexive (pronominal) use also takes être; code applies that rule.
-  "etreVerbs": ["aller", "arriver", "..."]
+  "etreVerbs": ["aller", "arriver", "..."],
+  // Noun entries Lexique tags more often as an adjective or determiner than as a noun.
+  // Before a noun they are its adjective, so an article's gender comes from that noun.
+  "modifiers": ["autre", "petite", "seul", "..."]
 }
 ```
 

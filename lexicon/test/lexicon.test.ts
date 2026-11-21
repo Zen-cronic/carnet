@@ -192,9 +192,18 @@ test('file: counts in meta match the data', () => {
     adjectives: Object.keys(raw.adjectives).length,
     verbs: Object.keys(raw.verbs).length,
     etreVerbs: raw.etreVerbs.length,
+    modifiers: raw.modifiers.length,
   });
   assert.match(raw.meta.sources[0].sha256, /^[0-9a-f]{64}$/);
   assert.equal(raw.meta.sources[0].licence, 'CC BY-SA 4.0');
+});
+
+test('file: modifiers are nouns Lexique uses mostly as adjectives or determiners', () => {
+  const raw = JSON.parse(readFileSync(DATA, 'utf8'));
+  for (const w of raw.modifiers) assert.ok(raw.nouns[w], `${w} is not a noun entry`);
+  const modifiers = new Set(raw.modifiers);
+  for (const w of ['autre', 'seul', 'seule', 'propre', 'petite', 'nouvelle']) assert.ok(modifiers.has(w), w);
+  for (const w of ['maison', 'garage', 'salle', 'ami', 'voiture', 'semaine']) assert.ok(!modifiers.has(w), w);
 });
 
 test('file: every verb has five six-slot tables', () => {

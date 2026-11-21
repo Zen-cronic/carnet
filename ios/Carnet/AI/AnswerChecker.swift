@@ -39,6 +39,9 @@ enum FactVerifier {
     // A gender fact is about a noun. Pronouns and adjectives are not ruled on here, even when an
     // adjective or participle happens to share the spelling (tu, from taire).
     guard let noun = lexicon.lookupNoun(word) else { return .unverifiable }
+    // "autre", "seul", "petite": Lexique lists them as nouns, but they are mostly adjectives that take the
+    // gender of the noun after them ("une autre fois"), so their noun entry settles nothing.
+    if lexicon.isModifier(word) { return .unverifiable }
     if noun.gender == "mf" { return .confirmed }
     return stated == noun.gender ? .confirmed : .corrected(genderWord(noun.gender))
   }
