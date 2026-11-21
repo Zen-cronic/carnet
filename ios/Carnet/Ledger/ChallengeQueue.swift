@@ -16,8 +16,18 @@ final class ChallengeQueue {
   /// The cloud review. Replaced by a scripted one in tests.
   var review: @Sendable (ReviewCall) async throws -> ReviewResult = { try await CallReviewer().review($0) }
   var isOnline: @MainActor () -> Bool = { Connectivity.shared.online }
+  /// Wakes the queue after a failure for lack of signal: at the next path change, or on a backoff timer.
+  let retry = SignalRetry()
   /// Runs the closure the next time the phone is online.
-  var whenOnline: @MainActor (@escaping @MainActor () -> Void) -> Void = { action in Connectivity.shared.whenOnline(action) }
+  var whenOnline: @MainActor (@escaping @MainActor () -> Void) -> Void {
+    get { retry.whenOnline }
+    set { retry.whenOnline = newValue }
+  }
+  /// The clock the retry timer sleeps on. Replaced by a manual one in tests.
+  var clock: any ClockSleeping {
+    get { retry.clock }
+    set { retry.clock = newValue }
+  }
   var now: () -> Date = Date.init
 
   /// Cards on screen waiting for a signal: returns false once the card is gone.
@@ -59,6 +69,7 @@ final class ChallengeQueue {
   /// The card's review finished: the result is saved and an overturned call updates the notebook.
   func finished(id: String, result: ReviewResult, mistakeId: String) {
     running.remove(id)
+    retry.succeeded()
     var c = ledger.challenges[id] ?? StoredChallenge(id: id, call: result.call, mistakeId: mistakeId, status: .decided, outcome: nil, settled: "", model: "", createdAt: now(), updatedAt: now())
     c.status = .decided
     c.outcome = result.decision.outcome
@@ -72,6 +83,8 @@ final class ChallengeQueue {
   /// The review could not finish for a reason other than the signal (a lost signal queues it again).
   func failed(id: String) {
     running.remove(id)
+    // The review reached the cloud; the signal is fine.
+    retry.succeeded()
     guard var c = ledger.challenges[id] else { return }
     c.status = .failed
     c.updatedAt = now()
@@ -80,25 +93,36 @@ final class ChallengeQueue {
 
   // Running queued challenges
 
-  /// Set when a review failed for lack of signal: the queue then waits for the network to come back
-  /// rather than trusting a stale "online", so it never loops on a dead connection.
+  /// Set when a review failed for lack of signal: the queue then waits for a path change or the backoff
+  /// timer (`SignalRetry`) rather than trusting a stale "online", so it never loops on a dead connection
+  /// and never stalls on one that looks up but isn't.
   private var waitingForNetwork = false
 
+  /// The armed wake-up includes the backoff timer (it followed a failure), not only a path change.
+  private var armedAfterFailure = false
+
   private func scheduleDrain() {
-    guard !queued.isEmpty, !drainScheduled else { return }
+    guard !queued.isEmpty else { return }
+    // A wait for the path alone is armed again with the timer once a review fails for lack of signal.
+    if drainScheduled, !(waitingForNetwork && !armedAfterFailure) { return }
     drainScheduled = true
+    let wake: @MainActor () -> Void = { [weak self] in
+      guard let self else { return }
+      drainScheduled = false
+      waitingForNetwork = false
+      armedAfterFailure = false
+      Task { @MainActor in await self.drain() }
+    }
     if isOnline(), !waitingForNetwork {
       Task { @MainActor in
         drainScheduled = false
         await drain()
       }
+    } else if waitingForNetwork {
+      armedAfterFailure = true
+      retry.afterFailure(wake)
     } else {
-      whenOnline { [weak self] in
-        guard let self else { return }
-        drainScheduled = false
-        waitingForNetwork = false
-        Task { @MainActor in await self.drain() }
-      }
+      retry.whenPathComesUp(wake)
     }
   }
 
@@ -139,6 +163,8 @@ final class ChallengeQueue {
       let failure = (error as? LadderError)?.failure ?? CloudFailure.classify(error)
       print("[ledger] queued challenge \(c.id) review failed: \(failure) \(error)")
       if failure == .offline {
+        // It never reached the cloud, so it doesn't count against the attempts; the backoff paces it.
+        attempts[c.id, default: 1] -= 1
         waitingForNetwork = true
         save(id: c.id, call: c.call, mistakeId: c.mistakeId, status: .queued)
         scheduleDrain()

@@ -2,6 +2,49 @@ import Foundation
 import Testing
 @testable import Carnet
 
+/// A clock that sleeps until the test moves it on, and records every wait asked for.
+final class ManualClock: ClockSleeping, @unchecked Sendable {
+  private let lock = NSLock()
+  private var sleepers: [(id: UUID, continuation: CheckedContinuation<Void, any Error>)] = []
+  private var waits: [Duration] = []
+
+  var requested: [Duration] { lock.withLock { waits } }
+
+  func sleep(for duration: Duration) async throws {
+    let id = UUID()
+    try await withTaskCancellationHandler {
+      try await withCheckedThrowingContinuation { (c: CheckedContinuation<Void, any Error>) in
+        lock.withLock {
+          waits.append(duration)
+          if Task.isCancelled { c.resume(throwing: CancellationError()) } else { sleepers.append((id, c)) }
+        }
+      }
+    } onCancel: {
+      let gone = lock.withLock { () -> CheckedContinuation<Void, any Error>? in
+        guard let i = sleepers.firstIndex(where: { $0.id == id }) else { return nil }
+        return sleepers.remove(at: i).continuation
+      }
+      gone?.resume(throwing: CancellationError())
+    }
+  }
+
+  /// Ends every wait in progress.
+  func advance() {
+    let ready = lock.withLock { () -> [CheckedContinuation<Void, any Error>] in
+      let out = sleepers.map(\.continuation)
+      sleepers = []
+      return out
+    }
+    ready.forEach { $0.resume() }
+  }
+}
+
+/// Waits (briefly) for a condition other tasks make true.
+@MainActor
+func eventually(_ condition: @MainActor () -> Bool) async {
+  for _ in 0 ..< 400 where !condition() { try? await Task.sleep(for: .milliseconds(5)) }
+}
+
 /// The mistake notebook: what a card becomes, the "seen before" line, the stored fields, the challenge
 /// queue that survives closing the app, and that the notebook never reaches a model. Daily-life sentences;
 /// none come from the eval set.
@@ -328,6 +371,95 @@ struct LedgerTests {
     #expect(store.challenges["challenge-0003"]?.status == .queued)
     // It waits for the network to come back rather than retrying at once, even though "online" says yes.
     #expect(waiters.count == 2)
+  }
+
+  @Test func theBackoffIs5Then15Then45SecondsThenEveryTwoMinutes() {
+    #expect((1 ... 6).map { SignalRetry.delay(afterFailures: $0) } == [.seconds(5), .seconds(15), .seconds(45), .seconds(120), .seconds(120), .seconds(120)])
+  }
+
+  @Test func aReviewThatFailsOfflineWhileThePathStaysUpIsRetriedOnATimer() async {
+    let store = LocalLedgerStore()
+    let ledger = MistakeLedger(store: store)
+    let queue = ChallengeQueue(ledger: ledger)
+    let clock = ManualClock()
+    let calls = Calls()
+    var waiters: [@MainActor () -> Void] = []
+    queue.clock = clock
+    // The network path says it's up the whole time and never changes; the host can't be reached.
+    queue.isOnline = { true }
+    queue.whenOnline = { waiters.append($0) }
+    queue.review = { c in
+      calls.count += 1
+      if calls.count < 4 { throw LadderError(failure: .offline, attempts: [], underlying: "cannot connect to host") }
+      return Self.overturned(c)
+    }
+    queue.enqueue(id: "challenge-0008", call: call, mistakeId: "") { false }
+    await eventually { clock.requested.count == 1 }
+    #expect(calls.count == 1)
+    #expect(clock.requested == [.seconds(5)])
+    #expect(store.challenges["challenge-0008"]?.status == .queued)
+    // No path update comes; the timer runs it again, waiting longer each time.
+    clock.advance()
+    await eventually { clock.requested.count == 2 }
+    clock.advance()
+    await eventually { clock.requested.count == 3 }
+    #expect(clock.requested == [.seconds(5), .seconds(15), .seconds(45)])
+    #expect(calls.count == 3)
+    clock.advance()
+    await eventually { store.challenges["challenge-0008"]?.status == .decided }
+    #expect(store.challenges["challenge-0008"]?.status == .decided)
+    // Offline failures never reached the cloud, so they don't use up the three attempts.
+    #expect(calls.count == 4)
+    #expect(queue.retry.failures == 0)
+  }
+
+  @Test func aPathChangeStillWakesTheQueueAndTheOldTimerDoesNothing() async {
+    let store = LocalLedgerStore()
+    let ledger = MistakeLedger(store: store)
+    let queue = ChallengeQueue(ledger: ledger)
+    let clock = ManualClock()
+    let calls = Calls()
+    var waiters: [@MainActor () -> Void] = []
+    queue.clock = clock
+    queue.isOnline = { true }
+    queue.whenOnline = { waiters.append($0) }
+    queue.review = { _ in
+      calls.count += 1
+      throw LadderError(failure: .offline, attempts: [], underlying: "connection lost")
+    }
+    queue.enqueue(id: "challenge-0009", call: call, mistakeId: "") { false }
+    await eventually { clock.requested.count == 1 }
+    // The path changes before the timer is due: it runs at once, and the backoff starts over.
+    waiters.last?()
+    await eventually { calls.count == 2 && clock.requested.count == 2 }
+    #expect(clock.requested == [.seconds(5), .seconds(5)])
+    // Only the newest timer runs the review again.
+    clock.advance()
+    await eventually { calls.count == 3 }
+    try? await Task.sleep(for: .milliseconds(50))
+    #expect(calls.count == 3)
+  }
+
+  @Test func aCardWaitingForSignalIsHandedBackByTheTimer() async {
+    // The card's own review failed offline while the path stayed up ("Waiting for signal").
+    let store = LocalLedgerStore()
+    let ledger = MistakeLedger(store: store)
+    let queue = ChallengeQueue(ledger: ledger)
+    let clock = ManualClock()
+    queue.clock = clock
+    queue.isOnline = { true }
+    queue.whenOnline = { _ in }
+    var resumed = 0
+    queue.lostSignal()
+    queue.enqueue(id: "challenge-0010", call: call, mistakeId: "") {
+      resumed += 1
+      return true
+    }
+    #expect(resumed == 0)
+    await eventually { clock.requested.count == 1 }
+    clock.advance()
+    await eventually { resumed == 1 }
+    #expect(resumed == 1)
   }
 
   @Test func aChallengeIsSentToTheCloudAtMostThreeTimesALaunch() async {

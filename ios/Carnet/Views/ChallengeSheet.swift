@@ -57,7 +57,69 @@ final class Connectivity {
   }
 }
 
-/// One card's challenge: the state machine plus the cloud call it starts. Each challenge is kept in the
+/// Wakes a job that failed for lack of signal. A path update alone is not enough: a request can fail as
+/// offline (connection lost, host unreachable, a captive portal) while the network path stays up, and then
+/// no update ever comes. So the job also runs again on a timer, 5 s, 15 s and 45 s after the first, second
+/// and third failure, then every 2 minutes, whichever comes first. Each `afterFailure` arms one wake-up.
+@MainActor
+final class SignalRetry {
+  static let delays: [Duration] = [.seconds(5), .seconds(15), .seconds(45)]
+  static let steady: Duration = .seconds(120)
+
+  /// The wait after the `n`th failure in a row (counting from 1).
+  static func delay(afterFailures n: Int) -> Duration {
+    n >= 1 && n <= delays.count ? delays[n - 1] : n < 1 ? delays[0] : steady
+  }
+
+  /// Runs the closure the next time the network path comes up.
+  var whenOnline: @MainActor (@escaping @MainActor () -> Void) -> Void = { action in Connectivity.shared.whenOnline(action) }
+  var clock: any ClockSleeping = ContinuousClockSleeper()
+  /// Failures for lack of signal since the last success or path change.
+  private(set) var failures = 0
+  private var generation = 0
+  private var timer: Task<Void, Never>?
+
+  /// One more failure for lack of signal: `action` runs once, at the next path change or when the timer fires.
+  func afterFailure(_ action: @escaping @MainActor () -> Void) {
+    failures += 1
+    arm(action, delay: Self.delay(afterFailures: failures))
+  }
+
+  /// No failure yet, the phone just says it's offline: `action` runs at the next path change.
+  func whenPathComesUp(_ action: @escaping @MainActor () -> Void) {
+    arm(action, delay: nil)
+  }
+
+  /// The job reached the cloud: the next failure starts the backoff again.
+  func succeeded() {
+    failures = 0
+  }
+
+  private func arm(_ action: @escaping @MainActor () -> Void, delay: Duration?) {
+    generation += 1
+    let armed = generation
+    timer?.cancel()
+    timer = nil
+    // Whichever comes first runs the job; the other finds the generation moved on and does nothing.
+    let fire: @MainActor (Bool) -> Void = { [weak self] fromPath in
+      guard let self, generation == armed else { return }
+      generation += 1
+      timer?.cancel()
+      timer = nil
+      if fromPath { failures = 0 }
+      action()
+    }
+    whenOnline { fire(true) }
+    guard let delay else { return }
+    let clock = clock
+    timer = Task { @MainActor in
+      do { try await clock.sleep(for: delay) } catch { return }
+      fire(false)
+    }
+  }
+}
+
+/// One card's challenge: the state machine plus the cloud call it starts./// One card's challenge: the state machine plus the cloud call it starts. Each challenge is kept in the
 /// notebook (`ChallengeQueue`), so one queued with no signal survives closing the app.
 @MainActor
 @Observable

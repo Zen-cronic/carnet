@@ -189,6 +189,29 @@ struct LedgerAccountTests {
     #expect(ledger.entries.keys.sorted() == [oldNotes[0].id])
   }
 
+  @Test func aSignInThatFailsWhileThePathStaysUpIsRetriedOnATimer() async {
+    let auth = FakeAuth(cached: nil, server: [])
+    auth.signInError = NSError(domain: AccountGone.authDomain, code: AccountGone.networkCode)
+    let (account, ledger, made, _) = make(auth)
+    let clock = ManualClock()
+    account.clock = clock
+    await account.start().value
+    #expect(ledger.account == .waitingForSignal)
+    await eventually { clock.requested.count == 1 }
+    #expect(clock.requested == [.seconds(5)])
+    // No path update ever comes; the timer tries again, later each time.
+    clock.advance()
+    await eventually { clock.requested.count == 2 }
+    #expect(clock.requested == [.seconds(5), .seconds(15)])
+    #expect(auth.signIns == 2)
+    auth.signInError = nil
+    clock.advance()
+    await eventually { ledger.place == .firestore }
+    #expect(auth.signIns == 3)
+    #expect(made() == ["new-account"])
+    #expect(ledger.account == .signedIn)
+  }
+
   @Test func theFooterNeverSaysPermissionDenied() {
     for place in [LedgerPlace.firestore, .device] {
       for account in [MistakeLedger.Account.starting, .signingIn, .signedIn, .waitingForSignal, .signInDisabled] {

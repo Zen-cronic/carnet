@@ -66,8 +66,26 @@ final class LedgerAccount {
   let ledger: MistakeLedger
   var makeCloudStore: @MainActor (String) -> any LedgerStore = { FirestoreLedgerStore(uid: $0) }
   var makeLocalStore: @MainActor () -> any LedgerStore = { LocalLedgerStore(file: LocalLedgerStore.defaultFile) }
+  /// Wakes a sign-in or account check that failed for lack of signal: at the next path change, or on a
+  /// backoff timer (5 s, 15 s, 45 s, then every 2 minutes), since the path can stay up while requests fail.
+  let signInRetry = SignalRetry()
+  let confirmRetry = SignalRetry()
   /// Runs the closure the next time the phone is online.
-  var whenOnline: @MainActor (@escaping @MainActor () -> Void) -> Void = { action in Connectivity.shared.whenOnline(action) }
+  var whenOnline: @MainActor (@escaping @MainActor () -> Void) -> Void {
+    get { signInRetry.whenOnline }
+    set {
+      signInRetry.whenOnline = newValue
+      confirmRetry.whenOnline = newValue
+    }
+  }
+  /// The clock the retry timers sleep on. Replaced by a manual one in tests.
+  var clock: any ClockSleeping {
+    get { signInRetry.clock }
+    set {
+      signInRetry.clock = newValue
+      confirmRetry.clock = newValue
+    }
+  }
 
   /// Times a deleted account was replaced in this launch.
   private(set) var recoveries = 0
@@ -107,13 +125,14 @@ final class LedgerAccount {
     defer { confirming = false }
     do {
       try await auth.confirmCurrentUser()
+      confirmRetry.succeeded()
     } catch {
       if AccountGone.matches(error) {
         await recover(from: uid)
       } else {
         // Offline or a passing server error: keep the cached account and look again when online.
         print("[ledger] couldn't confirm the account: \(error.localizedDescription)")
-        if AccountGone.isNetwork(error) { whenOnline { [weak self] in Task { @MainActor in await self?.confirm() } } }
+        if AccountGone.isNetwork(error) { confirmRetry.afterFailure { [weak self] in Task { @MainActor in await self?.confirm() } } }
       }
     }
   }
@@ -135,15 +154,18 @@ final class LedgerAccount {
     do {
       let uid = try await auth.signInAnonymously()
       signingIn = false
+      signInRetry.succeeded()
       attachCloud(uid)
     } catch {
       signingIn = false
       let text = String(describing: error)
       print("[ledger] anonymous sign-in failed: \(text)")
-      ledger.account = ["ADMIN_ONLY_OPERATION", "17006", "OPERATION_NOT_ALLOWED", "CONFIGURATION_NOT_FOUND"].contains(where: text.contains)
-        ? .signInDisabled : .waitingForSignal
-      // Try again the next time the phone is online.
-      whenOnline { [weak self] in Task { @MainActor in await self?.signIn() } }
+      let disabled = ["ADMIN_ONLY_OPERATION", "17006", "OPERATION_NOT_ALLOWED", "CONFIGURATION_NOT_FOUND"].contains(where: text.contains)
+      ledger.account = disabled ? .signInDisabled : .waitingForSignal
+      let again: @MainActor () -> Void = { [weak self] in Task { @MainActor in await self?.signIn() } }
+      // Sign-in turned off for the project: asking again on a timer won't change that, so only a path
+      // change tries again. Otherwise the backoff timer runs too, as the path may never change.
+      if disabled { signInRetry.whenPathComesUp(again) } else { signInRetry.afterFailure(again) }
     }
   }
 }
