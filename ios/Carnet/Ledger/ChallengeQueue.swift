@@ -117,8 +117,15 @@ final class ChallengeQueue {
     }
   }
 
+  /// Cloud reviews started here per challenge in this launch. A write the server keeps refusing could
+  /// otherwise send the same challenge to the cloud again and again.
+  private var attempts: [String: Int] = [:]
+  static let maxAttempts = 3
+
   /// Reviews a challenge whose card is gone, and saves the result.
   private func runHere(_ c: StoredChallenge) async {
+    guard attempts[c.id, default: 0] < Self.maxAttempts else { return }
+    attempts[c.id, default: 0] += 1
     running.insert(c.id)
     save(id: c.id, call: c.call, mistakeId: c.mistakeId, status: .reviewing)
     do {
@@ -127,6 +134,7 @@ final class ChallengeQueue {
     } catch {
       running.remove(c.id)
       let failure = (error as? LadderError)?.failure ?? CloudFailure.classify(error)
+      print("[ledger] queued challenge \(c.id) review failed: \(failure) \(error)")
       if failure == .offline {
         waitingForNetwork = true
         save(id: c.id, call: c.call, mistakeId: c.mistakeId, status: .queued)

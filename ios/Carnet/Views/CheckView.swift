@@ -265,6 +265,8 @@ struct CheckView: View {
   private func debugAutoplay() async {
     #if DEBUG
       let args = ProcessInfo.processInfo.arguments
+      // `-openMistakes` opens "My mistakes", for screenshots of the notebook.
+      if args.contains("-openMistakes") { showMistakes = true }
       if let i = args.firstIndex(of: "-demoText"), i + 1 < args.count { text = args[i + 1] }
       // Renders the failure state without breaking the model, for screenshots of that state.
       if args.contains("-simulateCheckFailure") {

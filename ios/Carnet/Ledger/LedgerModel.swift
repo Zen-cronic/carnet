@@ -104,8 +104,18 @@ enum LedgerMapping {
   static func draft(card: CheckPresentation.Card, sentence: String, corrected: String, lexicon: Lexicon = .shared) -> MistakeDraft {
     let (rule, lemma) = classify(wrong: card.wrong, right: card.right, facts: card.facts, corrected: corrected, lexicon: lexicon)
     let fact = card.facts.first { $0.status == .checked || $0.status.isCorrection || $0.status == .fromDictionary }?.text ?? ""
+    var wrong = card.wrong, right = card.right
+    // "la → le" reads better in the notebook as "la bus → le bus": add the noun the article goes with.
+    if rule == .gender, !wrong.isEmpty, !right.isEmpty,
+       !Tokenizer.tokens(right).contains(where: { lexicon.lookupNoun($0.key)?.lemma == lemma }),
+       let range = Tokenizer.find(right, in: corrected),
+       let next = Tokenizer.tokens(String(corrected[range.upperBound...])).first,
+       lexicon.lookupNoun(next.key)?.lemma == lemma {
+      wrong += " " + next.text
+      right += " " + next.text
+    }
     return MistakeDraft(
-      source: .write, wrong: clip(card.wrong, LedgerEntry.Limit.short), right: clip(card.right, LedgerEntry.Limit.short),
+      source: .write, wrong: clip(wrong, LedgerEntry.Limit.short), right: clip(right, LedgerEntry.Limit.short),
       rule: rule, lemma: clip(lemma, LedgerEntry.Limit.lemma), fact: clip(fact, LedgerEntry.Limit.short),
       sentence: clip(sentence, LedgerEntry.Limit.sentence)
     )

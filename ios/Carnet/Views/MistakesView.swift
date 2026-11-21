@@ -6,6 +6,7 @@ struct MistakesView: View {
   @State private var ledger = MistakeLedger.shared
 
   var body: some View {
+    ScrollViewReader { scroller in
     ScrollView {
       VStack(alignment: .leading, spacing: 16) {
         if ledger.mistakes.isEmpty {
@@ -21,9 +22,19 @@ struct MistakesView: View {
         }
         SyncFooter(place: ledger.place, pending: ledger.pendingSync, account: ledger.account)
           .padding(.top, 4)
+          .id("footer")
       }
       .padding(.horizontal, 16)
       .padding(.top, 8)
+    }
+    #if DEBUG
+      .task {
+        // `-mistakesScrollTo footer`, for a screenshot of the end of the list.
+        guard let target = UserDefaults.standard.string(forKey: "mistakesScrollTo") else { return }
+        try? await Task.sleep(for: .seconds(1.5))
+        scroller.scrollTo(target, anchor: .bottom)
+      }
+    #endif
     }
     .contentMargins(.bottom, Theme.tabBarClearance, for: .scrollContent)
     .background(Theme.desk.ignoresSafeArea())
@@ -206,9 +217,9 @@ struct MistakeRow: View {
   private var origin: String {
     let when = Self.when(entry.lastSeenAt)
     switch entry.source {
-    case .write: return "In your writing, last \(when)"
-    case .listen: return entry.wrong.isEmpty ? "Asked about in Listen, last \(when)" : "Missed in Listen, last \(when)"
-    case .challenge: return "Changed by a review, last \(when)"
+    case .write: return "In your writing, last seen \(when)"
+    case .listen: return entry.wrong.isEmpty ? "Asked about in Listen, last seen \(when)" : "Missed in Listen, last seen \(when)"
+    case .challenge: return "Changed by a review, last seen \(when)"
     }
   }
 

@@ -44,6 +44,13 @@ struct LedgerTests {
     #expect(d.id.range(of: #"^w_[0-9a-f]{16}$"#, options: .regularExpression) != nil)
   }
 
+  @Test func aBareArticleChangeIsNotedWithItsNoun() {
+    let d = LedgerMapping.draft(card: card("la", "le", facts: [.init(text: "bus is masculine", status: .fromDictionary)]), sentence: "Je pense que tu as pris la bus ce matin.", corrected: "Je pense que tu as pris le bus ce matin.")
+    #expect(d.wrong == "la bus")
+    #expect(d.right == "le bus")
+    #expect(d.id == busDraft().id)
+  }
+
   @Test func theRuleComesFromTheChangeWhenNoFactIsShown() {
     func classify(_ wrong: String, _ right: String, _ corrected: String) -> (RuleKind, String) {
       LedgerMapping.classify(wrong: wrong, right: right, facts: [], corrected: corrected)
@@ -303,6 +310,28 @@ struct LedgerTests {
     #expect(store.challenges["challenge-0003"]?.status == .queued)
     // It waits for the network to come back rather than retrying at once, even though "online" says yes.
     #expect(waiters.count == 2)
+  }
+
+  @Test func aChallengeIsSentToTheCloudAtMostThreeTimesALaunch() async {
+    let store = LocalLedgerStore()
+    let ledger = MistakeLedger(store: store)
+    let queue = ChallengeQueue(ledger: ledger)
+    let calls = Calls()
+    queue.isOnline = { false }
+    queue.whenOnline = { _ in }
+    queue.review = { _ in
+      calls.count += 1
+      throw LadderError(failure: .transient("http 503"), attempts: [], underlying: "busy")
+    }
+    queue.enqueue(id: "challenge-0005", call: call, mistakeId: "") { false }
+    for _ in 0 ..< 5 {
+      // Put it back in the queue by hand, as a refused write would.
+      var c = store.challenges["challenge-0005"]!
+      c.status = .queued
+      ledger.put(c)
+      await queue.drain()
+    }
+    #expect(calls.count == 3)
   }
 
   @Test func aCardStillOnScreenRunsItsOwnReview() async {

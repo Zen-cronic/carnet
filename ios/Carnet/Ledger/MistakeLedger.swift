@@ -29,6 +29,9 @@ final class MistakeLedger {
   var onChallenges: (([StoredChallenge]) -> Void)?
 
   private var store: LedgerStore?
+  /// Entries written in the last few seconds, kept over any older snapshot.
+  private var recent: [String: (entry: LedgerEntry, at: Date)] = [:]
+  private static let recentWindow: TimeInterval = 10
   var now: () -> Date = Date.init
 
   init(store: LedgerStore? = nil) {
@@ -50,8 +53,16 @@ final class MistakeLedger {
     }
     next.start(
       onMistakes: { [weak self] list, pending in
-        self?.entries = Dictionary(list.map { ($0.id, $0) }, uniquingKeysWith: { $1 })
-        self?.pendingSync = pending
+        guard let self else { return }
+        var next = Dictionary(list.map { ($0.id, $0) }, uniquingKeysWith: { $1 })
+        // A snapshot raised just before the store took a write can lack it; keep what was written here.
+        let at = now()
+        recent = recent.filter { at.timeIntervalSince($0.value.at) < Self.recentWindow }
+        for (id, write) in recent where next[id].map({ $0.lastSeenAt < write.entry.lastSeenAt || $0.count < write.entry.count }) ?? true {
+          next[id] = write.entry
+        }
+        entries = next
+        pendingSync = pending
       },
       onChallenges: { [weak self] list in
         guard let self else { return }
@@ -82,8 +93,7 @@ final class MistakeLedger {
     let before = entries[draft.id]
     let after = LedgerRules.merge(before, draft: draft, now: at)
     guard after != before else { return }
-    entries[after.id] = after
-    store?.put(after)
+    write(after)
   }
 
   /// A finished challenge review of a card noted under `mistakeId`.
@@ -91,13 +101,17 @@ final class MistakeLedger {
     guard let entry = entries[mistakeId] else { return }
     let fact = decision.facts.first { $0.line.status == .checked || $0.line.status.isCorrection }?.line.text
     guard let updated = LedgerRules.applyReview(entry, outcome: decision.outcome, learnersWords: decision.learnersWords, settled: decision.settled, fact: fact) else { return }
-    entries[updated.id] = updated
-    store?.put(updated)
+    write(updated)
   }
 
   /// Writes an entry as it is (the Debug seed for screenshots).
   func put(_ entry: LedgerEntry) {
+    write(entry)
+  }
+
+  private func write(_ entry: LedgerEntry) {
     entries[entry.id] = entry
+    recent[entry.id] = (entry, now())
     store?.put(entry)
   }
 
