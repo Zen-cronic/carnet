@@ -331,13 +331,17 @@ struct CheckedAnswer: Equatable {
   let latency: Duration
   let toolCalls: [ToolCallRecord]
   let presentation: CheckPresentation
+  /// The cloud model the check's hybrid route asked (Remote Config `check_cloud_model`), named on the
+  /// source line when the answer came from the cloud.
+  let cloudModel: String
 
-  init(input: String, outcome: SentenceChecker.Outcome) {
+  init(input: String, outcome: SentenceChecker.Outcome, cloudModel: String = SentenceChecker.cloudModelName) {
     self.input = input
     modelVersion = outcome.modelVersion
     latency = outcome.latency
     toolCalls = outcome.toolCalls
     presentation = CheckPresentation(input: input, checked: outcome.checked, report: outcome.report)
+    self.cloudModel = cloudModel
   }
 
   var ranOnDevice: Bool { modelVersion == SentenceChecker.onDeviceModelVersion }

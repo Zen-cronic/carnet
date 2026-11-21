@@ -513,6 +513,20 @@ struct CheckPresentationTests {
     #expect(p.cards.first?.facts.map(\.text) == ["entrer takes être in the passé composé"])
   }
 
+  @Test func theSourceLineNamesTheCloudModel() {
+    // An iPhone without Apple Intelligence checks in the cloud; the line names the model, as the README says.
+    let p = present([Mistake(span: "la garage", type: "gender", facts: [fact("gender", "garage", "masculin")], correction: "le garage", explanation: "")], corrected: "Hier, j'ai entré dans le garage.")
+    #expect(!p.cards.isEmpty)
+    func answer(_ version: String) -> CheckedAnswer {
+      let result = CheckResult(corrected: "Hier, j'ai entré dans le garage.", mistakes: [Mistake(span: "la garage", type: "gender", facts: [fact("gender", "garage", "masculin")], correction: "le garage", explanation: "")])
+      let (checked, report) = AnswerChecker.check(result)
+      let outcome = SentenceChecker.Outcome(result: result, checked: checked, report: report, modelVersion: version, toolCalls: [], latency: .seconds(1), retried: false)
+      return CheckedAnswer(input: input, outcome: outcome, cloudModel: "gemini-3.5-flash-lite")
+    }
+    #expect(SourceLine.text(for: answer("gemini-3.5-flash-lite-001")) == "Fixed in the cloud by gemini-3.5-flash-lite, checked against a French dictionary")
+    #expect(SourceLine.text(for: answer(SentenceChecker.onDeviceModelVersion)) == "Fixed on this iPhone by Apple Foundation Models, checked against a French dictionary")
+  }
+
   @Test func aModifierNounNeverHandsTheArticleToTheVerbAfterIt() {
     // "vidéo" and "voisine" are on the modifier list; "est" (east) and "sort" (fate) are masculine nouns
     // in the dictionary too. A wrong "la → le" must not be backed by "est is masculine".
