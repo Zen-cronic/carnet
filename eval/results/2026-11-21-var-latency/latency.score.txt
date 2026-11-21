@@ -1,0 +1,10 @@
+Order  Overturned  Upheld  Wrong facts  Median   p90      2+ models  Started               Model mix
+A      4/5         5/5     0            9.3 s    127.2 s  10         2026-11-21 11:18 EST  gemini-3.5-flash-lite 10
+B      4/5         5/5     0            1.1 s    1.6 s    10         2026-11-21 11:26 EST  gemini-3.5-flash-lite 10
+C      5/5         5/5     0            0.9 s    1.0 s    0          2026-11-21 11:27 EST  gemini-3.5-flash-lite 10
+
+Bars: overturned ≥4/5, upheld ≥4/5, wrong facts 0, median ≤12 s
+  A: PASS a_overturn, PASS b_uphold, PASS c_wrongFacts, PASS d_median (finished 2026-11-21 11:25 EST)
+  B: PASS a_overturn, PASS b_uphold, PASS c_wrongFacts, PASS d_median (finished 2026-11-21 11:26 EST)
+  C: PASS a_overturn, PASS b_uphold, PASS c_wrongFacts, PASS d_median (finished 2026-11-21 11:27 EST)
+DECISION: C (C passed every bar with the lowest median (0.9 s); B also passed at 1.1 s)

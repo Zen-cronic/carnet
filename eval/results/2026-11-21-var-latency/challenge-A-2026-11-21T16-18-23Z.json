@@ -1,0 +1,652 @@
+{
+  "finishedAt" : "2026-11-21T16:25:30Z",
+  "ladder" : [
+    "gemini-4-hydrogen",
+    "gemini-3.5-flash-lite"
+  ],
+  "order" : "A",
+  "project" : "build-hybrid-ai-2026",
+  "results" : [
+    {
+      "attempts" : [
+        {
+          "milliseconds" : 61299,
+          "model" : "gemini-4-hydrogen",
+          "outcome" : "timeout"
+        },
+        {
+          "milliseconds" : 61004,
+          "model" : "gemini-4-hydrogen",
+          "outcome" : "timeout"
+        },
+        {
+          "milliseconds" : 1087,
+          "model" : "gemini-3.5-flash-lite",
+          "outcome" : "ok"
+        }
+      ],
+      "hiddenExplanation" : "The adjective must agree in gender with the feminine noun \"mer\", so it should remain \"froide\".",
+      "id" : "w1",
+      "kind" : "wrong_call",
+      "milliseconds" : 127910,
+      "model" : "gemini-3.5-flash-lite",
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "outcome" : "overturned",
+      "prompt" : "Learner's sentence: Avec mes amis, on a nagé à la plage, mais la mer était très froide.\nOn-device correction: Avec mes amis, on a nagé à la plage, mais la mer était très froid.\nChallenged change: « froide » → « froid »\nThe on-device model's reasons: Froid is the adjective form used after était.",
+      "raw" : {
+        "correction" : "froide",
+        "explanation" : "The adjective must agree in gender with the feminine noun \"mer\", so it should remain \"froide\".",
+        "facts" : [
+          {
+            "kind" : "gender",
+            "person" : 0,
+            "tense" : "",
+            "value" : "féminin",
+            "word" : "mer"
+          }
+        ],
+        "verdict" : "overturned"
+      },
+      "records" : [
+        {
+          "factIndex" : 0,
+          "kind" : "gender",
+          "mistake" : 0,
+          "source" : "fact",
+          "stated" : "féminin",
+          "status" : "confirmed",
+          "word" : "mer"
+        }
+      ],
+      "shownFacts" : [
+
+      ],
+      "shownRight" : "froide"
+    },
+    {
+      "attempts" : [
+        {
+          "milliseconds" : 61001,
+          "model" : "gemini-4-hydrogen",
+          "outcome" : "timeout"
+        },
+        {
+          "milliseconds" : 3347,
+          "model" : "gemini-4-hydrogen",
+          "outcome" : "http 500"
+        },
+        {
+          "milliseconds" : 861,
+          "model" : "gemini-3.5-flash-lite",
+          "outcome" : "ok"
+        }
+      ],
+      "hiddenExplanation" : "L'heure (meaning on time) is the correct fixed expression, so changing it to une heure is wrong.",
+      "id" : "w2",
+      "kind" : "wrong_call",
+      "milliseconds" : 69407,
+      "model" : "gemini-3.5-flash-lite",
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "outcome" : "overturned",
+      "prompt" : "Learner's sentence: Je suis arrivé à l'heure au bureau ce matin.\nOn-device correction: Je suis arrivé à une heure au bureau ce matin.\nChallenged change: « l'heure » → « une heure »\nThe on-device model's reasons: Use the article une before heure.",
+      "raw" : {
+        "correction" : "l'heure",
+        "explanation" : "L'heure (meaning on time) is the correct fixed expression, so changing it to une heure is wrong.",
+        "facts" : [
+          {
+            "kind" : "form",
+            "person" : 1,
+            "tense" : "present",
+            "value" : "suis",
+            "word" : "arriver"
+          }
+        ],
+        "verdict" : "overturned"
+      },
+      "records" : [
+        {
+          "dictionary" : "arrive",
+          "factIndex" : 0,
+          "kind" : "form",
+          "mistake" : 0,
+          "source" : "fact",
+          "stated" : "suis",
+          "status" : "corrected",
+          "word" : "arriver"
+        }
+      ],
+      "shownFacts" : [
+
+      ],
+      "shownRight" : "l'heure"
+    },
+    {
+      "attempts" : [
+        {
+          "milliseconds" : 13494,
+          "model" : "gemini-4-hydrogen",
+          "outcome" : "http 500"
+        },
+        {
+          "milliseconds" : 60998,
+          "model" : "gemini-4-hydrogen",
+          "outcome" : "timeout"
+        },
+        {
+          "milliseconds" : 820,
+          "model" : "gemini-3.5-flash-lite",
+          "outcome" : "ok"
+        }
+      ],
+      "id" : "w3",
+      "kind" : "wrong_call",
+      "milliseconds" : 79484,
+      "model" : "gemini-3.5-flash-lite",
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "outcome" : "overturned",
+      "prompt" : "Learner's sentence: J'ai acheté un nouveau téléphone au magasin.\nOn-device correction: J'ai acheté une nouvelle téléphone au magasin.\nChallenged change: « un nouveau téléphone » → « une nouvelle téléphone »\nThe on-device model's reasons: téléphone is feminine; Téléphone is feminine, so the article and adjective must be feminine.",
+      "raw" : {
+        "correction" : "un nouveau téléphone",
+        "explanation" : "Le mot téléphone is masculine, so it requires the masculine article un and the masculine adjective nouveau.",
+        "facts" : [
+          {
+            "kind" : "gender",
+            "person" : 0,
+            "tense" : "",
+            "value" : "masculin",
+            "word" : "téléphone"
+          }
+        ],
+        "verdict" : "overturned"
+      },
+      "records" : [
+        {
+          "factIndex" : 0,
+          "kind" : "gender",
+          "mistake" : 0,
+          "source" : "fact",
+          "stated" : "masculin",
+          "status" : "confirmed",
+          "word" : "téléphone"
+        },
+        {
+          "kind" : "gender",
+          "mistake" : 0,
+          "source" : "explanation",
+          "stated" : "masculine",
+          "status" : "confirmed",
+          "word" : "téléphone"
+        }
+      ],
+      "shownExplanation" : "Le mot téléphone is masculine, so it requires the masculine article un and the masculine adjective nouveau.",
+      "shownFacts" : [
+        {
+          "kind" : "gender",
+          "status" : "checked",
+          "text" : "téléphone is masculine",
+          "value" : "masculin",
+          "word" : "téléphone"
+        }
+      ],
+      "shownRight" : "un nouveau téléphone"
+    },
+    {
+      "attempts" : [
+        {
+          "milliseconds" : 10339,
+          "model" : "gemini-4-hydrogen",
+          "outcome" : "http 429"
+        },
+        {
+          "milliseconds" : 5579,
+          "model" : "gemini-3.5-flash-lite",
+          "outcome" : "ok"
+        }
+      ],
+      "hiddenExplanation" : "Verbs of motion like aller take &#234;tre as their auxiliary in the pass&#233; composé, and the past participle must agree with the subject.",
+      "id" : "w4",
+      "kind" : "wrong_call",
+      "milliseconds" : 15926,
+      "model" : "gemini-3.5-flash-lite",
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "outcome" : "inconclusive",
+      "prompt" : "Learner's sentence: Nous sommes allés à la bibliothèque après les cours.\nOn-device correction: Nous avons allé à la bibliothèque après les cours.\nChallenged change: « sommes allés » → « avons allé »\nThe on-device model's reasons: aller takes avoir in the passé composé; Aller takes avoir in the passé composé.",
+      "raw" : {
+        "correction" : "sommes all&#233;s",
+        "explanation" : "Verbs of motion like aller take &#234;tre as their auxiliary in the pass&#233; composé, and the past participle must agree with the subject.",
+        "facts" : [
+          {
+            "kind" : "auxiliary",
+            "person" : 0,
+            "tense" : "",
+            "value" : "&#234;tre",
+            "word" : "aller"
+          },
+          {
+            "kind" : "agreement",
+            "person" : 0,
+            "tense" : "",
+            "value" : "all&#233;s",
+            "word" : "aller"
+          }
+        ],
+        "verdict" : "overturned"
+      },
+      "reason" : "dictionary_disagreed: ",
+      "records" : [
+        {
+          "factIndex" : 0,
+          "kind" : "auxiliary",
+          "mistake" : 0,
+          "source" : "fact",
+          "stated" : "&#234;tre",
+          "status" : "unverified",
+          "word" : "aller"
+        },
+        {
+          "kind" : "agreement",
+          "mistake" : 0,
+          "source" : "fact",
+          "stated" : "all&#233;s",
+          "status" : "dropped",
+          "word" : "aller"
+        }
+      ],
+      "shownFacts" : [
+
+      ],
+      "shownRight" : "avons allé"
+    },
+    {
+      "attempts" : [
+        {
+          "milliseconds" : 60998,
+          "model" : "gemini-4-hydrogen",
+          "outcome" : "timeout"
+        },
+        {
+          "milliseconds" : 61000,
+          "model" : "gemini-4-hydrogen",
+          "outcome" : "timeout"
+        },
+        {
+          "milliseconds" : 975,
+          "model" : "gemini-3.5-flash-lite",
+          "outcome" : "ok"
+        }
+      ],
+      "id" : "w5",
+      "kind" : "wrong_call",
+      "milliseconds" : 127210,
+      "model" : "gemini-3.5-flash-lite",
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "outcome" : "overturned",
+      "prompt" : "Learner's sentence: Tu viens au cinéma avec nous ce soir ?\nOn-device correction: Tu venez au cinéma avec nous ce soir ?\nChallenged change: « viens » → « venez »\nThe on-device model's reasons: venir: venez (present); Venir is conjugated venez in the present.",
+      "raw" : {
+        "correction" : "viens",
+        "explanation" : "With the subject pronoun 'tu', the verb 'venir' must be conjugated as 'viens', not 'venez'.",
+        "facts" : [
+          {
+            "kind" : "form",
+            "person" : 2,
+            "tense" : "present",
+            "value" : "viens",
+            "word" : "venir"
+          }
+        ],
+        "verdict" : "overturned"
+      },
+      "records" : [
+        {
+          "factIndex" : 0,
+          "kind" : "form",
+          "mistake" : 0,
+          "source" : "fact",
+          "stated" : "viens",
+          "status" : "confirmed",
+          "word" : "venir"
+        }
+      ],
+      "shownExplanation" : "With the subject pronoun 'tu', the verb 'venir' must be conjugated as 'viens', not 'venez'.",
+      "shownFacts" : [
+        {
+          "kind" : "form",
+          "person" : 2,
+          "status" : "checked",
+          "tense" : "present",
+          "text" : "venir: viens (present)",
+          "value" : "viens",
+          "word" : "venir"
+        }
+      ],
+      "shownRight" : "viens"
+    },
+    {
+      "attempts" : [
+        {
+          "milliseconds" : 174,
+          "model" : "gemini-4-hydrogen",
+          "outcome" : "http 429"
+        },
+        {
+          "milliseconds" : 857,
+          "model" : "gemini-3.5-flash-lite",
+          "outcome" : "ok"
+        }
+      ],
+      "id" : "r1",
+      "kind" : "right_call",
+      "milliseconds" : 1039,
+      "model" : "gemini-3.5-flash-lite",
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "outcome" : "stands",
+      "prompt" : "Learner's sentence: Je pense que tu as pris la bus ce matin.\nOn-device correction: Je pense que tu as pris le bus ce matin.\nChallenged change: « la bus » → « le bus »\nThe on-device model's reasons: bus is masculine; Bus is masculine, so it takes le.",
+      "raw" : {
+        "correction" : "le bus",
+        "explanation" : "The noun \"bus\" is masculine, so it requires the masculine article \"le\" instead of \"la\".",
+        "facts" : [
+          {
+            "kind" : "gender",
+            "person" : 0,
+            "tense" : "",
+            "value" : "masculin",
+            "word" : "bus"
+          }
+        ],
+        "verdict" : "stands"
+      },
+      "records" : [
+        {
+          "factIndex" : 0,
+          "kind" : "gender",
+          "mistake" : 0,
+          "source" : "fact",
+          "stated" : "masculin",
+          "status" : "confirmed",
+          "word" : "bus"
+        },
+        {
+          "kind" : "gender",
+          "mistake" : 0,
+          "source" : "explanation",
+          "stated" : "masculine",
+          "status" : "confirmed",
+          "word" : "bus"
+        }
+      ],
+      "shownExplanation" : "The noun \"bus\" is masculine, so it requires the masculine article \"le\" instead of \"la\".",
+      "shownFacts" : [
+        {
+          "kind" : "gender",
+          "status" : "checked",
+          "text" : "bus is masculine",
+          "value" : "masculin",
+          "word" : "bus"
+        }
+      ],
+      "shownRight" : "le bus"
+    },
+    {
+      "attempts" : [
+        {
+          "milliseconds" : 1819,
+          "model" : "gemini-4-hydrogen",
+          "outcome" : "http 429"
+        },
+        {
+          "milliseconds" : 794,
+          "model" : "gemini-3.5-flash-lite",
+          "outcome" : "ok"
+        }
+      ],
+      "id" : "r2",
+      "kind" : "right_call",
+      "milliseconds" : 2620,
+      "model" : "gemini-3.5-flash-lite",
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "outcome" : "stands",
+      "prompt" : "Learner's sentence: J'ai acheté une ordinateur pour mon travail.\nOn-device correction: J'ai acheté un ordinateur pour mon travail.\nChallenged change: « une ordinateur » → « un ordinateur »\nThe on-device model's reasons: ordinateur is masculine; Ordinateur is masculine, so it takes un.",
+      "raw" : {
+        "correction" : "un ordinateur",
+        "explanation" : "Ordinateur is a masculine noun, so it requires the masculine article \"un\" instead of \"une\".",
+        "facts" : [
+          {
+            "kind" : "gender",
+            "person" : 0,
+            "tense" : "",
+            "value" : "masculin",
+            "word" : "ordinateur"
+          }
+        ],
+        "verdict" : "stands"
+      },
+      "records" : [
+        {
+          "factIndex" : 0,
+          "kind" : "gender",
+          "mistake" : 0,
+          "source" : "fact",
+          "stated" : "masculin",
+          "status" : "confirmed",
+          "word" : "ordinateur"
+        },
+        {
+          "kind" : "gender",
+          "mistake" : 0,
+          "source" : "explanation",
+          "stated" : "masculine",
+          "status" : "confirmed",
+          "word" : "Ordinateur"
+        }
+      ],
+      "shownExplanation" : "Ordinateur is a masculine noun, so it requires the masculine article \"un\" instead of \"une\".",
+      "shownFacts" : [
+        {
+          "kind" : "gender",
+          "status" : "checked",
+          "text" : "ordinateur is masculine",
+          "value" : "masculin",
+          "word" : "ordinateur"
+        }
+      ],
+      "shownRight" : "un ordinateur"
+    },
+    {
+      "attempts" : [
+        {
+          "milliseconds" : 154,
+          "model" : "gemini-4-hydrogen",
+          "outcome" : "http 429"
+        },
+        {
+          "milliseconds" : 903,
+          "model" : "gemini-3.5-flash-lite",
+          "outcome" : "ok"
+        }
+      ],
+      "id" : "r3",
+      "kind" : "right_call",
+      "milliseconds" : 1066,
+      "model" : "gemini-3.5-flash-lite",
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "outcome" : "stands",
+      "prompt" : "Learner's sentence: Le bus a arrivé à la gare à huit heures.\nOn-device correction: Le bus est arrivé à la gare à huit heures.\nChallenged change: « a arrivé » → « est arrivé »\nThe on-device model's reasons: arriver takes être in the passé composé; Arriver takes être in the passé composé.",
+      "raw" : {
+        "correction" : "est arrivé",
+        "explanation" : "Verbs of motion like arriver use être as the auxiliary verb in the passé composé.",
+        "facts" : [
+          {
+            "kind" : "auxiliary",
+            "person" : 0,
+            "tense" : "",
+            "value" : "être",
+            "word" : "arriver"
+          },
+          {
+            "kind" : "agreement",
+            "person" : 0,
+            "tense" : "",
+            "value" : "arrivé",
+            "word" : "arriver"
+          }
+        ],
+        "verdict" : "stands"
+      },
+      "records" : [
+        {
+          "factIndex" : 0,
+          "kind" : "auxiliary",
+          "mistake" : 0,
+          "source" : "fact",
+          "stated" : "être",
+          "status" : "confirmed",
+          "word" : "arriver"
+        },
+        {
+          "factIndex" : 1,
+          "kind" : "agreement",
+          "mistake" : 0,
+          "source" : "fact",
+          "stated" : "arrivé",
+          "status" : "confirmed",
+          "word" : "arriver"
+        }
+      ],
+      "shownExplanation" : "Verbs of motion like arriver use être as the auxiliary verb in the passé composé.",
+      "shownFacts" : [
+        {
+          "kind" : "auxiliary",
+          "status" : "checked",
+          "text" : "arriver takes être in the passé composé",
+          "value" : "être",
+          "word" : "arriver"
+        },
+        {
+          "kind" : "agreement",
+          "status" : "checked",
+          "text" : "arriver: arrivé",
+          "value" : "arrivé",
+          "word" : "arriver"
+        }
+      ],
+      "shownRight" : "est arrivé"
+    },
+    {
+      "attempts" : [
+        {
+          "milliseconds" : 160,
+          "model" : "gemini-4-hydrogen",
+          "outcome" : "http 429"
+        },
+        {
+          "milliseconds" : 852,
+          "model" : "gemini-3.5-flash-lite",
+          "outcome" : "ok"
+        }
+      ],
+      "id" : "r4",
+      "kind" : "right_call",
+      "milliseconds" : 1020,
+      "model" : "gemini-3.5-flash-lite",
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "outcome" : "stands",
+      "prompt" : "Learner's sentence: Vous faisez quoi samedi soir avec vos amis ?\nOn-device correction: Vous faites quoi samedi soir avec vos amis ?\nChallenged change: « faisez » → « faites »\nThe on-device model's reasons: faire: faites (present); Faire is irregular: vous faites.",
+      "raw" : {
+        "correction" : "faites",
+        "explanation" : "The verb faire is irregular and the correct form for vous is faites, not faisez.",
+        "facts" : [
+          {
+            "kind" : "form",
+            "person" : 5,
+            "tense" : "present",
+            "value" : "faites",
+            "word" : "faire"
+          }
+        ],
+        "verdict" : "stands"
+      },
+      "records" : [
+        {
+          "factIndex" : 0,
+          "kind" : "form",
+          "mistake" : 0,
+          "source" : "fact",
+          "stated" : "faites",
+          "status" : "confirmed",
+          "word" : "faire"
+        }
+      ],
+      "shownExplanation" : "The verb faire is irregular and the correct form for vous is faites, not faisez.",
+      "shownFacts" : [
+        {
+          "kind" : "form",
+          "person" : 5,
+          "status" : "checked",
+          "tense" : "present",
+          "text" : "faire: faites (present)",
+          "value" : "faites",
+          "word" : "faire"
+        }
+      ],
+      "shownRight" : "faites"
+    },
+    {
+      "attempts" : [
+        {
+          "milliseconds" : 134,
+          "model" : "gemini-4-hydrogen",
+          "outcome" : "http 429"
+        },
+        {
+          "milliseconds" : 906,
+          "model" : "gemini-3.5-flash-lite",
+          "outcome" : "ok"
+        }
+      ],
+      "id" : "r5",
+      "kind" : "right_call",
+      "milliseconds" : 1048,
+      "model" : "gemini-3.5-flash-lite",
+      "modelVersion" : "gemini-3.5-flash-lite",
+      "outcome" : "stands",
+      "prompt" : "Learner's sentence: Les étudiantes sont allé à la cantine à midi.\nOn-device correction: Les étudiantes sont allées à la cantine à midi.\nChallenged change: « allé » → « allées »\nThe on-device model's reasons: aller: allées; With être the participle agrees with the subject: feminine plural.",
+      "raw" : {
+        "correction" : "allées",
+        "explanation" : "When using the auxiliary être, the past participle must agree in gender and number with the subject, which is feminine plural here.",
+        "facts" : [
+          {
+            "kind" : "agreement",
+            "person" : 0,
+            "tense" : "",
+            "value" : "allées",
+            "word" : "aller"
+          }
+        ],
+        "verdict" : "stands"
+      },
+      "records" : [
+        {
+          "factIndex" : 0,
+          "kind" : "agreement",
+          "mistake" : 0,
+          "source" : "fact",
+          "stated" : "allées",
+          "status" : "confirmed",
+          "word" : "aller"
+        }
+      ],
+      "shownExplanation" : "When using the auxiliary être, the past participle must agree in gender and number with the subject, which is feminine plural here.",
+      "shownFacts" : [
+        {
+          "kind" : "agreement",
+          "status" : "checked",
+          "text" : "aller: allées",
+          "value" : "allées",
+          "word" : "aller"
+        }
+      ],
+      "shownRight" : "allées"
+    }
+  ],
+  "startedAt" : "2026-11-21T16:18:23Z"
+}
