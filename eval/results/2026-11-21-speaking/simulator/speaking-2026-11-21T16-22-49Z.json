@@ -1,0 +1,1368 @@
+{
+  "availability" : [
+    {
+      "detail" : "locale=fr_CA assets=installed",
+      "engine" : "dictation_transcriber",
+      "installed" : true,
+      "locale" : "fr-CA",
+      "supported" : true
+    },
+    {
+      "detail" : "locale=fr_FR assets=installed",
+      "engine" : "dictation_transcriber",
+      "installed" : true,
+      "locale" : "fr-FR",
+      "supported" : true
+    },
+    {
+      "detail" : "SpeechTranscriber.isAvailable=false",
+      "engine" : "speech_transcriber",
+      "installed" : false,
+      "locale" : "fr-CA",
+      "supported" : false
+    },
+    {
+      "detail" : "SpeechTranscriber.isAvailable=false",
+      "engine" : "speech_transcriber",
+      "installed" : false,
+      "locale" : "fr-FR",
+      "supported" : false
+    },
+    {
+      "detail" : "supportsOnDeviceRecognition=true isAvailable=true",
+      "engine" : "sf_speech_recognizer",
+      "installed" : true,
+      "locale" : "fr-CA",
+      "supported" : true
+    },
+    {
+      "detail" : "supportsOnDeviceRecognition=true isAvailable=true",
+      "engine" : "sf_speech_recognizer",
+      "installed" : true,
+      "locale" : "fr-FR",
+      "supported" : true
+    }
+  ],
+  "device" : "iPhone (Simulator: carnet-speak)",
+  "parts" : [
+    {
+      "clips" : [
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q01",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q02",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q03",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q04",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q05",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q06",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q07",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q08",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q09",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q10",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q11",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q12",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q13",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q14",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q15",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        }
+      ],
+      "downloaded" : false,
+      "engine" : "dictation_transcriber",
+      "installedBefore" : true,
+      "locale" : "fr-CA",
+      "voice" : "amelie"
+    },
+    {
+      "clips" : [
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q01",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q02",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q03",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q04",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q05",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q06",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q07",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q08",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q09",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q10",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q11",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q12",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q13",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q14",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q15",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        }
+      ],
+      "downloaded" : false,
+      "engine" : "dictation_transcriber",
+      "installedBefore" : true,
+      "locale" : "fr-CA",
+      "voice" : "thomas"
+    },
+    {
+      "clips" : [
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q01",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q02",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q03",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q04",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q05",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q06",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q07",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q08",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q09",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q10",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q11",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q12",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q13",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q14",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q15",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        }
+      ],
+      "downloaded" : false,
+      "engine" : "dictation_transcriber",
+      "installedBefore" : true,
+      "locale" : "fr-FR",
+      "voice" : "amelie"
+    },
+    {
+      "clips" : [
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q01",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q02",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q03",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q04",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q05",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q06",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q07",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q08",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q09",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q10",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q11",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q12",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q13",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q14",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 0,
+          "error" : "no audio format",
+          "hasWordTimings" : false,
+          "id" : "q15",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        }
+      ],
+      "downloaded" : false,
+      "engine" : "dictation_transcriber",
+      "installedBefore" : true,
+      "locale" : "fr-FR",
+      "voice" : "thomas"
+    },
+    {
+      "clips" : [
+
+      ],
+      "downloaded" : false,
+      "engine" : "speech_transcriber",
+      "installedBefore" : false,
+      "locale" : "fr-CA",
+      "unavailable" : "SpeechTranscriber.isAvailable=false",
+      "voice" : "amelie"
+    },
+    {
+      "clips" : [
+
+      ],
+      "downloaded" : false,
+      "engine" : "speech_transcriber",
+      "installedBefore" : false,
+      "locale" : "fr-CA",
+      "unavailable" : "SpeechTranscriber.isAvailable=false",
+      "voice" : "thomas"
+    },
+    {
+      "clips" : [
+
+      ],
+      "downloaded" : false,
+      "engine" : "speech_transcriber",
+      "installedBefore" : false,
+      "locale" : "fr-FR",
+      "unavailable" : "SpeechTranscriber.isAvailable=false",
+      "voice" : "amelie"
+    },
+    {
+      "clips" : [
+
+      ],
+      "downloaded" : false,
+      "engine" : "speech_transcriber",
+      "installedBefore" : false,
+      "locale" : "fr-FR",
+      "unavailable" : "SpeechTranscriber.isAvailable=false",
+      "voice" : "thomas"
+    },
+    {
+      "clips" : [
+        {
+          "audioSeconds" : 3.0380625,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108594450 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q01",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 2.4575625,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108594b10 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q02",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 2.1783125,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108594030 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q03",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 2.0505625,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108594f90 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q04",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 2.42275,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x1085947b0 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q05",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 2.0391875,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108594c00 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q06",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 2.02725,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108595020 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q07",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 1.4121875,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108594fc0 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q08",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 1.9619375,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108594ba0 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q09",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 1.8531875,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108594210 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q10",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 1.3978125,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x1085944b0 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q11",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 1.981,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108594a80 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q12",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 1.2383125,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108595350 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q13",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 1.5603125,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108594ed0 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q14",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 1.6446875,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108595260 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q15",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        }
+      ],
+      "downloaded" : false,
+      "engine" : "sf_speech_recognizer",
+      "installedBefore" : true,
+      "locale" : "fr-CA",
+      "voice" : "amelie"
+    },
+    {
+      "clips" : [
+        {
+          "audioSeconds" : 3.3644375,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108595020 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q01",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 3.051125,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x1085948d0 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q02",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 2.1224375,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108596010 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q03",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 2.2150625,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108595aa0 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q04",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 2.6795,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108594450 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q05",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 2.307875,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108596190 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q06",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 2.1203125,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x1085945a0 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q07",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 1.472375,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x1085953e0 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q08",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 2.07475,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108596190 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q09",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 1.8331875,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x1085953b0 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q10",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 1.5761875,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x1085940c0 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q11",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 1.982125,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108594330 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q12",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 1.4605625,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108594c00 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q13",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 1.7155,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108595dd0 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q14",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 1.8553125,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108594060 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/9573f843802dbda65ebd5f7535c4432ded91c297.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q15",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        }
+      ],
+      "downloaded" : false,
+      "engine" : "sf_speech_recognizer",
+      "installedBefore" : true,
+      "locale" : "fr-CA",
+      "voice" : "thomas"
+    },
+    {
+      "clips" : [
+        {
+          "audioSeconds" : 3.0380625,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108594870 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q01",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 2.4575625,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108595ec0 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q02",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 2.1783125,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108595e00 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q03",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 2.0505625,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x1085947b0 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q04",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 2.42275,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108595f80 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q05",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 2.0391875,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x1085945a0 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q06",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 2.02725,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108595f20 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q07",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 1.4121875,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108594ed0 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q08",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 1.9619375,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108594ed0 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q09",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 1.8531875,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x1085953b0 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q10",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 1.3978125,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108594630 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q11",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 1.981,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108594b10 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q12",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 1.2383125,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x1085949f0 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q13",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 1.5603125,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108595e00 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q14",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 1.6446875,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108595d40 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q15",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        }
+      ],
+      "downloaded" : false,
+      "engine" : "sf_speech_recognizer",
+      "installedBefore" : true,
+      "locale" : "fr-FR",
+      "voice" : "amelie"
+    },
+    {
+      "clips" : [
+        {
+          "audioSeconds" : 3.3644375,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108595fb0 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q01",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 3.051125,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108594480 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q02",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 2.1224375,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x1085945d0 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q03",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 2.2150625,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108594f00 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q04",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 2.6795,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108594870 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q05",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 2.307875,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108594ed0 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q06",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 2.1203125,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108594e70 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q07",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 1.472375,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108595830 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q08",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 2.07475,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108595bc0 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q09",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 1.8331875,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108596d00 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q10",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 1.5761875,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108594870 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q11",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 1.982125,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108596400 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q12",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 1.4605625,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108594e70 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q13",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 1.7155,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108595ad0 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q14",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        },
+        {
+          "audioSeconds" : 1.8553125,
+          "error" : "Error Domain=kLSRErrorDomain Code=300 \"Failed to initialize recognizer\" UserInfo={NSLocalizedDescription=Failed to initialize recognizer, NSUnderlyingError=0x108595500 {Error Domain=kLSRErrorDomain Code=300 \"Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json\" UserInfo={NSLocalizedDescription=Failed to create recognizer from=/Users/zin-kg/Library/Developer/CoreSimulator/Devices/FE78DB73-8DED-4957-BF78-BF582274A1BC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/ad6cfed2da25e0168f15d5d1bfd230caedb10aef.asset/AssetData/mini.json}}}",
+          "hasWordTimings" : false,
+          "id" : "q15",
+          "transcript" : "",
+          "words" : [
+
+          ]
+        }
+      ],
+      "downloaded" : false,
+      "engine" : "sf_speech_recognizer",
+      "installedBefore" : true,
+      "locale" : "fr-FR",
+      "voice" : "thomas"
+    }
+  ],
+  "speechAuthorized" : true,
+  "startedAt" : "2026-11-21T16:22:49Z",
+  "system" : "iOS 26.5"
+}
