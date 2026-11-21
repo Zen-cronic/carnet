@@ -74,6 +74,9 @@ struct ModelLadder: Sendable, Equatable {
   /// Extra tries on the primary after a transient failure.
   var primaryRetries: Int = 1
   var backoff: Duration = .seconds(4)
+  /// Whether a timeout on the primary is retried. A job the learner waits on can turn this off, so a
+  /// slow model costs one timeout before the fallback, not two.
+  var retryAfterTimeout = true
 
   static let sceneWriter = ModelLadder(primary: "gemini-4-hydrogen", fallbacks: ["gemini-3.5-flash-lite"])
 
@@ -112,7 +115,8 @@ enum ModelLadderRunner {
       if step.model == ladder.primary, skipPrimary { continue }
       if step.isRetry {
         // Retry the primary only after a transient failure on it.
-        guard case .transient = last?.0 else { continue }
+        guard case let .transient(label) = last?.0 else { continue }
+        if !ladder.retryAfterTimeout, label == "timeout" { continue }
         try await clock.sleep(for: ladder.backoff)
       }
       let start = ContinuousClock.now

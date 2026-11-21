@@ -19,7 +19,9 @@ struct CarnetApp: App {
     if !RunContext.isTesting {
       // The queue listens to the notebook first, so a challenge queued before the app closed resumes.
       _ = ChallengeQueue.shared
-      LedgerAccount.start(MistakeLedger.shared)
+      LedgerAccount.shared.start()
+      // The planner's first model, from Remote Config (free on Spark); the constant until a fetch works.
+      CloudModelConfig.configure()
       #if DEBUG
         LedgerSeed.applyIfRequested(MistakeLedger.shared)
       #endif
@@ -36,6 +38,8 @@ struct CarnetApp: App {
           PackRunView()
         } else if ChallengeRun.isRequested {
           ChallengeRunView()
+        } else if PlanRun.isRequested {
+          PlanRunView()
         } else {
           MainTabs()
         }

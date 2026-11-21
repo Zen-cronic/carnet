@@ -4,6 +4,9 @@ import SwiftUI
 /// Cloud Firestore's local cache, so it opens with no signal.
 struct MistakesView: View {
   @State private var ledger = MistakeLedger.shared
+  #if DEBUG
+    @State private var openPlan = false
+  #endif
 
   var body: some View {
     ScrollViewReader { scroller in
@@ -13,6 +16,7 @@ struct MistakesView: View {
           empty
         } else {
           summary
+          planLink
           ForEach(ledger.groups, id: \.rule) { group in
             section(group.rule, total: group.total, entries: group.entries)
           }
@@ -42,6 +46,35 @@ struct MistakesView: View {
     .navigationBarTitleDisplayMode(.inline)
     .toolbar(.visible, for: .navigationBar)
     .accessibilityIdentifier("mistakesView")
+    #if DEBUG
+      // `-openPlan YES` opens the plan, for screenshots. The real path is the "Plan my week" link above.
+      .navigationDestination(isPresented: $openPlan) { WeeklyPlanView() }
+      .task {
+        if UserDefaults.standard.bool(forKey: "openPlan") {
+          try? await Task.sleep(for: .seconds(1))
+          openPlan = true
+        }
+      }
+    #endif
+  }
+
+  /// The weekly plan: Gemini in the cloud reads a summary of this notebook and picks what to practise.
+  private var planLink: some View {
+    VStack(alignment: .leading, spacing: 8) {
+      NavigationLink {
+        WeeklyPlanView()
+      } label: {
+        Label(ledger.latestPlan?.weekId == PlanSummary.weekId(Date()) ? PlanCopy.openButton : PlanCopy.button, systemImage: "calendar")
+          .font(.headline)
+          .frame(maxWidth: .infinity, minHeight: 52)
+      }
+      .buttonStyle(FilledPillStyle())
+      .accessibilityIdentifier("planMyWeekButton")
+      Text("Gemini in the cloud reads a summary of these and picks 3 to 5 things to practise this week.")
+        .font(.footnote)
+        .foregroundStyle(Theme.muted)
+        .fixedSize(horizontal: false, vertical: true)
+    }
   }
 
   private var total: Int { ledger.mistakes.reduce(0) { $0 + $1.count } }
@@ -248,14 +281,17 @@ struct SyncFooter: View {
       .font(.footnote.weight(.semibold))
       .foregroundStyle(Theme.ink)
       .accessibilityIdentifier("syncStatus")
-      Text("Only this app reads it, to show what comes back. It is never sent to a model, and it holds no name or email.")
+      Text("It holds no name or email. The everyday check never reads it. Only when you ask for a weekly plan does a short summary go to Gemini in the cloud.")
         .font(.footnote)
         .foregroundStyle(Theme.muted)
         .fixedSize(horizontal: false, vertical: true)
     }
   }
 
-  private var status: String {
+  private var status: String { Self.statusText(place: place, pending: pending, account: account) }
+
+  /// The footer's first line. Plain states only: a refused account is fixed quietly, never shown.
+  static func statusText(place: LedgerPlace, pending: Bool, account: MistakeLedger.Account) -> String {
     switch place {
     case .firestore:
       return pending

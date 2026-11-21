@@ -21,25 +21,49 @@ final class FirestoreLedgerStore: LedgerStore {
 
   private var mistakes: CollectionReference { db.collection("users").document(uid).collection("mistakes") }
   private var challenges: CollectionReference { db.collection("users").document(uid).collection("challenges") }
+  private var plans: CollectionReference { db.collection("users").document(uid).collection("plans") }
+  /// Called when the server refuses the account (a deleted anonymous account, for one), so the owner can
+  /// check it and sign in again. The learner never sees the error.
+  var onDenied: (@MainActor () -> Void)?
 
   func start(onMistakes: @escaping ([LedgerEntry], Bool) -> Void, onChallenges: @escaping ([StoredChallenge]) -> Void) {
     stop()
-    listeners.append(mistakes.addSnapshotListener(includeMetadataChanges: true) { snapshot, error in
-      if let error { print("[ledger] mistakes listener: \(error.localizedDescription)") }
+    listeners.append(mistakes.addSnapshotListener(includeMetadataChanges: true) { [weak self] snapshot, error in
+      if let error { self?.failed("mistakes", error) }
       guard let snapshot else { return }
       let entries = snapshot.documents.compactMap { LedgerCoding.entry(id: $0.documentID, Self.dates($0.data())) }
       onMistakes(entries, snapshot.metadata.hasPendingWrites)
     })
-    listeners.append(challenges.addSnapshotListener { snapshot, error in
-      if let error { print("[ledger] challenges listener: \(error.localizedDescription)") }
+    listeners.append(challenges.addSnapshotListener { [weak self] snapshot, error in
+      if let error { self?.failed("challenges", error) }
       guard let snapshot else { return }
       onChallenges(snapshot.documents.compactMap { LedgerCoding.challenge(id: $0.documentID, Self.dates($0.data())) })
+    })
+  }
+
+  func startPlans(_ onPlans: @escaping ([WeeklyPlan]) -> Void) {
+    listeners.append(plans.addSnapshotListener { [weak self] snapshot, error in
+      if let error { self?.failed("plans", error) }
+      guard let snapshot else { return }
+      onPlans(snapshot.documents.compactMap { PlanCoding.plan(id: $0.documentID, Self.dates($0.data())) })
     })
   }
 
   func stop() {
     listeners.forEach { $0.remove() }
     listeners = []
+  }
+
+  private func failed(_ what: String, _ error: Error) {
+    print("[ledger] \(what) listener: \(error.localizedDescription)")
+    if AccountGone.isPermissionDenied(error) { onDenied?() }
+  }
+
+  func put(_ plan: WeeklyPlan) {
+    guard let fields = PlanCoding.fields(plan) else { return }
+    plans.document(plan.weekId).setData(fields) { error in
+      if let error { print("[ledger] plan \(plan.weekId) not saved: \(error.localizedDescription)") }
+    }
   }
 
   func put(_ entry: LedgerEntry) {
@@ -87,43 +111,10 @@ enum LedgerFirebase {
       Auth.auth().useEmulator(withHost: "127.0.0.1", port: 9099)
     }
     Firestore.firestore().settings = settings
-  }
-}
-
-/// The anonymous account behind the notebook. No name, email or phone number: just the id Firebase
-/// makes for this install. Offline on the very first launch, the notebook waits in a file and moves into
-/// Firestore once the account exists.
-@MainActor
-enum LedgerAccount {
-  private static var signingIn = false
-
-  static func start(_ ledger: MistakeLedger) {
-    if let user = Auth.auth().currentUser {
-      ledger.attach(FirestoreLedgerStore(uid: user.uid))
-      return
-    }
-    ledger.attach(LocalLedgerStore(file: LocalLedgerStore.defaultFile))
-    signIn(ledger)
-  }
-
-  private static func signIn(_ ledger: MistakeLedger) {
-    guard !signingIn else { return }
-    signingIn = true
-    ledger.account = .signingIn
-    Auth.auth().signInAnonymously { result, error in
-      Task { @MainActor in
-        signingIn = false
-        if let uid = result?.user.uid {
-          ledger.attach(FirestoreLedgerStore(uid: uid))
-          return
-        }
-        let text = error.map { String(describing: $0) } ?? "no user"
-        print("[ledger] anonymous sign-in failed: \(text)")
-        ledger.account = ["ADMIN_ONLY_OPERATION", "17006", "OPERATION_NOT_ALLOWED", "CONFIGURATION_NOT_FOUND"].contains(where: text.contains)
-          ? .signInDisabled : .waitingForSignal
-        // Try again the next time the phone is online.
-        Connectivity.shared.whenOnline { signIn(ledger) }
-      }
-    }
+    #if DEBUG
+      // `-firestoreOffline` cuts Firestore off the network, so the notebook and the plan open from the
+      // cache on the phone exactly as they do in airplane mode.
+      if ProcessInfo.processInfo.arguments.contains("-firestoreOffline") { Firestore.firestore().disableNetwork() }
+    #endif
   }
 }

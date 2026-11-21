@@ -2,8 +2,10 @@ import Foundation
 import Observation
 
 /// The learner's mistake notebook: every correction card, missed listening question and explained line,
-/// counted by lemma and rule. It is used in code only (the "seen before" line, the "My mistakes" list)
-/// and never goes into a model's prompt: the past-mistakes experiment showed the model copies history.
+/// counted by lemma and rule. The everyday check, "Why?", the challenge review and the listening pack never
+/// read it (the past-mistakes experiment showed the on-device model copies history into new answers). Its
+/// one reader outside code is the weekly planner, and only when the learner asks for a plan: a short summary
+/// built in code (`PlanSummary`) goes to the cloud, and the plan is checked in code before it is shown.
 @MainActor
 @Observable
 final class MistakeLedger {
@@ -21,6 +23,8 @@ final class MistakeLedger {
 
   private(set) var entries: [String: LedgerEntry] = [:]
   private(set) var challenges: [String: StoredChallenge] = [:]
+  /// Weekly plans by week id ("2026-W47").
+  private(set) var plans: [String: WeeklyPlan] = [:]
   /// Some writes are on this iPhone and not yet in the cloud.
   private(set) var pendingSync = false
   var account: Account = .starting
@@ -49,6 +53,7 @@ final class MistakeLedger {
       // A new anonymous account starts empty, so the file's notes go in as they are.
       for entry in local.mistakes.values { next.put(entry) }
       for challenge in local.challenges.values { next.put(challenge) }
+      for plan in local.plans.values { next.put(plan) }
       local.clear()
     }
     next.start(
@@ -70,7 +75,37 @@ final class MistakeLedger {
         onChallenges?(list)
       }
     )
+    next.startPlans { [weak self] list in
+      guard let self else { return }
+      var next = Dictionary(list.map { ($0.id, $0) }, uniquingKeysWith: { $1 })
+      // A plan just made here stays until the store's copy is at least as new.
+      for (id, plan) in plans where (next[id]?.createdAt ?? .distantPast) < plan.createdAt { next[id] = plan }
+      plans = next
+    }
   }
+
+  /// Forgets everything held in memory, for a new account: Firebase deleted the old one, and with it the
+  /// way back to its notebook. The next `attach` starts from the new store's contents.
+  func startFresh() {
+    store?.stop()
+    store = nil
+    entries = [:]
+    challenges = [:]
+    plans = [:]
+    recent = [:]
+    pendingSync = false
+    place = .device
+  }
+
+  // Weekly plans
+
+  func put(_ plan: WeeklyPlan) {
+    plans[plan.id] = plan
+    store?.put(plan)
+  }
+
+  /// The newest plan, whichever week it is for.
+  var latestPlan: WeeklyPlan? { plans.values.max { $0.createdAt < $1.createdAt } }
 
   // Noting mistakes
 

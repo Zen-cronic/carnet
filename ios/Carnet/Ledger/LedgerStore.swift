@@ -10,6 +10,9 @@ protocol LedgerStore: AnyObject {
   func stop()
   func put(_ entry: LedgerEntry)
   func put(_ challenge: StoredChallenge)
+  /// Starts delivering the weekly plans (`users/{uid}/plans`), from the cache first.
+  func startPlans(_ onPlans: @escaping ([WeeklyPlan]) -> Void)
+  func put(_ plan: WeeklyPlan)
   /// A short description for the notebook footer ("Cloud Firestore", "this iPhone only").
   var place: LedgerPlace { get }
 }
@@ -27,8 +30,10 @@ enum LedgerPlace: Equatable, Sendable {
 final class LocalLedgerStore: LedgerStore {
   private(set) var mistakes: [String: LedgerEntry] = [:]
   private(set) var challenges: [String: StoredChallenge] = [:]
+  private(set) var plans: [String: WeeklyPlan] = [:]
   private var onMistakes: (([LedgerEntry], Bool) -> Void)?
   private var onChallenges: (([StoredChallenge]) -> Void)?
+  private var onPlans: (([WeeklyPlan]) -> Void)?
   private let file: URL?
   /// Counts writes, for tests.
   private(set) var writes = 0
@@ -41,6 +46,7 @@ final class LocalLedgerStore: LedgerStore {
           let saved = try? JSONDecoder().decode(Saved.self, from: data) else { return }
     mistakes = Dictionary(saved.mistakes.map { ($0.id, $0) }, uniquingKeysWith: { $1 })
     challenges = Dictionary(saved.challenges.map { ($0.id, $0) }, uniquingKeysWith: { $1 })
+    plans = Dictionary((saved.plans ?? []).map { ($0.id, $0) }, uniquingKeysWith: { $1 })
   }
 
   /// The file next to the app's other private data.
@@ -58,6 +64,19 @@ final class LocalLedgerStore: LedgerStore {
   func stop() {
     onMistakes = nil
     onChallenges = nil
+    onPlans = nil
+  }
+
+  func startPlans(_ onPlans: @escaping ([WeeklyPlan]) -> Void) {
+    self.onPlans = onPlans
+    onPlans(Array(plans.values))
+  }
+
+  func put(_ plan: WeeklyPlan) {
+    writes += 1
+    plans[plan.id] = plan
+    save()
+    onPlans?(Array(plans.values))
   }
 
   func put(_ entry: LedgerEntry) {
@@ -78,6 +97,7 @@ final class LocalLedgerStore: LedgerStore {
   func clear() {
     mistakes = [:]
     challenges = [:]
+    plans = [:]
     if let file { try? FileManager.default.removeItem(at: file) }
   }
 
@@ -89,12 +109,13 @@ final class LocalLedgerStore: LedgerStore {
   private struct Saved: Codable {
     var mistakes: [LedgerEntry]
     var challenges: [StoredChallenge]
+    var plans: [WeeklyPlan]?
   }
 
   private func save() {
     guard let file else { return }
     try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
-    if let data = try? JSONEncoder().encode(Saved(mistakes: Array(mistakes.values), challenges: Array(challenges.values))) {
+    if let data = try? JSONEncoder().encode(Saved(mistakes: Array(mistakes.values), challenges: Array(challenges.values), plans: Array(plans.values))) {
       try? data.write(to: file, options: [.atomic, .completeFileProtection])
     }
   }
@@ -173,5 +194,42 @@ enum LedgerCoding {
       settled: f["settled"] as? String ?? "", model: f["model"] as? String ?? "",
       createdAt: createdAt, updatedAt: f["updatedAt"] as? Date ?? createdAt
     )
+  }
+}
+
+/// The fields of a plan document, as the security rules expect them. The plan itself is one JSON string
+/// (`body`); the fields beside it are what the rules check and what a reader needs without decoding it.
+enum PlanCoding {
+  static let encoder: JSONEncoder = {
+    let e = JSONEncoder()
+    e.dateEncodingStrategy = .iso8601
+    e.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+    return e
+  }()
+
+  static let decoder: JSONDecoder = {
+    let d = JSONDecoder()
+    d.dateDecodingStrategy = .iso8601
+    return d
+  }()
+
+  /// Nil when the plan is too large for the rules (it never is in practice: about 4 KB).
+  static func fields(_ p: WeeklyPlan) -> [String: Any]? {
+    guard let data = try? encoder.encode(p), let body = String(data: data, encoding: .utf8), body.count <= WeeklyPlan.Limit.body else { return nil }
+    return [
+      "model": LedgerMapping.clip(p.model, 60),
+      "requestedModel": LedgerMapping.clip(p.requestedModel, 60),
+      "usedFallback": p.usedFallback,
+      "mistakesRead": p.mistakesRead,
+      "days": p.days,
+      "createdAt": p.createdAt,
+      "body": body,
+    ]
+  }
+
+  static func plan(id: String, _ f: [String: Any]) -> WeeklyPlan? {
+    guard let body = f["body"] as? String, var plan = try? decoder.decode(WeeklyPlan.self, from: Data(body.utf8)) else { return nil }
+    plan.weekId = id
+    return plan
   }
 }

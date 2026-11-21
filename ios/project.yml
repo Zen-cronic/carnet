@@ -46,6 +46,8 @@ targets:
         product: FirebaseAuth
       - package: Firebase
         product: FirebaseFirestore
+      - package: Firebase
+        product: FirebaseRemoteConfig
     info:
       path: Carnet/Info.plist
       properties:
