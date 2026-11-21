@@ -271,6 +271,17 @@ struct CallReviewTests {
     #expect(ReviewGate.dictionaryBacking(backed) == "garage is masculine")
   }
 
+  @Test func aReviewModelNamedLikeTheFastModelIsAskedOnce() {
+    // Remote Config's review_model can name the fast model itself.
+    let fast = CallReviewer.fast
+    #expect(CallReviewer.Plan(.fastFirst, newest: fast).models == [fast])
+    #expect(CallReviewer.Plan(.newestWithRetry, newest: fast).models == [fast])
+    #expect(CallReviewer.Plan(.newestShortTimeout, newest: fast).models == [fast])
+    // The built-in plans are unchanged.
+    #expect(CallReviewer.Plan(.fastFirst, newest: "gemini-4-hydrogen").models == [fast, "gemini-4-hydrogen"])
+    #expect(CallReviewer.Plan(.newestWithRetry, newest: "gemini-4-hydrogen").models == ["gemini-4-hydrogen", fast])
+  }
+
   // Review orders (eval/prereg/var-latency-2026-11-21.md), with a model scripted per name
 
   final class ModelScript: RefereeCalling, @unchecked Sendable {

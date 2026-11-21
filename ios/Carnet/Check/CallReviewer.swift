@@ -87,21 +87,26 @@ struct CallReviewer: Sendable {
 
     static let shortTimeout: Duration = .seconds(20)
 
-    init(_ order: Order) {
+    /// `newest` comes from Remote Config (`review_model`). When it names the fast model itself, the plan
+    /// asks that model once: a fallback or second opinion of the same name would repeat the same call,
+    /// and the ladder skips a fallback named like a primary that was unavailable, so none would run.
+    init(_ order: Order, newest: String = CallReviewer.newest) {
       self.order = order
+      let fast = CallReviewer.fast
+      let fallbacks = newest == fast ? [] : [fast]
       switch order {
       case .newestWithRetry:
-        ladder = ModelLadder(primary: CallReviewer.newest, fallbacks: [CallReviewer.fast])
+        ladder = ModelLadder(primary: newest, fallbacks: fallbacks)
         timeouts = [:]
         escalation = nil
       case .newestShortTimeout:
-        ladder = ModelLadder(primary: CallReviewer.newest, fallbacks: [CallReviewer.fast], primaryRetries: 0)
-        timeouts = [CallReviewer.newest: Self.shortTimeout]
+        ladder = ModelLadder(primary: newest, fallbacks: fallbacks, primaryRetries: 0)
+        timeouts = [newest: Self.shortTimeout]
         escalation = nil
       case .fastFirst:
-        ladder = ModelLadder(primary: CallReviewer.fast, fallbacks: [], primaryRetries: 0)
-        timeouts = [CallReviewer.newest: Self.shortTimeout]
-        escalation = CallReviewer.newest
+        ladder = ModelLadder(primary: fast, fallbacks: [], primaryRetries: 0)
+        timeouts = newest == fast ? [:] : [newest: Self.shortTimeout]
+        escalation = newest == fast ? nil : newest
       }
     }
 
