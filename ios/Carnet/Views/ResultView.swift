@@ -245,8 +245,12 @@ struct MistakeCard: View {
               .fixedSize(horizontal: false, vertical: true)
           }
         }
-        WhyButton(card: card)
-          .padding(.top, 2)
+        HStack(spacing: 8) {
+          WhyButton(card: card)
+          // Sends this one correction to a cloud model for review; its answer passes the dictionary too.
+          ChallengeButton(card: card)
+        }
+        .padding(.top, 2)
       }
     }
     .accessibilityIdentifier("mistakeCard")

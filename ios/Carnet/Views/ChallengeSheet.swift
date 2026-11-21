@@ -1,0 +1,382 @@
+import Network
+import SwiftUI
+
+/// Whether the Challenge button ships. The pre-registered challenge test decides it
+/// (eval/prereg/var-challenge-2026-11-20.md); Debug builds can force it with `-challenge on|off`.
+enum ChallengeFeature {
+  static let shipped = true
+
+  static var enabled: Bool {
+    #if DEBUG
+      switch UserDefaults.standard.string(forKey: "challenge") {
+      case "on": return true
+      case "off": return false
+      default: break
+      }
+    #endif
+    return shipped
+  }
+}
+
+/// Whether the phone can reach the cloud. Queued challenges start when it can.
+@MainActor
+@Observable
+final class Connectivity {
+  static let shared = Connectivity()
+
+  private(set) var online = true
+  private let monitor = NWPathMonitor()
+  private var waiting: [() -> Void] = []
+
+  private init() {
+    #if DEBUG
+      // `-simulateOffline` keeps the app offline, for the "Waiting for signal" screen.
+      if ProcessInfo.processInfo.arguments.contains("-simulateOffline") {
+        online = false
+        return
+      }
+    #endif
+    monitor.pathUpdateHandler = { path in
+      let up = path.status == .satisfied
+      Task { @MainActor in Connectivity.shared.update(up) }
+    }
+    monitor.start(queue: DispatchQueue(label: "carnet.connectivity"))
+  }
+
+  private func update(_ up: Bool) {
+    online = up
+    guard up else { return }
+    let ready = waiting
+    waiting = []
+    ready.forEach { $0() }
+  }
+
+  /// Runs `action` the next time the phone is online.
+  func whenOnline(_ action: @escaping () -> Void) {
+    waiting.append(action)
+  }
+}
+
+/// One card's challenge: the state machine plus the cloud call it starts.
+@MainActor
+@Observable
+final class ChallengeModel {
+  private(set) var phase: ReviewPhase = .idle
+  var reviewer = CallReviewer()
+
+  func challenge(_ call: ReviewCall) {
+    send(.challenge(online: Connectivity.shared.online), call)
+  }
+
+  private func send(_ event: ReviewEvent, _ call: ReviewCall) {
+    let (next, effect) = ReviewMachine.next(phase, event)
+    phase = next
+    if case .waitingForSignal = next {
+      Connectivity.shared.whenOnline { [weak self] in self?.send(.connectivity(online: true), call) }
+    }
+    if effect == .startReview { start(call) }
+  }
+
+  private func start(_ call: ReviewCall) {
+    let reviewer = reviewer
+    Task {
+      do {
+        let result = try await reviewer.review(call)
+        send(.finished(result), call)
+      } catch let error as LadderError {
+        send(.failed(error.failure, message: Self.plain(error.failure)), call)
+      } catch {
+        let failure = CloudFailure.classify(error)
+        send(.failed(failure, message: Self.plain(failure)), call)
+      }
+    }
+  }
+
+  nonisolated static func plain(_ failure: CloudFailure) -> String {
+    switch failure {
+    case .offline: ReviewCopy.waitingBody
+    case .transient: "The cloud models were busy. Try again in a minute."
+    case .modelUnavailable: "No cloud model could take the review right now. Try again later."
+    case .fatal: "The cloud refused the review. The correction on the card is unchanged."
+    }
+  }
+}
+
+/// The small "Challenge" button on a mistake card. Its label follows the review, so the card keeps the
+/// result after the sheet is closed.
+struct ChallengeButton: View {
+  let card: CheckPresentation.Card
+  @Environment(\.whyContext) private var context
+  @State private var model = ChallengeModel()
+  @State private var showing = false
+
+  var body: some View {
+    if let context, ChallengeFeature.enabled {
+      Button {
+        if case .idle = model.phase { model.challenge(ReviewCall(card: card, context: context)) }
+        showing = true
+      } label: {
+        Label(label, systemImage: icon)
+          .font(.subheadline.weight(.semibold))
+          .foregroundStyle(Theme.ink)
+          .padding(.horizontal, 12)
+          .padding(.vertical, 6)
+          .overlay(Capsule().strokeBorder(Theme.ink.opacity(0.6), lineWidth: 1))
+          .contentShape(Capsule())
+      }
+      .buttonStyle(.plain)
+      .accessibilityLabel(accessibilityText)
+      .accessibilityIdentifier("challengeButton")
+      .sheet(isPresented: $showing) {
+        ChallengeSheet(card: card, context: context, model: model)
+          .presentationDetents([.medium, .large])
+      }
+      #if DEBUG
+      .task { await debugAuto(context) }
+      #endif
+    }
+  }
+
+  private var label: String {
+    switch model.phase {
+    case .idle, .failed: ReviewCopy.button
+    case .waitingForSignal: ReviewCopy.waitingButton
+    case .reviewing: ReviewCopy.reviewingButton
+    case let .decided(r): ReviewCopy.title(r.decision.outcome)
+    }
+  }
+
+  private var icon: String {
+    switch model.phase {
+    case .idle, .failed: "flag"
+    case .waitingForSignal: "antenna.radiowaves.left.and.right.slash"
+    case .reviewing: "ellipsis"
+    case let .decided(r): ReviewCopy.icon(r.decision.outcome)
+    }
+  }
+
+  private var accessibilityText: String {
+    let change = card.wrong.isEmpty ? "adding \(card.right)" : "\(card.wrong) corrected to \(card.right)"
+    if case .idle = model.phase { return "Challenge \(change)" }
+    return "\(label), \(change)"
+  }
+
+  #if DEBUG
+    /// `-autoChallenge N` challenges card N and opens its sheet.
+    private func debugAuto(_ context: WhyContext) async {
+      guard let flag = UserDefaults.standard.string(forKey: "autoChallenge"), Int(flag) == card.id else { return }
+      UIApplication.shared.isIdleTimerDisabled = true
+      try? await Task.sleep(for: .seconds(1))
+      if case .idle = model.phase { model.challenge(ReviewCall(card: card, context: context)) }
+      // `-challengeSheet NO` leaves the sheet closed, for a shot of the card's stamp.
+      if UserDefaults.standard.object(forKey: "challengeSheet") as? Bool != false { showing = true }
+    }
+  #endif
+}
+
+struct ChallengeSheet: View {
+  let card: CheckPresentation.Card
+  let context: WhyContext
+  let model: ChallengeModel
+
+  var body: some View {
+    NavigationStack {
+      ScrollView {
+        VStack(alignment: .leading, spacing: 14) {
+          CallLine(heading: ReviewCopy.callHeading, wrong: card.wrong, right: card.right, struck: overturned)
+          content
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+      }
+      .background(Theme.desk.ignoresSafeArea())
+      .navigationTitle(ReviewCopy.sheetTitle)
+      .navigationBarTitleDisplayMode(.inline)
+    }
+    .tint(Theme.ink)
+    #if DEBUG
+      .task(id: phaseKey) {
+        // `-challengeShot name` saves Documents/name.png once the review is on screen.
+        guard let name = UserDefaults.standard.string(forKey: "challengeShot") else { return }
+        switch model.phase {
+        case .decided, .waitingForSignal, .failed:
+          try? await Task.sleep(for: .seconds(1.2))
+          WhyDebug.capture(name)
+        default: break
+        }
+      }
+    #endif
+    .accessibilityIdentifier("challengeSheet")
+  }
+
+  private var phaseKey: String {
+    switch model.phase {
+    case .idle: "idle"
+    case .waitingForSignal: "waiting"
+    case .reviewing: "reviewing"
+    case .decided: "decided"
+    case .failed: "failed"
+    }
+  }
+
+  private var overturned: Bool {
+    if case let .decided(r) = model.phase { return r.decision.outcome == .overturned }
+    return false
+  }
+
+  @ViewBuilder private var content: some View {
+    switch model.phase {
+    case .idle, .reviewing:
+      HStack(spacing: 10) {
+        ProgressView()
+        Text(ReviewCopy.reviewing).font(.callout).foregroundStyle(Theme.ink)
+      }
+      .padding(.vertical, 8)
+      .accessibilityIdentifier("challengeReviewing")
+    case .waitingForSignal:
+      message(icon: "antenna.radiowaves.left.and.right.slash", title: ReviewCopy.waitingTitle, body: ReviewCopy.waitingBody)
+        .accessibilityIdentifier("challengeWaiting")
+    case let .failed(text):
+      VStack(alignment: .leading, spacing: 12) {
+        message(icon: "exclamationmark.triangle", title: ReviewCopy.failedTitle, body: text)
+        Button(ReviewCopy.retry) { model.challenge(ReviewCall(card: card, context: context)) }
+          .buttonStyle(OutlinePillStyle())
+          .accessibilityIdentifier("challengeRetry")
+      }
+    case let .decided(result):
+      ReviewVerdictView(result: result)
+    }
+  }
+
+  private func message(icon: String, title: String, body: String) -> some View {
+    VStack(alignment: .leading, spacing: 6) {
+      Label(title, systemImage: icon).font(.headline).foregroundStyle(Theme.ink)
+      Text(body).font(.subheadline).foregroundStyle(Theme.muted).fixedSize(horizontal: false, vertical: true)
+    }
+    .padding(16)
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .background(Theme.page, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+    .accessibilityElement(children: .combine)
+  }
+}
+
+/// A change in red pen under a small heading. When the review overturns it, the whole call is struck.
+private struct CallLine: View {
+  let heading: String
+  let wrong: String
+  let right: String
+  var struck = false
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 4) {
+      Text(heading)
+        .font(.caption.weight(.bold))
+        .foregroundStyle(Theme.muted)
+        .textCase(.uppercase)
+      HStack(alignment: .firstTextBaseline, spacing: 10) {
+        if !wrong.isEmpty {
+          Text(wrong)
+            .font(Theme.display(24, weight: 600, relativeTo: .title3))
+            .foregroundStyle(Theme.muted)
+            .strikethrough(true, color: Theme.pen)
+        }
+        Text(right.isEmpty ? "remove" : right)
+          .font(Theme.display(24, weight: 850, relativeTo: .title3))
+          .foregroundStyle(struck ? Theme.muted : Theme.pen)
+          .strikethrough(struck, color: Theme.ink)
+      }
+    }
+    .accessibilityElement(children: .ignore)
+    .accessibilityLabel("\(heading): \(wrong.isEmpty ? "add \(right)" : "\(wrong), corrected to \(right)")\(struck ? ", overturned" : "")")
+  }
+}
+
+/// The finished review: the outcome as a referee would give it, the words it settles on, and each fact as
+/// the dictionary ruled.
+struct ReviewVerdictView: View {
+  let result: ReviewResult
+
+  private var d: ReviewDecision { result.decision }
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 14) {
+      NotebookPage(margin: false) {
+        VStack(alignment: .leading, spacing: 12) {
+          HStack(alignment: .top, spacing: 12) {
+            VStack(alignment: .leading, spacing: 6) {
+              Label {
+                Text(ReviewCopy.title(d.outcome))
+              } icon: {
+                Image(systemName: ReviewCopy.icon(d.outcome)).fontWeight(.heavy)
+              }
+              .font(Theme.display(30, relativeTo: .title))
+              .foregroundStyle(d.outcome == .overturned ? Theme.pen : Theme.ink)
+              .accessibilityIdentifier("challengeOutcome")
+              Text(ReviewCopy.body(d))
+                .font(.callout)
+                .foregroundStyle(Theme.ink)
+                .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+            if d.outcome == .overturned {
+              Mascot(mood: .highlighting)
+                .frame(width: 64)
+                .padding(.top, -8)
+                .accessibilityHidden(true)
+            }
+          }
+          if d.outcome == .overturned {
+            VStack(alignment: .leading, spacing: 4) {
+              Text(d.learnersWords ? "Your words" : ReviewCopy.reviewHeading)
+                .font(.caption.weight(.bold))
+                .foregroundStyle(Theme.muted)
+                .textCase(.uppercase)
+              Text(d.settled.isEmpty ? "remove" : d.settled)
+                .font(Theme.display(24, weight: 850, relativeTo: .title3))
+                .foregroundStyle(Theme.ink)
+                .accessibilityIdentifier("challengeSettled")
+            }
+            .padding(.top, 10)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .overlay(alignment: .top) { Rectangle().fill(Theme.ruling).frame(height: 1) }
+          }
+          ForEach(Array(d.facts.enumerated()), id: \.offset) { _, shown in
+            FactRow(fact: shown.line, prominent: true)
+              .accessibilityIdentifier("challengeFact")
+          }
+          if d.showsExplanation {
+            Text(d.explanation)
+              .font(.body)
+              .foregroundStyle(Theme.ink)
+              .fixedSize(horizontal: false, vertical: true)
+          } else if !d.explanation.isEmpty {
+            DisclosureGroup(ReviewCopy.refereeProse) {
+              Text(d.explanation)
+                .font(.footnote)
+                .foregroundStyle(Theme.muted)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.top, 6)
+            }
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(Theme.ink)
+          }
+        }
+      }
+
+      Label {
+        Text(ReviewCopy.source(model: result.model, asked: CallReviewer.ladder.primary))
+          .fixedSize(horizontal: false, vertical: true)
+      } icon: {
+        Image(systemName: "cloud")
+      }
+      .font(.subheadline.weight(.semibold))
+      .foregroundStyle(Theme.ink)
+      .accessibilityIdentifier("challengeBadge")
+
+      Text(ReviewCopy.took(milliseconds: result.milliseconds) + ".")
+        .font(.caption)
+        .foregroundStyle(Theme.muted)
+    }
+  }
+}

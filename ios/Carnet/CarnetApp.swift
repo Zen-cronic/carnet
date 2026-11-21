@@ -24,6 +24,8 @@ struct CarnetApp: App {
           NavigationStack { KillTestView() }
         } else if PackRun.isRequested {
           PackRunView()
+        } else if ChallengeRun.isRequested {
+          ChallengeRunView()
         } else {
           MainTabs()
         }
