@@ -31,6 +31,11 @@ lexicon/.cache/
 # Eval run output that is not a recorded result
 eval/out/
 
+# Firebase emulator logs
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
 # Tooling
 .DS_Store
 .vscode/
