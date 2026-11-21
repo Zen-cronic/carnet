@@ -162,7 +162,7 @@ final class ChallengeModel {
     queue.started(id: id, call: call, mistakeId: mistakeId)
     Task {
       do {
-        let result = try await reviewer.review(call)
+        let result = try await reviewer.tracedReview(call)
         queue.finished(id: id, result: result, mistakeId: mistakeId)
         send(.finished(result), call)
       } catch let error as LadderError {

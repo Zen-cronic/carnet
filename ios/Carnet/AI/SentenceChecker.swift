@@ -1,5 +1,4 @@
 import FirebaseAILogic
-import FirebasePerformance
 import FoundationModels
 import Foundation
 
@@ -46,11 +45,20 @@ struct SentenceChecker {
     case hybrid
     /// Gemini in the cloud first, Apple's on-device model if the cloud call fails (for example offline).
     case cloudFirst = "cloud_first"
+
+    var traceRoute: AITrace.Route {
+      switch self {
+      case .onDeviceOnly: .onDeviceOnly
+      case .hybrid: .hybrid
+      case .cloudFirst: .cloudFirst
+      }
+    }
   }
 
   /// Fast cloud model used as the fallback (and the primary for cloud-first features).
   /// The weekly planner uses a larger model; this one should feel as quick as the phone.
-  static let cloudModelName = "gemini-3.5-flash-lite"
+  /// From Remote Config (`check_cloud_model`); the default is `gemini-3.5-flash-lite`.
+  static var cloudModelName: String { CloudModelConfig.checkCloudModel }
   static let onDeviceModelVersion = "apple-foundation-models-system-language-model"
   /// Keeps one check inside the on-device model's 4,096-token context (greedy decoding can repeat itself).
   static let maxResponseTokens = 800
@@ -93,6 +101,8 @@ struct SentenceChecker {
 
   let route: Route
   let tools: Tools
+  /// The `feature` tag on this check's Performance trace (`speak` for a spoken answer).
+  var traceFeature: AITrace.Feature = .check
   /// Past mistakes the pastMistakes tool reads from.
   var history: MistakeHistory = .seed
 
@@ -123,11 +133,9 @@ struct SentenceChecker {
     case .cloudFirst:
       .hybridModel(primary: .geminiModel(name: Self.cloudModelName), secondary: .systemModel())
     }
-    // One Performance Monitoring trace per check, tagged with where it actually ran,
+    // One Performance Monitoring trace per check, tagged with where it actually ran (AITrace),
     // so on-device and cloud latency show up separately in the console.
-    let trace = Performance.startTrace(name: "hybrid_inference")
-    trace?.setValue(route.rawValue, forAttribute: "route")
-    trace?.setValue(tools.exportName, forAttribute: "tools")
+    let trace = AITrace.start(traceFeature, route: route.traceRoute)
     let clock = ContinuousClock()
     let start = clock.now
     var retried = false
@@ -139,19 +147,25 @@ struct SentenceChecker {
         // Greedy decoding can loop on one token until the answer no longer parses. Asking again
         // greedily would repeat the same loop, so the one retry samples (seeded, so runs repeat).
         retried = true
-        trace?.setValue("yes", forAttribute: "retried")
         answer = try await respond(to: text, ai: ai, model: model, options: options(retry: true))
       }
     } catch {
-      trace?.setValue("failed", forAttribute: "inference_source")
-      trace?.stop()
+      trace.failed(metrics: ["retries": retried ? 1 : 0])
       throw error
     }
     let latency = clock.now - start
     let version = answer.response.rawResponse.modelVersion ?? "unknown"
-    trace?.setValue(version == Self.onDeviceModelVersion ? "on_device" : "in_cloud", forAttribute: "inference_source")
-    trace?.incrementMetric("tool_calls", by: Int64(answer.log.all.count))
-    trace?.stop()
+    let ranOnDevice = AITrace.source(modelVersion: version) == .onDevice
+    // The fallback is the second model of a hybrid route answering (cloud on .hybrid, Apple's model on .cloudFirst).
+    let fallback = switch route {
+    case .onDeviceOnly: false
+    case .hybrid: !ranOnDevice
+    case .cloudFirst: ranOnDevice
+    }
+    trace.succeeded(
+      modelVersion: version, model: AITrace.modelName(modelVersion: version, cloudModel: Self.cloudModelName), fallback: fallback,
+      metrics: ["tool_calls": answer.log.all.count, "retries": retried ? 1 : 0]
+    )
     let (checked, report) = AnswerChecker.check(answer.response.content)
     return Outcome(
       result: answer.response.content,

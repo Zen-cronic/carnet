@@ -76,18 +76,28 @@ struct WhyExplainer {
   func explain(sentence: String, corrected: String? = nil, wrong: String, right: String) async throws -> Outcome {
     let ai = FirebaseAI.firebaseAI(backend: .googleAI())
     let prompt = Self.prompt(sentence: sentence, corrected: corrected, wrong: wrong, right: right)
+    let trace = AITrace.start(.why, route: .onDeviceOnly)
     let clock = ContinuousClock()
     let start = clock.now
     var retried = false
     let answer: (content: ChangeExplanation, version: String, log: ToolCallLog)
     do {
-      answer = try await respond(prompt, ai: ai, retry: false)
-    } catch where SentenceChecker.isDecodingFailure(error) {
-      // Same rule as the sentence check: one seeded retry, so runs repeat.
-      retried = true
-      answer = try await respond(prompt, ai: ai, retry: true)
+      do {
+        answer = try await respond(prompt, ai: ai, retry: false)
+      } catch where SentenceChecker.isDecodingFailure(error) {
+        // Same rule as the sentence check: one seeded retry, so runs repeat.
+        retried = true
+        answer = try await respond(prompt, ai: ai, retry: true)
+      }
+    } catch {
+      trace.failed(metrics: ["retries": retried ? 1 : 0])
+      throw error
     }
     let latency = clock.now - start
+    trace.succeeded(
+      modelVersion: answer.version, model: AITrace.modelName(modelVersion: answer.version, cloudModel: answer.version),
+      metrics: ["tool_calls": answer.log.all.count, "retries": retried ? 1 : 0]
+    )
     let (checked, report) = Self.check(answer.content, sentence: sentence, corrected: corrected, wrong: wrong, right: right)
     return Outcome(raw: answer.content, checked: checked, report: report, modelVersion: answer.version, toolCalls: answer.log.all, latency: latency, retried: retried)
   }

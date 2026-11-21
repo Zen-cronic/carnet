@@ -1,0 +1,15 @@
+Project build-hybrid-ai-2026, 3 rounds x 3 levels, gap 30 s
+[config] Remote Config 0: planner gemini-4-hydrogen, scenes gemini-4-hydrogen, check gemini-3.5-flash-lite, review C/gemini-4-hydrogen, hydrogen thinking default, traces on
+THINK_PLAN r1 default gemini-3.5-flash-lite 3596ms ["gemini-4-hydrogen=http 429", "gemini-3.5-flash-lite=ok"]
+THINK_PLAN r1 LOW gemini-3.5-flash-lite 3196ms ["gemini-4-hydrogen=http 429", "gemini-3.5-flash-lite=ok"]
+THINK_PLAN r1 MEDIUM gemini-3.5-flash-lite 3034ms ["gemini-4-hydrogen=http 429", "gemini-3.5-flash-lite=ok"]
+THINK_PLAN r2 LOW gemini-3.5-flash-lite 3511ms ["gemini-4-hydrogen=http 429", "gemini-3.5-flash-lite=ok"]
+THINK_PLAN r2 MEDIUM gemini-3.5-flash-lite 3062ms ["gemini-4-hydrogen=http 429", "gemini-3.5-flash-lite=ok"]
+THINK_PLAN r2 default gemini-3.5-flash-lite 3091ms ["gemini-4-hydrogen=http 429", "gemini-3.5-flash-lite=ok"]
+THINK_PLAN r3 MEDIUM gemini-3.5-flash-lite 4239ms ["gemini-4-hydrogen=http 429", "gemini-3.5-flash-lite=ok"]
+THINK_PLAN r3 default gemini-3.5-flash-lite 2927ms ["gemini-4-hydrogen=http 429", "gemini-3.5-flash-lite=ok"]
+THINK_PLAN r3 LOW gemini-3.5-flash-lite 3260ms ["gemini-4-hydrogen=http 429", "gemini-3.5-flash-lite=ok"]
+THINK_SCENE default http 429 156ms
+THINK_SCENE LOW http 429 172ms
+THINK_SCENE MEDIUM http 429 170ms
+THINK_DONE thinkingcheck-2026-11-21T16-39-12Z.json

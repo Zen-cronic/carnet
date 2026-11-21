@@ -1,0 +1,21 @@
+Project: build-hybrid-ai-2026. Started 2026-11-21, 11:39:12 Toronto, finished 2026-11-21, 11:45:29 Toronto.
+Level    Answered  Plans by H  Scene           H 429  H timeout  H other  H ok median  Plan median  Wrong facts  Foreign  Count err  Bars
+default  0/4       0/3         no (http 429)   4      0          0        n/a          3.1 s        0            0        0          hold
+LOW      0/4       0/3         no (http 429)   4      0          0        n/a          3.3 s        0            0        0          hold
+MEDIUM   0/4       0/3         no (http 429)   4      0          0        n/a          3.1 s        0            0        0          hold
+
+  r1.1 default  2026-11-21, 11:39:12 Toronto  gemini-3.5-flash-lite    3.6 s  gemini-4-hydrogen=http 429 0.6s; gemini-3.5-flash-lite=ok 3.0s
+  r1.2 LOW      2026-11-21, 11:39:47 Toronto  gemini-3.5-flash-lite    3.2 s  gemini-4-hydrogen=http 429 0.2s; gemini-3.5-flash-lite=ok 3.0s
+  r1.3 MEDIUM   2026-11-21, 11:40:21 Toronto  gemini-3.5-flash-lite    3.0 s  gemini-4-hydrogen=http 429 0.2s; gemini-3.5-flash-lite=ok 2.9s
+  r2.1 LOW      2026-11-21, 11:40:56 Toronto  gemini-3.5-flash-lite    3.5 s  gemini-4-hydrogen=http 429 0.2s; gemini-3.5-flash-lite=ok 3.3s
+  r2.2 MEDIUM   2026-11-21, 11:41:31 Toronto  gemini-3.5-flash-lite    3.1 s  gemini-4-hydrogen=http 429 0.1s; gemini-3.5-flash-lite=ok 2.9s
+  r2.3 default  2026-11-21, 11:42:06 Toronto  gemini-3.5-flash-lite    3.1 s  gemini-4-hydrogen=http 429 0.1s; gemini-3.5-flash-lite=ok 3.0s
+  r3.1 MEDIUM   2026-11-21, 11:42:41 Toronto  gemini-3.5-flash-lite    4.2 s  gemini-4-hydrogen=http 429 0.2s; gemini-3.5-flash-lite=ok 4.0s
+  r3.2 default  2026-11-21, 11:43:17 Toronto  gemini-3.5-flash-lite    2.9 s  gemini-4-hydrogen=http 429 0.2s; gemini-3.5-flash-lite=ok 2.7s
+  r3.3 LOW      2026-11-21, 11:43:51 Toronto  gemini-3.5-flash-lite    3.3 s  gemini-4-hydrogen=http 429 0.2s; gemini-3.5-flash-lite=ok 3.1s
+  scene.1 default  2026-11-21, 11:44:26 Toronto  http 429 0.2 s kept 0/0
+  scene.2 LOW      2026-11-21, 11:44:58 Toronto  http 429 0.2 s kept 0/0
+  scene.3 MEDIUM   2026-11-21, 11:45:29 Toronto  http 429 0.2 s kept 0/0
+
+HTTP 429 share of hydrogen attempts: 100% (inconclusive at 50% or more)
+DECISION: INCONCLUSIVE (inconclusive: 12 of 12 hydrogen attempts were HTTP 429 (bar: under 50%); the key stays "")

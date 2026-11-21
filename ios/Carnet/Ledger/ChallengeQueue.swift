@@ -14,7 +14,7 @@ final class ChallengeQueue {
 
   let ledger: MistakeLedger
   /// The cloud review. Replaced by a scripted one in tests.
-  var review: @Sendable (ReviewCall) async throws -> ReviewResult = { try await CallReviewer().review($0) }
+  var review: @Sendable (ReviewCall) async throws -> ReviewResult = { try await CallReviewer().tracedReview($0) }
   var isOnline: @MainActor () -> Bool = { Connectivity.shared.online }
   /// Wakes the queue after a failure for lack of signal: at the next path change, or on a backoff timer.
   let retry = SignalRetry()

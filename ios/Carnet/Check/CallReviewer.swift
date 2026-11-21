@@ -27,7 +27,10 @@ struct FirebaseReferee: RefereeCalling {
     let ai = FirebaseAI.firebaseAI(backend: .googleAI())
     let generativeModel = ai.generativeModel(
       modelName: model,
-      generationConfig: GenerationConfig(temperature: 0, responseMIMEType: "application/json", responseSchema: CallReviewer.schema),
+      generationConfig: GenerationConfig(
+        temperature: 0, responseMIMEType: "application/json", responseSchema: CallReviewer.schema,
+        thinkingConfig: CloudModelConfig.thinkingConfig(for: model)
+      ),
       systemInstruction: ModelContent(role: "system", parts: CallReviewer.instructions),
       requestOptions: RequestOptions(timeout: timeout)
     )
@@ -44,7 +47,8 @@ struct FirebaseReferee: RefereeCalling {
 /// The video referee: when the learner challenges one correction, a cloud model reviews that single call
 /// and the dictionary rules on the review before anything is shown (`ReviewGate`).
 struct CallReviewer: Sendable {
-  static let newest = "gemini-4-hydrogen"
+  /// The newest cloud model, set by Remote Config (`review_model`); defaults to gemini-4-hydrogen.
+  static var newest: String { CloudModelConfig.reviewModel }
   static let fast = "gemini-3.5-flash-lite"
 
   /// Which models a review asks, in what order (eval/prereg/var-latency-2026-11-21.md).
@@ -68,7 +72,7 @@ struct CallReviewer: Sendable {
     #if DEBUG
       if let value = UserDefaults.standard.string(forKey: "reviewOrder"), let order = Order(rawValue: value) { return order }
     #endif
-    return defaultOrder
+    return CloudModelConfig.reviewOrder
   }
 
   /// One order as a ladder, its per-model timeouts and the model asked again when the first review is

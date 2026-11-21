@@ -1,0 +1,1584 @@
+{
+  "ladder" : [
+    "gemini-4-hydrogen",
+    "gemini-3.5-flash-lite"
+  ],
+  "ledger" : [
+    {
+      "count" : 1,
+      "createdAt" : "2026-11-13T14:39:12Z",
+      "fact" : "bus is masculine",
+      "id" : "w_fac0c4e0e2de4953",
+      "lastSeenAt" : "2026-11-13T14:39:12Z",
+      "lemma" : "bus",
+      "overturned" : false,
+      "right" : "le bus",
+      "rule" : "gender",
+      "seen" : [
+        "2026-11-13T14:39:12Z"
+      ],
+      "sentence" : "J'attends la bus devant le café.",
+      "source" : "write",
+      "wrong" : "la bus"
+    },
+    {
+      "count" : 3,
+      "createdAt" : "2026-11-01T14:39:12Z",
+      "fact" : "ordinateur is masculine",
+      "id" : "w_fda6ece350ebc541",
+      "lastSeenAt" : "2026-11-19T14:39:12Z",
+      "lemma" : "ordinateur",
+      "overturned" : false,
+      "right" : "un ordinateur",
+      "rule" : "gender",
+      "seen" : [
+        "2026-11-01T14:39:12Z",
+        "2026-11-12T14:39:12Z",
+        "2026-11-19T14:39:12Z"
+      ],
+      "sentence" : "J'ai acheté une ordinateur pour le travail.",
+      "source" : "write",
+      "wrong" : "une ordinateur"
+    },
+    {
+      "count" : 1,
+      "createdAt" : "2026-11-17T14:39:12Z",
+      "fact" : "chaise is feminine",
+      "id" : "w_37786b019dd31bda",
+      "lastSeenAt" : "2026-11-17T14:39:12Z",
+      "lemma" : "chaise",
+      "overturned" : false,
+      "right" : "une chaise",
+      "rule" : "gender",
+      "seen" : [
+        "2026-11-17T14:39:12Z"
+      ],
+      "sentence" : "Il manque un chaise dans la salle de réunion.",
+      "source" : "write",
+      "wrong" : "un chaise"
+    },
+    {
+      "count" : 2,
+      "createdAt" : "2026-11-09T14:39:12Z",
+      "fact" : "arriver takes être in the passé composé",
+      "id" : "w_8e5798a74d716090",
+      "lastSeenAt" : "2026-11-18T14:39:12Z",
+      "lemma" : "arriver",
+      "overturned" : false,
+      "right" : "est arrivé",
+      "rule" : "auxiliary",
+      "seen" : [
+        "2026-11-09T14:39:12Z",
+        "2026-11-18T14:39:12Z"
+      ],
+      "sentence" : "Le train a arrivé en retard ce matin.",
+      "source" : "write",
+      "wrong" : "a arrivé"
+    },
+    {
+      "count" : 1,
+      "createdAt" : "2026-11-20T14:39:12Z",
+      "fact" : "entrer takes être in the passé composé",
+      "id" : "w_40b89aecc542a87f",
+      "lastSeenAt" : "2026-11-20T14:39:12Z",
+      "lemma" : "entrer",
+      "overturned" : false,
+      "right" : "sont entrés",
+      "rule" : "auxiliary",
+      "seen" : [
+        "2026-11-20T14:39:12Z"
+      ],
+      "sentence" : "Les clients ont entré dans le magasin à neuf heures.",
+      "source" : "write",
+      "wrong" : "ont entré"
+    },
+    {
+      "count" : 2,
+      "createdAt" : "2026-11-15T14:39:12Z",
+      "fact" : "prendre: prennent (present)",
+      "id" : "w_d60c135eff7f24e9",
+      "lastSeenAt" : "2026-11-20T14:39:12Z",
+      "lemma" : "prendre",
+      "overturned" : false,
+      "right" : "prennent",
+      "rule" : "form",
+      "seen" : [
+        "2026-11-15T14:39:12Z",
+        "2026-11-20T14:39:12Z"
+      ],
+      "sentence" : "Mes collègues prend le métro le matin.",
+      "source" : "write",
+      "wrong" : "prend"
+    },
+    {
+      "count" : 1,
+      "createdAt" : "2026-11-16T14:39:12Z",
+      "fact" : "",
+      "id" : "w_f8d7053e6f326343",
+      "lastSeenAt" : "2026-11-16T14:39:12Z",
+      "lemma" : "froid",
+      "overturned" : false,
+      "right" : "froide",
+      "rule" : "agreement",
+      "seen" : [
+        "2026-11-16T14:39:12Z"
+      ],
+      "sentence" : "La soupe est froid ce midi.",
+      "source" : "write",
+      "wrong" : "froid"
+    },
+    {
+      "count" : 1,
+      "createdAt" : "2026-11-19T14:39:12Z",
+      "fact" : "",
+      "id" : "l_8a28275df358abdc",
+      "lastSeenAt" : "2026-11-19T14:39:12Z",
+      "lemma" : "",
+      "overturned" : false,
+      "right" : "À neuf heures",
+      "rule" : "other",
+      "seen" : [
+        "2026-11-19T14:39:12Z"
+      ],
+      "sentence" : "Le magasin ouvre à quelle heure ?",
+      "source" : "listen",
+      "wrong" : "À huit heures"
+    },
+    {
+      "count" : 1,
+      "createdAt" : "2026-11-20T14:39:12Z",
+      "fact" : "",
+      "id" : "l_eaf27aac57b8ddae",
+      "lastSeenAt" : "2026-11-20T14:39:12Z",
+      "lemma" : "",
+      "overturned" : false,
+      "right" : "",
+      "rule" : "other",
+      "seen" : [
+        "2026-11-20T14:39:12Z"
+      ],
+      "sentence" : "On se rejoint devant la pharmacie vers midi.",
+      "source" : "listen",
+      "wrong" : ""
+    },
+    {
+      "count" : 2,
+      "createdAt" : "2026-11-11T14:39:12Z",
+      "fact" : "café is masculine",
+      "id" : "w_2a796fc268f70b41",
+      "lastSeenAt" : "2026-11-18T14:39:12Z",
+      "lemma" : "café",
+      "overturned" : false,
+      "right" : "un café",
+      "rule" : "gender",
+      "seen" : [
+        "2026-11-11T14:39:12Z",
+        "2026-11-18T14:39:12Z"
+      ],
+      "sentence" : "Je prends une café avec mes collègues.",
+      "source" : "write",
+      "wrong" : "une café"
+    },
+    {
+      "count" : 3,
+      "createdAt" : "2026-11-14T14:39:12Z",
+      "fact" : "réunion is feminine",
+      "id" : "w_7ad6090c56059426",
+      "lastSeenAt" : "2026-11-21T02:39:12Z",
+      "lemma" : "réunion",
+      "overturned" : false,
+      "right" : "la réunion",
+      "rule" : "gender",
+      "seen" : [
+        "2026-11-14T14:39:12Z",
+        "2026-11-19T14:39:12Z",
+        "2026-11-21T02:39:12Z"
+      ],
+      "sentence" : "Le réunion commence à dix heures.",
+      "source" : "write",
+      "wrong" : "le réunion"
+    },
+    {
+      "count" : 2,
+      "createdAt" : "2026-11-06T14:39:12Z",
+      "fact" : "partir takes être in the passé composé",
+      "id" : "w_1df7ebf743ddc266",
+      "lastSeenAt" : "2026-11-15T14:39:12Z",
+      "lemma" : "partir",
+      "overturned" : false,
+      "right" : "est parti",
+      "rule" : "auxiliary",
+      "seen" : [
+        "2026-11-06T14:39:12Z",
+        "2026-11-15T14:39:12Z"
+      ],
+      "sentence" : "Mon collègue a parti tôt hier soir.",
+      "source" : "write",
+      "wrong" : "a parti"
+    },
+    {
+      "count" : 1,
+      "createdAt" : "2026-11-12T14:39:12Z",
+      "fact" : "rester takes être in the passé composé",
+      "id" : "w_497a73ade52e2755",
+      "lastSeenAt" : "2026-11-12T14:39:12Z",
+      "lemma" : "rester",
+      "overturned" : false,
+      "right" : "sont restés",
+      "rule" : "auxiliary",
+      "seen" : [
+        "2026-11-12T14:39:12Z"
+      ],
+      "sentence" : "Mes amis ont resté au restaurant jusqu'à minuit.",
+      "source" : "write",
+      "wrong" : "ont resté"
+    },
+    {
+      "count" : 2,
+      "createdAt" : "2026-11-10T14:39:12Z",
+      "fact" : "faire: faites (present)",
+      "id" : "w_ff761796a5be824d",
+      "lastSeenAt" : "2026-11-17T14:39:12Z",
+      "lemma" : "faire",
+      "overturned" : false,
+      "right" : "faites",
+      "rule" : "form",
+      "seen" : [
+        "2026-11-10T14:39:12Z",
+        "2026-11-17T14:39:12Z"
+      ],
+      "sentence" : "Vous faisez quoi samedi soir ?",
+      "source" : "write",
+      "wrong" : "faisez"
+    },
+    {
+      "count" : 2,
+      "createdAt" : "2026-11-16T14:39:12Z",
+      "fact" : "aller: vais (present)",
+      "id" : "w_4d9c64f95f6cf2e3",
+      "lastSeenAt" : "2026-11-20T14:39:12Z",
+      "lemma" : "aller",
+      "overturned" : false,
+      "right" : "vais",
+      "rule" : "form",
+      "seen" : [
+        "2026-11-16T14:39:12Z",
+        "2026-11-20T14:39:12Z"
+      ],
+      "sentence" : "Je va au cinéma après le travail.",
+      "source" : "write",
+      "wrong" : "va"
+    },
+    {
+      "count" : 1,
+      "createdAt" : "2026-11-18T14:39:12Z",
+      "fact" : "",
+      "id" : "w_92643a1744c789fb",
+      "lastSeenAt" : "2026-11-18T14:39:12Z",
+      "lemma" : "",
+      "overturned" : true,
+      "right" : "une heure",
+      "rule" : "other",
+      "seen" : [
+        "2026-11-18T14:39:12Z"
+      ],
+      "sentence" : "Je suis arrivé à l'heure au bureau ce matin.",
+      "source" : "write",
+      "wrong" : "l'heure"
+    }
+  ],
+  "project" : "build-hybrid-ai-2026",
+  "prompt" : "Week of Nov 16. The learner made 25 mistakes in the last 30 days.\nMistake summary (JSON, most frequent first): [{\"lastSeenDaysAgo\":1,\"fact\":\"réunion is feminine\",\"ref\":\"R1\",\"count\":3,\"example\":\"Le réunion commence à dix heures.\",\"change\":\"le réunion → la réunion\",\"sources\":[\"write\"],\"rule\":\"gender\",\"word\":\"réunion\"},{\"lastSeenDaysAgo\":2,\"fact\":\"ordinateur is masculine\",\"ref\":\"R2\",\"count\":3,\"example\":\"J'ai acheté une ordinateur pour le travail.\",\"change\":\"une ordinateur → un ordinateur\",\"sources\":[\"write\"],\"rule\":\"gender\",\"word\":\"ordinateur\"},{\"lastSeenDaysAgo\":1,\"fact\":\"prendre: prennent (present)\",\"ref\":\"R3\",\"count\":2,\"example\":\"Mes collègues prend le métro le matin.\",\"change\":\"prend → prennent\",\"sources\":[\"write\"],\"rule\":\"form\",\"word\":\"prendre\"},{\"lastSeenDaysAgo\":1,\"fact\":\"aller: vais (present)\",\"ref\":\"R4\",\"count\":2,\"example\":\"Je va au cinéma après le travail.\",\"change\":\"va → vais\",\"sources\":[\"write\"],\"rule\":\"form\",\"word\":\"aller\"},{\"lastSeenDaysAgo\":3,\"fact\":\"arriver takes être in the passé composé\",\"ref\":\"R5\",\"count\":2,\"example\":\"Le train a arrivé en retard ce matin.\",\"change\":\"a arrivé → est arrivé\",\"sources\":[\"write\"],\"rule\":\"auxiliary\",\"word\":\"arriver\"},{\"lastSeenDaysAgo\":3,\"fact\":\"café is masculine\",\"ref\":\"R6\",\"count\":2,\"example\":\"Je prends une café avec mes collègues.\",\"change\":\"une café → un café\",\"sources\":[\"write\"],\"rule\":\"gender\",\"word\":\"café\"},{\"lastSeenDaysAgo\":4,\"fact\":\"faire: faites (present)\",\"ref\":\"R7\",\"count\":2,\"example\":\"Vous faisez quoi samedi soir ?\",\"change\":\"faisez → faites\",\"sources\":[\"write\"],\"rule\":\"form\",\"word\":\"faire\"},{\"lastSeenDaysAgo\":6,\"fact\":\"partir takes être in the passé composé\",\"ref\":\"R8\",\"count\":2,\"example\":\"Mon collègue a parti tôt hier soir.\",\"change\":\"a parti → est parti\",\"sources\":[\"write\"],\"rule\":\"auxiliary\",\"word\":\"partir\"},{\"lastSeenDaysAgo\":1,\"fact\":\"entrer takes être in the passé composé\",\"ref\":\"R9\",\"count\":1,\"example\":\"Les clients ont entré dans le magasin à neuf heures.\",\"change\":\"ont entré → sont entrés\",\"sources\":[\"write\"],\"rule\":\"auxiliary\",\"word\":\"entrer\"},{\"lastSeenDaysAgo\":1,\"ref\":\"R10\",\"count\":1,\"example\":\"On se rejoint devant la pharmacie vers midi.\",\"sources\":[\"listen\"],\"rule\":\"other\",\"word\":\"on se rejoint devant la pharmacie vers midi\"},{\"lastSeenDaysAgo\":2,\"ref\":\"R11\",\"count\":1,\"example\":\"Le magasin ouvre à quelle heure ?\",\"change\":\"À huit heures → À neuf heures\",\"sources\":[\"listen\"],\"rule\":\"other\",\"word\":\"à neuf heures\"},{\"lastSeenDaysAgo\":4,\"fact\":\"chaise is feminine\",\"ref\":\"R12\",\"count\":1,\"example\":\"Il manque un chaise dans la salle de réunion.\",\"change\":\"un chaise → une chaise\",\"sources\":[\"write\"],\"rule\":\"gender\",\"word\":\"chaise\"},{\"lastSeenDaysAgo\":5,\"ref\":\"R13\",\"count\":1,\"example\":\"La soupe est froid ce midi.\",\"change\":\"froid → froide\",\"sources\":[\"write\"],\"rule\":\"agreement\",\"word\":\"froid\"},{\"lastSeenDaysAgo\":8,\"fact\":\"bus is masculine\",\"ref\":\"R14\",\"count\":1,\"example\":\"J'attends la bus devant le café.\",\"change\":\"la bus → le bus\",\"sources\":[\"write\"],\"rule\":\"gender\",\"word\":\"bus\"},{\"lastSeenDaysAgo\":9,\"fact\":\"rester takes être in the passé composé\",\"ref\":\"R15\",\"count\":1,\"example\":\"Mes amis ont resté au restaurant jusqu'à minuit.\",\"change\":\"ont resté → sont restés\",\"sources\":[\"write\"],\"rule\":\"auxiliary\",\"word\":\"rester\"},{\"lastSeenDaysAgo\":3,\"ref\":\"R16\",\"overturned\":true,\"count\":0,\"example\":\"Je suis arrivé à l'heure au bureau ce matin.\",\"change\":\"l'heure → une heure\",\"sources\":[\"write\"],\"rule\":\"other\",\"word\":\"une heure\"}]\nListening scenes on the phone (JSON): [{\"scenes\":[{\"kind\":\"metro\",\"scene\":\"s1\",\"title\":\"Ottawa Transit Service Update\"},{\"kind\":\"cafe\",\"scene\":\"s2\",\"title\":\"Morning Specials at the Café\"},{\"kind\":\"voicemail\",\"scene\":\"s3\",\"title\":\"Plumbing Repair Notice\"},{\"kind\":\"clinic\",\"scene\":\"s4\",\"title\":\"Rescheduled Clinic Appointment\"},{\"kind\":\"meeting\",\"scene\":\"s5\",\"title\":\"Weekly Team Briefing\"},{\"kind\":\"weather\",\"scene\":\"s6\",\"title\":\"Friday Weather and Traffic Report\"}],\"pack\":\"week-2026-11-20-1943\",\"title\":\"Everyday Listening: Week of November 20, 2026\"},{\"scenes\":[{\"kind\":\"store\",\"scene\":\"s1\",\"title\":\"Grocery Specials in Sudbury\"},{\"kind\":\"store\",\"scene\":\"s2\",\"title\":\"Finding Paint at the Hardware Store\"},{\"kind\":\"voicemail\",\"scene\":\"s3\",\"title\":\"Missed Parcel Delivery\"},{\"kind\":\"voicemail\",\"scene\":\"s4\",\"title\":\"Plans for Saturday Night Supper\"},{\"kind\":\"restaurant\",\"scene\":\"s5\",\"title\":\"Table Confirmation in Saint-Boniface\"},{\"kind\":\"event\",\"scene\":\"s6\",\"title\":\"Downtown Hockey Game on the Radio\"}],\"pack\":\"week-2026-11-20-1941-errands-friends\",\"title\":\"Errands and friends\"},{\"scenes\":[{\"title\":\"Monday Morning Team Update\",\"kind\":\"meeting\",\"scene\":\"s1\"},{\"title\":\"IT Help Desk Message\",\"kind\":\"voicemail\",\"scene\":\"s2\"},{\"title\":\"Building Fire Drill Notice\",\"kind\":\"office\",\"scene\":\"s3\"},{\"title\":\"Dental Cleaning Confirmation\",\"kind\":\"clinic\",\"scene\":\"s4\"},{\"scene\":\"s5\",\"title\":\"Winter Tires Ready\",\"kind\":\"voicemail\"},{\"scene\":\"s6\",\"title\":\"Rescheduling a Haircut\",\"kind\":\"salon\"}],\"pack\":\"week-2026-11-20-1936-work-appointments\",\"title\":\"Work and appointments\"},{\"title\":\"Class and transit\",\"scenes\":[{\"kind\":\"school\",\"title\":\"Oral Test Announcement\",\"scene\":\"s1\"},{\"kind\":\"voicemail\",\"title\":\"Planning a Study Session\",\"scene\":\"s2\"},{\"kind\":\"school\",\"title\":\"Winter Session Registration\",\"scene\":\"s3\"},{\"kind\":\"bus\",\"title\":\"Downtown Bus Detour\",\"scene\":\"s4\"},{\"kind\":\"train\",\"title\":\"Delayed Commuter Train\",\"scene\":\"s5\"},{\"kind\":\"metro\",\"title\":\"Weekend Light-Rail Closure\",\"scene\":\"s6\"}],\"pack\":\"week-2026-11-20-1934-class-transit\"}]",
+  "retryAfterTimeout" : false,
+  "runs" : [
+    {
+      "attempts" : [
+        {
+          "milliseconds" : 168,
+          "model" : "gemini-4-hydrogen",
+          "outcome" : "http 429"
+        },
+        {
+          "milliseconds" : 2864,
+          "model" : "gemini-3.5-flash-lite",
+          "outcome" : "ok"
+        }
+      ],
+      "draft" : {
+        "focus" : [
+          {
+            "count" : 3,
+            "facts" : [
+              {
+                "kind" : "gender",
+                "person" : 0,
+                "tense" : "",
+                "value" : "féminin",
+                "word" : "réunion"
+              }
+            ],
+            "pack" : "week-2026-11-20-1936-work-appointments",
+            "practice" : [
+              "La réunion importante commence à dix heures au bureau.",
+              "Nous préparons la réunion de travail pour demain matin."
+            ],
+            "ref" : "R1",
+            "rule" : "gender",
+            "scene" : "s1",
+            "title" : "Feminine nouns: réunion",
+            "why" : "You struggled with this 3 times, most recently 1 day ago.",
+            "word" : "réunion"
+          },
+          {
+            "count" : 3,
+            "facts" : [
+              {
+                "kind" : "gender",
+                "person" : 0,
+                "tense" : "",
+                "value" : "masculin",
+                "word" : "ordinateur"
+              }
+            ],
+            "pack" : "week-2026-11-20-1936-work-appointments",
+            "practice" : [
+              "J'ai acheté un nouvel ordinateur pour travailler efficacement.",
+              "Mon ordinateur est sur le bureau dans la salle de travail."
+            ],
+            "ref" : "R2",
+            "rule" : "gender",
+            "scene" : "s2",
+            "title" : "Masculine nouns: ordinateur",
+            "why" : "You had trouble with this 3 times, with the last mistake 2 days ago.",
+            "word" : "ordinateur"
+          },
+          {
+            "count" : 2,
+            "facts" : [
+              {
+                "kind" : "form",
+                "person" : 6,
+                "tense" : "present",
+                "value" : "prennent",
+                "word" : "prendre"
+              }
+            ],
+            "pack" : "week-2026-11-20-1934-class-transit",
+            "practice" : [
+              "Mes collègues prennent le métro pour aller au bureau.",
+              "Les étudiants prennent un café avant le cours du matin."
+            ],
+            "ref" : "R3",
+            "rule" : "form",
+            "scene" : "s4",
+            "title" : "Verb form: prendre",
+            "why" : "This error appeared 2 times, and was last seen 1 day ago.",
+            "word" : "prendre"
+          },
+          {
+            "count" : 2,
+            "facts" : [
+              {
+                "kind" : "form",
+                "person" : 1,
+                "tense" : "present",
+                "value" : "vais",
+                "word" : "aller"
+              }
+            ],
+            "pack" : "week-2026-11-20-1941-errands-friends",
+            "practice" : [
+              "Je vais au supermarché après ma journée de travail.",
+              "Je vais retrouver des amis en ville ce soir."
+            ],
+            "ref" : "R4",
+            "rule" : "form",
+            "scene" : "s4",
+            "title" : "Verb form: aller",
+            "why" : "You made this mistake 2 times, most recently 1 day ago.",
+            "word" : "aller"
+          },
+          {
+            "count" : 2,
+            "facts" : [
+              {
+                "kind" : "auxiliary",
+                "person" : 0,
+                "tense" : "",
+                "value" : "être",
+                "word" : "arriver"
+              }
+            ],
+            "pack" : "week-2026-11-20-1943",
+            "practice" : [
+              "Le train est arrivé en retard ce matin à la station.",
+              "Je suis arrivé au bureau à huit heures pile."
+            ],
+            "ref" : "R5",
+            "rule" : "auxiliary",
+            "scene" : "s1",
+            "title" : "Auxiliary verb: arriver",
+            "why" : "This mistake occurred 2 times, last seen 3 days ago.",
+            "word" : "arriver"
+          }
+        ],
+        "tcf" : {
+          "section" : "Expression écrite",
+          "task" : "Write a short message to a colleague to organize the weekly work meeting, mentioning the computer setup, your travel plans using public transit, and your arrival time.",
+          "tip" : "Double-check noun genders and verb conjugations before submitting your text."
+        }
+      },
+      "milliseconds" : 3034,
+      "model" : "gemini-3.5-flash-lite",
+      "n" : 1,
+      "plan" : {
+        "attempts" : [
+          {
+            "milliseconds" : 168,
+            "model" : "gemini-4-hydrogen",
+            "outcome" : "http 429"
+          },
+          {
+            "milliseconds" : 2864,
+            "model" : "gemini-3.5-flash-lite",
+            "outcome" : "ok"
+          }
+        ],
+        "checks" : {
+          "countsWrong" : 0,
+          "factsAdded" : 0,
+          "factsConfirmed" : 5,
+          "factsCorrected" : 0,
+          "factsLeftOut" : 0,
+          "itemsDropped" : 0,
+          "itemsProposed" : 5,
+          "listenLinksDropped" : 0,
+          "notes" : [
+
+          ],
+          "practiceDropped" : 0,
+          "tcfReplaced" : false,
+          "textClaimsCorrected" : 0,
+          "whysRewritten" : 0
+        },
+        "createdAt" : "2026-11-21T16:39:12Z",
+        "days" : 30,
+        "focus" : [
+          {
+            "count" : 3,
+            "facts" : [
+              {
+                "kind" : "gender",
+                "mark" : "checked",
+                "person" : 0,
+                "tense" : "",
+                "text" : "réunion is feminine",
+                "value" : "féminin",
+                "word" : "réunion"
+              }
+            ],
+            "lastSeenDaysAgo" : 1,
+            "listen" : {
+              "packID" : "week-2026-11-20-1936-work-appointments",
+              "packTitle" : "Work and appointments",
+              "sceneID" : "s1",
+              "sceneTitle" : "Monday Morning Team Update"
+            },
+            "practice" : [
+              "La réunion importante commence à dix heures au bureau.",
+              "Nous préparons la réunion de travail pour demain matin."
+            ],
+            "ref" : "R1",
+            "right" : "la réunion",
+            "rule" : "gender",
+            "sources" : [
+              "write"
+            ],
+            "title" : "Feminine nouns: réunion",
+            "why" : "You struggled with this 3 times, most recently 1 day ago.",
+            "whyByCode" : false,
+            "word" : "réunion",
+            "wrong" : "le réunion"
+          },
+          {
+            "count" : 3,
+            "facts" : [
+              {
+                "kind" : "gender",
+                "mark" : "checked",
+                "person" : 0,
+                "tense" : "",
+                "text" : "ordinateur is masculine",
+                "value" : "masculin",
+                "word" : "ordinateur"
+              }
+            ],
+            "lastSeenDaysAgo" : 2,
+            "listen" : {
+              "packID" : "week-2026-11-20-1936-work-appointments",
+              "packTitle" : "Work and appointments",
+              "sceneID" : "s2",
+              "sceneTitle" : "IT Help Desk Message"
+            },
+            "practice" : [
+              "J'ai acheté un nouvel ordinateur pour travailler efficacement.",
+              "Mon ordinateur est sur le bureau dans la salle de travail."
+            ],
+            "ref" : "R2",
+            "right" : "un ordinateur",
+            "rule" : "gender",
+            "sources" : [
+              "write"
+            ],
+            "title" : "Masculine nouns: ordinateur",
+            "why" : "You had trouble with this 3 times, with the last mistake 2 days ago.",
+            "whyByCode" : false,
+            "word" : "ordinateur",
+            "wrong" : "une ordinateur"
+          },
+          {
+            "count" : 2,
+            "facts" : [
+              {
+                "kind" : "form",
+                "mark" : "checked",
+                "person" : 6,
+                "tense" : "present",
+                "text" : "prendre: prennent (present)",
+                "value" : "prennent",
+                "word" : "prendre"
+              }
+            ],
+            "lastSeenDaysAgo" : 1,
+            "listen" : {
+              "packID" : "week-2026-11-20-1934-class-transit",
+              "packTitle" : "Class and transit",
+              "sceneID" : "s4",
+              "sceneTitle" : "Downtown Bus Detour"
+            },
+            "practice" : [
+              "Mes collègues prennent le métro pour aller au bureau.",
+              "Les étudiants prennent un café avant le cours du matin."
+            ],
+            "ref" : "R3",
+            "right" : "prennent",
+            "rule" : "form",
+            "sources" : [
+              "write"
+            ],
+            "title" : "Verb form: prendre",
+            "why" : "This error appeared 2 times, and was last seen 1 day ago.",
+            "whyByCode" : false,
+            "word" : "prendre",
+            "wrong" : "prend"
+          },
+          {
+            "count" : 2,
+            "facts" : [
+              {
+                "kind" : "form",
+                "mark" : "checked",
+                "person" : 1,
+                "tense" : "present",
+                "text" : "aller: vais (present)",
+                "value" : "vais",
+                "word" : "aller"
+              }
+            ],
+            "lastSeenDaysAgo" : 1,
+            "listen" : {
+              "packID" : "week-2026-11-20-1941-errands-friends",
+              "packTitle" : "Errands and friends",
+              "sceneID" : "s4",
+              "sceneTitle" : "Plans for Saturday Night Supper"
+            },
+            "practice" : [
+              "Je vais au supermarché après ma journée de travail.",
+              "Je vais retrouver des amis en ville ce soir."
+            ],
+            "ref" : "R4",
+            "right" : "vais",
+            "rule" : "form",
+            "sources" : [
+              "write"
+            ],
+            "title" : "Verb form: aller",
+            "why" : "You made this mistake 2 times, most recently 1 day ago.",
+            "whyByCode" : false,
+            "word" : "aller",
+            "wrong" : "va"
+          },
+          {
+            "count" : 2,
+            "facts" : [
+              {
+                "kind" : "auxiliary",
+                "mark" : "checked",
+                "person" : 0,
+                "tense" : "",
+                "text" : "arriver takes être in the passé composé",
+                "value" : "être",
+                "word" : "arriver"
+              }
+            ],
+            "lastSeenDaysAgo" : 3,
+            "listen" : {
+              "packID" : "week-2026-11-20-1943",
+              "packTitle" : "Everyday Listening: Week of November 20, 2026",
+              "sceneID" : "s1",
+              "sceneTitle" : "Ottawa Transit Service Update"
+            },
+            "practice" : [
+              "Le train est arrivé en retard ce matin à la station.",
+              "Je suis arrivé au bureau à huit heures pile."
+            ],
+            "ref" : "R5",
+            "right" : "est arrivé",
+            "rule" : "auxiliary",
+            "sources" : [
+              "write"
+            ],
+            "title" : "Auxiliary verb: arriver",
+            "why" : "This mistake occurred 2 times, last seen 3 days ago.",
+            "whyByCode" : false,
+            "word" : "arriver",
+            "wrong" : "a arrivé"
+          }
+        ],
+        "milliseconds" : 3034,
+        "mistakesRead" : 25,
+        "model" : "gemini-3.5-flash-lite",
+        "modelVersion" : "gemini-3.5-flash-lite",
+        "requestedModel" : "gemini-4-hydrogen",
+        "tcf" : {
+          "byCode" : false,
+          "section" : "Expression écrite",
+          "task" : "Write a short message to a colleague to organize the weekly work meeting, mentioning the computer setup, your travel plans using public transit, and your arrival time.",
+          "tip" : "Double-check noun genders and verb conjugations before submitting your text."
+        },
+        "weekId" : "2026-W47",
+        "weekLabel" : "Week of Nov 16"
+      },
+      "rawText" : "{\n  \"focus\": [\n    {\n      \"ref\": \"R1\",\n      \"rule\": \"gender\",\n      \"word\": \"réunion\",\n      \"title\": \"Feminine nouns: réunion\",\n      \"why\": \"You struggled with this 3 times, most recently 1 day ago.\",\n      \"count\": 3,\n      \"facts\": [\n        {\n          \"kind\": \"gender\",\n          \"word\": \"réunion\",\n          \"value\": \"féminin\",\n          \"tense\": \"\",\n          \"person\": 0\n        }\n      ],\n      \"practice\": [\n        \"La réunion importante commence à dix heures au bureau.\",\n        \"Nous préparons la réunion de travail pour demain matin.\"\n      ],\n      \"pack\": \"week-2026-11-20-1936-work-appointments\",\n      \"scene\": \"s1\"\n    },\n    {\n      \"ref\": \"R2\",\n      \"rule\": \"gender\",\n      \"word\": \"ordinateur\",\n      \"title\": \"Masculine nouns: ordinateur\",\n      \"why\": \"You had trouble with this 3 times, with the last mistake 2 days ago.\",\n      \"count\": 3,\n      \"facts\": [\n        {\n          \"kind\": \"gender\",\n          \"word\": \"ordinateur\",\n          \"value\": \"masculin\",\n          \"tense\": \"\",\n          \"person\": 0\n        }\n      ],\n      \"practice\": [\n        \"J'ai acheté un nouvel ordinateur pour travailler efficacement.\",\n        \"Mon ordinateur est sur le bureau dans la salle de travail.\"\n      ],\n      \"pack\": \"week-2026-11-20-1936-work-appointments\",\n      \"scene\": \"s2\"\n    },\n    {\n      \"ref\": \"R3\",\n      \"rule\": \"form\",\n      \"word\": \"prendre\",\n      \"title\": \"Verb form: prendre\",\n      \"why\": \"This error appeared 2 times, and was last seen 1 day ago.\",\n      \"count\": 2,\n      \"facts\": [\n        {\n          \"kind\": \"form\",\n          \"word\": \"prendre\",\n          \"value\": \"prennent\",\n          \"tense\": \"present\",\n          \"person\": 6\n        }\n      ],\n      \"practice\": [\n        \"Mes collègues prennent le métro pour aller au bureau.\",\n        \"Les étudiants prennent un café avant le cours du matin.\"\n      ],\n      \"pack\": \"week-2026-11-20-1934-class-transit\",\n      \"scene\": \"s4\"\n    },\n    {\n      \"ref\": \"R4\",\n      \"rule\": \"form\",\n      \"word\": \"aller\",\n      \"title\": \"Verb form: aller\",\n      \"why\": \"You made this mistake 2 times, most recently 1 day ago.\",\n      \"count\": 2,\n      \"facts\": [\n        {\n          \"kind\": \"form\",\n          \"word\": \"aller\",\n          \"value\": \"vais\",\n          \"tense\": \"present\",\n          \"person\": 1\n        }\n      ],\n      \"practice\": [\n        \"Je vais au supermarché après ma journée de travail.\",\n        \"Je vais retrouver des amis en ville ce soir.\"\n      ],\n      \"pack\": \"week-2026-11-20-1941-errands-friends\",\n      \"scene\": \"s4\"\n    },\n    {\n      \"ref\": \"R5\",\n      \"rule\": \"auxiliary\",\n      \"word\": \"arriver\",\n      \"title\": \"Auxiliary verb: arriver\",\n      \"why\": \"This mistake occurred 2 times, last seen 3 days ago.\",\n      \"count\": 2,\n      \"facts\": [\n        {\n          \"kind\": \"auxiliary\",\n          \"word\": \"arriver\",\n          \"value\": \"être\",\n          \"tense\": \"\",\n          \"person\": 0\n        }\n      ],\n      \"practice\": [\n        \"Le train est arrivé en retard ce matin à la station.\",\n        \"Je suis arrivé au bureau à huit heures pile.\"\n      ],\n      \"pack\": \"week-2026-11-20-1943\",\n      \"scene\": \"s1\"\n    }\n  ],\n  \"tcf\": {\n    \"section\": \"Expression écrite\",\n    \"task\": \"Write a short message to a colleague to organize the weekly work meeting, mentioning the computer setup, your travel plans using public transit, and your arrival time.\",\n    \"tip\": \"Double-check noun genders and verb conjugations before submitting your text.\"\n  }\n}",
+      "requestedModel" : "gemini-4-hydrogen",
+      "startedAt" : "2026-11-21T16:40:21Z"
+    },
+    {
+      "attempts" : [
+        {
+          "milliseconds" : 135,
+          "model" : "gemini-4-hydrogen",
+          "outcome" : "http 429"
+        },
+        {
+          "milliseconds" : 2925,
+          "model" : "gemini-3.5-flash-lite",
+          "outcome" : "ok"
+        }
+      ],
+      "draft" : {
+        "focus" : [
+          {
+            "count" : 3,
+            "facts" : [
+              {
+                "kind" : "gender",
+                "person" : 0,
+                "tense" : "",
+                "value" : "féminin",
+                "word" : "réunion"
+              }
+            ],
+            "pack" : "week-2026-11-20-1936-work-appointments",
+            "practice" : [
+              "La réunion commence à dix heures au bureau.",
+              "Nous préparons la réunion pour le projet de la semaine."
+            ],
+            "ref" : "R1",
+            "rule" : "gender",
+            "scene" : "s1",
+            "title" : "Feminine nouns: réunion",
+            "why" : "You struggled with this 3 times in the last 30 days, most recently 1 day ago.",
+            "word" : "réunion"
+          },
+          {
+            "count" : 3,
+            "facts" : [
+              {
+                "kind" : "gender",
+                "person" : 0,
+                "tense" : "",
+                "value" : "masculin",
+                "word" : "ordinateur"
+              }
+            ],
+            "pack" : "week-2026-11-20-1936-work-appointments",
+            "practice" : [
+              "J'ai acheté un nouvel ordinateur pour travailler à la maison.",
+              "Mon ordinateur est sur le bureau au bureau."
+            ],
+            "ref" : "R2",
+            "rule" : "gender",
+            "scene" : "s2",
+            "title" : "Masculine nouns: ordinateur",
+            "why" : "You had trouble with this 3 times in the last 30 days, with the last mistake 2 days ago.",
+            "word" : "ordinateur"
+          },
+          {
+            "count" : 2,
+            "facts" : [
+              {
+                "kind" : "form",
+                "person" : 6,
+                "tense" : "present",
+                "value" : "prennent",
+                "word" : "prendre"
+              }
+            ],
+            "pack" : "week-2026-11-20-1934-class-transit",
+            "practice" : [
+              "Mes collègues prennent le bus pour aller au travail.",
+              "Les étudiants prennent un café avant le cours."
+            ],
+            "ref" : "R3",
+            "rule" : "form",
+            "scene" : "s4",
+            "title" : "Conjugation forms: prendre",
+            "why" : "You made mistakes with this form 2 times in the last 30 days, last seen 1 day ago.",
+            "word" : "prendre"
+          },
+          {
+            "count" : 2,
+            "facts" : [
+              {
+                "kind" : "form",
+                "person" : 1,
+                "tense" : "present",
+                "value" : "vais",
+                "word" : "aller"
+              }
+            ],
+            "pack" : "week-2026-11-20-1941-errands-friends",
+            "practice" : [
+              "Je vais au supermarché après les cours.",
+              "Demain, je vais retrouver mes amis au centre-ville."
+            ],
+            "ref" : "R4",
+            "rule" : "form",
+            "scene" : "s1",
+            "title" : "Conjugation forms: aller",
+            "why" : "You tripped on this 2 times in the last 30 days, with the latest occurrence 1 day ago.",
+            "word" : "aller"
+          },
+          {
+            "count" : 2,
+            "facts" : [
+              {
+                "kind" : "auxiliary",
+                "person" : 0,
+                "tense" : "",
+                "value" : "être",
+                "word" : "arriver"
+              }
+            ],
+            "pack" : "week-2026-11-20-1934-class-transit",
+            "practice" : [
+              "Le train est arrivé en retard ce matin.",
+              "Je suis arrivé au bureau à neuf heures."
+            ],
+            "ref" : "R5",
+            "rule" : "auxiliary",
+            "scene" : "s5",
+            "title" : "Auxiliary verbs: arriver",
+            "why" : "You misused this auxiliary 2 times in the last 30 days, last seen 3 days ago.",
+            "word" : "arriver"
+          }
+        ],
+        "tcf" : {
+          "section" : "Expression écrite",
+          "task" : "Write a short message to a colleague to organize the weekly meeting, discussing transport and computer equipment.",
+          "tip" : "Double-check noun genders and verb conjugations before submitting your text."
+        }
+      },
+      "milliseconds" : 3062,
+      "model" : "gemini-3.5-flash-lite",
+      "n" : 2,
+      "plan" : {
+        "attempts" : [
+          {
+            "milliseconds" : 135,
+            "model" : "gemini-4-hydrogen",
+            "outcome" : "http 429"
+          },
+          {
+            "milliseconds" : 2925,
+            "model" : "gemini-3.5-flash-lite",
+            "outcome" : "ok"
+          }
+        ],
+        "checks" : {
+          "countsWrong" : 0,
+          "factsAdded" : 0,
+          "factsConfirmed" : 5,
+          "factsCorrected" : 0,
+          "factsLeftOut" : 0,
+          "itemsDropped" : 0,
+          "itemsProposed" : 5,
+          "listenLinksDropped" : 0,
+          "notes" : [
+
+          ],
+          "practiceDropped" : 0,
+          "tcfReplaced" : false,
+          "textClaimsCorrected" : 0,
+          "whysRewritten" : 0
+        },
+        "createdAt" : "2026-11-21T16:39:12Z",
+        "days" : 30,
+        "focus" : [
+          {
+            "count" : 3,
+            "facts" : [
+              {
+                "kind" : "gender",
+                "mark" : "checked",
+                "person" : 0,
+                "tense" : "",
+                "text" : "réunion is feminine",
+                "value" : "féminin",
+                "word" : "réunion"
+              }
+            ],
+            "lastSeenDaysAgo" : 1,
+            "listen" : {
+              "packID" : "week-2026-11-20-1936-work-appointments",
+              "packTitle" : "Work and appointments",
+              "sceneID" : "s1",
+              "sceneTitle" : "Monday Morning Team Update"
+            },
+            "practice" : [
+              "La réunion commence à dix heures au bureau.",
+              "Nous préparons la réunion pour le projet de la semaine."
+            ],
+            "ref" : "R1",
+            "right" : "la réunion",
+            "rule" : "gender",
+            "sources" : [
+              "write"
+            ],
+            "title" : "Feminine nouns: réunion",
+            "why" : "You struggled with this 3 times in the last 30 days, most recently 1 day ago.",
+            "whyByCode" : false,
+            "word" : "réunion",
+            "wrong" : "le réunion"
+          },
+          {
+            "count" : 3,
+            "facts" : [
+              {
+                "kind" : "gender",
+                "mark" : "checked",
+                "person" : 0,
+                "tense" : "",
+                "text" : "ordinateur is masculine",
+                "value" : "masculin",
+                "word" : "ordinateur"
+              }
+            ],
+            "lastSeenDaysAgo" : 2,
+            "listen" : {
+              "packID" : "week-2026-11-20-1936-work-appointments",
+              "packTitle" : "Work and appointments",
+              "sceneID" : "s2",
+              "sceneTitle" : "IT Help Desk Message"
+            },
+            "practice" : [
+              "J'ai acheté un nouvel ordinateur pour travailler à la maison.",
+              "Mon ordinateur est sur le bureau au bureau."
+            ],
+            "ref" : "R2",
+            "right" : "un ordinateur",
+            "rule" : "gender",
+            "sources" : [
+              "write"
+            ],
+            "title" : "Masculine nouns: ordinateur",
+            "why" : "You had trouble with this 3 times in the last 30 days, with the last mistake 2 days ago.",
+            "whyByCode" : false,
+            "word" : "ordinateur",
+            "wrong" : "une ordinateur"
+          },
+          {
+            "count" : 2,
+            "facts" : [
+              {
+                "kind" : "form",
+                "mark" : "checked",
+                "person" : 6,
+                "tense" : "present",
+                "text" : "prendre: prennent (present)",
+                "value" : "prennent",
+                "word" : "prendre"
+              }
+            ],
+            "lastSeenDaysAgo" : 1,
+            "listen" : {
+              "packID" : "week-2026-11-20-1934-class-transit",
+              "packTitle" : "Class and transit",
+              "sceneID" : "s4",
+              "sceneTitle" : "Downtown Bus Detour"
+            },
+            "practice" : [
+              "Mes collègues prennent le bus pour aller au travail.",
+              "Les étudiants prennent un café avant le cours."
+            ],
+            "ref" : "R3",
+            "right" : "prennent",
+            "rule" : "form",
+            "sources" : [
+              "write"
+            ],
+            "title" : "Conjugation forms: prendre",
+            "why" : "You made mistakes with this form 2 times in the last 30 days, last seen 1 day ago.",
+            "whyByCode" : false,
+            "word" : "prendre",
+            "wrong" : "prend"
+          },
+          {
+            "count" : 2,
+            "facts" : [
+              {
+                "kind" : "form",
+                "mark" : "checked",
+                "person" : 1,
+                "tense" : "present",
+                "text" : "aller: vais (present)",
+                "value" : "vais",
+                "word" : "aller"
+              }
+            ],
+            "lastSeenDaysAgo" : 1,
+            "listen" : {
+              "packID" : "week-2026-11-20-1941-errands-friends",
+              "packTitle" : "Errands and friends",
+              "sceneID" : "s1",
+              "sceneTitle" : "Grocery Specials in Sudbury"
+            },
+            "practice" : [
+              "Je vais au supermarché après les cours.",
+              "Demain, je vais retrouver mes amis au centre-ville."
+            ],
+            "ref" : "R4",
+            "right" : "vais",
+            "rule" : "form",
+            "sources" : [
+              "write"
+            ],
+            "title" : "Conjugation forms: aller",
+            "why" : "You tripped on this 2 times in the last 30 days, with the latest occurrence 1 day ago.",
+            "whyByCode" : false,
+            "word" : "aller",
+            "wrong" : "va"
+          },
+          {
+            "count" : 2,
+            "facts" : [
+              {
+                "kind" : "auxiliary",
+                "mark" : "checked",
+                "person" : 0,
+                "tense" : "",
+                "text" : "arriver takes être in the passé composé",
+                "value" : "être",
+                "word" : "arriver"
+              }
+            ],
+            "lastSeenDaysAgo" : 3,
+            "listen" : {
+              "packID" : "week-2026-11-20-1934-class-transit",
+              "packTitle" : "Class and transit",
+              "sceneID" : "s5",
+              "sceneTitle" : "Delayed Commuter Train"
+            },
+            "practice" : [
+              "Le train est arrivé en retard ce matin.",
+              "Je suis arrivé au bureau à neuf heures."
+            ],
+            "ref" : "R5",
+            "right" : "est arrivé",
+            "rule" : "auxiliary",
+            "sources" : [
+              "write"
+            ],
+            "title" : "Auxiliary verbs: arriver",
+            "why" : "You misused this auxiliary 2 times in the last 30 days, last seen 3 days ago.",
+            "whyByCode" : false,
+            "word" : "arriver",
+            "wrong" : "a arrivé"
+          }
+        ],
+        "milliseconds" : 3061,
+        "mistakesRead" : 25,
+        "model" : "gemini-3.5-flash-lite",
+        "modelVersion" : "gemini-3.5-flash-lite",
+        "requestedModel" : "gemini-4-hydrogen",
+        "tcf" : {
+          "byCode" : false,
+          "section" : "Expression écrite",
+          "task" : "Write a short message to a colleague to organize the weekly meeting, discussing transport and computer equipment.",
+          "tip" : "Double-check noun genders and verb conjugations before submitting your text."
+        },
+        "weekId" : "2026-W47",
+        "weekLabel" : "Week of Nov 16"
+      },
+      "rawText" : "{\n  \"focus\": [\n    {\n      \"ref\": \"R1\",\n      \"rule\": \"gender\",\n      \"word\": \"réunion\",\n      \"title\": \"Feminine nouns: réunion\",\n      \"why\": \"You struggled with this 3 times in the last 30 days, most recently 1 day ago.\",\n      \"count\": 3,\n      \"facts\": [\n        {\n          \"kind\": \"gender\",\n          \"word\": \"réunion\",\n          \"value\": \"féminin\",\n          \"tense\": \"\",\n          \"person\": 0\n        }\n      ],\n      \"practice\": [\n        \"La réunion commence à dix heures au bureau.\",\n        \"Nous préparons la réunion pour le projet de la semaine.\"\n      ],\n      \"pack\": \"week-2026-11-20-1936-work-appointments\",\n      \"scene\": \"s1\"\n    },\n    {\n      \"ref\": \"R2\",\n      \"rule\": \"gender\",\n      \"word\": \"ordinateur\",\n      \"title\": \"Masculine nouns: ordinateur\",\n      \"why\": \"You had trouble with this 3 times in the last 30 days, with the last mistake 2 days ago.\",\n      \"count\": 3,\n      \"facts\": [\n        {\n          \"kind\": \"gender\",\n          \"word\": \"ordinateur\",\n          \"value\": \"masculin\",\n          \"tense\": \"\",\n          \"person\": 0\n        }\n      ],\n      \"practice\": [\n        \"J'ai acheté un nouvel ordinateur pour travailler à la maison.\",\n        \"Mon ordinateur est sur le bureau au bureau.\"\n      ],\n      \"pack\": \"week-2026-11-20-1936-work-appointments\",\n      \"scene\": \"s2\"\n    },\n    {\n      \"ref\": \"R3\",\n      \"rule\": \"form\",\n      \"word\": \"prendre\",\n      \"title\": \"Conjugation forms: prendre\",\n      \"why\": \"You made mistakes with this form 2 times in the last 30 days, last seen 1 day ago.\",\n      \"count\": 2,\n      \"facts\": [\n        {\n          \"kind\": \"form\",\n          \"word\": \"prendre\",\n          \"value\": \"prennent\",\n          \"tense\": \"present\",\n          \"person\": 6\n        }\n      ],\n      \"practice\": [\n        \"Mes collègues prennent le bus pour aller au travail.\",\n        \"Les étudiants prennent un café avant le cours.\"\n      ],\n      \"pack\": \"week-2026-11-20-1934-class-transit\",\n      \"scene\": \"s4\"\n    },\n    {\n      \"ref\": \"R4\",\n      \"rule\": \"form\",\n      \"word\": \"aller\",\n      \"title\": \"Conjugation forms: aller\",\n      \"why\": \"You tripped on this 2 times in the last 30 days, with the latest occurrence 1 day ago.\",\n      \"count\": 2,\n      \"facts\": [\n        {\n          \"kind\": \"form\",\n          \"word\": \"aller\",\n          \"value\": \"vais\",\n          \"tense\": \"present\",\n          \"person\": 1\n        }\n      ],\n      \"practice\": [\n        \"Je vais au supermarché après les cours.\",\n        \"Demain, je vais retrouver mes amis au centre-ville.\"\n      ],\n      \"pack\": \"week-2026-11-20-1941-errands-friends\",\n      \"scene\": \"s1\"\n    },\n    {\n      \"ref\": \"R5\",\n      \"rule\": \"auxiliary\",\n      \"word\": \"arriver\",\n      \"title\": \"Auxiliary verbs: arriver\",\n      \"why\": \"You misused this auxiliary 2 times in the last 30 days, last seen 3 days ago.\",\n      \"count\": 2,\n      \"facts\": [\n        {\n          \"kind\": \"auxiliary\",\n          \"word\": \"arriver\",\n          \"value\": \"être\",\n          \"tense\": \"\",\n          \"person\": 0\n        }\n      ],\n      \"practice\": [\n        \"Le train est arrivé en retard ce matin.\",\n        \"Je suis arrivé au bureau à neuf heures.\"\n      ],\n      \"pack\": \"week-2026-11-20-1934-class-transit\",\n      \"scene\": \"s5\"\n    }\n  ],\n  \"tcf\": {\n    \"section\": \"Expression écrite\",\n    \"task\": \"Write a short message to a colleague to organize the weekly meeting, discussing transport and computer equipment.\",\n    \"tip\": \"Double-check noun genders and verb conjugations before submitting your text.\"\n  }\n}",
+      "requestedModel" : "gemini-4-hydrogen",
+      "startedAt" : "2026-11-21T16:41:31Z"
+    },
+    {
+      "attempts" : [
+        {
+          "milliseconds" : 213,
+          "model" : "gemini-4-hydrogen",
+          "outcome" : "http 429"
+        },
+        {
+          "milliseconds" : 4024,
+          "model" : "gemini-3.5-flash-lite",
+          "outcome" : "ok"
+        }
+      ],
+      "draft" : {
+        "focus" : [
+          {
+            "count" : 3,
+            "facts" : [
+              {
+                "kind" : "gender",
+                "person" : 0,
+                "tense" : "",
+                "value" : "féminin",
+                "word" : "réunion"
+              }
+            ],
+            "pack" : "week-2026-11-20-1936-work-appointments",
+            "practice" : [
+              "La réunion commence à neuf heures au bureau.",
+              "Nous préparons la réunion pour le projet de travail."
+            ],
+            "ref" : "R1",
+            "rule" : "gender",
+            "scene" : "s1",
+            "title" : "Feminine nouns: réunion",
+            "why" : "You struggled with this 3 times, most recently 1 day ago.",
+            "word" : "réunion"
+          },
+          {
+            "count" : 3,
+            "facts" : [
+              {
+                "kind" : "gender",
+                "person" : 0,
+                "tense" : "",
+                "value" : "masculin",
+                "word" : "ordinateur"
+              }
+            ],
+            "pack" : "week-2026-11-20-1936-work-appointments",
+            "practice" : [
+              "J'utilise un nouvel ordinateur pour travailler.",
+              "Le technicien répare mon ordinateur au bureau."
+            ],
+            "ref" : "R2",
+            "rule" : "gender",
+            "scene" : "s2",
+            "title" : "Masculine nouns: ordinateur",
+            "why" : "This error appeared 3 times, with the last one 2 days ago.",
+            "word" : "ordinateur"
+          },
+          {
+            "count" : 2,
+            "facts" : [
+              {
+                "kind" : "form",
+                "person" : 6,
+                "tense" : "present",
+                "value" : "prennent",
+                "word" : "prendre"
+              }
+            ],
+            "pack" : "week-2026-11-20-1934-class-transit",
+            "practice" : [
+              "Mes collègues prennent le bus pour aller au travail.",
+              "Les étudiants prennent un café avant les cours."
+            ],
+            "ref" : "R3",
+            "rule" : "form",
+            "scene" : "s4",
+            "title" : "Verb forms: prendre",
+            "why" : "You made this mistake 2 times, most recently 1 day ago.",
+            "word" : "prendre"
+          },
+          {
+            "count" : 2,
+            "facts" : [
+              {
+                "kind" : "form",
+                "person" : 1,
+                "tense" : "present",
+                "value" : "vais",
+                "word" : "aller"
+              }
+            ],
+            "pack" : "week-2026-11-20-1941-errands-friends",
+            "practice" : [
+              "Je vais au magasin acheter des fournitures.",
+              "Après le travail, je vais retrouver mes amis en ville."
+            ],
+            "ref" : "R4",
+            "rule" : "form",
+            "scene" : "s4",
+            "title" : "Verb forms: aller",
+            "why" : "This came up 2 times, and was last seen 1 day ago.",
+            "word" : "aller"
+          }
+        ],
+        "tcf" : {
+          "section" : "Expression écrite",
+          "task" : "Write a short email of about 120 words to your colleague to invite them to a team meeting, discuss using the office computer, and plan taking public transit together.",
+          "tip" : "Double-check noun genders and verb conjugations before submitting your email."
+        }
+      },
+      "milliseconds" : 4239,
+      "model" : "gemini-3.5-flash-lite",
+      "n" : 3,
+      "plan" : {
+        "attempts" : [
+          {
+            "milliseconds" : 213,
+            "model" : "gemini-4-hydrogen",
+            "outcome" : "http 429"
+          },
+          {
+            "milliseconds" : 4024,
+            "model" : "gemini-3.5-flash-lite",
+            "outcome" : "ok"
+          }
+        ],
+        "checks" : {
+          "countsWrong" : 0,
+          "factsAdded" : 0,
+          "factsConfirmed" : 4,
+          "factsCorrected" : 0,
+          "factsLeftOut" : 0,
+          "itemsDropped" : 0,
+          "itemsProposed" : 4,
+          "listenLinksDropped" : 0,
+          "notes" : [
+
+          ],
+          "practiceDropped" : 0,
+          "tcfReplaced" : false,
+          "textClaimsCorrected" : 0,
+          "whysRewritten" : 0
+        },
+        "createdAt" : "2026-11-21T16:39:12Z",
+        "days" : 30,
+        "focus" : [
+          {
+            "count" : 3,
+            "facts" : [
+              {
+                "kind" : "gender",
+                "mark" : "checked",
+                "person" : 0,
+                "tense" : "",
+                "text" : "réunion is feminine",
+                "value" : "féminin",
+                "word" : "réunion"
+              }
+            ],
+            "lastSeenDaysAgo" : 1,
+            "listen" : {
+              "packID" : "week-2026-11-20-1936-work-appointments",
+              "packTitle" : "Work and appointments",
+              "sceneID" : "s1",
+              "sceneTitle" : "Monday Morning Team Update"
+            },
+            "practice" : [
+              "La réunion commence à neuf heures au bureau.",
+              "Nous préparons la réunion pour le projet de travail."
+            ],
+            "ref" : "R1",
+            "right" : "la réunion",
+            "rule" : "gender",
+            "sources" : [
+              "write"
+            ],
+            "title" : "Feminine nouns: réunion",
+            "why" : "You struggled with this 3 times, most recently 1 day ago.",
+            "whyByCode" : false,
+            "word" : "réunion",
+            "wrong" : "le réunion"
+          },
+          {
+            "count" : 3,
+            "facts" : [
+              {
+                "kind" : "gender",
+                "mark" : "checked",
+                "person" : 0,
+                "tense" : "",
+                "text" : "ordinateur is masculine",
+                "value" : "masculin",
+                "word" : "ordinateur"
+              }
+            ],
+            "lastSeenDaysAgo" : 2,
+            "listen" : {
+              "packID" : "week-2026-11-20-1936-work-appointments",
+              "packTitle" : "Work and appointments",
+              "sceneID" : "s2",
+              "sceneTitle" : "IT Help Desk Message"
+            },
+            "practice" : [
+              "J'utilise un nouvel ordinateur pour travailler.",
+              "Le technicien répare mon ordinateur au bureau."
+            ],
+            "ref" : "R2",
+            "right" : "un ordinateur",
+            "rule" : "gender",
+            "sources" : [
+              "write"
+            ],
+            "title" : "Masculine nouns: ordinateur",
+            "why" : "This error appeared 3 times, with the last one 2 days ago.",
+            "whyByCode" : false,
+            "word" : "ordinateur",
+            "wrong" : "une ordinateur"
+          },
+          {
+            "count" : 2,
+            "facts" : [
+              {
+                "kind" : "form",
+                "mark" : "checked",
+                "person" : 6,
+                "tense" : "present",
+                "text" : "prendre: prennent (present)",
+                "value" : "prennent",
+                "word" : "prendre"
+              }
+            ],
+            "lastSeenDaysAgo" : 1,
+            "listen" : {
+              "packID" : "week-2026-11-20-1934-class-transit",
+              "packTitle" : "Class and transit",
+              "sceneID" : "s4",
+              "sceneTitle" : "Downtown Bus Detour"
+            },
+            "practice" : [
+              "Mes collègues prennent le bus pour aller au travail.",
+              "Les étudiants prennent un café avant les cours."
+            ],
+            "ref" : "R3",
+            "right" : "prennent",
+            "rule" : "form",
+            "sources" : [
+              "write"
+            ],
+            "title" : "Verb forms: prendre",
+            "why" : "You made this mistake 2 times, most recently 1 day ago.",
+            "whyByCode" : false,
+            "word" : "prendre",
+            "wrong" : "prend"
+          },
+          {
+            "count" : 2,
+            "facts" : [
+              {
+                "kind" : "form",
+                "mark" : "checked",
+                "person" : 1,
+                "tense" : "present",
+                "text" : "aller: vais (present)",
+                "value" : "vais",
+                "word" : "aller"
+              }
+            ],
+            "lastSeenDaysAgo" : 1,
+            "listen" : {
+              "packID" : "week-2026-11-20-1941-errands-friends",
+              "packTitle" : "Errands and friends",
+              "sceneID" : "s4",
+              "sceneTitle" : "Plans for Saturday Night Supper"
+            },
+            "practice" : [
+              "Je vais au magasin acheter des fournitures.",
+              "Après le travail, je vais retrouver mes amis en ville."
+            ],
+            "ref" : "R4",
+            "right" : "vais",
+            "rule" : "form",
+            "sources" : [
+              "write"
+            ],
+            "title" : "Verb forms: aller",
+            "why" : "This came up 2 times, and was last seen 1 day ago.",
+            "whyByCode" : false,
+            "word" : "aller",
+            "wrong" : "va"
+          }
+        ],
+        "milliseconds" : 4239,
+        "mistakesRead" : 25,
+        "model" : "gemini-3.5-flash-lite",
+        "modelVersion" : "gemini-3.5-flash-lite",
+        "requestedModel" : "gemini-4-hydrogen",
+        "tcf" : {
+          "byCode" : false,
+          "section" : "Expression écrite",
+          "task" : "Write a short email of about 120 words to your colleague to invite them to a team meeting, discuss using the office computer, and plan taking public transit together.",
+          "tip" : "Double-check noun genders and verb conjugations before submitting your email."
+        },
+        "weekId" : "2026-W47",
+        "weekLabel" : "Week of Nov 16"
+      },
+      "rawText" : "{\n  \"focus\": [\n    {\n      \"ref\": \"R1\",\n      \"rule\": \"gender\",\n      \"word\": \"réunion\",\n      \"title\": \"Feminine nouns: réunion\",\n      \"why\": \"You struggled with this 3 times, most recently 1 day ago.\",\n      \"count\": 3,\n      \"facts\": [\n        {\n          \"kind\": \"gender\",\n          \"word\": \"réunion\",\n          \"value\": \"féminin\",\n          \"tense\": \"\",\n          \"person\": 0\n        }\n      ],\n      \"practice\": [\n        \"La réunion commence à neuf heures au bureau.\",\n        \"Nous préparons la réunion pour le projet de travail.\"\n      ],\n      \"pack\": \"week-2026-11-20-1936-work-appointments\",\n      \"scene\": \"s1\"\n    },\n    {\n      \"ref\": \"R2\",\n      \"rule\": \"gender\",\n      \"word\": \"ordinateur\",\n      \"title\": \"Masculine nouns: ordinateur\",\n      \"why\": \"This error appeared 3 times, with the last one 2 days ago.\",\n      \"count\": 3,\n      \"facts\": [\n        {\n          \"kind\": \"gender\",\n          \"word\": \"ordinateur\",\n            \"value\": \"masculin\",\n          \"tense\": \"\",\n          \"person\": 0\n        }\n      ],\n      \"practice\": [\n        \"J'utilise un nouvel ordinateur pour travailler.\",\n        \"Le technicien répare mon ordinateur au bureau.\"\n      ],\n      \"pack\": \"week-2026-11-20-1936-work-appointments\",\n      \"scene\": \"s2\"\n    },\n    {\n      \"ref\": \"R3\",\n      \"rule\": \"form\",\n      \"word\": \"prendre\",\n      \"title\": \"Verb forms: prendre\",\n      \"why\": \"You made this mistake 2 times, most recently 1 day ago.\",\n      \"count\": 2,\n      \"facts\": [\n        {\n          \"kind\": \"form\",\n          \"word\": \"prendre\",\n          \"value\": \"prennent\",\n          \"tense\": \"present\",\n          \"person\": 6\n        }\n      ],\n      \"practice\": [\n        \"Mes collègues prennent le bus pour aller au travail.\",\n        \"Les étudiants prennent un café avant les cours.\"\n      ],\n      \"pack\": \"week-2026-11-20-1934-class-transit\",\n      \"scene\": \"s4\"\n    },\n    {\n      \"ref\": \"R4\",\n      \"rule\": \"form\",\n      \"word\": \"aller\",\n      \"title\": \"Verb forms: aller\",\n      \"why\": \"This came up 2 times, and was last seen 1 day ago.\",\n      \"count\": 2,\n      \"facts\": [\n        {\n          \"kind\": \"form\",\n          \"word\": \"aller\",\n          \"value\": \"vais\",\n          \"tense\": \"present\",\n          \"person\": 1\n        }\n      ],\n      \"practice\": [\n        \"Je vais au magasin acheter des fournitures.\",\n        \"Après le travail, je vais retrouver mes amis en ville.\"\n      ],\n      \"pack\": \"week-2026-11-20-1941-errands-friends\",\n      \"scene\": \"s4\"\n    }\n  ],\n  \"tcf\": {\n    \"section\": \"Expression écrite\",\n    \"task\": \"Write a short email of about 120 words to your colleague to invite them to a team meeting, discuss using the office computer, and plan taking public transit together.\",\n    \"tip\": \"Double-check noun genders and verb conjugations before submitting your email.\"\n  }\n}",
+      "requestedModel" : "gemini-4-hydrogen",
+      "startedAt" : "2026-11-21T16:42:41Z"
+    }
+  ],
+  "seededAt" : "2026-11-21T16:39:12Z",
+  "summary" : {
+    "items" : [
+      {
+        "change" : "le réunion → la réunion",
+        "count" : 3,
+        "example" : "Le réunion commence à dix heures.",
+        "fact" : "réunion is feminine",
+        "lastSeenDaysAgo" : 1,
+        "overturned" : false,
+        "ref" : "R1",
+        "rule" : "gender",
+        "sources" : [
+          "write"
+        ],
+        "word" : "réunion"
+      },
+      {
+        "change" : "une ordinateur → un ordinateur",
+        "count" : 3,
+        "example" : "J'ai acheté une ordinateur pour le travail.",
+        "fact" : "ordinateur is masculine",
+        "lastSeenDaysAgo" : 2,
+        "overturned" : false,
+        "ref" : "R2",
+        "rule" : "gender",
+        "sources" : [
+          "write"
+        ],
+        "word" : "ordinateur"
+      },
+      {
+        "change" : "prend → prennent",
+        "count" : 2,
+        "example" : "Mes collègues prend le métro le matin.",
+        "fact" : "prendre: prennent (present)",
+        "lastSeenDaysAgo" : 1,
+        "overturned" : false,
+        "ref" : "R3",
+        "rule" : "form",
+        "sources" : [
+          "write"
+        ],
+        "word" : "prendre"
+      },
+      {
+        "change" : "va → vais",
+        "count" : 2,
+        "example" : "Je va au cinéma après le travail.",
+        "fact" : "aller: vais (present)",
+        "lastSeenDaysAgo" : 1,
+        "overturned" : false,
+        "ref" : "R4",
+        "rule" : "form",
+        "sources" : [
+          "write"
+        ],
+        "word" : "aller"
+      },
+      {
+        "change" : "a arrivé → est arrivé",
+        "count" : 2,
+        "example" : "Le train a arrivé en retard ce matin.",
+        "fact" : "arriver takes être in the passé composé",
+        "lastSeenDaysAgo" : 3,
+        "overturned" : false,
+        "ref" : "R5",
+        "rule" : "auxiliary",
+        "sources" : [
+          "write"
+        ],
+        "word" : "arriver"
+      },
+      {
+        "change" : "une café → un café",
+        "count" : 2,
+        "example" : "Je prends une café avec mes collègues.",
+        "fact" : "café is masculine",
+        "lastSeenDaysAgo" : 3,
+        "overturned" : false,
+        "ref" : "R6",
+        "rule" : "gender",
+        "sources" : [
+          "write"
+        ],
+        "word" : "café"
+      },
+      {
+        "change" : "faisez → faites",
+        "count" : 2,
+        "example" : "Vous faisez quoi samedi soir ?",
+        "fact" : "faire: faites (present)",
+        "lastSeenDaysAgo" : 4,
+        "overturned" : false,
+        "ref" : "R7",
+        "rule" : "form",
+        "sources" : [
+          "write"
+        ],
+        "word" : "faire"
+      },
+      {
+        "change" : "a parti → est parti",
+        "count" : 2,
+        "example" : "Mon collègue a parti tôt hier soir.",
+        "fact" : "partir takes être in the passé composé",
+        "lastSeenDaysAgo" : 6,
+        "overturned" : false,
+        "ref" : "R8",
+        "rule" : "auxiliary",
+        "sources" : [
+          "write"
+        ],
+        "word" : "partir"
+      },
+      {
+        "change" : "ont entré → sont entrés",
+        "count" : 1,
+        "example" : "Les clients ont entré dans le magasin à neuf heures.",
+        "fact" : "entrer takes être in the passé composé",
+        "lastSeenDaysAgo" : 1,
+        "overturned" : false,
+        "ref" : "R9",
+        "rule" : "auxiliary",
+        "sources" : [
+          "write"
+        ],
+        "word" : "entrer"
+      },
+      {
+        "change" : "",
+        "count" : 1,
+        "example" : "On se rejoint devant la pharmacie vers midi.",
+        "fact" : "",
+        "lastSeenDaysAgo" : 1,
+        "overturned" : false,
+        "ref" : "R10",
+        "rule" : "other",
+        "sources" : [
+          "listen"
+        ],
+        "word" : "on se rejoint devant la pharmacie vers midi"
+      },
+      {
+        "change" : "À huit heures → À neuf heures",
+        "count" : 1,
+        "example" : "Le magasin ouvre à quelle heure ?",
+        "fact" : "",
+        "lastSeenDaysAgo" : 2,
+        "overturned" : false,
+        "ref" : "R11",
+        "rule" : "other",
+        "sources" : [
+          "listen"
+        ],
+        "word" : "à neuf heures"
+      },
+      {
+        "change" : "un chaise → une chaise",
+        "count" : 1,
+        "example" : "Il manque un chaise dans la salle de réunion.",
+        "fact" : "chaise is feminine",
+        "lastSeenDaysAgo" : 4,
+        "overturned" : false,
+        "ref" : "R12",
+        "rule" : "gender",
+        "sources" : [
+          "write"
+        ],
+        "word" : "chaise"
+      },
+      {
+        "change" : "froid → froide",
+        "count" : 1,
+        "example" : "La soupe est froid ce midi.",
+        "fact" : "",
+        "lastSeenDaysAgo" : 5,
+        "overturned" : false,
+        "ref" : "R13",
+        "rule" : "agreement",
+        "sources" : [
+          "write"
+        ],
+        "word" : "froid"
+      },
+      {
+        "change" : "la bus → le bus",
+        "count" : 1,
+        "example" : "J'attends la bus devant le café.",
+        "fact" : "bus is masculine",
+        "lastSeenDaysAgo" : 8,
+        "overturned" : false,
+        "ref" : "R14",
+        "rule" : "gender",
+        "sources" : [
+          "write"
+        ],
+        "word" : "bus"
+      },
+      {
+        "change" : "ont resté → sont restés",
+        "count" : 1,
+        "example" : "Mes amis ont resté au restaurant jusqu'à minuit.",
+        "fact" : "rester takes être in the passé composé",
+        "lastSeenDaysAgo" : 9,
+        "overturned" : false,
+        "ref" : "R15",
+        "rule" : "auxiliary",
+        "sources" : [
+          "write"
+        ],
+        "word" : "rester"
+      },
+      {
+        "change" : "l'heure → une heure",
+        "count" : 0,
+        "example" : "Je suis arrivé à l'heure au bureau ce matin.",
+        "fact" : "",
+        "lastSeenDaysAgo" : 3,
+        "overturned" : true,
+        "ref" : "R16",
+        "rule" : "other",
+        "sources" : [
+          "write"
+        ],
+        "word" : "une heure"
+      }
+    ],
+    "total" : 25,
+    "weekLabel" : "Week of Nov 16"
+  },
+  "timeZone" : "America/Toronto"
+}

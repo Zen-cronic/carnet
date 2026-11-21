@@ -13,12 +13,17 @@ struct FirebasePlanWriter: PlanWriting {
   var primaryTimeout: TimeInterval = 45
   var fallbackTimeout: TimeInterval = 30
   var primary: String
+  /// `gemini-4-hydrogen`'s thinking level (Remote Config `hydrogen_thinking_level`); other models ignore it.
+  var thinking: HydrogenThinking = CloudModelConfig.hydrogenThinking
 
   func write(model: String, prompt: String, packs: [String]) async throws -> (text: String, modelVersion: String?) {
     let ai = FirebaseAI.firebaseAI(backend: .googleAI())
     let generativeModel = ai.generativeModel(
       modelName: model,
-      generationConfig: GenerationConfig(temperature: 0.4, responseMIMEType: "application/json", responseSchema: PlanPrompt.schema(packs: packs)),
+      generationConfig: GenerationConfig(
+        temperature: 0.4, responseMIMEType: "application/json", responseSchema: PlanPrompt.schema(packs: packs),
+        thinkingConfig: thinking.config(for: model)
+      ),
       systemInstruction: ModelContent(role: "system", parts: PlanPrompt.instructions),
       requestOptions: RequestOptions(timeout: model == primary ? primaryTimeout : fallbackTimeout)
     )
@@ -59,7 +64,7 @@ struct WeeklyPlanner: Sendable {
     let prompt = PlanPrompt.prompt(summary, packs: options)
     let packIDs = options.map(\.pack)
     let writer = self.writer
-    let (answer, model, attempts) = try await ModelLadderRunner.run(ladder, clock: clock) { model in
+    let (answer, model, attempts) = try await AITrace.runLadder(.plan, ladder, clock: clock) { model in
       onModel(model)
       let reply = try await writer.write(model: model, prompt: prompt, packs: packIDs)
       let draft = try PlanDraft.decode(reply.text)

@@ -1,0 +1,368 @@
+{
+  "calls" : [
+    {
+      "error" : "internalError(underlying: FirebaseAILogic.BackendError(httpResponseCode: 429, message: \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retr",
+      "level" : "default",
+      "milliseconds" : 536,
+      "model" : "gemini-4-hydrogen",
+      "startedAt" : "2026-11-21T16:39:12Z"
+    },
+    {
+      "level" : "default",
+      "milliseconds" : 2592,
+      "model" : "gemini-3.5-flash-lite",
+      "startedAt" : "2026-11-21T16:39:12Z"
+    },
+    {
+      "error" : "internalError(underlying: FirebaseAILogic.BackendError(httpResponseCode: 429, message: \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retr",
+      "level" : "LOW",
+      "milliseconds" : 228,
+      "model" : "gemini-4-hydrogen",
+      "startedAt" : "2026-11-21T16:39:47Z"
+    },
+    {
+      "level" : "LOW",
+      "milliseconds" : 2948,
+      "model" : "gemini-3.5-flash-lite",
+      "startedAt" : "2026-11-21T16:39:47Z"
+    },
+    {
+      "error" : "internalError(underlying: FirebaseAILogic.BackendError(httpResponseCode: 429, message: \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retr",
+      "level" : "MEDIUM",
+      "milliseconds" : 168,
+      "model" : "gemini-4-hydrogen",
+      "startedAt" : "2026-11-21T16:40:21Z"
+    },
+    {
+      "level" : "MEDIUM",
+      "milliseconds" : 2847,
+      "model" : "gemini-3.5-flash-lite",
+      "startedAt" : "2026-11-21T16:40:21Z"
+    },
+    {
+      "error" : "internalError(underlying: FirebaseAILogic.BackendError(httpResponseCode: 429, message: \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retr",
+      "level" : "LOW",
+      "milliseconds" : 178,
+      "model" : "gemini-4-hydrogen",
+      "startedAt" : "2026-11-21T16:40:56Z"
+    },
+    {
+      "level" : "LOW",
+      "milliseconds" : 3324,
+      "model" : "gemini-3.5-flash-lite",
+      "startedAt" : "2026-11-21T16:40:56Z"
+    },
+    {
+      "error" : "internalError(underlying: FirebaseAILogic.BackendError(httpResponseCode: 429, message: \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retr",
+      "level" : "MEDIUM",
+      "milliseconds" : 135,
+      "model" : "gemini-4-hydrogen",
+      "startedAt" : "2026-11-21T16:41:31Z"
+    },
+    {
+      "level" : "MEDIUM",
+      "milliseconds" : 2914,
+      "model" : "gemini-3.5-flash-lite",
+      "startedAt" : "2026-11-21T16:41:31Z"
+    },
+    {
+      "error" : "internalError(underlying: FirebaseAILogic.BackendError(httpResponseCode: 429, message: \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retr",
+      "level" : "default",
+      "milliseconds" : 115,
+      "model" : "gemini-4-hydrogen",
+      "startedAt" : "2026-11-21T16:42:06Z"
+    },
+    {
+      "level" : "default",
+      "milliseconds" : 2962,
+      "model" : "gemini-3.5-flash-lite",
+      "startedAt" : "2026-11-21T16:42:06Z"
+    },
+    {
+      "error" : "internalError(underlying: FirebaseAILogic.BackendError(httpResponseCode: 429, message: \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retr",
+      "level" : "MEDIUM",
+      "milliseconds" : 213,
+      "model" : "gemini-4-hydrogen",
+      "startedAt" : "2026-11-21T16:42:41Z"
+    },
+    {
+      "level" : "MEDIUM",
+      "milliseconds" : 4011,
+      "model" : "gemini-3.5-flash-lite",
+      "startedAt" : "2026-11-21T16:42:41Z"
+    },
+    {
+      "error" : "internalError(underlying: FirebaseAILogic.BackendError(httpResponseCode: 429, message: \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retr",
+      "level" : "default",
+      "milliseconds" : 217,
+      "model" : "gemini-4-hydrogen",
+      "startedAt" : "2026-11-21T16:43:17Z"
+    },
+    {
+      "level" : "default",
+      "milliseconds" : 2696,
+      "model" : "gemini-3.5-flash-lite",
+      "startedAt" : "2026-11-21T16:43:17Z"
+    },
+    {
+      "error" : "internalError(underlying: FirebaseAILogic.BackendError(httpResponseCode: 429, message: \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retr",
+      "level" : "LOW",
+      "milliseconds" : 175,
+      "model" : "gemini-4-hydrogen",
+      "startedAt" : "2026-11-21T16:43:51Z"
+    },
+    {
+      "level" : "LOW",
+      "milliseconds" : 3071,
+      "model" : "gemini-3.5-flash-lite",
+      "startedAt" : "2026-11-21T16:43:51Z"
+    },
+    {
+      "error" : "internalError(underlying: FirebaseAILogic.BackendError(httpResponseCode: 429, message: \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retr",
+      "level" : "default",
+      "milliseconds" : 156,
+      "model" : "gemini-4-hydrogen",
+      "startedAt" : "2026-11-21T16:44:26Z"
+    },
+    {
+      "error" : "internalError(underlying: FirebaseAILogic.BackendError(httpResponseCode: 429, message: \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retr",
+      "level" : "LOW",
+      "milliseconds" : 172,
+      "model" : "gemini-4-hydrogen",
+      "startedAt" : "2026-11-21T16:44:58Z"
+    },
+    {
+      "error" : "internalError(underlying: FirebaseAILogic.BackendError(httpResponseCode: 429, message: \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retr",
+      "level" : "MEDIUM",
+      "milliseconds" : 170,
+      "model" : "gemini-4-hydrogen",
+      "startedAt" : "2026-11-21T16:45:29Z"
+    }
+  ],
+  "finishedAt" : "2026-11-21T16:45:29Z",
+  "gapSeconds" : 30,
+  "model" : "gemini-4-hydrogen",
+  "planFiles" : {
+    "LOW" : "plancheck-low-2026-11-21T16-39-12Z.json",
+    "MEDIUM" : "plancheck-medium-2026-11-21T16-39-12Z.json",
+    "default" : "plancheck-default-2026-11-21T16-39-12Z.json"
+  },
+  "plans" : [
+    {
+      "attempts" : [
+        {
+          "milliseconds" : 559,
+          "model" : "gemini-4-hydrogen",
+          "outcome" : "http 429"
+        },
+        {
+          "milliseconds" : 3036,
+          "model" : "gemini-3.5-flash-lite",
+          "outcome" : "ok"
+        }
+      ],
+      "level" : "default",
+      "milliseconds" : 3596,
+      "model" : "gemini-3.5-flash-lite",
+      "position" : 1,
+      "round" : 1,
+      "startedAt" : "2026-11-21T16:39:12Z"
+    },
+    {
+      "attempts" : [
+        {
+          "milliseconds" : 229,
+          "model" : "gemini-4-hydrogen",
+          "outcome" : "http 429"
+        },
+        {
+          "milliseconds" : 2965,
+          "model" : "gemini-3.5-flash-lite",
+          "outcome" : "ok"
+        }
+      ],
+      "level" : "LOW",
+      "milliseconds" : 3196,
+      "model" : "gemini-3.5-flash-lite",
+      "position" : 2,
+      "round" : 1,
+      "startedAt" : "2026-11-21T16:39:47Z"
+    },
+    {
+      "attempts" : [
+        {
+          "milliseconds" : 168,
+          "model" : "gemini-4-hydrogen",
+          "outcome" : "http 429"
+        },
+        {
+          "milliseconds" : 2864,
+          "model" : "gemini-3.5-flash-lite",
+          "outcome" : "ok"
+        }
+      ],
+      "level" : "MEDIUM",
+      "milliseconds" : 3034,
+      "model" : "gemini-3.5-flash-lite",
+      "position" : 3,
+      "round" : 1,
+      "startedAt" : "2026-11-21T16:40:21Z"
+    },
+    {
+      "attempts" : [
+        {
+          "milliseconds" : 178,
+          "model" : "gemini-4-hydrogen",
+          "outcome" : "http 429"
+        },
+        {
+          "milliseconds" : 3331,
+          "model" : "gemini-3.5-flash-lite",
+          "outcome" : "ok"
+        }
+      ],
+      "level" : "LOW",
+      "milliseconds" : 3511,
+      "model" : "gemini-3.5-flash-lite",
+      "position" : 1,
+      "round" : 2,
+      "startedAt" : "2026-11-21T16:40:56Z"
+    },
+    {
+      "attempts" : [
+        {
+          "milliseconds" : 135,
+          "model" : "gemini-4-hydrogen",
+          "outcome" : "http 429"
+        },
+        {
+          "milliseconds" : 2925,
+          "model" : "gemini-3.5-flash-lite",
+          "outcome" : "ok"
+        }
+      ],
+      "level" : "MEDIUM",
+      "milliseconds" : 3062,
+      "model" : "gemini-3.5-flash-lite",
+      "position" : 2,
+      "round" : 2,
+      "startedAt" : "2026-11-21T16:41:31Z"
+    },
+    {
+      "attempts" : [
+        {
+          "milliseconds" : 115,
+          "model" : "gemini-4-hydrogen",
+          "outcome" : "http 429"
+        },
+        {
+          "milliseconds" : 2974,
+          "model" : "gemini-3.5-flash-lite",
+          "outcome" : "ok"
+        }
+      ],
+      "level" : "default",
+      "milliseconds" : 3091,
+      "model" : "gemini-3.5-flash-lite",
+      "position" : 3,
+      "round" : 2,
+      "startedAt" : "2026-11-21T16:42:06Z"
+    },
+    {
+      "attempts" : [
+        {
+          "milliseconds" : 213,
+          "model" : "gemini-4-hydrogen",
+          "outcome" : "http 429"
+        },
+        {
+          "milliseconds" : 4024,
+          "model" : "gemini-3.5-flash-lite",
+          "outcome" : "ok"
+        }
+      ],
+      "level" : "MEDIUM",
+      "milliseconds" : 4239,
+      "model" : "gemini-3.5-flash-lite",
+      "position" : 1,
+      "round" : 3,
+      "startedAt" : "2026-11-21T16:42:41Z"
+    },
+    {
+      "attempts" : [
+        {
+          "milliseconds" : 217,
+          "model" : "gemini-4-hydrogen",
+          "outcome" : "http 429"
+        },
+        {
+          "milliseconds" : 2708,
+          "model" : "gemini-3.5-flash-lite",
+          "outcome" : "ok"
+        }
+      ],
+      "level" : "default",
+      "milliseconds" : 2927,
+      "model" : "gemini-3.5-flash-lite",
+      "position" : 2,
+      "round" : 3,
+      "startedAt" : "2026-11-21T16:43:17Z"
+    },
+    {
+      "attempts" : [
+        {
+          "milliseconds" : 175,
+          "model" : "gemini-4-hydrogen",
+          "outcome" : "http 429"
+        },
+        {
+          "milliseconds" : 3083,
+          "model" : "gemini-3.5-flash-lite",
+          "outcome" : "ok"
+        }
+      ],
+      "level" : "LOW",
+      "milliseconds" : 3260,
+      "model" : "gemini-3.5-flash-lite",
+      "position" : 3,
+      "round" : 3,
+      "startedAt" : "2026-11-21T16:43:51Z"
+    }
+  ],
+  "project" : "build-hybrid-ai-2026",
+  "rounds" : 3,
+  "scenes" : [
+    {
+      "drafted" : 0,
+      "error" : "internalError(underlying: FirebaseAILogic.BackendError(httpResponseCode: 429, message: \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retr",
+      "kept" : 0,
+      "level" : "default",
+      "milliseconds" : 156,
+      "outcome" : "http 429",
+      "position" : 1,
+      "startedAt" : "2026-11-21T16:44:26Z"
+    },
+    {
+      "drafted" : 0,
+      "error" : "internalError(underlying: FirebaseAILogic.BackendError(httpResponseCode: 429, message: \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retr",
+      "kept" : 0,
+      "level" : "LOW",
+      "milliseconds" : 172,
+      "outcome" : "http 429",
+      "position" : 2,
+      "startedAt" : "2026-11-21T16:44:58Z"
+    },
+    {
+      "drafted" : 0,
+      "error" : "internalError(underlying: FirebaseAILogic.BackendError(httpResponseCode: 429, message: \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retr",
+      "kept" : 0,
+      "level" : "MEDIUM",
+      "milliseconds" : 170,
+      "outcome" : "http 429",
+      "position" : 3,
+      "startedAt" : "2026-11-21T16:45:29Z"
+    }
+  ],
+  "startedAt" : "2026-11-21T16:39:12Z",
+  "timeZone" : "America/Toronto"
+}

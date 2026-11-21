@@ -78,7 +78,8 @@ struct ModelLadder: Sendable, Equatable {
   /// slow model costs one timeout before the fallback, not two.
   var retryAfterTimeout = true
 
-  static let sceneWriter = ModelLadder(primary: "gemini-4-hydrogen", fallbacks: ["gemini-3.5-flash-lite"])
+  /// The listening scene writer: first model from Remote Config (`scene_model`), then the fast model.
+  static var sceneWriter: ModelLadder { CloudModelConfig.sceneLadder() }
 
   /// Upper bound on calls this ladder can make.
   var maxCalls: Int { 1 + primaryRetries + fallbacks.count }

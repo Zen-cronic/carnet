@@ -15,6 +15,7 @@
 		1A57C8A03CAD63D6EF610DB4 /* ListeningPackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E89A49ACC2FDBE2F361E6CD /* ListeningPackTests.swift */; };
 		1D5BE63E805E77D58096BCB8 /* PastMistakesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63CB74A4108D6183DB9EE72C /* PastMistakesTests.swift */; };
 		1DE1319880862691932F1A49 /* ListenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E72E97283D8CB901A3BF456E /* ListenView.swift */; };
+		1EA6185B1B0D15B58924B4BE /* AITrace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 136226699C934929EC62F2A6 /* AITrace.swift */; };
 		1EE2DA024BCD18E385EDF1A3 /* ListeningPack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59BDBAD4846A256C6848B2E8 /* ListeningPack.swift */; };
 		1F430798C7E9FD0711C71D58 /* ListeningLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F0E412E57A3647527265CF4 /* ListeningLibrary.swift */; };
 		206A6F7C4054F942AC62590F /* SceneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 165D31064D87CF5ADF843AEC /* SceneView.swift */; };
@@ -90,8 +91,10 @@
 		D1EE01DB98F2B8264199D802 /* ClipFeeder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC9BA10DFE48C1F1E643714 /* ClipFeeder.swift */; };
 		D42B24222896EA9A0AB02904 /* LexiconTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F2525A62B385B990B2904D1 /* LexiconTools.swift */; };
 		D5A76E5CD2DD3B41B01BDA0E /* CallReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74E387E73B29A4B18C75230B /* CallReview.swift */; };
+		E0AE1FCD946C7C70E02BBFC5 /* AITraceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 245F74BBA15C18449E323EA7 /* AITraceTests.swift */; };
 		E118D5D520465E87250190E0 /* FirebasePerformance in Frameworks */ = {isa = PBXBuildFile; productRef = 903F31A09C7D9056A2436B1C /* FirebasePerformance */; };
 		E380A3780168E0635828AA0E /* Gabarito-Variable.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FDF5BB371895F918ACC710B3 /* Gabarito-Variable.ttf */; };
+		E543B9F1E0CA3A7AA788A68E /* CloudModelConfigTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF41331F8832E1F9F98C721D /* CloudModelConfigTests.swift */; };
 		E56D010BEEBD8ECF37115B36 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = B70D777186299037424DB55E /* FirebaseFirestore */; };
 		E714A925EADF473ECF501BB5 /* CheckResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E2256DFE58677F47C6D9A4B /* CheckResult.swift */; };
 		EC0AA06FB61AAC353A056550 /* QuestionMeasures.swift in Sources */ = {isa = PBXBuildFile; fileRef = E208EDEBCB11337666B75B09 /* QuestionMeasures.swift */; };
@@ -99,6 +102,7 @@
 		F291E3D5721F9CD80FA4D670 /* PastMistakes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B9098C15433A13F3A7EF109 /* PastMistakes.swift */; };
 		F91C561B722F5120DCED6785 /* PackBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76BA3C456A6227F5763BD51E /* PackBuilder.swift */; };
 		FA790F288D2C3E8EF6B2A8FA /* ChallengeSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23EFD30AA9C04E671EFED788 /* ChallengeSheet.swift */; };
+		FD558890FA2736502E85A35A /* ThinkingRun.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66C3C1E53E2AEC95307AFE72 /* ThinkingRun.swift */; };
 		FF9E0FC6BA0E3B9D4F0E0419 /* WeeklyPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4221374AE2824EDF1B915B2 /* WeeklyPlan.swift */; };
 		FFBA49A0B607C5F23F7B2D70 /* FirebaseAILogic in Frameworks */ = {isa = PBXBuildFile; productRef = B392F41E7DF289B958D1A29A /* FirebaseAILogic */; };
 /* End PBXBuildFile section */
@@ -115,6 +119,7 @@
 
 /* Begin PBXFileReference section */
 		05E937E33CEAF08BEC95B033 /* ResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultView.swift; sourceTree = "<group>"; };
+		136226699C934929EC62F2A6 /* AITrace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AITrace.swift; sourceTree = "<group>"; };
 		094DBBECC2150972032DEFD3 /* lexicon-fr.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "lexicon-fr.json"; sourceTree = "<group>"; };
 		149D1B85743E3F5873FA8742 /* ProjectLine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectLine.swift; sourceTree = "<group>"; };
 		165D31064D87CF5ADF843AEC /* SceneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneView.swift; sourceTree = "<group>"; };
@@ -124,6 +129,7 @@
 		1BD016A51ACC2D5D8F3AB6A9 /* SpeakView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeakView.swift; sourceTree = "<group>"; };
 		1E973CE225E349EB5DE036FF /* CarnetApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarnetApp.swift; sourceTree = "<group>"; };
 		23EFD30AA9C04E671EFED788 /* ChallengeSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChallengeSheet.swift; sourceTree = "<group>"; };
+		245F74BBA15C18449E323EA7 /* AITraceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AITraceTests.swift; sourceTree = "<group>"; };
 		258FC58EB5FF68B7BBF7B0CD /* SpeakScenario.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeakScenario.swift; sourceTree = "<group>"; };
 		26AC1ADAF2B880FB32205EEC /* WhyPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhyPresentation.swift; sourceTree = "<group>"; };
 		28B9EEEC5E8263CA2221BA97 /* FirebaseSetupTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseSetupTests.swift; sourceTree = "<group>"; };
@@ -150,6 +156,7 @@
 		60403AF632476CDB7AE45490 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		63CB74A4108D6183DB9EE72C /* PastMistakesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PastMistakesTests.swift; sourceTree = "<group>"; };
 		6691DA53F054C17944DEC439 /* WeeklyPlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyPlanView.swift; sourceTree = "<group>"; };
+		66C3C1E53E2AEC95307AFE72 /* ThinkingRun.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThinkingRun.swift; sourceTree = "<group>"; };
 		6B1CF486DA08BF6D72E5692E /* HeardFacts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeardFacts.swift; sourceTree = "<group>"; };
 		6BBADB9DB830BE4E6C0BBABF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		73A74F6ECA01D55B09F5F1FB /* LedgerStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerStore.swift; sourceTree = "<group>"; };
@@ -182,6 +189,7 @@
 		C519A14C7CD2C58191F37347 /* sentences.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = sentences.json; sourceTree = "<group>"; };
 		C554AD1E12F3F65A3ED057DA /* LineExplainSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LineExplainSheet.swift; sourceTree = "<group>"; };
 		C7D14F28EA3022D822B1F804 /* PackStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackStore.swift; sourceTree = "<group>"; };
+		CF41331F8832E1F9F98C721D /* CloudModelConfigTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudModelConfigTests.swift; sourceTree = "<group>"; };
 		D614D09406AA64B4B679E003 /* FirebaseSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseSetup.swift; sourceTree = "<group>"; };
 		D80C56D43F16E5724F5E44D3 /* SpeechEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechEngine.swift; sourceTree = "<group>"; };
 		D8AD788B14B20D46E4A8ED35 /* LedgerSeed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerSeed.swift; sourceTree = "<group>"; };
@@ -275,6 +283,7 @@
 		1CF115C174AA3FBC30B5F858 /* Setup */ = {
 			isa = PBXGroup;
 			children = (
+				136226699C934929EC62F2A6 /* AITrace.swift */,
 				7BD6ED8A369C6765EC34717A /* CloudModelConfig.swift */,
 				D614D09406AA64B4B679E003 /* FirebaseSetup.swift */,
 			);
@@ -360,6 +369,7 @@
 				9AC9BA10DFE48C1F1E643714 /* ClipFeeder.swift */,
 				165D96FF595C3704539A9EE6 /* KillTestRunner.swift */,
 				82E606FCBFD0A0EF02DF31AF /* PlanRun.swift */,
+				66C3C1E53E2AEC95307AFE72 /* ThinkingRun.swift */,
 				F8C9300AB45EE5C00B00C167 /* SpeakingRun.swift */,
 			);
 			path = Eval;
@@ -431,9 +441,11 @@
 		C3E012BEDB954684B384F731 /* CarnetTests */ = {
 			isa = PBXGroup;
 			children = (
+				245F74BBA15C18449E323EA7 /* AITraceTests.swift */,
 				F935035D4E7138397CFDB74A /* AnswerCheckerTests.swift */,
 				41BF9D36160DB2ED6B70BE13 /* CallReviewTests.swift */,
 				82993C075528D8EEFE9B116C /* CheckPresentationTests.swift */,
+				CF41331F8832E1F9F98C721D /* CloudModelConfigTests.swift */,
 				28B9EEEC5E8263CA2221BA97 /* FirebaseSetupTests.swift */,
 				991F4841173B3B16A5D89084 /* LedgerAccountTests.swift */,
 				7BFB8AEBCC4AAAFAFA4AC466 /* LedgerTests.swift */,
@@ -603,6 +615,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1EA6185B1B0D15B58924B4BE /* AITrace.swift in Sources */,
 				8982FAE1C21A60324CEF549D /* AnswerChecker.swift in Sources */,
 				403315428E4017F76E3A29FA /* AudioFiles.swift in Sources */,
 				D5A76E5CD2DD3B41B01BDA0E /* CallReview.swift in Sources */,
@@ -664,6 +677,7 @@
 				085AB63489EEF3EF05F69C7D /* SpeakingRun.swift in Sources */,
 				D1B9A389682B0E30571C5B51 /* SpeechEngine.swift in Sources */,
 				5355D9156F42AD009123CC75 /* Theme.swift in Sources */,
+				FD558890FA2736502E85A35A /* ThinkingRun.swift in Sources */,
 				FF9E0FC6BA0E3B9D4F0E0419 /* WeeklyPlan.swift in Sources */,
 				233EBE566621F8BAA4C86E82 /* WeeklyPlanView.swift in Sources */,
 				3132F91662DB3C6598BA864D /* WeeklyPlanner.swift in Sources */,
@@ -677,9 +691,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E0AE1FCD946C7C70E02BBFC5 /* AITraceTests.swift in Sources */,
 				22DCAA66E323CB6C1AFC5A4D /* AnswerCheckerTests.swift in Sources */,
 				7236D847D4CBA8282BCF0EDD /* CallReviewTests.swift in Sources */,
 				72CF8DB4E21F40AB8AC3DF46 /* CheckPresentationTests.swift in Sources */,
+				E543B9F1E0CA3A7AA788A68E /* CloudModelConfigTests.swift in Sources */,
 				6D9B9967B6F4153A178FAC86 /* FirebaseSetupTests.swift in Sources */,
 				3DF20D490B6F0D50457E3331 /* LedgerAccountTests.swift in Sources */,
 				5BE72361FA4BC8FCF2DA0B37 /* LedgerTests.swift in Sources */,

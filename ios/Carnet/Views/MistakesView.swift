@@ -332,7 +332,7 @@ struct MistakeRow: View {
   }
 }
 
-/// Where the notebook is kept, in plain words, and that it never goes to a model.
+/// Where the notebook is kept, in plain words, and what of it goes to a model (only the weekly plan's summary).
 struct SyncFooter: View {
   let place: LedgerPlace
   let pending: Bool
