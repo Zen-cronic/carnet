@@ -104,6 +104,29 @@ struct SpeakingMeasureTests {
     #expect(pace.pauseAfter == "avez-vous")
   }
 
+  @Test func theTimeBetweenTwoRecordingsIsNeitherSpeakingNorAPause() throws {
+    // The learner asks one question, stops the microphone, then records the next. Each recording starts
+    // its own clock; the gap between them is not a pause they made.
+    let first = [
+      HeardWord(text: "Avez-vous", start: 0.2, end: 0.7),
+      HeardWord(text: "des", start: 1.0, end: 1.2),
+      HeardWord(text: "horaires", start: 1.3, end: 1.8),
+    ]
+    let second = [
+      HeardWord(text: "Quel", start: 0.9, end: 1.2),
+      HeardWord(text: "est", start: 1.3, end: 1.5),
+      HeardWord(text: "salaire", start: 1.9, end: 2.4),
+    ]
+    let pace = try #require(SpeakingPace(recordings: [first, second]))
+    #expect(pace.words == 6)
+    #expect(abs(pace.seconds - 3.1) < 0.001)
+    #expect(pace.wordsPerMinute == 116)
+    #expect(abs(pace.longestPause - 0.4) < 0.001)
+    #expect(pace.pauseAfter == "est")
+    // One recording measures as before.
+    #expect(SpeakingPace(recordings: [first]) == SpeakingPace(first))
+  }
+
   @Test func noPaceWithoutTimings() {
     #expect(SpeakingPace([]) == nil)
     #expect(SpeakingPace([HeardWord(text: "Bonjour", start: 0, end: 0.4)]) == nil)
