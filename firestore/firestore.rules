@@ -1,6 +1,7 @@
 rules_version = '2';
 
-// Carnet keeps one notebook per anonymous account: the mistakes it noted and the challenges it sent.
+// Carnet keeps one notebook per anonymous account: the mistakes it noted, the challenges it sent and the
+// weekly plans made from it.
 // Only the signed-in owner of users/{userId} can read or write under it. Everything else is denied.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -70,6 +71,19 @@ service cloud.firestore {
         && data.updatedAt >= data.createdAt;
     }
 
+    // A weekly plan: the plan as one JSON string, and beside it what the rules check.
+    function validPlan(data) {
+      return data.keys().hasOnly(['model', 'requestedModel', 'usedFallback', 'mistakesRead', 'days', 'createdAt', 'body'])
+        && data.keys().hasAll(['model', 'requestedModel', 'usedFallback', 'mistakesRead', 'days', 'createdAt', 'body'])
+        && shortString(data.model, 60)
+        && shortString(data.requestedModel, 60)
+        && data.usedFallback is bool
+        && data.mistakesRead is int && data.mistakesRead >= 0 && data.mistakesRead <= 100000
+        && data.days is int && data.days >= 1 && data.days <= 366
+        && pastTime(data.createdAt)
+        && shortString(data.body, 30000);
+    }
+
     match /users/{userId}/mistakes/{id} {
       allow get, list: if isOwner(userId);
       allow create: if isOwner(userId) && mistakeId(id) && validMistake(request.resource.data);
@@ -91,6 +105,14 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys()
              .hasOnly(['status', 'outcome', 'settled', 'model', 'updatedAt', 'createdAt'])
         && sameMoment(request.resource.data.createdAt, resource.data.createdAt);
+      allow delete: if isOwner(userId);
+    }
+
+    // One plan per ISO week ("2026-W47"); planning again in the same week replaces it.
+    match /users/{userId}/plans/{weekId} {
+      allow get, list: if isOwner(userId);
+      allow create, update: if isOwner(userId) && weekId.matches('^[0-9]{4}-W[0-9]{2}$')
+        && validPlan(request.resource.data);
       allow delete: if isOwner(userId);
     }
 

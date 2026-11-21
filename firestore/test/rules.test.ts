@@ -14,6 +14,7 @@ const OWNER = "anon-owner";
 const OTHER = "anon-other";
 const MISTAKE_ID = "w_0123456789abcdef";
 const CHALLENGE_ID = "8F0E2B4C-1D3A-4E5F-9A8B-7C6D5E4F3A2B";
+const WEEK_ID = "2026-W47";
 
 let env: RulesTestEnvironment;
 
@@ -61,10 +62,24 @@ function challenge(overrides: Record<string, unknown> = {}) {
   };
 }
 
+function plan(overrides: Record<string, unknown> = {}) {
+  return {
+    model: "gemini-4-hydrogen",
+    requestedModel: "gemini-4-hydrogen",
+    usedFallback: false,
+    mistakesRead: 25,
+    days: 30,
+    createdAt: now(),
+    body: JSON.stringify({ weekId: WEEK_ID, focus: [{ ref: "R1", word: "ordinateur" }] }),
+    ...overrides,
+  };
+}
+
 const owner = () => env.authenticatedContext(OWNER).firestore();
 const other = () => env.authenticatedContext(OTHER).firestore();
 const nobody = () => env.unauthenticatedContext().firestore();
 const mistakeRef = (db: ReturnType<typeof owner>, uid = OWNER, id = MISTAKE_ID) => doc(db, `users/${uid}/mistakes/${id}`);
+const planRef = (db: ReturnType<typeof owner>, uid = OWNER, id = WEEK_ID) => doc(db, `users/${uid}/plans/${id}`);
 const challengeRef = (db: ReturnType<typeof owner>, uid = OWNER, id = CHALLENGE_ID) => doc(db, `users/${uid}/challenges/${id}`);
 
 before(async () => {
@@ -249,5 +264,44 @@ describe("challenges", () => {
     await assertFails(setDoc(challengeRef(owner()), challenge({ mistakeId: "../other" })));
     await seedChallenge();
     await assertFails(updateDoc(challengeRef(owner()), { status: "hacked" }));
+  });
+});
+
+describe("weekly plans", () => {
+  test("the owner saves a plan, reads it back and plans again the same week", async () => {
+    await assertSucceeds(setDoc(planRef(owner()), plan()));
+    await assertSucceeds(getDoc(planRef(owner())));
+    await assertSucceeds(getDocs(collection(owner(), `users/${OWNER}/plans`)));
+    await assertSucceeds(setDoc(planRef(owner()), plan({ model: "gemini-3.5-flash-lite", usedFallback: true })));
+    await assertSucceeds(deleteDoc(planRef(owner())));
+  });
+
+  test("another user or a signed-out request can't read or write it", async () => {
+    await assertSucceeds(setDoc(planRef(owner()), plan()));
+    await assertFails(getDoc(planRef(other())));
+    await assertFails(getDocs(collection(other(), `users/${OWNER}/plans`)));
+    await assertFails(setDoc(planRef(other()), plan()));
+    await assertFails(getDoc(planRef(nobody())));
+    await assertFails(setDoc(planRef(nobody()), plan()));
+  });
+
+  test("the id must be an ISO week", async () => {
+    await assertFails(setDoc(planRef(owner(), OWNER, "this-week"), plan()));
+    await assertFails(setDoc(planRef(owner(), OWNER, "2026-47"), plan()));
+    await assertSucceeds(setDoc(planRef(owner(), OWNER, "2026-W01"), plan()));
+  });
+
+  test("rejects unknown or missing fields, wrong types and oversized plans", async () => {
+    await assertFails(setDoc(planRef(owner()), { ...plan(), email: "a@b.c" }));
+    const { body: _body, ...noBody } = plan();
+    await assertFails(setDoc(planRef(owner()), noBody));
+    await assertFails(setDoc(planRef(owner()), plan({ usedFallback: "no" })));
+    await assertFails(setDoc(planRef(owner()), plan({ mistakesRead: 2.5 })));
+    await assertFails(setDoc(planRef(owner()), plan({ mistakesRead: -1 })));
+    await assertFails(setDoc(planRef(owner()), plan({ days: 0 })));
+    await assertFails(setDoc(planRef(owner()), plan({ model: "m".repeat(61) })));
+    await assertFails(setDoc(planRef(owner()), plan({ body: "x".repeat(30001) })));
+    await assertFails(setDoc(planRef(owner()), plan({ createdAt: Timestamp.fromMillis(Date.now() + 3 * 3600_000) })));
+    await assertSucceeds(setDoc(planRef(owner()), plan({ body: "x".repeat(30000) })));
   });
 });
