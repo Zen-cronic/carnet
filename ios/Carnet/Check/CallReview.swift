@@ -346,10 +346,18 @@ enum ReviewCopy {
     }
   }
 
-  /// "Reviewed in the cloud by gemini-4-hydrogen, checked against a French dictionary".
+  /// "Reviewed in the cloud by gemini-4-hydrogen, checked against a French dictionary". Always names the
+  /// model that answered; `asked` is the model the order asks first.
   static func source(model: String, asked: String) -> String {
-    let fallback = model == asked ? "" : " (\(asked) was busy)"
-    return "Reviewed in the cloud by \(model)\(fallback), checked against a French dictionary"
+    let note: String = if model == asked {
+      ""
+    } else if CallReviewer.Order.allCases.contains(where: { CallReviewer.Plan($0).ladder.primary == asked && CallReviewer.Plan($0).escalation == model }) {
+      // The fast model was asked first and could not settle it, so the newest model was asked again.
+      " after \(asked) couldn't settle it"
+    } else {
+      " (\(asked) was busy)"
+    }
+    return "Reviewed in the cloud by \(model)\(note), checked against a French dictionary"
   }
 
   static func took(milliseconds: Int) -> String {

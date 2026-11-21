@@ -214,6 +214,194 @@ struct CallReviewTests {
     }
   }
 
+  // Review orders (eval/prereg/var-latency-2026-11-21.md), with a model scripted per name
+
+  final class ModelScript: RefereeCalling, @unchecked Sendable {
+    enum Reply {
+      case json(String)
+      case error(any Error)
+      /// Never answers on its own; only a deadline ends it.
+      case hang
+    }
+
+    private let lock = NSLock()
+    private var replies: [String: [Reply]]
+    private(set) var asked: [String] = []
+    /// The request timeout each call carried (nil: the referee's own).
+    private(set) var timeouts: [Duration?] = []
+
+    init(_ replies: [String: [Reply]]) { self.replies = replies }
+
+    func ask(model: String, prompt: String) async throws -> (text: String, modelVersion: String?) {
+      try await answer(model: model, timeout: nil)
+    }
+
+    func ask(model: String, prompt: String, timeout: Duration) async throws -> (text: String, modelVersion: String?) {
+      try await answer(model: model, timeout: timeout)
+    }
+
+    private func answer(model: String, timeout: Duration?) async throws -> (text: String, modelVersion: String?) {
+      let next: Reply = lock.withLock {
+        asked.append(model)
+        timeouts.append(timeout)
+        guard var list = replies[model], !list.isEmpty else { return .error(URLError(.badServerResponse)) }
+        let first = list.removeFirst()
+        replies[model] = list
+        return first
+      }
+      switch next {
+      case let .json(text): return (text, model + "-001")
+      case let .error(error): throw error
+      case .hang:
+        try await Task.sleep(for: .seconds(30))
+        throw URLError(.badServerResponse)
+      }
+    }
+  }
+
+  private static let busy = NSError(domain: CloudFailure.firebaseErrorDomain, code: 503)
+  private static let rateLimited = NSError(domain: CloudFailure.firebaseErrorDomain, code: 429)
+  private static let unsureJSON = #"{"facts":[],"verdict":"unsure","correction":"","explanation":"It depends."}"#
+  /// The fast model upholds the wrong call on a fact the dictionary corrects (garage is masculine).
+  private static let wrongFactJSON = #"{"facts":[{"kind":"gender","word":"garage","value":"féminin","tense":"","person":0}],"verdict":"stands","correction":"la garage","explanation":"Garage is feminine."}"#
+
+  private func reviewer(_ order: CallReviewer.Order, _ script: ModelScript, deadline: Duration? = nil) -> CallReviewer {
+    var plan = CallReviewer.Plan(order)
+    if let deadline { plan.timeouts = plan.timeouts.mapValues { _ in deadline } }
+    return CallReviewer(referee: script, clock: NoSleep(), plan: plan)
+  }
+
+  @Test func theOrdersAreTheOnesPreRegistered() {
+    #expect(CallReviewer.defaultOrder == .newestWithRetry)
+    #expect(CallReviewer.Order.allCases.map(\.rawValue) == ["A", "B", "C"])
+    let a = CallReviewer.Plan(.newestWithRetry)
+    #expect(a.ladder == ModelLadder(primary: "gemini-4-hydrogen", fallbacks: ["gemini-3.5-flash-lite"], primaryRetries: 1, backoff: .seconds(4)))
+    #expect(a.timeouts.isEmpty)
+    #expect(a.escalation == nil)
+    let b = CallReviewer.Plan(.newestShortTimeout)
+    #expect(b.ladder.primary == "gemini-4-hydrogen")
+    #expect(b.ladder.primaryRetries == 0)
+    #expect(b.timeouts == ["gemini-4-hydrogen": .seconds(20)])
+    #expect(b.models == ["gemini-4-hydrogen", "gemini-3.5-flash-lite"])
+    let c = CallReviewer.Plan(.fastFirst)
+    #expect(c.ladder == ModelLadder(primary: "gemini-3.5-flash-lite", fallbacks: [], primaryRetries: 0))
+    #expect(c.timeouts == ["gemini-4-hydrogen": .seconds(20)])
+    #expect(c.models == ["gemini-3.5-flash-lite", "gemini-4-hydrogen"])
+    // Tests run with no -reviewOrder, so the app's order is the default.
+    #expect(CallReviewer.configuredOrder == CallReviewer.defaultOrder)
+    #expect(CallReviewer.ladder == CallReviewer.Plan(CallReviewer.defaultOrder).ladder)
+  }
+
+  @Test func orderAKeepsItsRetryAndTheRefereesOwnTimeout() async throws {
+    let script = ModelScript(["gemini-4-hydrogen": [.error(Self.busy), .error(Self.busy)], "gemini-3.5-flash-lite": [.json(Self.overturnJSON)]])
+    let r = try await reviewer(.newestWithRetry, script).review(wrongCall)
+    #expect(script.asked == ["gemini-4-hydrogen", "gemini-4-hydrogen", "gemini-3.5-flash-lite"])
+    #expect(script.timeouts == [nil, nil, nil])
+    #expect(r.model == "gemini-3.5-flash-lite")
+  }
+
+  @Test func orderBDoesNotRetryTheNewestModel() async throws {
+    let script = ModelScript(["gemini-4-hydrogen": [.error(Self.busy)], "gemini-3.5-flash-lite": [.json(Self.overturnJSON)]])
+    let r = try await reviewer(.newestShortTimeout, script).review(wrongCall)
+    #expect(script.asked == ["gemini-4-hydrogen", "gemini-3.5-flash-lite"])
+    #expect(script.timeouts == [.seconds(20), nil])
+    #expect(r.model == "gemini-3.5-flash-lite")
+    #expect(r.attempts.map(\.outcome) == ["http 503", "ok"])
+    #expect(r.decision.outcome == .overturned)
+  }
+
+  @Test func orderBStopsWaitingOnTheNewestModelAtItsDeadline() async throws {
+    let script = ModelScript(["gemini-4-hydrogen": [.hang], "gemini-3.5-flash-lite": [.json(Self.overturnJSON)]])
+    let started = ContinuousClock.now
+    let r = try await reviewer(.newestShortTimeout, script, deadline: .milliseconds(100)).review(wrongCall)
+    #expect(ContinuousClock.now - started < .seconds(5))
+    #expect(script.asked == ["gemini-4-hydrogen", "gemini-3.5-flash-lite"])
+    #expect(r.attempts.map(\.outcome) == ["timeout", "ok"])
+    #expect(r.model == "gemini-3.5-flash-lite")
+    #expect(ReviewCopy.source(model: r.model, asked: "gemini-4-hydrogen") == "Reviewed in the cloud by gemini-3.5-flash-lite (gemini-4-hydrogen was busy), checked against a French dictionary")
+  }
+
+  @Test func orderCAsksOnlyTheFastModelWhenItsReviewIsDecided() async throws {
+    let script = ModelScript(["gemini-3.5-flash-lite": [.json(Self.overturnJSON)]])
+    let r = try await reviewer(.fastFirst, script).review(wrongCall)
+    #expect(script.asked == ["gemini-3.5-flash-lite"])
+    #expect(r.model == "gemini-3.5-flash-lite")
+    #expect(r.decision.outcome == .overturned)
+    #expect(ReviewCopy.source(model: r.model, asked: "gemini-3.5-flash-lite") == "Reviewed in the cloud by gemini-3.5-flash-lite, checked against a French dictionary")
+  }
+
+  @Test func orderCAsksTheNewestModelWhenTheFastOneIsUnsure() async throws {
+    let script = ModelScript(["gemini-3.5-flash-lite": [.json(Self.unsureJSON)], "gemini-4-hydrogen": [.json(Self.overturnJSON)]])
+    let r = try await reviewer(.fastFirst, script).review(wrongCall)
+    #expect(script.asked == ["gemini-3.5-flash-lite", "gemini-4-hydrogen"])
+    #expect(script.timeouts == [nil, .seconds(20)])
+    #expect(r.model == "gemini-4-hydrogen")
+    #expect(r.modelVersion == "gemini-4-hydrogen-001")
+    #expect(r.attempts.map(\.model) == ["gemini-3.5-flash-lite", "gemini-4-hydrogen"])
+    #expect(r.decision.outcome == .overturned)
+    #expect(ReviewCopy.source(model: r.model, asked: "gemini-3.5-flash-lite") == "Reviewed in the cloud by gemini-4-hydrogen after gemini-3.5-flash-lite couldn't settle it, checked against a French dictionary")
+  }
+
+  @Test func orderCAsksTheNewestModelWhenTheFastOneFailsTheDictionaryGate() async throws {
+    let script = ModelScript(["gemini-3.5-flash-lite": [.json(Self.wrongFactJSON)], "gemini-4-hydrogen": [.json(Self.overturnJSON)]])
+    let r = try await reviewer(.fastFirst, script).review(wrongCall)
+    #expect(script.asked == ["gemini-3.5-flash-lite", "gemini-4-hydrogen"])
+    #expect(r.model == "gemini-4-hydrogen")
+    #expect(r.answer.verdict == "overturned")
+    #expect(r.decision.outcome == .overturned)
+  }
+
+  @Test func orderCAsksTheNewestModelWhenTheFastOneIsUnavailable() async throws {
+    let script = ModelScript(["gemini-3.5-flash-lite": [.error(Self.rateLimited)], "gemini-4-hydrogen": [.json(Self.overturnJSON)]])
+    let r = try await reviewer(.fastFirst, script).review(wrongCall)
+    #expect(script.asked == ["gemini-3.5-flash-lite", "gemini-4-hydrogen"])
+    #expect(r.attempts.map(\.outcome) == ["http 429", "ok"])
+    #expect(r.model == "gemini-4-hydrogen")
+  }
+
+  @Test func orderCKeepsTheFastModelsInconclusiveReviewWhenTheNewestTimesOut() async throws {
+    let script = ModelScript(["gemini-3.5-flash-lite": [.json(Self.unsureJSON)], "gemini-4-hydrogen": [.hang]])
+    let r = try await reviewer(.fastFirst, script, deadline: .milliseconds(100)).review(wrongCall)
+    #expect(r.model == "gemini-3.5-flash-lite")
+    #expect(r.decision.outcome == .inconclusive)
+    #expect(r.decision.reason == .refereeUnsure)
+    #expect(r.attempts.map(\.outcome) == ["ok", "timeout"])
+  }
+
+  @Test func orderCFailsOnlyWhenNeitherModelAnswers() async {
+    let script = ModelScript(["gemini-3.5-flash-lite": [.error(Self.busy)], "gemini-4-hydrogen": [.error(Self.rateLimited)]])
+    do {
+      _ = try await reviewer(.fastFirst, script).review(wrongCall)
+      Issue.record("expected the review to fail")
+    } catch let error as LadderError {
+      #expect(error.attempts.map(\.outcome) == ["http 503", "http 429"])
+      #expect(error.failure == .modelUnavailable("http 429"))
+    } catch {
+      Issue.record("unexpected error \(error)")
+    }
+  }
+
+  @Test func orderCStopsAtOnceOffline() async {
+    let script = ModelScript(["gemini-3.5-flash-lite": [.error(URLError(.notConnectedToInternet))], "gemini-4-hydrogen": [.json(Self.overturnJSON)]])
+    do {
+      _ = try await reviewer(.fastFirst, script).review(wrongCall)
+      Issue.record("expected the review to fail offline")
+    } catch let error as LadderError {
+      #expect(error.failure == .offline)
+      #expect(script.asked == ["gemini-3.5-flash-lite"])
+    } catch {
+      Issue.record("unexpected error \(error)")
+    }
+  }
+
+  @Test func aDeadlineReturnsTheAnswerWhenItComesInTime() async throws {
+    let value = try await CallReviewer.withDeadline(.seconds(5)) { 42 }
+    #expect(value == 42)
+    await #expect(throws: URLError.self) {
+      try await CallReviewer.withDeadline(.milliseconds(50)) { try await Task.sleep(for: .seconds(30)); return 1 }
+    }
+  }
+
   @Test func thePromptCarriesTheCallAndItsReasons() {
     let p = CallReviewer.prompt(rightCall)
     #expect(p.contains("Learner's sentence: Je coupe la fromage pour le pique-nique."))
