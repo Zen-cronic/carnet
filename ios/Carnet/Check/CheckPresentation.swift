@@ -851,18 +851,26 @@ enum DiffExplainer {
   /// (élève, livre) settles nothing, so there is none. A noun Lexique uses mostly as an adjective or
   /// determiner (`Lexicon.isModifier`: autre, seul, petite) is the adjective of the word after it, so
   /// "une autre fois" is about "fois"; with no noun or adjective after it, nothing settles the article.
+  /// The word after it must not be a verb form either: "est" and "sort" are nouns too (east, fate), so
+  /// in "la vidéo est drôle" the modifier list would otherwise hand the article to "est".
   static func firstNoun(in words: [String], lexicon: Lexicon) -> Lexicon.NounFact? {
     for (i, word) in words.enumerated() {
       guard let noun = lexicon.lookupNoun(word) else { continue }
       if lexicon.isModifier(word) {
         let next = i + 1 < words.count ? words[i + 1] : nil
-        if let next, lexicon.lookupNoun(next) != nil || lexicon.adjectiveForms(of: next) != nil { continue }
+        if let next, lexicon.lookupNoun(next) != nil || lexicon.adjectiveForms(of: next) != nil,
+           !isVerbForm(next, lexicon: lexicon) { continue }
         return nil
       }
       if noun.gender != "mf" { return noun }
       if lexicon.adjectiveForms(of: word) == nil { return nil }
     }
     return nil
+  }
+
+  /// A form of a verb the dictionary conjugates ("est", "sort", "porte"), or its past participle.
+  static func isVerbForm(_ word: String, lexicon: Lexicon) -> Bool {
+    lexicon.lemmas(of: word).contains { lexicon.verbs[$0] != nil }
   }
 }
 

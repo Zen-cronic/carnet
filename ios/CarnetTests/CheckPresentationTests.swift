@@ -497,6 +497,23 @@ struct CheckPresentationTests {
     #expect(RewriteGuard.head(of: 3, tokens: c, text: "Elle s'est levée tôt", lexicon: lexicon) == nil)
   }
 
+  @Test func aModifierNounNeverHandsTheArticleToTheVerbAfterIt() {
+    // "vidéo" and "voisine" are on the modifier list; "est" (east) and "sort" (fate) are masculine nouns
+    // in the dictionary too. A wrong "la → le" must not be backed by "est is masculine".
+    let input = "La vidéo est drôle."
+    let (checked, report) = AnswerChecker.check(CheckResult(corrected: "Le vidéo est drôle.", mistakes: []))
+    let p = CheckPresentation(input: input, checked: checked, report: report)
+    #expect(p.cards.count == 1)
+    #expect(p.cards.first?.facts.isEmpty == true)
+    #expect(DiffExplainer.explain(wrong: ["ma"], right: ["mon"], following: ["voisine", "sort", "ce"], lexicon: .shared) == nil)
+    #expect(DiffExplainer.explain(wrong: ["la"], right: ["le"], following: ["vidéo", "est", "drôle"], lexicon: .shared) == nil)
+    // The notebook files it by its words, not as the gender of "est".
+    let draft = LedgerMapping.draft(card: p.cards[0], sentence: input, corrected: p.corrected)
+    #expect(draft.rule == .other)
+    // An adjective before the noun is still passed over: "une petite fille".
+    #expect(DiffExplainer.explain(wrong: ["un"], right: ["une"], following: ["petite", "fille"], lexicon: .shared) == "fille is feminine")
+  }
+
   @Test func tokenizerKeepsElisionsApart() {
     #expect(Tokenizer.tokens("J’ai vu l'arbre.").map(\.key) == ["j'", "ai", "vu", "l'", "arbre"])
     #expect(WordDiff.hunks(["a", "b", "c"], ["a", "x", "y", "c"]) == [WordDiff.Hunk(old: 1 ..< 2, new: 1 ..< 3)])
