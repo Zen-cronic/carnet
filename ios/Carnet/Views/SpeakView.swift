@@ -70,7 +70,7 @@ struct SpeakView: View {
     case .editing: onDeviceReady ? (mic.state == .listening ? .writing : .idle) : .asleep
     case .checking: .thinking
     case let .done(check):
-      if check.answer.presentation.chip == .correctedByDictionary { .highlighting }
+      if check.answer.presentation.chip == .correctedByDictionary || !check.answer.presentation.upheld.isEmpty { .highlighting }
       else if check.answer.presentation.isClean, check.offRegister.isEmpty { .happy }
       else { .spotted }
     case .failed: .failed

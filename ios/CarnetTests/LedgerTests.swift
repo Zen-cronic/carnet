@@ -462,6 +462,18 @@ struct LedgerTests {
     #expect(resumed == 1)
   }
 
+  @Test func aChangeTheDictionaryTurnedDownIsNotNoted() {
+    // Write and Speak both note a check through `noteCheck`: the learner's words were right, so nothing goes in.
+    let ledger = MistakeLedger(store: LocalLedgerStore())
+    let p = present("Je range la salle.", corrected: "Je range le salle.", [
+      Mistake(span: "la salle", type: "gender", facts: [GrammarFact(kind: "gender", word: "salle", value: "masculin", tense: "", person: 0)], correction: "le salle", explanation: ""),
+    ])
+    #expect(p.upheld.count == 1)
+    let notes = ledger.noteCheck(p, sentence: "Je range la salle.")
+    #expect(notes.isEmpty)
+    #expect(ledger.entries.isEmpty)
+  }
+
   @Test func aReviewThatCouldNotFinishIsShownWithATryAgain() async {
     let store = LocalLedgerStore()
     let ledger = MistakeLedger(store: store)
