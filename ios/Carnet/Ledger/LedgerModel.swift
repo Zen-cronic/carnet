@@ -163,7 +163,7 @@ enum LedgerMapping {
   /// is one `CheckPresentation.claim` wrote); otherwise the change itself is read against the dictionary.
   static func classify(wrong: String, right: String, facts: [CheckPresentation.FactLine], corrected: String, lexicon: Lexicon = .shared) -> (RuleKind, String) {
     for line in facts where line.status == .checked || line.status.isCorrection || line.status == .fromDictionary {
-      if let parsed = parse(claim: line.text) { return parsed }
+      if let parsed = parse(claim: line.text, lexicon: lexicon) { return parsed }
     }
     let w = Tokenizer.tokens(wrong).map(\.key)
     let r = Tokenizer.tokens(right).map(\.key)
@@ -209,8 +209,8 @@ enum LedgerMapping {
   }
 
   /// Reads back a fact sentence: "bus is masculine", "arriver takes être in the passé composé",
-  /// "venir: veniez (subjonctif)".
-  static func parse(claim text: String) -> (RuleKind, String)? {
+  /// "venir: veniez (subjonctif)", "aller: allées".
+  static func parse(claim text: String, lexicon: Lexicon = .shared) -> (RuleKind, String)? {
     if let r = text.range(of: " is masculine", options: .anchored.union(.backwards)) ?? text.range(of: " is feminine", options: .anchored.union(.backwards)) {
       return (.gender, Lexicon.normalize(String(text[..<r.lowerBound])))
     }
@@ -218,7 +218,15 @@ enum LedgerMapping {
       return (.auxiliary, Lexicon.normalize(String(text[..<r.lowerBound])))
     }
     if let colon = text.firstIndex(of: ":") {
-      return (.form, Lexicon.normalize(String(text[..<colon])))
+      let word = Lexicon.normalize(String(text[..<colon]))
+      // `CheckPresentation.claim` writes agreement and verb-form facts the same way. With no tense, a
+      // participle or an adjective form is an agreement ("aller: allées"), as `classify` reads a change.
+      let value = String(text[text.index(after: colon)...])
+      if !value.contains("("), let last = Tokenizer.tokens(value).last?.key,
+         lexicon.isPastParticiple(last) || lexicon.adjectiveForms(of: last) != nil {
+        return (.agreement, word)
+      }
+      return (.form, word)
     }
     return nil
   }

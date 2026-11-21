@@ -69,6 +69,17 @@ struct LedgerTests {
     #expect(lemma != "bain")
   }
 
+  @Test func anAgreementFactFilesTheCardUnderAgreement() {
+    // The card's fact line for an agreement reads like a verb form ("aller: allées"); it is agreement.
+    let agreed = [CheckPresentation.FactLine(text: "aller: allées", status: .checked)]
+    #expect(LedgerMapping.classify(wrong: "allé", right: "allées", facts: agreed, corrected: "Les étudiantes sont allées à la cantine.") == (.agreement, "aller"))
+    // The same change with no fact on the card lands in the same entry.
+    #expect(LedgerMapping.classify(wrong: "allé", right: "allées", facts: [], corrected: "Les étudiantes sont allées à la cantine.") == (.agreement, "aller"))
+    // A verb form carries its tense and stays a verb form.
+    let form = [CheckPresentation.FactLine(text: "prendre: prennent (present)", status: .checked)]
+    #expect(LedgerMapping.classify(wrong: "prend", right: "prennent", facts: form, corrected: "") == (.form, "prendre"))
+  }
+
   @Test func aFactTheDictionaryStandsBehindDecidesTheRule() {
     let corrected = [CheckPresentation.FactLine(text: "arriver takes être in the passé composé", status: .corrected(modelSaid: "avoir"))]
     #expect(LedgerMapping.classify(wrong: "a", right: "est", facts: corrected, corrected: "") == (.auxiliary, "arriver"))
