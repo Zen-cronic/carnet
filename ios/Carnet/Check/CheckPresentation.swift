@@ -286,9 +286,18 @@ struct CheckPresentation: Equatable {
         let old = inputTokens[h.old.lowerBound].range.lowerBound ..< inputTokens[h.old.upperBound - 1].range.upperBound
         return old.overlaps(spanRange) && !Set(correctedTokens[h.new].map(\.key)).isDisjoint(with: added)
       }
-      guard let first = made.first else { continue }
+      // Only the changes the fact refutes go back. One listed mistake can make two changes ("j'ai entré dans
+      // la salle" → "je suis entré dans le salle"): a wrong "le" doesn't undo the right "je suis", which
+      // stays in the sentence as a change of its own.
+      let refuted = made.filter { k in
+        let h = hunks[k]
+        let after = Array(correctedTokens[h.new.upperBound...].prefix(3).map(\.key))
+        return ChangeRefutation.refutes(kind: record.kind, word: record.word, dictionary: record.dictionary!, wrong: inputTokens[h.old].map(\.key), right: correctedTokens[h.new].map(\.key), following: after, lexicon: lexicon)
+      }
+      let reverting = refuted.isEmpty ? made : refuted
+      guard let first = reverting.first else { continue }
       mistakes.insert(i)
-      for k in made where reverted.insert(k).inserted {
+      for k in reverting where reverted.insert(k).inserted {
         let h = hunks[k]
         edits.append((correctedTokens[h.new.lowerBound].range.lowerBound ..< correctedTokens[h.new.upperBound - 1].range.upperBound, Tokenizer.text(of: Array(inputTokens[h.old]), in: input)))
       }

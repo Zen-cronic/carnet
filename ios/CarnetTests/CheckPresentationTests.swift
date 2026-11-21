@@ -497,6 +497,22 @@ struct CheckPresentationTests {
     #expect(RewriteGuard.head(of: 3, tokens: c, text: "Elle s'est levée tôt", lexicon: lexicon) == nil)
   }
 
+  @Test func turningDownAWrongArticleKeepsTheRightAuxiliaryFixInTheSameMistake() {
+    // One listed mistake makes two changes: a right "je suis" and a wrong "le salle".
+    let input = "Hier, j'ai entré dans la salle."
+    let answer = CheckResult(corrected: "Hier, je suis entré dans le salle.", mistakes: [
+      Mistake(span: "j'ai entré dans la salle", type: "auxiliary", facts: [fact("auxiliary", "entrer", "être"), fact("gender", "salle", "masculin")], correction: "je suis entré dans le salle", explanation: ""),
+    ])
+    let (checked, report) = AnswerChecker.check(answer)
+    let p = CheckPresentation(input: input, checked: checked, report: report)
+    #expect(p.corrected == "Hier, je suis entré dans la salle.")
+    #expect(p.upheld.map(\.words) == ["la salle"])
+    #expect(p.upheld.map(\.rejected) == ["le salle"])
+    #expect(p.cards.map(\.wrong) == ["j'ai"])
+    #expect(p.cards.map(\.right) == ["je suis"])
+    #expect(p.cards.first?.facts.map(\.text) == ["entrer takes être in the passé composé"])
+  }
+
   @Test func aModifierNounNeverHandsTheArticleToTheVerbAfterIt() {
     // "vidéo" and "voisine" are on the modifier list; "est" (east) and "sort" (fate) are masculine nouns
     // in the dictionary too. A wrong "la → le" must not be backed by "est is masculine".
