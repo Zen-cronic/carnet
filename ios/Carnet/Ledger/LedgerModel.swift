@@ -102,14 +102,15 @@ enum LedgerKey {
 enum LedgerMapping {
   /// One draft per correction card. `corrected` is the corrected sentence, for the words after the change.
   static func draft(card: CheckPresentation.Card, sentence: String, corrected: String, lexicon: Lexicon = .shared) -> MistakeDraft {
-    let (rule, lemma) = classify(wrong: card.wrong, right: card.right, facts: card.facts, corrected: corrected, lexicon: lexicon)
+    // The words after the change at the card's own place, not after the first "le" in the sentence.
+    let after = ChangeSite.following(wrong: card.wrong, right: card.right, sentence: sentence, corrected: corrected, at: card.at)
+    let (rule, lemma) = classify(wrong: card.wrong, right: card.right, facts: card.facts, corrected: corrected, following: after.map(\.key), lexicon: lexicon)
     let fact = card.facts.first { $0.status == .checked || $0.status.isCorrection || $0.status == .fromDictionary }?.text ?? ""
     var wrong = card.wrong, right = card.right
     // "la → le" reads better in the notebook as "la bus → le bus": add the noun the article goes with.
     if rule == .gender, !wrong.isEmpty, !right.isEmpty,
        !Tokenizer.tokens(right).contains(where: { lexicon.lookupNoun($0.key)?.lemma == lemma }),
-       let range = Tokenizer.find(right, in: corrected),
-       let next = Tokenizer.tokens(String(corrected[range.upperBound...])).first,
+       let next = after.first,
        lexicon.lookupNoun(next.key)?.lemma == lemma {
       wrong += " " + next.text
       right += " " + next.text
@@ -161,14 +162,16 @@ enum LedgerMapping {
 
   /// The rule and the word it is about. A fact the dictionary stands behind decides first (its sentence
   /// is one `CheckPresentation.claim` wrote); otherwise the change itself is read against the dictionary.
-  static func classify(wrong: String, right: String, facts: [CheckPresentation.FactLine], corrected: String, lexicon: Lexicon = .shared) -> (RuleKind, String) {
+  /// `following` is the words after the change in the corrected sentence (`ChangeSite`); without it, the
+  /// words after the first place `right` appears.
+  static func classify(wrong: String, right: String, facts: [CheckPresentation.FactLine], corrected: String, following given: [String]? = nil, lexicon: Lexicon = .shared) -> (RuleKind, String) {
     for line in facts where line.status == .checked || line.status.isCorrection || line.status == .fromDictionary {
       if let parsed = parse(claim: line.text, lexicon: lexicon) { return parsed }
     }
     let w = Tokenizer.tokens(wrong).map(\.key)
     let r = Tokenizer.tokens(right).map(\.key)
-    var following: [String] = []
-    if !right.isEmpty, let range = Tokenizer.find(right, in: corrected) {
+    var following: [String] = given.map { Array($0.prefix(3)) } ?? []
+    if given == nil, !right.isEmpty, let range = Tokenizer.find(right, in: corrected) {
       following = Array(Tokenizer.tokens(String(corrected[range.upperBound...])).prefix(3).map(\.key))
     }
     let ws = Set(w), rs = Set(r)

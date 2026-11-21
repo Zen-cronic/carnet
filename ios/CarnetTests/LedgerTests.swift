@@ -112,6 +112,20 @@ struct LedgerTests {
     #expect(lemma != "bain")
   }
 
+  @Test func aCardIsFiledByTheWordsAfterItsOwnPlace() {
+    // A wrong "la → le" before "clé", on a card with no fact. The sentence has an earlier "le", before
+    // "stylo": the learner never wrote "la stylo", so the notebook must not file it under "stylo".
+    let sentence = "Il a le stylo et la clé."
+    let corrected = "Il a le stylo et le clé."
+    let placed = CheckPresentation.Card(id: 0, wrong: "la", right: "le", explanation: nil, facts: [], source: .diff, at: 5)
+    let d = LedgerMapping.draft(card: placed, sentence: sentence, corrected: corrected)
+    #expect(d.lemma != "stylo")
+    #expect(d.wrong == "la")
+    #expect(d.right == "le")
+    // Without a recorded place, where the two sentences differ finds it.
+    #expect(LedgerMapping.draft(card: card("la", "le"), sentence: sentence, corrected: corrected).lemma != "stylo")
+  }
+
   @Test func anAgreementFactFilesTheCardUnderAgreement() {
     // The card's fact line for an agreement reads like a verb form ("aller: allées"); it is agreement.
     let agreed = [CheckPresentation.FactLine(text: "aller: allées", status: .checked)]

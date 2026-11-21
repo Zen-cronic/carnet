@@ -254,6 +254,23 @@ struct CallReviewTests {
     }
   }
 
+  @Test func aRightOverturnIsNotBlockedByTheSameArticleEarlierInTheSentence() {
+    // The check wrote "le clé"; the sentence's first "le" is before "stylo". Putting "la" back is right,
+    // and "stylo is masculine" says nothing about it.
+    let call = ReviewCall(sentence: "Il a le stylo et la clé.", corrected: "Il a le stylo et le clé.", wrong: "la", right: "le", at: 5)
+    let answer = RefereeAnswer(verdict: "overturned", correction: "la", facts: [], explanation: "")
+    #expect(ReviewGate.dictionaryBacking(call) == nil)
+    let d = ReviewGate.decide(call: call, answer: answer)
+    #expect(d.outcome == .overturned)
+    #expect(d.learnersWords)
+    // A challenge read back from the notebook has no word index: where the sentences differ finds it.
+    let stored = ReviewCall(sentence: call.sentence, corrected: call.corrected, wrong: "la", right: "le")
+    #expect(ReviewGate.decide(call: stored, answer: answer).outcome == .overturned)
+    // The dictionary still backs a call by itself at its own place ("la garage → le garage").
+    let backed = ReviewCall(sentence: "Il a la clé et la garage.", corrected: "Il a la clé et le garage.", wrong: "la", right: "le", at: 5)
+    #expect(ReviewGate.dictionaryBacking(backed) == "garage is masculine")
+  }
+
   // Review orders (eval/prereg/var-latency-2026-11-21.md), with a model scripted per name
 
   final class ModelScript: RefereeCalling, @unchecked Sendable {

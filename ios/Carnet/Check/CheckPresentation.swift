@@ -546,6 +546,44 @@ enum Tokenizer {
   }
 }
 
+/// Where one change sits in the corrected sentence. A card or a challenge names its words ("la" → "le"),
+/// and a short word such as an article can appear several times, so the first match can be another
+/// place ("Il a le stylo et la clé" → "… et le clé": the first "le" is before "stylo"). The change's own
+/// place in the learner's sentence finds the right one.
+enum ChangeSite {
+  /// Up to `limit` words after `right` in `corrected`, for the change of `wrong` at word index `at` of
+  /// `sentence`. Without `at`, the first place `wrong` appears where the corrected sentence differs; with
+  /// no such place, the first place `right` appears.
+  static func following(wrong: String, right: String, sentence: String, corrected: String, at: Int?, limit: Int = 3) -> [Tokenizer.Token] {
+    let s = Tokenizer.tokens(sentence), c = Tokenizer.tokens(corrected)
+    let w = Tokenizer.tokens(wrong).map(\.key), r = Tokenizer.tokens(right).map(\.key)
+    let hunks = WordDiff.hunks(s.map(\.key), c.map(\.key))
+    func hunk(at place: Int) -> WordDiff.Hunk? {
+      let span = place ..< place + w.count
+      return hunks.first { h in
+        span.isEmpty ? h.old.lowerBound == place : (h.old.overlaps(span) || (h.old.isEmpty && span.contains(h.old.lowerBound)))
+      }
+    }
+    var found: WordDiff.Hunk?
+    if let at, at >= 0, at + w.count <= s.count, s[at ..< at + w.count].map(\.key) == w { found = hunk(at: at) }
+    if found == nil, !w.isEmpty, s.count >= w.count {
+      for start in 0 ... s.count - w.count where s[start ..< start + w.count].map(\.key) == w {
+        if let h = hunk(at: start) { found = h; break }
+      }
+    }
+    guard let h = found else {
+      guard !right.isEmpty, let range = Tokenizer.find(right, in: corrected) else { return [] }
+      return Array(c.filter { $0.range.lowerBound >= range.upperBound }.prefix(limit))
+    }
+    var end = h.new.upperBound
+    if !r.isEmpty {
+      let start = CheckPresentation.start(of: right, in: c, near: h.new)
+      if start + r.count <= c.count, c[start ..< start + r.count].map(\.key) == r { end = start + r.count }
+    }
+    return Array(c[end...].prefix(limit))
+  }
+}
+
 /// Word-level diff (longest common subsequence), returned as the changed stretches.
 enum WordDiff {
   struct Hunk: Equatable {
