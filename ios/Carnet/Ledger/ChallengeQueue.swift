@@ -14,7 +14,7 @@ final class ChallengeQueue {
 
   let ledger: MistakeLedger
   /// The cloud review. Replaced by a scripted one in tests.
-  var review: @Sendable (ReviewCall) async throws -> ReviewResult = { try await CallReviewer().review($0) }
+  var review: @Sendable (ReviewCall) async throws -> ReviewResult = { try await CallReviewer().tracedReview($0) }
   var isOnline: @MainActor () -> Bool = { Connectivity.shared.online }
   /// Runs the closure the next time the phone is online.
   var whenOnline: @MainActor (@escaping @MainActor () -> Void) -> Void = { action in Connectivity.shared.whenOnline(action) }

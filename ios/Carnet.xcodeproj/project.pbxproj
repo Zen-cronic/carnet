@@ -15,6 +15,7 @@
 		1B5A907CDCA780424A6FD385 /* sentences.json in Resources */ = {isa = PBXBuildFile; fileRef = 3A7F6686D680546091C6D196 /* sentences.json */; };
 		1D5BE63E805E77D58096BCB8 /* PastMistakesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63CB74A4108D6183DB9EE72C /* PastMistakesTests.swift */; };
 		1DE1319880862691932F1A49 /* ListenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E72E97283D8CB901A3BF456E /* ListenView.swift */; };
+		1EA6185B1B0D15B58924B4BE /* AITrace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 136226699C934929EC62F2A6 /* AITrace.swift */; };
 		1EE2DA024BCD18E385EDF1A3 /* ListeningPack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59BDBAD4846A256C6848B2E8 /* ListeningPack.swift */; };
 		1F430798C7E9FD0711C71D58 /* ListeningLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F0E412E57A3647527265CF4 /* ListeningLibrary.swift */; };
 		206A6F7C4054F942AC62590F /* SceneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 165D31064D87CF5ADF843AEC /* SceneView.swift */; };
@@ -83,6 +84,7 @@
 		D0F1DD79290DAF68A8699E57 /* FirebaseSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = D614D09406AA64B4B679E003 /* FirebaseSetup.swift */; };
 		D42B24222896EA9A0AB02904 /* LexiconTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F2525A62B385B990B2904D1 /* LexiconTools.swift */; };
 		D5A76E5CD2DD3B41B01BDA0E /* CallReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74E387E73B29A4B18C75230B /* CallReview.swift */; };
+		E0AE1FCD946C7C70E02BBFC5 /* AITraceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 245F74BBA15C18449E323EA7 /* AITraceTests.swift */; };
 		E118D5D520465E87250190E0 /* FirebasePerformance in Frameworks */ = {isa = PBXBuildFile; productRef = 903F31A09C7D9056A2436B1C /* FirebasePerformance */; };
 		E380A3780168E0635828AA0E /* Gabarito-Variable.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FDF5BB371895F918ACC710B3 /* Gabarito-Variable.ttf */; };
 		E543B9F1E0CA3A7AA788A68E /* CloudModelConfigTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF41331F8832E1F9F98C721D /* CloudModelConfigTests.swift */; };
@@ -109,6 +111,7 @@
 
 /* Begin PBXFileReference section */
 		05E937E33CEAF08BEC95B033 /* ResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultView.swift; sourceTree = "<group>"; };
+		136226699C934929EC62F2A6 /* AITrace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AITrace.swift; sourceTree = "<group>"; };
 		149D1B85743E3F5873FA8742 /* ProjectLine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectLine.swift; sourceTree = "<group>"; };
 		165D31064D87CF5ADF843AEC /* SceneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneView.swift; sourceTree = "<group>"; };
 		165D96FF595C3704539A9EE6 /* KillTestRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KillTestRunner.swift; sourceTree = "<group>"; };
@@ -117,6 +120,7 @@
 		1AE5A71A49B124AF0F846CC4 /* MascotScenes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MascotScenes.swift; sourceTree = "<group>"; };
 		1E973CE225E349EB5DE036FF /* CarnetApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarnetApp.swift; sourceTree = "<group>"; };
 		23EFD30AA9C04E671EFED788 /* ChallengeSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChallengeSheet.swift; sourceTree = "<group>"; };
+		245F74BBA15C18449E323EA7 /* AITraceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AITraceTests.swift; sourceTree = "<group>"; };
 		26AC1ADAF2B880FB32205EEC /* WhyPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhyPresentation.swift; sourceTree = "<group>"; };
 		28B9EEEC5E8263CA2221BA97 /* FirebaseSetupTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseSetupTests.swift; sourceTree = "<group>"; };
 		29F48A5905D18705A3FA84C7 /* Lexicon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lexicon.swift; sourceTree = "<group>"; };
@@ -242,6 +246,7 @@
 		1CF115C174AA3FBC30B5F858 /* Setup */ = {
 			isa = PBXGroup;
 			children = (
+				136226699C934929EC62F2A6 /* AITrace.swift */,
 				7BD6ED8A369C6765EC34717A /* CloudModelConfig.swift */,
 				D614D09406AA64B4B679E003 /* FirebaseSetup.swift */,
 			);
@@ -395,6 +400,7 @@
 		C3E012BEDB954684B384F731 /* CarnetTests */ = {
 			isa = PBXGroup;
 			children = (
+				245F74BBA15C18449E323EA7 /* AITraceTests.swift */,
 				F935035D4E7138397CFDB74A /* AnswerCheckerTests.swift */,
 				41BF9D36160DB2ED6B70BE13 /* CallReviewTests.swift */,
 				82993C075528D8EEFE9B116C /* CheckPresentationTests.swift */,
@@ -577,6 +583,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1EA6185B1B0D15B58924B4BE /* AITrace.swift in Sources */,
 				8982FAE1C21A60324CEF549D /* AnswerChecker.swift in Sources */,
 				403315428E4017F76E3A29FA /* AudioFiles.swift in Sources */,
 				D5A76E5CD2DD3B41B01BDA0E /* CallReview.swift in Sources */,
@@ -645,6 +652,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E0AE1FCD946C7C70E02BBFC5 /* AITraceTests.swift in Sources */,
 				22DCAA66E323CB6C1AFC5A4D /* AnswerCheckerTests.swift in Sources */,
 				7236D847D4CBA8282BCF0EDD /* CallReviewTests.swift in Sources */,
 				72CF8DB4E21F40AB8AC3DF46 /* CheckPresentationTests.swift in Sources */,

@@ -42,7 +42,7 @@ struct PackBuilder: Sendable {
     let prompt = SceneDraft.prompt(sceneCount: sceneCount, week: week, theme: theme)
 
     // 1. Write the scenes in the cloud, down the model ladder.
-    let written = try await ModelLadderRunner.run(ladder, clock: clock) { model in
+    let written = try await AITrace.runLadder(.scene, ladder, clock: clock) { model in
       progress(.writing(model: model))
       let answer = try await writer.write(model: model, prompt: prompt)
       return (try SceneDraft.decode(answer.text), answer.servedVersion)

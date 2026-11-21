@@ -48,11 +48,18 @@ struct FirebaseSpeechMaker: SpeechMaking {
       ),
       requestOptions: RequestOptions(timeout: timeout)
     )
-    let response = try await generativeModel.generateContent(text)
-    guard let part = response.inlineDataParts.first(where: { $0.mimeType.lowercased().hasPrefix("audio") }) else {
-      throw SpeechError.noAudio
+    let trace = AITrace.start(.tts, route: .cloudOnly)
+    do {
+      let response = try await generativeModel.generateContent(text)
+      guard let part = response.inlineDataParts.first(where: { $0.mimeType.lowercased().hasPrefix("audio") }) else {
+        throw SpeechError.noAudio
+      }
+      trace.answeredInCloud(model: Self.model, fallback: false)
+      return (part.data, part.mimeType)
+    } catch {
+      trace.failed(model: Self.model)
+      throw error
     }
-    return (part.data, part.mimeType)
   }
 }
 

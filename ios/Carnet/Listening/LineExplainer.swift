@@ -66,9 +66,18 @@ struct LineExplainer {
     Line: \(line)
     """
     if let gloss, !gloss.isEmpty { prompt += "\nMeaning of the line (from the lesson, keep to it): \(gloss)" }
+    let trace = AITrace.start(.explain, route: .onDeviceOnly)
     let start = ContinuousClock.now
-    let response = try await session.respond(to: prompt, generating: LineExplanation.self, options: options)
+    let response: GenerativeModelSession.Response<LineExplanation>
+    do {
+      response = try await session.respond(to: prompt, generating: LineExplanation.self, options: options)
+    } catch {
+      trace.failed()
+      throw error
+    }
     let latency = ContinuousClock.now - start
+    let version = response.rawResponse.modelVersion
+    trace.succeeded(modelVersion: version, model: AITrace.modelName(modelVersion: version, cloudModel: version))
     let (checked, report) = Self.check(response.content, line: line)
     return Outcome(
       line: line,

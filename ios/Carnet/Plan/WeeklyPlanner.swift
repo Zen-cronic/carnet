@@ -64,7 +64,7 @@ struct WeeklyPlanner: Sendable {
     let prompt = PlanPrompt.prompt(summary, packs: options)
     let packIDs = options.map(\.pack)
     let writer = self.writer
-    let (answer, model, attempts) = try await ModelLadderRunner.run(ladder, clock: clock) { model in
+    let (answer, model, attempts) = try await AITrace.runLadder(.plan, ladder, clock: clock) { model in
       onModel(model)
       let reply = try await writer.write(model: model, prompt: prompt, packs: packIDs)
       let draft = try PlanDraft.decode(reply.text)
