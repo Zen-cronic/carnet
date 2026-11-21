@@ -1,0 +1,39 @@
+{
+  "parameters": {
+    "hybrid_cloud_model": {
+      "defaultValue": { "value": "gemini-4-hydrogen" },
+      "description": "Weekly plan: the cloud model asked first (gemini-3.5-flash-lite answers if it fails).",
+      "valueType": "STRING"
+    },
+    "scene_model": {
+      "defaultValue": { "value": "gemini-4-hydrogen" },
+      "description": "Listening packs: the cloud model that writes the scenes first (gemini-3.5-flash-lite answers if it fails).",
+      "valueType": "STRING"
+    },
+    "check_cloud_model": {
+      "defaultValue": { "value": "gemini-3.5-flash-lite" },
+      "description": "Everyday check on iPhones without Apple Intelligence: the Gemini model in the HybridModel (Apple's on-device model is the other half).",
+      "valueType": "STRING"
+    },
+    "review_order": {
+      "defaultValue": { "value": "C" },
+      "description": "Challenge review order: A = newest model first (60 s, one retry), B = newest first (20 s), C = fast model first, newest only as a second opinion.",
+      "valueType": "STRING"
+    },
+    "review_model": {
+      "defaultValue": { "value": "gemini-4-hydrogen" },
+      "description": "Challenge review: the newest model (first in A and B, the second opinion in C).",
+      "valueType": "STRING"
+    },
+    "hydrogen_thinking_level": {
+      "defaultValue": { "value": "" },
+      "description": "gemini-4-hydrogen thinking level: empty = the model's default (HIGH), or LOW or MEDIUM. MINIMAL is rejected by the model and ignored by the app.",
+      "valueType": "STRING"
+    },
+    "ai_traces_enabled": {
+      "defaultValue": { "value": "true" },
+      "description": "Performance Monitoring traces around every AI call (feature, where it ran, model). false turns them off; nothing else changes.",
+      "valueType": "STRING"
+    }
+  }
+}

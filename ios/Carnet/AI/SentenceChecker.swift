@@ -50,7 +50,8 @@ struct SentenceChecker {
 
   /// Fast cloud model used as the fallback (and the primary for cloud-first features).
   /// The weekly planner uses a larger model; this one should feel as quick as the phone.
-  static let cloudModelName = "gemini-3.5-flash-lite"
+  /// From Remote Config (`check_cloud_model`); the default is `gemini-3.5-flash-lite`.
+  static var cloudModelName: String { CloudModelConfig.checkCloudModel }
   static let onDeviceModelVersion = "apple-foundation-models-system-language-model"
   /// Keeps one check inside the on-device model's 4,096-token context (greedy decoding can repeat itself).
   static let maxResponseTokens = 800

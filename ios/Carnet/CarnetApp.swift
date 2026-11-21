@@ -40,6 +40,8 @@ struct CarnetApp: App {
           ChallengeRunView()
         } else if PlanRun.isRequested {
           PlanRunView()
+        } else if ThinkingRun.isRequested {
+          ThinkingRunView()
         } else {
           MainTabs()
         }

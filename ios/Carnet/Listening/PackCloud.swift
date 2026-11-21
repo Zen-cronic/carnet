@@ -14,12 +14,16 @@ protocol SpeechMaking: Sendable {
 /// Gemini in the cloud through Firebase AI Logic, with the pack's response schema.
 struct FirebaseSceneWriter: SceneWriting {
   var timeout: TimeInterval = 150
+  /// `gemini-4-hydrogen`'s thinking level (Remote Config `hydrogen_thinking_level`); other models ignore it.
+  var thinking: HydrogenThinking = CloudModelConfig.hydrogenThinking
 
   func write(model: String, prompt: String) async throws -> (text: String, servedVersion: String?) {
     let ai = FirebaseAI.firebaseAI(backend: .googleAI())
     let generativeModel = ai.generativeModel(
       modelName: model,
-      generationConfig: GenerationConfig(responseMIMEType: "application/json", responseSchema: SceneDraft.schema),
+      generationConfig: GenerationConfig(
+        responseMIMEType: "application/json", responseSchema: SceneDraft.schema, thinkingConfig: thinking.config(for: model)
+      ),
       systemInstruction: ModelContent(role: "system", parts: SceneDraft.instructions),
       requestOptions: RequestOptions(timeout: timeout)
     )
