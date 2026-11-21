@@ -11,6 +11,7 @@
     "lexicon:build": "node lexicon/scripts/build.ts",
     "test": "node --test \"lexicon/test/*.test.ts\" \"eval/test/*.test.ts\"",
     "eval:check-gold": "node eval/scripts/check-gold.ts",
-    "eval:score": "node eval/scripts/score.ts"
+    "eval:score": "node eval/scripts/score.ts",
+    "eval:score-challenge": "node eval/scripts/score-challenge.ts"
   }
 }
