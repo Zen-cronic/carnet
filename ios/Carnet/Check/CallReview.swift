@@ -346,7 +346,7 @@ enum ReviewCopy {
     }
   }
 
-  /// "Reviewed in the cloud by gemini-4-hydrogen, checked against a French dictionary". Always names the
+  /// "Reviewed in the cloud by gemini-3.5-flash-lite, checked against a French dictionary". Always names the
   /// model that answered; `asked` is the model the order asks first.
   static func source(model: String, asked: String) -> String {
     let note: String = if model == asked {

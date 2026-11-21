@@ -190,14 +190,14 @@ struct CallReviewTests {
       .failure(NSError(domain: CloudFailure.firebaseErrorDomain, code: 503)),
       .success(Self.overturnJSON),
     ])
-    let reviewer = CallReviewer(referee: referee, clock: NoSleep())
+    let reviewer = CallReviewer(referee: referee, clock: NoSleep(), plan: .init(.newestWithRetry))
     let r = try await reviewer.review(wrongCall)
     #expect(referee.asked == ["gemini-4-hydrogen", "gemini-4-hydrogen", "gemini-3.5-flash-lite"])
     #expect(r.model == "gemini-3.5-flash-lite")
     #expect(r.modelVersion == "gemini-3.5-flash-lite-001")
     #expect(r.attempts.map(\.outcome) == ["http 503", "http 503", "ok"])
     #expect(r.decision.outcome == .overturned)
-    #expect(ReviewCopy.source(model: r.model, asked: CallReviewer.ladder.primary) == "Reviewed in the cloud by gemini-3.5-flash-lite (gemini-4-hydrogen was busy), checked against a French dictionary")
+    #expect(ReviewCopy.source(model: r.model, asked: "gemini-4-hydrogen") == "Reviewed in the cloud by gemini-3.5-flash-lite (gemini-4-hydrogen was busy), checked against a French dictionary")
   }
 
   @Test func offlineFailsFastAsOffline() async {
@@ -208,7 +208,7 @@ struct CallReviewTests {
       Issue.record("expected the review to fail offline")
     } catch let error as LadderError {
       #expect(error.failure == .offline)
-      #expect(referee.asked == ["gemini-4-hydrogen"])
+      #expect(referee.asked == ["gemini-3.5-flash-lite"])
     } catch {
       Issue.record("unexpected error \(error)")
     }
@@ -272,7 +272,8 @@ struct CallReviewTests {
   }
 
   @Test func theOrdersAreTheOnesPreRegistered() {
-    #expect(CallReviewer.defaultOrder == .newestWithRetry)
+    // C won the pre-registered latency test (eval/results/2026-11-21-var-latency/).
+    #expect(CallReviewer.defaultOrder == .fastFirst)
     #expect(CallReviewer.Order.allCases.map(\.rawValue) == ["A", "B", "C"])
     let a = CallReviewer.Plan(.newestWithRetry)
     #expect(a.ladder == ModelLadder(primary: "gemini-4-hydrogen", fallbacks: ["gemini-3.5-flash-lite"], primaryRetries: 1, backoff: .seconds(4)))
@@ -290,6 +291,19 @@ struct CallReviewTests {
     // Tests run with no -reviewOrder, so the app's order is the default.
     #expect(CallReviewer.configuredOrder == CallReviewer.defaultOrder)
     #expect(CallReviewer.ladder == CallReviewer.Plan(CallReviewer.defaultOrder).ladder)
+    #expect(CallReviewer.ladder.primary == "gemini-3.5-flash-lite")
+  }
+
+  @Test func theDefaultReviewAsksTheFastModelAndNamesTheOneThatAnswered() async throws {
+    // The sheet passes the default ladder's primary as the model asked first.
+    let fastOnly = ModelScript(["gemini-3.5-flash-lite": [.json(Self.overturnJSON)]])
+    let r1 = try await CallReviewer(referee: fastOnly, clock: NoSleep()).review(wrongCall)
+    #expect(fastOnly.asked == ["gemini-3.5-flash-lite"])
+    #expect(ReviewCopy.source(model: r1.model, asked: CallReviewer.ladder.primary) == "Reviewed in the cloud by gemini-3.5-flash-lite, checked against a French dictionary")
+    let escalated = ModelScript(["gemini-3.5-flash-lite": [.json(Self.unsureJSON)], "gemini-4-hydrogen": [.json(Self.overturnJSON)]])
+    let r2 = try await CallReviewer(referee: escalated, clock: NoSleep()).review(wrongCall)
+    #expect(r2.model == "gemini-4-hydrogen")
+    #expect(ReviewCopy.source(model: r2.model, asked: CallReviewer.ladder.primary) == "Reviewed in the cloud by gemini-4-hydrogen after gemini-3.5-flash-lite couldn't settle it, checked against a French dictionary")
   }
 
   @Test func orderAKeepsItsRetryAndTheRefereesOwnTimeout() async throws {

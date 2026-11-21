@@ -14,8 +14,8 @@ extension RefereeCalling {
   }
 }
 
-/// Gemini in the cloud through Firebase AI Logic (cloud only: a review is the one step that needs the
-/// bigger model), with the review's response schema.
+/// Gemini in the cloud through Firebase AI Logic (cloud only: a review needs a bigger model than the
+/// one on the iPhone), with the review's response schema.
 struct FirebaseReferee: RefereeCalling {
   var timeout: TimeInterval = 60
 
@@ -59,8 +59,9 @@ struct CallReviewer: Sendable {
     case fastFirst = "C"
   }
 
-  /// The order the app uses.
-  static let defaultOrder: Order = .newestWithRetry
+  /// The order the app uses: C, chosen by the pre-registered test on 2026-11-21
+  /// (eval/results/2026-11-21-var-latency/): same accuracy, median 0.9 s against 9.3 s for A.
+  static let defaultOrder: Order = .fastFirst
 
   /// The default order, or in Debug builds the one named with `-reviewOrder A|B|C`.
   static var configuredOrder: Order {
