@@ -119,7 +119,7 @@ enum LedgerAccount {
         }
         let text = error.map { String(describing: $0) } ?? "no user"
         print("[ledger] anonymous sign-in failed: \(text)")
-        ledger.account = text.contains("ADMIN_ONLY_OPERATION") || text.contains("17006") || text.contains("OPERATION_NOT_ALLOWED")
+        ledger.account = ["ADMIN_ONLY_OPERATION", "17006", "OPERATION_NOT_ALLOWED", "CONFIGURATION_NOT_FOUND"].contains(where: text.contains)
           ? .signInDisabled : .waitingForSignal
         // Try again the next time the phone is online.
         Connectivity.shared.whenOnline { signIn(ledger) }
