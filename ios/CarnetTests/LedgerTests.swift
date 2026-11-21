@@ -62,6 +62,24 @@ struct LedgerTests {
     #expect(classify("en retard", "à l'heure", "Le bus est à l'heure.").0 == .other)
   }
 
+  @Test func aLaterNounDoesNotDecideAnArticleSwap() {
+    // "la salle de bain" → "le salle de bain" is not a mistake about "bain".
+    let (rule, lemma) = LedgerMapping.classify(wrong: "la", right: "le", facts: [], corrected: "Je range le salle de bain.")
+    #expect(rule != .gender)
+    #expect(lemma != "bain")
+  }
+
+  @Test func anAgreementFactFilesTheCardUnderAgreement() {
+    // The card's fact line for an agreement reads like a verb form ("aller: allées"); it is agreement.
+    let agreed = [CheckPresentation.FactLine(text: "aller: allées", status: .checked)]
+    #expect(LedgerMapping.classify(wrong: "allé", right: "allées", facts: agreed, corrected: "Les étudiantes sont allées à la cantine.") == (.agreement, "aller"))
+    // The same change with no fact on the card lands in the same entry.
+    #expect(LedgerMapping.classify(wrong: "allé", right: "allées", facts: [], corrected: "Les étudiantes sont allées à la cantine.") == (.agreement, "aller"))
+    // A verb form carries its tense and stays a verb form.
+    let form = [CheckPresentation.FactLine(text: "prendre: prennent (present)", status: .checked)]
+    #expect(LedgerMapping.classify(wrong: "prend", right: "prennent", facts: form, corrected: "") == (.form, "prendre"))
+  }
+
   @Test func aFactTheDictionaryStandsBehindDecidesTheRule() {
     let corrected = [CheckPresentation.FactLine(text: "arriver takes être in the passé composé", status: .corrected(modelSaid: "avoir"))]
     #expect(LedgerMapping.classify(wrong: "a", right: "est", facts: corrected, corrected: "") == (.auxiliary, "arriver"))
@@ -354,6 +372,40 @@ struct LedgerTests {
     await queue.drain()
     #expect(resumed == 1)
     #expect(calls.count == 0)
+  }
+
+  @Test func aQueuedChallengeGoesToTheCloudOnceWhenTwoDrainsOverlap() async throws {
+    let store = LocalLedgerStore()
+    let ledger = MistakeLedger(store: store)
+    let queue = ChallengeQueue(ledger: ledger)
+    let second = ReviewCall(sentence: "Je coupe la fromage pour le pique-nique.", corrected: "Je coupe le fromage pour le pique-nique.", wrong: "la fromage", right: "le fromage")
+    let secondCalls = Calls()
+    var waiters: [@MainActor () -> Void] = []
+    queue.isOnline = { false }
+    queue.whenOnline = { waiters.append($0) }
+    queue.review = { c in
+      if c == second {
+        secondCalls.count += 1
+        return Self.overturned(c)
+      }
+      // The first review is slow: it ends only once the second one, run by a second drain, is decided.
+      for _ in 0 ..< 300 {
+        if await MainActor.run(body: { store.challenges["challenge-0007"]?.status == .decided }) { break }
+        try await Task.sleep(for: .milliseconds(10))
+      }
+      return Self.overturned(c)
+    }
+    // Two challenges sent with no signal; their cards are gone (the app was closed).
+    queue.enqueue(id: "challenge-0006", call: call, mistakeId: "") { false }
+    queue.enqueue(id: "challenge-0007", call: second, mistakeId: "") { false }
+    // The signal comes back. Starting the first review updates the notebook, which starts a second drain.
+    queue.isOnline = { true }
+    waiters[0]()
+    for _ in 0 ..< 400 where store.challenges["challenge-0006"]?.status != .decided { try await Task.sleep(for: .milliseconds(10)) }
+    try await Task.sleep(for: .milliseconds(100))
+    #expect(store.challenges["challenge-0006"]?.status == .decided)
+    #expect(store.challenges["challenge-0007"]?.status == .decided)
+    #expect(secondCalls.count == 1)
   }
 
   // The notebook never reaches a model

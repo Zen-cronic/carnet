@@ -24,6 +24,8 @@ struct AITrace {
   enum Feature: String, CaseIterable, Sendable {
     /// The everyday sentence check.
     case check
+    /// The grammar check of a spoken (transcribed) task-2 answer in Speak.
+    case speak
     /// "Why?" on one change.
     case why
     /// "Explain this line" in Listen.

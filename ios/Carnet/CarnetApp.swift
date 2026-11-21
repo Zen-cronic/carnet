@@ -42,6 +42,8 @@ struct CarnetApp: App {
           PlanRunView()
         } else if ThinkingRun.isRequested {
           ThinkingRunView()
+        } else if SpeakingRun.isRequested {
+          SpeakingRunView()
         } else {
           MainTabs()
         }
@@ -52,13 +54,14 @@ struct CarnetApp: App {
   }
 }
 
-/// Write (check a sentence) and Listen (this week's pack).
+/// Write (check a sentence), Speak (ask the questions, TCF task 2) and Listen (this week's pack).
 struct MainTabs: View {
   @State private var tab = UserDefaults.standard.string(forKey: "startTab") ?? "check"
 
   var body: some View {
     TabView(selection: $tab) {
       Tab("Write", systemImage: "pencil.and.list.clipboard", value: "check") { CheckView() }
+      Tab("Speak", systemImage: "mic", value: "speak") { SpeakView() }
       Tab("Listen", systemImage: "headphones", value: "listen") { ListenView() }
     }
     // The selected tab takes the red pen, the app's one loud colour.

@@ -101,6 +101,8 @@ struct SentenceChecker {
 
   let route: Route
   let tools: Tools
+  /// The `feature` tag on this check's Performance trace (`speak` for a spoken answer).
+  var traceFeature: AITrace.Feature = .check
   /// Past mistakes the pastMistakes tool reads from.
   var history: MistakeHistory = .seed
 
@@ -133,7 +135,7 @@ struct SentenceChecker {
     }
     // One Performance Monitoring trace per check, tagged with where it actually ran (AITrace),
     // so on-device and cloud latency show up separately in the console.
-    let trace = AITrace.start(.check, route: route.traceRoute)
+    let trace = AITrace.start(traceFeature, route: route.traceRoute)
     let clock = ContinuousClock()
     let start = clock.now
     var retried = false

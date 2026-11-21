@@ -43,7 +43,7 @@ struct AITraceTests {
   }
 
   @Test func theFeatureNamesAreTheOnesTheConsoleIsFilteredBy() {
-    #expect(AITrace.Feature.allCases.map(\.rawValue) == ["check", "why", "explain", "plan", "review", "scene", "tts"])
+    #expect(AITrace.Feature.allCases.map(\.rawValue) == ["check", "speak", "why", "explain", "plan", "review", "scene", "tts"])
     #expect(AITrace.name == "hybrid_inference")
   }
 
@@ -107,6 +107,12 @@ struct AITraceTests {
       out.append((String(url.path.dropFirst(app.path.count + 1)), try String(contentsOf: url, encoding: .utf8)))
     }
     return out
+  }
+
+  @Test func theSpeakTabTagsItsChecksAsSpeak() throws {
+    let speak = try swiftFiles().first { $0.path == "Views/SpeakView.swift" }!.text
+    #expect(speak.contains("traceFeature = .speak"))
+    #expect(SentenceChecker(route: .onDeviceOnly).traceFeature == .check)
   }
 
   @Test func everyFileThatCallsAModelIsTraced() throws {

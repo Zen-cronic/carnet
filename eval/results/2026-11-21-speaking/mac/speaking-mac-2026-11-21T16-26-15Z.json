@@ -1,0 +1,6062 @@
+{
+  "availability" : [
+    {
+      "detail" : "locale=fr_CA assets=supported",
+      "engine" : "dictation_transcriber",
+      "installed" : false,
+      "locale" : "fr-CA",
+      "supported" : true
+    },
+    {
+      "detail" : "locale=fr_CA assets=installed",
+      "engine" : "dictation_transcriber",
+      "installed" : true,
+      "locale" : "fr-CA",
+      "supported" : true
+    },
+    {
+      "detail" : "locale=fr_FR assets=supported",
+      "engine" : "dictation_transcriber",
+      "installed" : false,
+      "locale" : "fr-FR",
+      "supported" : true
+    },
+    {
+      "detail" : "locale=fr_FR assets=installed",
+      "engine" : "dictation_transcriber",
+      "installed" : true,
+      "locale" : "fr-FR",
+      "supported" : true
+    },
+    {
+      "detail" : "locale=fr_CA assets=installed",
+      "engine" : "speech_transcriber",
+      "installed" : true,
+      "locale" : "fr-CA",
+      "supported" : true
+    },
+    {
+      "detail" : "locale=fr_FR assets=installed",
+      "engine" : "speech_transcriber",
+      "installed" : true,
+      "locale" : "fr-FR",
+      "supported" : true
+    },
+    {
+      "detail" : "supportsOnDeviceRecognition=true isAvailable=true",
+      "engine" : "sf_speech_recognizer",
+      "installed" : true,
+      "locale" : "fr-CA",
+      "supported" : true
+    },
+    {
+      "detail" : "supportsOnDeviceRecognition=true isAvailable=true",
+      "engine" : "sf_speech_recognizer",
+      "installed" : true,
+      "locale" : "fr-FR",
+      "supported" : true
+    }
+  ],
+  "device" : "Mac (Apple M5 Pro)",
+  "parts" : [
+    {
+      "clips" : [
+        {
+          "audioSeconds" : 3.0380625,
+          "hasWordTimings" : true,
+          "id" : "q01",
+          "latencyMs" : 34,
+          "transcript" : "Est-ce que le café cherche encore quelqu'un pour les fins de semaine?",
+          "words" : [
+            {
+              "end" : 0.24,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.32999999999999996,
+              "start" : 0.24,
+              "text" : "que"
+            },
+            {
+              "end" : 0.45,
+              "start" : 0.33,
+              "text" : "le"
+            },
+            {
+              "end" : 0.78,
+              "start" : 0.45,
+              "text" : "café"
+            },
+            {
+              "end" : 1.1400000000000001,
+              "start" : 0.78,
+              "text" : "cherche"
+            },
+            {
+              "end" : 1.5,
+              "start" : 1.14,
+              "text" : "encore"
+            },
+            {
+              "end" : 1.8900000000000001,
+              "start" : 1.5,
+              "text" : "quelqu'un"
+            },
+            {
+              "end" : 2.07,
+              "start" : 1.89,
+              "text" : "pour"
+            },
+            {
+              "end" : 2.19,
+              "start" : 2.07,
+              "text" : "les"
+            },
+            {
+              "end" : 2.37,
+              "start" : 2.19,
+              "text" : "fins"
+            },
+            {
+              "end" : 2.49,
+              "start" : 2.37,
+              "text" : "de"
+            },
+            {
+              "end" : 3.0380625,
+              "start" : 2.49,
+              "text" : "semaine"
+            },
+            {
+              "end" : 3.0380625,
+              "start" : 3.0380625,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.4575625,
+          "hasWordTimings" : true,
+          "id" : "q02",
+          "latencyMs" : 28,
+          "transcript" : "Est-ce qu'il faut réserver une place pour le cours de yoga?",
+          "words" : [
+            {
+              "end" : 0.21,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.39,
+              "start" : 0.21,
+              "text" : "qu'il"
+            },
+            {
+              "end" : 0.5700000000000001,
+              "start" : 0.39,
+              "text" : "faut"
+            },
+            {
+              "end" : 1.08,
+              "start" : 0.57,
+              "text" : "réserver"
+            },
+            {
+              "end" : 1.1700000000000002,
+              "start" : 1.08,
+              "text" : "une"
+            },
+            {
+              "end" : 1.44,
+              "start" : 1.17,
+              "text" : "place"
+            },
+            {
+              "end" : 1.6199999999999999,
+              "start" : 1.44,
+              "text" : "pour"
+            },
+            {
+              "end" : 1.7100000000000002,
+              "start" : 1.62,
+              "text" : "le"
+            },
+            {
+              "end" : 1.92,
+              "start" : 1.71,
+              "text" : "cours"
+            },
+            {
+              "end" : 2.01,
+              "start" : 1.92,
+              "text" : "de"
+            },
+            {
+              "end" : 2.4575625,
+              "start" : 2.01,
+              "text" : "yoga"
+            },
+            {
+              "end" : 2.4575625,
+              "start" : 2.4575625,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.1783125,
+          "hasWordTimings" : true,
+          "id" : "q03",
+          "latencyMs" : 21,
+          "transcript" : "Est-ce que vous acceptez les cartes de crédit?",
+          "words" : [
+            {
+              "end" : 0.21,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.32999999999999996,
+              "start" : 0.21,
+              "text" : "que"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.33,
+              "text" : "vous"
+            },
+            {
+              "end" : 1.02,
+              "start" : 0.54,
+              "text" : "acceptez"
+            },
+            {
+              "end" : 1.17,
+              "start" : 1.02,
+              "text" : "les"
+            },
+            {
+              "end" : 1.5299999999999998,
+              "start" : 1.17,
+              "text" : "cartes"
+            },
+            {
+              "end" : 1.65,
+              "start" : 1.53,
+              "text" : "de"
+            },
+            {
+              "end" : 2.1783124999999997,
+              "start" : 1.65,
+              "text" : "crédit"
+            },
+            {
+              "end" : 2.1783125,
+              "start" : 2.1783125,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.0505625,
+          "hasWordTimings" : true,
+          "id" : "q04",
+          "latencyMs" : 26,
+          "transcript" : "Est-ce que tu as déjà les notes du dernier cours?",
+          "words" : [
+            {
+              "end" : 0.21,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.32999999999999996,
+              "start" : 0.21,
+              "text" : "que"
+            },
+            {
+              "end" : 0.51,
+              "start" : 0.33,
+              "text" : "tu"
+            },
+            {
+              "end" : 0.6,
+              "start" : 0.51,
+              "text" : "as"
+            },
+            {
+              "end" : 0.87,
+              "start" : 0.6,
+              "text" : "déjà"
+            },
+            {
+              "end" : 1.02,
+              "start" : 0.87,
+              "text" : "les"
+            },
+            {
+              "end" : 1.17,
+              "start" : 1.02,
+              "text" : "notes"
+            },
+            {
+              "end" : 1.29,
+              "start" : 1.17,
+              "text" : "du"
+            },
+            {
+              "end" : 1.6800000000000002,
+              "start" : 1.29,
+              "text" : "dernier"
+            },
+            {
+              "end" : 2.0505625,
+              "start" : 1.68,
+              "text" : "cours"
+            },
+            {
+              "end" : 2.0505625,
+              "start" : 2.0505625,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.42275,
+          "hasWordTimings" : true,
+          "id" : "q05",
+          "latencyMs" : 24,
+          "transcript" : "Est-ce que je peux changer mon rendez-vous à jeudi matin?",
+          "words" : [
+            {
+              "end" : 0.24,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.32999999999999996,
+              "start" : 0.24,
+              "text" : "que"
+            },
+            {
+              "end" : 0.51,
+              "start" : 0.33,
+              "text" : "je"
+            },
+            {
+              "end" : 0.66,
+              "start" : 0.51,
+              "text" : "peux"
+            },
+            {
+              "end" : 1.02,
+              "start" : 0.66,
+              "text" : "changer"
+            },
+            {
+              "end" : 1.2,
+              "start" : 1.02,
+              "text" : "mon"
+            },
+            {
+              "end" : 1.5899999999999999,
+              "start" : 1.2,
+              "text" : "rendez-vous"
+            },
+            {
+              "end" : 1.6500000000000001,
+              "start" : 1.59,
+              "text" : "à"
+            },
+            {
+              "end" : 1.98,
+              "start" : 1.65,
+              "text" : "jeudi"
+            },
+            {
+              "end" : 2.4227499999999997,
+              "start" : 1.98,
+              "text" : "matin"
+            },
+            {
+              "end" : 2.42275,
+              "start" : 2.42275,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.0391875,
+          "hasWordTimings" : true,
+          "id" : "q06",
+          "latencyMs" : 74,
+          "transcript" : "Avez-vous des places libre samedi soir?",
+          "words" : [
+            {
+              "end" : 0.39,
+              "start" : 0,
+              "text" : "Avez-vous"
+            },
+            {
+              "end" : 0.51,
+              "start" : 0.39,
+              "text" : "des"
+            },
+            {
+              "end" : 0.8400000000000001,
+              "start" : 0.51,
+              "text" : "places"
+            },
+            {
+              "end" : 1.1099999999999999,
+              "start" : 0.84,
+              "text" : "libre"
+            },
+            {
+              "end" : 1.5,
+              "start" : 1.11,
+              "text" : "samedi"
+            },
+            {
+              "end" : 2.0391875,
+              "start" : 1.5,
+              "text" : "soir"
+            },
+            {
+              "end" : 2.0391875,
+              "start" : 2.0391875,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.02725,
+          "hasWordTimings" : true,
+          "id" : "q07",
+          "latencyMs" : 46,
+          "transcript" : "Pouvez-vous m'expliquer les tâches du poste?",
+          "words" : [
+            {
+              "end" : 0.48,
+              "start" : 0,
+              "text" : "Pouvez-vous"
+            },
+            {
+              "end" : 0.51,
+              "start" : 0.48,
+              "text" : "m'"
+            },
+            {
+              "end" : 0.96,
+              "start" : 0.51,
+              "text" : "expliquer"
+            },
+            {
+              "end" : 1.1099999999999999,
+              "start" : 0.96,
+              "text" : "les"
+            },
+            {
+              "end" : 1.3800000000000001,
+              "start" : 1.11,
+              "text" : "tâches"
+            },
+            {
+              "end" : 1.5,
+              "start" : 1.38,
+              "text" : "du"
+            },
+            {
+              "end" : 2.02725,
+              "start" : 1.5,
+              "text" : "poste"
+            },
+            {
+              "end" : 2.02725,
+              "start" : 2.02725,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.4121875,
+          "hasWordTimings" : true,
+          "id" : "q08",
+          "latencyMs" : 24,
+          "transcript" : "À quelle heure ouvrez-vous le matin?",
+          "words" : [
+            {
+              "end" : 0.12,
+              "start" : 0,
+              "text" : "À"
+            },
+            {
+              "end" : 0.36,
+              "start" : 0.12,
+              "text" : "quelle"
+            },
+            {
+              "end" : 0.48,
+              "start" : 0.36,
+              "text" : "heure"
+            },
+            {
+              "end" : 0.69,
+              "start" : 0.48,
+              "text" : "ouvrez"
+            },
+            {
+              "end" : 0.8099999999999999,
+              "start" : 0.69,
+              "text" : "-vous"
+            },
+            {
+              "end" : 0.9600000000000001,
+              "start" : 0.81,
+              "text" : "le"
+            },
+            {
+              "end" : 1.4121875,
+              "start" : 0.96,
+              "text" : "matin"
+            },
+            {
+              "end" : 1.4121875,
+              "start" : 1.4121875,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.9619375,
+          "hasWordTimings" : true,
+          "id" : "q09",
+          "latencyMs" : 24,
+          "transcript" : "Faut-il apporter une pièce d'identité?",
+          "words" : [
+            {
+              "end" : 0.24,
+              "start" : 0,
+              "text" : "Faut"
+            },
+            {
+              "end" : 0.42,
+              "start" : 0.24,
+              "text" : "-il"
+            },
+            {
+              "end" : 0.81,
+              "start" : 0.42,
+              "text" : "apporter"
+            },
+            {
+              "end" : 0.99,
+              "start" : 0.81,
+              "text" : "une"
+            },
+            {
+              "end" : 1.2,
+              "start" : 0.99,
+              "text" : "pièce"
+            },
+            {
+              "end" : 1.26,
+              "start" : 1.2,
+              "text" : "d'"
+            },
+            {
+              "end" : 1.9619375,
+              "start" : 1.26,
+              "text" : "identité"
+            },
+            {
+              "end" : 1.9619375,
+              "start" : 1.9619375,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.8531875,
+          "hasWordTimings" : true,
+          "id" : "q10",
+          "latencyMs" : 39,
+          "transcript" : "Offre-vous un rabais pour les étudiants?",
+          "words" : [
+            {
+              "end" : 0.27,
+              "start" : 0,
+              "text" : "Offre"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.27,
+              "text" : "-vous"
+            },
+            {
+              "end" : 0.6000000000000001,
+              "start" : 0.54,
+              "text" : "un"
+            },
+            {
+              "end" : 0.8999999999999999,
+              "start" : 0.6,
+              "text" : "rabais"
+            },
+            {
+              "end" : 1.11,
+              "start" : 0.9,
+              "text" : "pour"
+            },
+            {
+              "end" : 1.29,
+              "start" : 1.11,
+              "text" : "les"
+            },
+            {
+              "end" : 1.8531875,
+              "start" : 1.29,
+              "text" : "étudiants"
+            },
+            {
+              "end" : 1.8531875,
+              "start" : 1.8531875,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.3978125,
+          "hasWordTimings" : true,
+          "id" : "q11",
+          "latencyMs" : 28,
+          "transcript" : "Le cours commence à quelle heure?",
+          "words" : [
+            {
+              "end" : 0.15,
+              "start" : 0,
+              "text" : "Le"
+            },
+            {
+              "end" : 0.39,
+              "start" : 0.15,
+              "text" : "cours"
+            },
+            {
+              "end" : 0.81,
+              "start" : 0.39,
+              "text" : "commence"
+            },
+            {
+              "end" : 0.8700000000000001,
+              "start" : 0.81,
+              "text" : "à"
+            },
+            {
+              "end" : 1.1400000000000001,
+              "start" : 0.87,
+              "text" : "quelle"
+            },
+            {
+              "end" : 1.3978125,
+              "start" : 1.14,
+              "text" : "heure"
+            },
+            {
+              "end" : 1.3978125,
+              "start" : 1.3978125,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.981,
+          "hasWordTimings" : true,
+          "id" : "q12",
+          "latencyMs" : 33,
+          "transcript" : "Tu veux qu'on se retrouve où pour réviser?",
+          "words" : [
+            {
+              "end" : 0.24,
+              "start" : 0,
+              "text" : "Tu"
+            },
+            {
+              "end" : 0.39,
+              "start" : 0.24,
+              "text" : "veux"
+            },
+            {
+              "end" : 0.51,
+              "start" : 0.39,
+              "text" : "qu'"
+            },
+            {
+              "end" : 0.63,
+              "start" : 0.51,
+              "text" : "on"
+            },
+            {
+              "end" : 0.75,
+              "start" : 0.63,
+              "text" : "se"
+            },
+            {
+              "end" : 1.17,
+              "start" : 0.75,
+              "text" : "retrouve"
+            },
+            {
+              "end" : 1.26,
+              "start" : 1.17,
+              "text" : "où"
+            },
+            {
+              "end" : 1.41,
+              "start" : 1.26,
+              "text" : "pour"
+            },
+            {
+              "end" : 1.9809999999999999,
+              "start" : 1.41,
+              "text" : "réviser"
+            },
+            {
+              "end" : 1.981,
+              "start" : 1.981,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.2383125,
+          "hasWordTimings" : true,
+          "id" : "q13",
+          "latencyMs" : 35,
+          "transcript" : "Vous livrer à domicile",
+          "words" : [
+            {
+              "end" : 0.18,
+              "start" : 0,
+              "text" : "Vous"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.18,
+              "text" : "livrer"
+            },
+            {
+              "end" : 0.66,
+              "start" : 0.54,
+              "text" : "à"
+            },
+            {
+              "end" : 1.2383125000000001,
+              "start" : 0.66,
+              "text" : "domicile"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.5603125,
+          "hasWordTimings" : true,
+          "id" : "q14",
+          "latencyMs" : 22,
+          "transcript" : "Le poste est temps partiel",
+          "words" : [
+            {
+              "end" : 0.18,
+              "start" : 0,
+              "text" : "Le"
+            },
+            {
+              "end" : 0.63,
+              "start" : 0.18,
+              "text" : "poste"
+            },
+            {
+              "end" : 0.66,
+              "start" : 0.63,
+              "text" : "est"
+            },
+            {
+              "end" : 0.87,
+              "start" : 0.66,
+              "text" : "temps"
+            },
+            {
+              "end" : 1.5603125,
+              "start" : 0.87,
+              "text" : "partiel"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.6446875,
+          "hasWordTimings" : true,
+          "id" : "q15",
+          "latencyMs" : 19,
+          "transcript" : "Vous fermez à quelle heure ce soir?",
+          "words" : [
+            {
+              "end" : 0.15,
+              "start" : 0,
+              "text" : "Vous"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.15,
+              "text" : "fermez"
+            },
+            {
+              "end" : 0.63,
+              "start" : 0.54,
+              "text" : "à"
+            },
+            {
+              "end" : 0.87,
+              "start" : 0.63,
+              "text" : "quelle"
+            },
+            {
+              "end" : 0.96,
+              "start" : 0.87,
+              "text" : "heure"
+            },
+            {
+              "end" : 1.1099999999999999,
+              "start" : 0.96,
+              "text" : "ce"
+            },
+            {
+              "end" : 1.6446875,
+              "start" : 1.11,
+              "text" : "soir"
+            },
+            {
+              "end" : 1.6446875,
+              "start" : 1.6446875,
+              "text" : "?"
+            }
+          ]
+        }
+      ],
+      "downloaded" : true,
+      "engine" : "dictation_transcriber",
+      "installedBefore" : false,
+      "locale" : "fr-CA",
+      "voice" : "amelie"
+    },
+    {
+      "clips" : [
+        {
+          "audioSeconds" : 3.3644375,
+          "hasWordTimings" : true,
+          "id" : "q01",
+          "latencyMs" : 34,
+          "transcript" : "Est-ce que le café cherche encore quelqu'un pour les fins de semaine?",
+          "words" : [
+            {
+              "end" : 0.24,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.36,
+              "start" : 0.24,
+              "text" : "que"
+            },
+            {
+              "end" : 0.48,
+              "start" : 0.36,
+              "text" : "le"
+            },
+            {
+              "end" : 0.84,
+              "start" : 0.48,
+              "text" : "café"
+            },
+            {
+              "end" : 1.29,
+              "start" : 0.84,
+              "text" : "cherche"
+            },
+            {
+              "end" : 1.65,
+              "start" : 1.29,
+              "text" : "encore"
+            },
+            {
+              "end" : 2.07,
+              "start" : 1.65,
+              "text" : "quelqu'un"
+            },
+            {
+              "end" : 2.28,
+              "start" : 2.07,
+              "text" : "pour"
+            },
+            {
+              "end" : 2.4,
+              "start" : 2.28,
+              "text" : "les"
+            },
+            {
+              "end" : 2.61,
+              "start" : 2.4,
+              "text" : "fins"
+            },
+            {
+              "end" : 2.73,
+              "start" : 2.61,
+              "text" : "de"
+            },
+            {
+              "end" : 3.3644375,
+              "start" : 2.73,
+              "text" : "semaine"
+            },
+            {
+              "end" : 3.3644375,
+              "start" : 3.3644375,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 3.051125,
+          "hasWordTimings" : true,
+          "id" : "q02",
+          "latencyMs" : 24,
+          "transcript" : "Ce qu'il faut réserver une place pour le cours de yoga",
+          "words" : [
+            {
+              "end" : 0.48,
+              "start" : 0.09,
+              "text" : "Ce"
+            },
+            {
+              "end" : 0.72,
+              "start" : 0.48,
+              "text" : "qu'il"
+            },
+            {
+              "end" : 0.9299999999999999,
+              "start" : 0.72,
+              "text" : "faut"
+            },
+            {
+              "end" : 1.5,
+              "start" : 0.93,
+              "text" : "réserver"
+            },
+            {
+              "end" : 1.74,
+              "start" : 1.5,
+              "text" : "une"
+            },
+            {
+              "end" : 2.07,
+              "start" : 1.74,
+              "text" : "place"
+            },
+            {
+              "end" : 2.28,
+              "start" : 2.07,
+              "text" : "pour"
+            },
+            {
+              "end" : 2.3699999999999997,
+              "start" : 2.28,
+              "text" : "le"
+            },
+            {
+              "end" : 2.73,
+              "start" : 2.37,
+              "text" : "cours"
+            },
+            {
+              "end" : 2.88,
+              "start" : 2.73,
+              "text" : "de"
+            },
+            {
+              "end" : 3.051125,
+              "start" : 2.88,
+              "text" : "yoga"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.1224375,
+          "hasWordTimings" : true,
+          "id" : "q03",
+          "latencyMs" : 21,
+          "transcript" : "Est-ce que vous acceptez les cartes de crédit?",
+          "words" : [
+            {
+              "end" : 0.24,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.36,
+              "start" : 0.24,
+              "text" : "que"
+            },
+            {
+              "end" : 0.63,
+              "start" : 0.36,
+              "text" : "vous"
+            },
+            {
+              "end" : 1.17,
+              "start" : 0.63,
+              "text" : "acceptez"
+            },
+            {
+              "end" : 1.29,
+              "start" : 1.17,
+              "text" : "les"
+            },
+            {
+              "end" : 1.59,
+              "start" : 1.29,
+              "text" : "cartes"
+            },
+            {
+              "end" : 1.71,
+              "start" : 1.59,
+              "text" : "de"
+            },
+            {
+              "end" : 2.1224375,
+              "start" : 1.71,
+              "text" : "crédit"
+            },
+            {
+              "end" : 2.1224375,
+              "start" : 2.1224375,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.2150625,
+          "hasWordTimings" : true,
+          "id" : "q04",
+          "latencyMs" : 22,
+          "transcript" : "Est-ce que tu as déjà les notes du dernier cours?",
+          "words" : [
+            {
+              "end" : 0.24,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.32999999999999996,
+              "start" : 0.24,
+              "text" : "que"
+            },
+            {
+              "end" : 0.51,
+              "start" : 0.33,
+              "text" : "tu"
+            },
+            {
+              "end" : 0.63,
+              "start" : 0.51,
+              "text" : "as"
+            },
+            {
+              "end" : 0.99,
+              "start" : 0.63,
+              "text" : "déjà"
+            },
+            {
+              "end" : 1.14,
+              "start" : 0.99,
+              "text" : "les"
+            },
+            {
+              "end" : 1.3499999999999999,
+              "start" : 1.14,
+              "text" : "notes"
+            },
+            {
+              "end" : 1.5,
+              "start" : 1.35,
+              "text" : "du"
+            },
+            {
+              "end" : 1.95,
+              "start" : 1.5,
+              "text" : "dernier"
+            },
+            {
+              "end" : 2.2150625,
+              "start" : 1.95,
+              "text" : "cours"
+            },
+            {
+              "end" : 2.2150625,
+              "start" : 2.2150625,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.6795,
+          "hasWordTimings" : true,
+          "id" : "q05",
+          "latencyMs" : 24,
+          "transcript" : "Est-ce que je peux changer mon rendez-vous à jeudi matin?",
+          "words" : [
+            {
+              "end" : 0.24,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.32999999999999996,
+              "start" : 0.24,
+              "text" : "que"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.33,
+              "text" : "je"
+            },
+            {
+              "end" : 0.72,
+              "start" : 0.54,
+              "text" : "peux"
+            },
+            {
+              "end" : 1.2,
+              "start" : 0.72,
+              "text" : "changer"
+            },
+            {
+              "end" : 1.3499999999999999,
+              "start" : 1.2,
+              "text" : "mon"
+            },
+            {
+              "end" : 1.98,
+              "start" : 1.35,
+              "text" : "rendez-vous"
+            },
+            {
+              "end" : 2.01,
+              "start" : 1.98,
+              "text" : "à"
+            },
+            {
+              "end" : 2.4,
+              "start" : 2.01,
+              "text" : "jeudi"
+            },
+            {
+              "end" : 2.6795,
+              "start" : 2.4,
+              "text" : "matin"
+            },
+            {
+              "end" : 2.6795,
+              "start" : 2.6795,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.307875,
+          "hasWordTimings" : true,
+          "id" : "q06",
+          "latencyMs" : 18,
+          "transcript" : "Avez-vous des places libres samedi soir?",
+          "words" : [
+            {
+              "end" : 0.48,
+              "start" : 0,
+              "text" : "Avez-vous"
+            },
+            {
+              "end" : 0.63,
+              "start" : 0.48,
+              "text" : "des"
+            },
+            {
+              "end" : 0.99,
+              "start" : 0.63,
+              "text" : "places"
+            },
+            {
+              "end" : 1.41,
+              "start" : 0.99,
+              "text" : "libres"
+            },
+            {
+              "end" : 1.89,
+              "start" : 1.41,
+              "text" : "samedi"
+            },
+            {
+              "end" : 2.307875,
+              "start" : 1.89,
+              "text" : "soir"
+            },
+            {
+              "end" : 2.307875,
+              "start" : 2.307875,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.1203125,
+          "hasWordTimings" : true,
+          "id" : "q07",
+          "latencyMs" : 34,
+          "transcript" : "Pouvez-vous m'expliquer les tâches du poste?",
+          "words" : [
+            {
+              "end" : 0.51,
+              "start" : 0,
+              "text" : "Pouvez-vous"
+            },
+            {
+              "end" : 0.5700000000000001,
+              "start" : 0.51,
+              "text" : "m'"
+            },
+            {
+              "end" : 1.08,
+              "start" : 0.57,
+              "text" : "expliquer"
+            },
+            {
+              "end" : 1.23,
+              "start" : 1.08,
+              "text" : "les"
+            },
+            {
+              "end" : 1.5,
+              "start" : 1.23,
+              "text" : "tâches"
+            },
+            {
+              "end" : 1.65,
+              "start" : 1.5,
+              "text" : "du"
+            },
+            {
+              "end" : 2.1203125,
+              "start" : 1.65,
+              "text" : "poste"
+            },
+            {
+              "end" : 2.1203125,
+              "start" : 2.1203125,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.472375,
+          "hasWordTimings" : true,
+          "id" : "q08",
+          "latencyMs" : 34,
+          "transcript" : "À quelle heure ouvrez-vous le matin?",
+          "words" : [
+            {
+              "end" : 0.12,
+              "start" : 0,
+              "text" : "À"
+            },
+            {
+              "end" : 0.39,
+              "start" : 0.12,
+              "text" : "quelle"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.39,
+              "text" : "heure"
+            },
+            {
+              "end" : 0.8700000000000001,
+              "start" : 0.54,
+              "text" : "ouvrez"
+            },
+            {
+              "end" : 1.05,
+              "start" : 0.87,
+              "text" : "-vous"
+            },
+            {
+              "end" : 1.2,
+              "start" : 1.05,
+              "text" : "le"
+            },
+            {
+              "end" : 1.472375,
+              "start" : 1.2,
+              "text" : "matin"
+            },
+            {
+              "end" : 1.472375,
+              "start" : 1.472375,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.07475,
+          "hasWordTimings" : true,
+          "id" : "q09",
+          "latencyMs" : 55,
+          "transcript" : "Faut-il apporter une pièce d'identité?",
+          "words" : [
+            {
+              "end" : 0.24,
+              "start" : 0,
+              "text" : "Faut"
+            },
+            {
+              "end" : 0.39,
+              "start" : 0.24,
+              "text" : "-il"
+            },
+            {
+              "end" : 0.8400000000000001,
+              "start" : 0.39,
+              "text" : "apporter"
+            },
+            {
+              "end" : 1.05,
+              "start" : 0.84,
+              "text" : "une"
+            },
+            {
+              "end" : 1.32,
+              "start" : 1.05,
+              "text" : "pièce"
+            },
+            {
+              "end" : 1.3800000000000001,
+              "start" : 1.32,
+              "text" : "d'"
+            },
+            {
+              "end" : 2.07,
+              "start" : 1.38,
+              "text" : "identité"
+            },
+            {
+              "end" : 2.07475,
+              "start" : 2.07475,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.8331875,
+          "hasWordTimings" : true,
+          "id" : "q10",
+          "latencyMs" : 121,
+          "transcript" : "Frais vous un rabais pour les étudiants",
+          "words" : [
+            {
+              "end" : 0.36,
+              "start" : 0,
+              "text" : "Frais"
+            },
+            {
+              "end" : 0.63,
+              "start" : 0.36,
+              "text" : "vous"
+            },
+            {
+              "end" : 0.69,
+              "start" : 0.63,
+              "text" : "un"
+            },
+            {
+              "end" : 0.96,
+              "start" : 0.69,
+              "text" : "rabais"
+            },
+            {
+              "end" : 1.2,
+              "start" : 0.96,
+              "text" : "pour"
+            },
+            {
+              "end" : 1.38,
+              "start" : 1.2,
+              "text" : "les"
+            },
+            {
+              "end" : 1.8331875,
+              "start" : 1.38,
+              "text" : "étudiants"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.5761875,
+          "hasWordTimings" : true,
+          "id" : "q11",
+          "latencyMs" : 17,
+          "transcript" : "Le cours commence à quelle heure?",
+          "words" : [
+            {
+              "end" : 0.18,
+              "start" : 0,
+              "text" : "Le"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.18,
+              "text" : "cours"
+            },
+            {
+              "end" : 1.05,
+              "start" : 0.54,
+              "text" : "commence"
+            },
+            {
+              "end" : 1.11,
+              "start" : 1.05,
+              "text" : "à"
+            },
+            {
+              "end" : 1.4700000000000002,
+              "start" : 1.11,
+              "text" : "quelle"
+            },
+            {
+              "end" : 1.5761875,
+              "start" : 1.47,
+              "text" : "heure"
+            },
+            {
+              "end" : 1.5761875,
+              "start" : 1.5761875,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.982125,
+          "hasWordTimings" : true,
+          "id" : "q12",
+          "latencyMs" : 42,
+          "transcript" : "Tu veux qu'on se retrouve où pour réviser?",
+          "words" : [
+            {
+              "end" : 0.18,
+              "start" : 0,
+              "text" : "Tu"
+            },
+            {
+              "end" : 0.36,
+              "start" : 0.18,
+              "text" : "veux"
+            },
+            {
+              "end" : 0.48,
+              "start" : 0.36,
+              "text" : "qu'"
+            },
+            {
+              "end" : 0.6,
+              "start" : 0.48,
+              "text" : "on"
+            },
+            {
+              "end" : 0.72,
+              "start" : 0.6,
+              "text" : "se"
+            },
+            {
+              "end" : 1.17,
+              "start" : 0.72,
+              "text" : "retrouve"
+            },
+            {
+              "end" : 1.23,
+              "start" : 1.17,
+              "text" : "où"
+            },
+            {
+              "end" : 1.44,
+              "start" : 1.23,
+              "text" : "pour"
+            },
+            {
+              "end" : 1.982125,
+              "start" : 1.44,
+              "text" : "réviser"
+            },
+            {
+              "end" : 1.982125,
+              "start" : 1.982125,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.4605625,
+          "hasWordTimings" : true,
+          "id" : "q13",
+          "latencyMs" : 17,
+          "transcript" : "Vous livrer à domicile",
+          "words" : [
+            {
+              "end" : 0.21,
+              "start" : 0,
+              "text" : "Vous"
+            },
+            {
+              "end" : 0.66,
+              "start" : 0.21,
+              "text" : "livrer"
+            },
+            {
+              "end" : 0.72,
+              "start" : 0.66,
+              "text" : "à"
+            },
+            {
+              "end" : 1.4605625,
+              "start" : 0.72,
+              "text" : "domicile"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.7155,
+          "hasWordTimings" : true,
+          "id" : "q14",
+          "latencyMs" : 61,
+          "transcript" : "Le poste est en partielles",
+          "words" : [
+            {
+              "end" : 0.21,
+              "start" : 0,
+              "text" : "Le"
+            },
+            {
+              "end" : 0.57,
+              "start" : 0.21,
+              "text" : "poste"
+            },
+            {
+              "end" : 0.9299999999999999,
+              "start" : 0.57,
+              "text" : "est"
+            },
+            {
+              "end" : 1.02,
+              "start" : 0.93,
+              "text" : "en"
+            },
+            {
+              "end" : 1.7155,
+              "start" : 1.02,
+              "text" : "partielles"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.8553125,
+          "hasWordTimings" : true,
+          "id" : "q15",
+          "latencyMs" : 17,
+          "transcript" : "Vous fermez à quelle heure ce soir?",
+          "words" : [
+            {
+              "end" : 0.24,
+              "start" : 0,
+              "text" : "Vous"
+            },
+            {
+              "end" : 0.75,
+              "start" : 0.24,
+              "text" : "fermez"
+            },
+            {
+              "end" : 0.81,
+              "start" : 0.75,
+              "text" : "à"
+            },
+            {
+              "end" : 1.11,
+              "start" : 0.81,
+              "text" : "quelle"
+            },
+            {
+              "end" : 1.29,
+              "start" : 1.11,
+              "text" : "heure"
+            },
+            {
+              "end" : 1.35,
+              "start" : 1.29,
+              "text" : "ce"
+            },
+            {
+              "end" : 1.8553125000000001,
+              "start" : 1.35,
+              "text" : "soir"
+            },
+            {
+              "end" : 1.8553125,
+              "start" : 1.8553125,
+              "text" : "?"
+            }
+          ]
+        }
+      ],
+      "downloaded" : true,
+      "engine" : "dictation_transcriber",
+      "installedBefore" : false,
+      "locale" : "fr-CA",
+      "voice" : "thomas"
+    },
+    {
+      "clips" : [
+        {
+          "audioSeconds" : 3.0380625,
+          "hasWordTimings" : true,
+          "id" : "q01",
+          "latencyMs" : 36,
+          "transcript" : "Est-ce que le café cherche encore quelqu'un pour les fins de semaine ?",
+          "words" : [
+            {
+              "end" : 0.24,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.32999999999999996,
+              "start" : 0.24,
+              "text" : "que"
+            },
+            {
+              "end" : 0.45,
+              "start" : 0.33,
+              "text" : "le"
+            },
+            {
+              "end" : 0.78,
+              "start" : 0.45,
+              "text" : "café"
+            },
+            {
+              "end" : 1.1400000000000001,
+              "start" : 0.78,
+              "text" : "cherche"
+            },
+            {
+              "end" : 1.5,
+              "start" : 1.14,
+              "text" : "encore"
+            },
+            {
+              "end" : 1.8900000000000001,
+              "start" : 1.5,
+              "text" : "quelqu'un"
+            },
+            {
+              "end" : 2.07,
+              "start" : 1.89,
+              "text" : "pour"
+            },
+            {
+              "end" : 2.19,
+              "start" : 2.07,
+              "text" : "les"
+            },
+            {
+              "end" : 2.37,
+              "start" : 2.19,
+              "text" : "fins"
+            },
+            {
+              "end" : 2.49,
+              "start" : 2.37,
+              "text" : "de"
+            },
+            {
+              "end" : 3.0380625,
+              "start" : 2.49,
+              "text" : "semaine"
+            },
+            {
+              "end" : 3.0380625,
+              "start" : 3.0380625,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.4575625,
+          "hasWordTimings" : true,
+          "id" : "q02",
+          "latencyMs" : 36,
+          "transcript" : "Est-ce qu'il faut réserver une place pour le cours de yoga ?",
+          "words" : [
+            {
+              "end" : 0.21,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.39,
+              "start" : 0.21,
+              "text" : "qu'il"
+            },
+            {
+              "end" : 0.5700000000000001,
+              "start" : 0.39,
+              "text" : "faut"
+            },
+            {
+              "end" : 1.08,
+              "start" : 0.57,
+              "text" : "réserver"
+            },
+            {
+              "end" : 1.1700000000000002,
+              "start" : 1.08,
+              "text" : "une"
+            },
+            {
+              "end" : 1.44,
+              "start" : 1.17,
+              "text" : "place"
+            },
+            {
+              "end" : 1.6199999999999999,
+              "start" : 1.44,
+              "text" : "pour"
+            },
+            {
+              "end" : 1.7100000000000002,
+              "start" : 1.62,
+              "text" : "le"
+            },
+            {
+              "end" : 1.92,
+              "start" : 1.71,
+              "text" : "cours"
+            },
+            {
+              "end" : 2.01,
+              "start" : 1.92,
+              "text" : "de"
+            },
+            {
+              "end" : 2.4575625,
+              "start" : 2.01,
+              "text" : "yoga"
+            },
+            {
+              "end" : 2.4575625,
+              "start" : 2.4575625,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.1783125,
+          "hasWordTimings" : true,
+          "id" : "q03",
+          "latencyMs" : 32,
+          "transcript" : "Est-ce que vous acceptez les cartes de crédit ?",
+          "words" : [
+            {
+              "end" : 0.21,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.32999999999999996,
+              "start" : 0.21,
+              "text" : "que"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.33,
+              "text" : "vous"
+            },
+            {
+              "end" : 1.02,
+              "start" : 0.54,
+              "text" : "acceptez"
+            },
+            {
+              "end" : 1.17,
+              "start" : 1.02,
+              "text" : "les"
+            },
+            {
+              "end" : 1.5299999999999998,
+              "start" : 1.17,
+              "text" : "cartes"
+            },
+            {
+              "end" : 1.65,
+              "start" : 1.53,
+              "text" : "de"
+            },
+            {
+              "end" : 2.1783124999999997,
+              "start" : 1.65,
+              "text" : "crédit"
+            },
+            {
+              "end" : 2.1783125,
+              "start" : 2.1783125,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.0505625,
+          "hasWordTimings" : true,
+          "id" : "q04",
+          "latencyMs" : 27,
+          "transcript" : "Est-ce que tu as déjà les notes du dernier cours ?",
+          "words" : [
+            {
+              "end" : 0.21,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.32999999999999996,
+              "start" : 0.21,
+              "text" : "que"
+            },
+            {
+              "end" : 0.51,
+              "start" : 0.33,
+              "text" : "tu"
+            },
+            {
+              "end" : 0.6,
+              "start" : 0.51,
+              "text" : "as"
+            },
+            {
+              "end" : 0.87,
+              "start" : 0.6,
+              "text" : "déjà"
+            },
+            {
+              "end" : 1.02,
+              "start" : 0.87,
+              "text" : "les"
+            },
+            {
+              "end" : 1.17,
+              "start" : 1.02,
+              "text" : "notes"
+            },
+            {
+              "end" : 1.29,
+              "start" : 1.17,
+              "text" : "du"
+            },
+            {
+              "end" : 1.6800000000000002,
+              "start" : 1.29,
+              "text" : "dernier"
+            },
+            {
+              "end" : 2.0505625,
+              "start" : 1.68,
+              "text" : "cours"
+            },
+            {
+              "end" : 2.0505625,
+              "start" : 2.0505625,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.42275,
+          "hasWordTimings" : true,
+          "id" : "q05",
+          "latencyMs" : 28,
+          "transcript" : "Est-ce que je peux changer mon rendez-vous à jeudi matin ?",
+          "words" : [
+            {
+              "end" : 0.24,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.32999999999999996,
+              "start" : 0.24,
+              "text" : "que"
+            },
+            {
+              "end" : 0.51,
+              "start" : 0.33,
+              "text" : "je"
+            },
+            {
+              "end" : 0.66,
+              "start" : 0.51,
+              "text" : "peux"
+            },
+            {
+              "end" : 1.02,
+              "start" : 0.66,
+              "text" : "changer"
+            },
+            {
+              "end" : 1.2,
+              "start" : 1.02,
+              "text" : "mon"
+            },
+            {
+              "end" : 1.5899999999999999,
+              "start" : 1.2,
+              "text" : "rendez-vous"
+            },
+            {
+              "end" : 1.6500000000000001,
+              "start" : 1.59,
+              "text" : "à"
+            },
+            {
+              "end" : 1.98,
+              "start" : 1.65,
+              "text" : "jeudi"
+            },
+            {
+              "end" : 2.4227499999999997,
+              "start" : 1.98,
+              "text" : "matin"
+            },
+            {
+              "end" : 2.42275,
+              "start" : 2.42275,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.0391875,
+          "hasWordTimings" : true,
+          "id" : "q06",
+          "latencyMs" : 60,
+          "transcript" : "Avez-vous déplacés libre samedi soir ?",
+          "words" : [
+            {
+              "end" : 0.39,
+              "start" : 0,
+              "text" : "Avez-vous"
+            },
+            {
+              "end" : 0.8400000000000001,
+              "start" : 0.39,
+              "text" : "déplacés"
+            },
+            {
+              "end" : 1.1099999999999999,
+              "start" : 0.84,
+              "text" : "libre"
+            },
+            {
+              "end" : 1.5,
+              "start" : 1.11,
+              "text" : "samedi"
+            },
+            {
+              "end" : 2.0391875,
+              "start" : 1.5,
+              "text" : "soir"
+            },
+            {
+              "end" : 2.0391875,
+              "start" : 2.0391875,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.02725,
+          "hasWordTimings" : true,
+          "id" : "q07",
+          "latencyMs" : 35,
+          "transcript" : "Pouvez-vous m'expliquer les tâches du poste ?",
+          "words" : [
+            {
+              "end" : 0.48,
+              "start" : 0,
+              "text" : "Pouvez-vous"
+            },
+            {
+              "end" : 0.51,
+              "start" : 0.48,
+              "text" : "m'"
+            },
+            {
+              "end" : 0.96,
+              "start" : 0.51,
+              "text" : "expliquer"
+            },
+            {
+              "end" : 1.1099999999999999,
+              "start" : 0.96,
+              "text" : "les"
+            },
+            {
+              "end" : 1.3800000000000001,
+              "start" : 1.11,
+              "text" : "tâches"
+            },
+            {
+              "end" : 1.5,
+              "start" : 1.38,
+              "text" : "du"
+            },
+            {
+              "end" : 2.02725,
+              "start" : 1.5,
+              "text" : "poste"
+            },
+            {
+              "end" : 2.02725,
+              "start" : 2.02725,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.4121875,
+          "hasWordTimings" : true,
+          "id" : "q08",
+          "latencyMs" : 40,
+          "transcript" : "À quelle heure ouvrez-vous le matin ?",
+          "words" : [
+            {
+              "end" : 0.12,
+              "start" : 0,
+              "text" : "À"
+            },
+            {
+              "end" : 0.36,
+              "start" : 0.12,
+              "text" : "quelle"
+            },
+            {
+              "end" : 0.44999999999999996,
+              "start" : 0.36,
+              "text" : "heure"
+            },
+            {
+              "end" : 0.69,
+              "start" : 0.45,
+              "text" : "ouvrez"
+            },
+            {
+              "end" : 0.8099999999999999,
+              "start" : 0.69,
+              "text" : "-vous"
+            },
+            {
+              "end" : 0.9600000000000001,
+              "start" : 0.81,
+              "text" : "le"
+            },
+            {
+              "end" : 1.4121875,
+              "start" : 0.96,
+              "text" : "matin"
+            },
+            {
+              "end" : 1.4121875,
+              "start" : 1.4121875,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.9619375,
+          "hasWordTimings" : true,
+          "id" : "q09",
+          "latencyMs" : 28,
+          "transcript" : "Faut-il apporter une pièce d'identité ?",
+          "words" : [
+            {
+              "end" : 0.24,
+              "start" : 0,
+              "text" : "Faut"
+            },
+            {
+              "end" : 0.42,
+              "start" : 0.24,
+              "text" : "-il"
+            },
+            {
+              "end" : 0.81,
+              "start" : 0.42,
+              "text" : "apporter"
+            },
+            {
+              "end" : 0.99,
+              "start" : 0.81,
+              "text" : "une"
+            },
+            {
+              "end" : 1.2,
+              "start" : 0.99,
+              "text" : "pièce"
+            },
+            {
+              "end" : 1.26,
+              "start" : 1.2,
+              "text" : "d'"
+            },
+            {
+              "end" : 1.9619375,
+              "start" : 1.26,
+              "text" : "identité"
+            },
+            {
+              "end" : 1.9619375,
+              "start" : 1.9619375,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.8531875,
+          "hasWordTimings" : true,
+          "id" : "q10",
+          "latencyMs" : 40,
+          "transcript" : "Offre-vous un rabais pour les étudiants ?",
+          "words" : [
+            {
+              "end" : 0.27,
+              "start" : 0,
+              "text" : "Offre"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.27,
+              "text" : "-vous"
+            },
+            {
+              "end" : 0.6000000000000001,
+              "start" : 0.54,
+              "text" : "un"
+            },
+            {
+              "end" : 0.8999999999999999,
+              "start" : 0.6,
+              "text" : "rabais"
+            },
+            {
+              "end" : 1.11,
+              "start" : 0.9,
+              "text" : "pour"
+            },
+            {
+              "end" : 1.29,
+              "start" : 1.11,
+              "text" : "les"
+            },
+            {
+              "end" : 1.8531875,
+              "start" : 1.29,
+              "text" : "étudiants"
+            },
+            {
+              "end" : 1.8531875,
+              "start" : 1.8531875,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.3978125,
+          "hasWordTimings" : true,
+          "id" : "q11",
+          "latencyMs" : 34,
+          "transcript" : "Le cours commence à quelle heure ?",
+          "words" : [
+            {
+              "end" : 0.15,
+              "start" : 0,
+              "text" : "Le"
+            },
+            {
+              "end" : 0.39,
+              "start" : 0.15,
+              "text" : "cours"
+            },
+            {
+              "end" : 0.81,
+              "start" : 0.39,
+              "text" : "commence"
+            },
+            {
+              "end" : 0.8700000000000001,
+              "start" : 0.81,
+              "text" : "à"
+            },
+            {
+              "end" : 1.1400000000000001,
+              "start" : 0.87,
+              "text" : "quelle"
+            },
+            {
+              "end" : 1.3978125,
+              "start" : 1.14,
+              "text" : "heure"
+            },
+            {
+              "end" : 1.3978125,
+              "start" : 1.3978125,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.981,
+          "hasWordTimings" : true,
+          "id" : "q12",
+          "latencyMs" : 34,
+          "transcript" : "Tu veux qu'on se retrouve où pour réviser ?",
+          "words" : [
+            {
+              "end" : 0.24,
+              "start" : 0,
+              "text" : "Tu"
+            },
+            {
+              "end" : 0.39,
+              "start" : 0.24,
+              "text" : "veux"
+            },
+            {
+              "end" : 0.51,
+              "start" : 0.39,
+              "text" : "qu'"
+            },
+            {
+              "end" : 0.63,
+              "start" : 0.51,
+              "text" : "on"
+            },
+            {
+              "end" : 0.75,
+              "start" : 0.63,
+              "text" : "se"
+            },
+            {
+              "end" : 1.17,
+              "start" : 0.75,
+              "text" : "retrouve"
+            },
+            {
+              "end" : 1.26,
+              "start" : 1.17,
+              "text" : "où"
+            },
+            {
+              "end" : 1.41,
+              "start" : 1.26,
+              "text" : "pour"
+            },
+            {
+              "end" : 1.9809999999999999,
+              "start" : 1.41,
+              "text" : "réviser"
+            },
+            {
+              "end" : 1.981,
+              "start" : 1.981,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.2383125,
+          "hasWordTimings" : true,
+          "id" : "q13",
+          "latencyMs" : 21,
+          "transcript" : "Vous livrer à domicile",
+          "words" : [
+            {
+              "end" : 0.18,
+              "start" : 0,
+              "text" : "Vous"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.18,
+              "text" : "livrer"
+            },
+            {
+              "end" : 0.66,
+              "start" : 0.54,
+              "text" : "à"
+            },
+            {
+              "end" : 1.2383125000000001,
+              "start" : 0.66,
+              "text" : "domicile"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.5603125,
+          "hasWordTimings" : true,
+          "id" : "q14",
+          "latencyMs" : 26,
+          "transcript" : "Le poste est temps partiel",
+          "words" : [
+            {
+              "end" : 0.18,
+              "start" : 0,
+              "text" : "Le"
+            },
+            {
+              "end" : 0.48,
+              "start" : 0.18,
+              "text" : "poste"
+            },
+            {
+              "end" : 0.51,
+              "start" : 0.48,
+              "text" : "est"
+            },
+            {
+              "end" : 0.87,
+              "start" : 0.51,
+              "text" : "temps"
+            },
+            {
+              "end" : 1.5603125,
+              "start" : 0.87,
+              "text" : "partiel"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.6446875,
+          "hasWordTimings" : true,
+          "id" : "q15",
+          "latencyMs" : 26,
+          "transcript" : "Vous fermez à quelle heure ce soir ?",
+          "words" : [
+            {
+              "end" : 0.15,
+              "start" : 0,
+              "text" : "Vous"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.15,
+              "text" : "fermez"
+            },
+            {
+              "end" : 0.63,
+              "start" : 0.54,
+              "text" : "à"
+            },
+            {
+              "end" : 0.87,
+              "start" : 0.63,
+              "text" : "quelle"
+            },
+            {
+              "end" : 0.96,
+              "start" : 0.87,
+              "text" : "heure"
+            },
+            {
+              "end" : 1.1099999999999999,
+              "start" : 0.96,
+              "text" : "ce"
+            },
+            {
+              "end" : 1.6446875,
+              "start" : 1.11,
+              "text" : "soir"
+            },
+            {
+              "end" : 1.6446875,
+              "start" : 1.6446875,
+              "text" : "?"
+            }
+          ]
+        }
+      ],
+      "downloaded" : true,
+      "engine" : "dictation_transcriber",
+      "installedBefore" : false,
+      "locale" : "fr-FR",
+      "voice" : "amelie"
+    },
+    {
+      "clips" : [
+        {
+          "audioSeconds" : 3.3644375,
+          "hasWordTimings" : true,
+          "id" : "q01",
+          "latencyMs" : 67,
+          "transcript" : "Est-ce que le café cherche encore quelqu'un pour les fins de semaine ?",
+          "words" : [
+            {
+              "end" : 0.24,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.39,
+              "start" : 0.24,
+              "text" : "que"
+            },
+            {
+              "end" : 0.51,
+              "start" : 0.39,
+              "text" : "le"
+            },
+            {
+              "end" : 0.8400000000000001,
+              "start" : 0.51,
+              "text" : "café"
+            },
+            {
+              "end" : 1.29,
+              "start" : 0.84,
+              "text" : "cherche"
+            },
+            {
+              "end" : 1.65,
+              "start" : 1.29,
+              "text" : "encore"
+            },
+            {
+              "end" : 2.07,
+              "start" : 1.65,
+              "text" : "quelqu'un"
+            },
+            {
+              "end" : 2.28,
+              "start" : 2.07,
+              "text" : "pour"
+            },
+            {
+              "end" : 2.4,
+              "start" : 2.28,
+              "text" : "les"
+            },
+            {
+              "end" : 2.61,
+              "start" : 2.4,
+              "text" : "fins"
+            },
+            {
+              "end" : 2.73,
+              "start" : 2.61,
+              "text" : "de"
+            },
+            {
+              "end" : 3.3644375,
+              "start" : 2.73,
+              "text" : "semaine"
+            },
+            {
+              "end" : 3.3644375,
+              "start" : 3.3644375,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 3.051125,
+          "hasWordTimings" : true,
+          "id" : "q02",
+          "latencyMs" : 31,
+          "transcript" : "Ce qu'il faut réserver une place pour le cours de yoga",
+          "words" : [
+            {
+              "end" : 0.48,
+              "start" : 0.09,
+              "text" : "Ce"
+            },
+            {
+              "end" : 0.72,
+              "start" : 0.48,
+              "text" : "qu'il"
+            },
+            {
+              "end" : 0.9299999999999999,
+              "start" : 0.72,
+              "text" : "faut"
+            },
+            {
+              "end" : 1.5,
+              "start" : 0.93,
+              "text" : "réserver"
+            },
+            {
+              "end" : 1.74,
+              "start" : 1.5,
+              "text" : "une"
+            },
+            {
+              "end" : 2.07,
+              "start" : 1.74,
+              "text" : "place"
+            },
+            {
+              "end" : 2.25,
+              "start" : 2.07,
+              "text" : "pour"
+            },
+            {
+              "end" : 2.4,
+              "start" : 2.25,
+              "text" : "le"
+            },
+            {
+              "end" : 2.73,
+              "start" : 2.4,
+              "text" : "cours"
+            },
+            {
+              "end" : 2.91,
+              "start" : 2.73,
+              "text" : "de"
+            },
+            {
+              "end" : 3.0511250000000003,
+              "start" : 2.91,
+              "text" : "yoga"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.1224375,
+          "hasWordTimings" : true,
+          "id" : "q03",
+          "latencyMs" : 73,
+          "transcript" : "Est-ce que vous acceptez les cartes de crédit ?",
+          "words" : [
+            {
+              "end" : 0.24,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.39,
+              "start" : 0.24,
+              "text" : "que"
+            },
+            {
+              "end" : 0.63,
+              "start" : 0.39,
+              "text" : "vous"
+            },
+            {
+              "end" : 1.17,
+              "start" : 0.63,
+              "text" : "acceptez"
+            },
+            {
+              "end" : 1.29,
+              "start" : 1.17,
+              "text" : "les"
+            },
+            {
+              "end" : 1.59,
+              "start" : 1.29,
+              "text" : "cartes"
+            },
+            {
+              "end" : 1.71,
+              "start" : 1.59,
+              "text" : "de"
+            },
+            {
+              "end" : 2.1224375,
+              "start" : 1.71,
+              "text" : "crédit"
+            },
+            {
+              "end" : 2.1224375,
+              "start" : 2.1224375,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.2150625,
+          "hasWordTimings" : true,
+          "id" : "q04",
+          "latencyMs" : 39,
+          "transcript" : "Est-ce que tu as déjà les notes du dernier cours ?",
+          "words" : [
+            {
+              "end" : 0.24,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.36,
+              "start" : 0.24,
+              "text" : "que"
+            },
+            {
+              "end" : 0.51,
+              "start" : 0.36,
+              "text" : "tu"
+            },
+            {
+              "end" : 0.63,
+              "start" : 0.51,
+              "text" : "as"
+            },
+            {
+              "end" : 0.99,
+              "start" : 0.63,
+              "text" : "déjà"
+            },
+            {
+              "end" : 1.14,
+              "start" : 0.99,
+              "text" : "les"
+            },
+            {
+              "end" : 1.3499999999999999,
+              "start" : 1.14,
+              "text" : "notes"
+            },
+            {
+              "end" : 1.5,
+              "start" : 1.35,
+              "text" : "du"
+            },
+            {
+              "end" : 1.95,
+              "start" : 1.5,
+              "text" : "dernier"
+            },
+            {
+              "end" : 2.2150625,
+              "start" : 1.95,
+              "text" : "cours"
+            },
+            {
+              "end" : 2.2150625,
+              "start" : 2.2150625,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.6795,
+          "hasWordTimings" : true,
+          "id" : "q05",
+          "latencyMs" : 28,
+          "transcript" : "Est-ce que je peux changer mon rendez-vous à jeudi matin ?",
+          "words" : [
+            {
+              "end" : 0.24,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.36,
+              "start" : 0.24,
+              "text" : "que"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.36,
+              "text" : "je"
+            },
+            {
+              "end" : 0.72,
+              "start" : 0.54,
+              "text" : "peux"
+            },
+            {
+              "end" : 1.2,
+              "start" : 0.72,
+              "text" : "changer"
+            },
+            {
+              "end" : 1.3499999999999999,
+              "start" : 1.2,
+              "text" : "mon"
+            },
+            {
+              "end" : 1.98,
+              "start" : 1.35,
+              "text" : "rendez-vous"
+            },
+            {
+              "end" : 2.01,
+              "start" : 1.98,
+              "text" : "à"
+            },
+            {
+              "end" : 2.4,
+              "start" : 2.01,
+              "text" : "jeudi"
+            },
+            {
+              "end" : 2.6795,
+              "start" : 2.4,
+              "text" : "matin"
+            },
+            {
+              "end" : 2.6795,
+              "start" : 2.6795,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.307875,
+          "hasWordTimings" : true,
+          "id" : "q06",
+          "latencyMs" : 71,
+          "transcript" : "Avez-vous des places libres samedi soir ?",
+          "words" : [
+            {
+              "end" : 0.48,
+              "start" : 0,
+              "text" : "Avez-vous"
+            },
+            {
+              "end" : 0.63,
+              "start" : 0.48,
+              "text" : "des"
+            },
+            {
+              "end" : 0.99,
+              "start" : 0.63,
+              "text" : "places"
+            },
+            {
+              "end" : 1.41,
+              "start" : 0.99,
+              "text" : "libres"
+            },
+            {
+              "end" : 1.89,
+              "start" : 1.41,
+              "text" : "samedi"
+            },
+            {
+              "end" : 2.307875,
+              "start" : 1.89,
+              "text" : "soir"
+            },
+            {
+              "end" : 2.307875,
+              "start" : 2.307875,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.1203125,
+          "hasWordTimings" : true,
+          "id" : "q07",
+          "latencyMs" : 176,
+          "transcript" : "Pouvez-vous m'expliquer les tâches du poste ?",
+          "words" : [
+            {
+              "end" : 0.51,
+              "start" : 0,
+              "text" : "Pouvez-vous"
+            },
+            {
+              "end" : 0.5700000000000001,
+              "start" : 0.51,
+              "text" : "m'"
+            },
+            {
+              "end" : 1.08,
+              "start" : 0.57,
+              "text" : "expliquer"
+            },
+            {
+              "end" : 1.23,
+              "start" : 1.08,
+              "text" : "les"
+            },
+            {
+              "end" : 1.5,
+              "start" : 1.23,
+              "text" : "tâches"
+            },
+            {
+              "end" : 1.65,
+              "start" : 1.5,
+              "text" : "du"
+            },
+            {
+              "end" : 2.1203125,
+              "start" : 1.65,
+              "text" : "poste"
+            },
+            {
+              "end" : 2.1203125,
+              "start" : 2.1203125,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.472375,
+          "hasWordTimings" : true,
+          "id" : "q08",
+          "latencyMs" : 57,
+          "transcript" : "À quelle heure ouvrez-vous le matin ?",
+          "words" : [
+            {
+              "end" : 0.12,
+              "start" : 0,
+              "text" : "À"
+            },
+            {
+              "end" : 0.39,
+              "start" : 0.12,
+              "text" : "quelle"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.39,
+              "text" : "heure"
+            },
+            {
+              "end" : 0.8700000000000001,
+              "start" : 0.54,
+              "text" : "ouvrez"
+            },
+            {
+              "end" : 1.05,
+              "start" : 0.87,
+              "text" : "-vous"
+            },
+            {
+              "end" : 1.2,
+              "start" : 1.05,
+              "text" : "le"
+            },
+            {
+              "end" : 1.472375,
+              "start" : 1.2,
+              "text" : "matin"
+            },
+            {
+              "end" : 1.472375,
+              "start" : 1.472375,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.07475,
+          "hasWordTimings" : true,
+          "id" : "q09",
+          "latencyMs" : 102,
+          "transcript" : "Faut-il apporter une pièce d'identité ?",
+          "words" : [
+            {
+              "end" : 0.24,
+              "start" : 0,
+              "text" : "Faut"
+            },
+            {
+              "end" : 0.39,
+              "start" : 0.24,
+              "text" : "-il"
+            },
+            {
+              "end" : 0.8400000000000001,
+              "start" : 0.39,
+              "text" : "apporter"
+            },
+            {
+              "end" : 1.05,
+              "start" : 0.84,
+              "text" : "une"
+            },
+            {
+              "end" : 1.32,
+              "start" : 1.05,
+              "text" : "pièce"
+            },
+            {
+              "end" : 1.3800000000000001,
+              "start" : 1.32,
+              "text" : "d'"
+            },
+            {
+              "end" : 2.07,
+              "start" : 1.38,
+              "text" : "identité"
+            },
+            {
+              "end" : 2.07475,
+              "start" : 2.07475,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.8331875,
+          "hasWordTimings" : true,
+          "id" : "q10",
+          "latencyMs" : 125,
+          "transcript" : "Ferait vous un rabais pour les étudiants",
+          "words" : [
+            {
+              "end" : 0.36,
+              "start" : 0,
+              "text" : "Ferait"
+            },
+            {
+              "end" : 0.63,
+              "start" : 0.36,
+              "text" : "vous"
+            },
+            {
+              "end" : 0.69,
+              "start" : 0.63,
+              "text" : "un"
+            },
+            {
+              "end" : 0.96,
+              "start" : 0.69,
+              "text" : "rabais"
+            },
+            {
+              "end" : 1.2,
+              "start" : 0.96,
+              "text" : "pour"
+            },
+            {
+              "end" : 1.38,
+              "start" : 1.2,
+              "text" : "les"
+            },
+            {
+              "end" : 1.8331875,
+              "start" : 1.38,
+              "text" : "étudiants"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.5761875,
+          "hasWordTimings" : true,
+          "id" : "q11",
+          "latencyMs" : 25,
+          "transcript" : "Le cours commence à quelle heure ?",
+          "words" : [
+            {
+              "end" : 0.18,
+              "start" : 0,
+              "text" : "Le"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.18,
+              "text" : "cours"
+            },
+            {
+              "end" : 1.05,
+              "start" : 0.54,
+              "text" : "commence"
+            },
+            {
+              "end" : 1.11,
+              "start" : 1.05,
+              "text" : "à"
+            },
+            {
+              "end" : 1.4700000000000002,
+              "start" : 1.11,
+              "text" : "quelle"
+            },
+            {
+              "end" : 1.5761875,
+              "start" : 1.47,
+              "text" : "heure"
+            },
+            {
+              "end" : 1.5761875,
+              "start" : 1.5761875,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.982125,
+          "hasWordTimings" : true,
+          "id" : "q12",
+          "latencyMs" : 64,
+          "transcript" : "Tu veux qu'on se retrouve où pour réviser ?",
+          "words" : [
+            {
+              "end" : 0.18,
+              "start" : 0,
+              "text" : "Tu"
+            },
+            {
+              "end" : 0.36,
+              "start" : 0.18,
+              "text" : "veux"
+            },
+            {
+              "end" : 0.48,
+              "start" : 0.36,
+              "text" : "qu'"
+            },
+            {
+              "end" : 0.6,
+              "start" : 0.48,
+              "text" : "on"
+            },
+            {
+              "end" : 0.72,
+              "start" : 0.6,
+              "text" : "se"
+            },
+            {
+              "end" : 1.17,
+              "start" : 0.72,
+              "text" : "retrouve"
+            },
+            {
+              "end" : 1.23,
+              "start" : 1.17,
+              "text" : "où"
+            },
+            {
+              "end" : 1.44,
+              "start" : 1.23,
+              "text" : "pour"
+            },
+            {
+              "end" : 1.982125,
+              "start" : 1.44,
+              "text" : "réviser"
+            },
+            {
+              "end" : 1.982125,
+              "start" : 1.982125,
+              "text" : "?"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.4605625,
+          "hasWordTimings" : true,
+          "id" : "q13",
+          "latencyMs" : 45,
+          "transcript" : "Vous livrer à domicile",
+          "words" : [
+            {
+              "end" : 0.21,
+              "start" : 0,
+              "text" : "Vous"
+            },
+            {
+              "end" : 0.66,
+              "start" : 0.21,
+              "text" : "livrer"
+            },
+            {
+              "end" : 0.72,
+              "start" : 0.66,
+              "text" : "à"
+            },
+            {
+              "end" : 1.4605625,
+              "start" : 0.72,
+              "text" : "domicile"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.7155,
+          "hasWordTimings" : true,
+          "id" : "q14",
+          "latencyMs" : 107,
+          "transcript" : "Le poste est date en partielles",
+          "words" : [
+            {
+              "end" : 0.21,
+              "start" : 0,
+              "text" : "Le"
+            },
+            {
+              "end" : 0.57,
+              "start" : 0.21,
+              "text" : "poste"
+            },
+            {
+              "end" : 0.69,
+              "start" : 0.57,
+              "text" : "est"
+            },
+            {
+              "end" : 0.9299999999999999,
+              "start" : 0.69,
+              "text" : "date"
+            },
+            {
+              "end" : 1.02,
+              "start" : 0.93,
+              "text" : "en"
+            },
+            {
+              "end" : 1.7155,
+              "start" : 1.02,
+              "text" : "partielles"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.8553125,
+          "hasWordTimings" : true,
+          "id" : "q15",
+          "latencyMs" : 41,
+          "transcript" : "Vous fermez à quelle heure ce soir ?",
+          "words" : [
+            {
+              "end" : 0.24,
+              "start" : 0,
+              "text" : "Vous"
+            },
+            {
+              "end" : 0.75,
+              "start" : 0.24,
+              "text" : "fermez"
+            },
+            {
+              "end" : 0.81,
+              "start" : 0.75,
+              "text" : "à"
+            },
+            {
+              "end" : 1.11,
+              "start" : 0.81,
+              "text" : "quelle"
+            },
+            {
+              "end" : 1.26,
+              "start" : 1.11,
+              "text" : "heure"
+            },
+            {
+              "end" : 1.38,
+              "start" : 1.26,
+              "text" : "ce"
+            },
+            {
+              "end" : 1.8553125,
+              "start" : 1.38,
+              "text" : "soir"
+            },
+            {
+              "end" : 1.8553125,
+              "start" : 1.8553125,
+              "text" : "?"
+            }
+          ]
+        }
+      ],
+      "downloaded" : true,
+      "engine" : "dictation_transcriber",
+      "installedBefore" : false,
+      "locale" : "fr-FR",
+      "voice" : "thomas"
+    },
+    {
+      "clips" : [
+        {
+          "audioSeconds" : 3.0380625,
+          "hasWordTimings" : true,
+          "id" : "q01",
+          "latencyMs" : 95,
+          "transcript" : "Est-ce que le café cherche encore quelqu'un pour les fins de semaine",
+          "words" : [
+            {
+              "end" : 0.48,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.48,
+              "text" : "que"
+            },
+            {
+              "end" : 0.6000000000000001,
+              "start" : 0.54,
+              "text" : "le"
+            },
+            {
+              "end" : 0.84,
+              "start" : 0.6,
+              "text" : "café"
+            },
+            {
+              "end" : 1.14,
+              "start" : 0.84,
+              "text" : "cherche"
+            },
+            {
+              "end" : 1.5,
+              "start" : 1.14,
+              "text" : "encore"
+            },
+            {
+              "end" : 1.98,
+              "start" : 1.5,
+              "text" : "quelqu'un"
+            },
+            {
+              "end" : 2.16,
+              "start" : 1.98,
+              "text" : "pour"
+            },
+            {
+              "end" : 2.2800000000000002,
+              "start" : 2.16,
+              "text" : "les"
+            },
+            {
+              "end" : 2.5199999999999996,
+              "start" : 2.28,
+              "text" : "fins"
+            },
+            {
+              "end" : 2.7,
+              "start" : 2.52,
+              "text" : "de"
+            },
+            {
+              "end" : 2.8200000000000003,
+              "start" : 2.7,
+              "text" : "semaine"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.4575625,
+          "hasWordTimings" : true,
+          "id" : "q02",
+          "latencyMs" : 46,
+          "transcript" : "Est-ce qu'il faut réserver une place pour le cours de yoga",
+          "words" : [
+            {
+              "end" : 0.42,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.6599999999999999,
+              "start" : 0.42,
+              "text" : "qu'il"
+            },
+            {
+              "end" : 0.78,
+              "start" : 0.66,
+              "text" : "faut"
+            },
+            {
+              "end" : 1.08,
+              "start" : 0.78,
+              "text" : "réserver"
+            },
+            {
+              "end" : 1.26,
+              "start" : 1.08,
+              "text" : "une"
+            },
+            {
+              "end" : 1.44,
+              "start" : 1.26,
+              "text" : "place"
+            },
+            {
+              "end" : 1.68,
+              "start" : 1.44,
+              "text" : "pour"
+            },
+            {
+              "end" : 1.7999999999999998,
+              "start" : 1.68,
+              "text" : "le"
+            },
+            {
+              "end" : 1.98,
+              "start" : 1.8,
+              "text" : "cours"
+            },
+            {
+              "end" : 2.1,
+              "start" : 1.98,
+              "text" : "de"
+            },
+            {
+              "end" : 2.4575625,
+              "start" : 2.1,
+              "text" : "yoga"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.1783125,
+          "hasWordTimings" : true,
+          "id" : "q03",
+          "latencyMs" : 63,
+          "transcript" : "Est-ce que vous acceptez les cartes de crédit",
+          "words" : [
+            {
+              "end" : 0.48,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.48,
+              "text" : "que"
+            },
+            {
+              "end" : 0.66,
+              "start" : 0.54,
+              "text" : "vous"
+            },
+            {
+              "end" : 1.1400000000000001,
+              "start" : 0.66,
+              "text" : "acceptez"
+            },
+            {
+              "end" : 1.3199999999999998,
+              "start" : 1.14,
+              "text" : "les"
+            },
+            {
+              "end" : 1.5,
+              "start" : 1.32,
+              "text" : "cartes"
+            },
+            {
+              "end" : 1.8,
+              "start" : 1.5,
+              "text" : "de"
+            },
+            {
+              "end" : 2.1783125,
+              "start" : 1.8,
+              "text" : "crédit"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.0505625,
+          "hasWordTimings" : true,
+          "id" : "q04",
+          "latencyMs" : 70,
+          "transcript" : "Est-ce que tu as déjà les notes du dernier cours",
+          "words" : [
+            {
+              "end" : 0.48,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.48,
+              "text" : "que"
+            },
+            {
+              "end" : 0.66,
+              "start" : 0.54,
+              "text" : "tu"
+            },
+            {
+              "end" : 0.72,
+              "start" : 0.66,
+              "text" : "as"
+            },
+            {
+              "end" : 0.8999999999999999,
+              "start" : 0.72,
+              "text" : "déjà"
+            },
+            {
+              "end" : 1.08,
+              "start" : 0.9,
+              "text" : "les"
+            },
+            {
+              "end" : 1.26,
+              "start" : 1.08,
+              "text" : "notes"
+            },
+            {
+              "end" : 1.5,
+              "start" : 1.26,
+              "text" : "du"
+            },
+            {
+              "end" : 1.74,
+              "start" : 1.5,
+              "text" : "dernier"
+            },
+            {
+              "end" : 2.04,
+              "start" : 1.74,
+              "text" : "cours"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.42275,
+          "hasWordTimings" : true,
+          "id" : "q05",
+          "latencyMs" : 86,
+          "transcript" : "Est-ce que je peux changer mon rendez-vous à jeudi matin",
+          "words" : [
+            {
+              "end" : 0.48,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.6,
+              "start" : 0.48,
+              "text" : "que"
+            },
+            {
+              "end" : 0.6599999999999999,
+              "start" : 0.6,
+              "text" : "je"
+            },
+            {
+              "end" : 0.78,
+              "start" : 0.66,
+              "text" : "peux"
+            },
+            {
+              "end" : 0.96,
+              "start" : 0.78,
+              "text" : "changer"
+            },
+            {
+              "end" : 1.26,
+              "start" : 0.96,
+              "text" : "mon"
+            },
+            {
+              "end" : 1.62,
+              "start" : 1.26,
+              "text" : "rendez-vous"
+            },
+            {
+              "end" : 1.86,
+              "start" : 1.62,
+              "text" : "à"
+            },
+            {
+              "end" : 2.1,
+              "start" : 1.86,
+              "text" : "jeudi"
+            },
+            {
+              "end" : 2.34,
+              "start" : 2.1,
+              "text" : "matin"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.0391875,
+          "hasWordTimings" : true,
+          "id" : "q06",
+          "latencyMs" : 74,
+          "transcript" : "Avez-vous des places libres samedi soir",
+          "words" : [
+            {
+              "end" : 0.54,
+              "start" : 0,
+              "text" : "Avez-vous"
+            },
+            {
+              "end" : 0.66,
+              "start" : 0.54,
+              "text" : "des"
+            },
+            {
+              "end" : 0.8400000000000001,
+              "start" : 0.66,
+              "text" : "places"
+            },
+            {
+              "end" : 1.2,
+              "start" : 0.84,
+              "text" : "libres"
+            },
+            {
+              "end" : 1.6199999999999999,
+              "start" : 1.2,
+              "text" : "samedi"
+            },
+            {
+              "end" : 1.9200000000000002,
+              "start" : 1.62,
+              "text" : "soir"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.02725,
+          "hasWordTimings" : true,
+          "id" : "q07",
+          "latencyMs" : 69,
+          "transcript" : "Pouvez-vous m'expliquer les tâches du poste",
+          "words" : [
+            {
+              "end" : 0.6,
+              "start" : 0,
+              "text" : "Pouvez-vous"
+            },
+            {
+              "end" : 1.02,
+              "start" : 0.6,
+              "text" : "m'expliquer"
+            },
+            {
+              "end" : 1.2,
+              "start" : 1.02,
+              "text" : "les"
+            },
+            {
+              "end" : 1.56,
+              "start" : 1.2,
+              "text" : "tâches"
+            },
+            {
+              "end" : 1.6800000000000002,
+              "start" : 1.56,
+              "text" : "du"
+            },
+            {
+              "end" : 1.92,
+              "start" : 1.68,
+              "text" : "poste"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.4121875,
+          "hasWordTimings" : true,
+          "id" : "q08",
+          "latencyMs" : 78,
+          "transcript" : "À quelle heure ouvrez-vous le matin",
+          "words" : [
+            {
+              "end" : 0.3,
+              "start" : 0,
+              "text" : "À"
+            },
+            {
+              "end" : 0.42,
+              "start" : 0.3,
+              "text" : "quelle"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.42,
+              "text" : "heure"
+            },
+            {
+              "end" : 1.02,
+              "start" : 0.54,
+              "text" : "ouvrez-vous"
+            },
+            {
+              "end" : 1.2,
+              "start" : 1.02,
+              "text" : "le"
+            },
+            {
+              "end" : 1.3199999999999998,
+              "start" : 1.2,
+              "text" : "matin"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.9619375,
+          "hasWordTimings" : true,
+          "id" : "q09",
+          "latencyMs" : 124,
+          "transcript" : "Faut-il apporter une pièce d'identité",
+          "words" : [
+            {
+              "end" : 0.54,
+              "start" : 0,
+              "text" : "Faut-il"
+            },
+            {
+              "end" : 0.9,
+              "start" : 0.54,
+              "text" : "apporter"
+            },
+            {
+              "end" : 1.08,
+              "start" : 0.9,
+              "text" : "une"
+            },
+            {
+              "end" : 1.2000000000000002,
+              "start" : 1.08,
+              "text" : "pièce"
+            },
+            {
+              "end" : 1.8599999999999999,
+              "start" : 1.2,
+              "text" : "d'identité"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.8531875,
+          "hasWordTimings" : true,
+          "id" : "q10",
+          "latencyMs" : 60,
+          "transcript" : "Offrez-vous un rabais pour les étudiants",
+          "words" : [
+            {
+              "end" : 0.66,
+              "start" : 0,
+              "text" : "Offrez-vous"
+            },
+            {
+              "end" : 0.78,
+              "start" : 0.66,
+              "text" : "un"
+            },
+            {
+              "end" : 1.08,
+              "start" : 0.78,
+              "text" : "rabais"
+            },
+            {
+              "end" : 1.26,
+              "start" : 1.08,
+              "text" : "pour"
+            },
+            {
+              "end" : 1.38,
+              "start" : 1.26,
+              "text" : "les"
+            },
+            {
+              "end" : 1.8531874999999998,
+              "start" : 1.38,
+              "text" : "étudiants"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.3978125,
+          "hasWordTimings" : true,
+          "id" : "q11",
+          "latencyMs" : 35,
+          "transcript" : "Le cours commence à quelle heure",
+          "words" : [
+            {
+              "end" : 0.3,
+              "start" : 0,
+              "text" : "Le"
+            },
+            {
+              "end" : 0.48,
+              "start" : 0.3,
+              "text" : "cours"
+            },
+            {
+              "end" : 0.78,
+              "start" : 0.48,
+              "text" : "commence"
+            },
+            {
+              "end" : 1.02,
+              "start" : 0.78,
+              "text" : "à"
+            },
+            {
+              "end" : 1.2,
+              "start" : 1.02,
+              "text" : "quelle"
+            },
+            {
+              "end" : 1.38,
+              "start" : 1.2,
+              "text" : "heure"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.981,
+          "hasWordTimings" : true,
+          "id" : "q12",
+          "latencyMs" : 73,
+          "transcript" : "Tu veux qu'on se retrouve où pour réviser",
+          "words" : [
+            {
+              "end" : 0.36,
+              "start" : 0,
+              "text" : "Tu"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.36,
+              "text" : "veux"
+            },
+            {
+              "end" : 0.8400000000000001,
+              "start" : 0.54,
+              "text" : "qu'on"
+            },
+            {
+              "end" : 0.96,
+              "start" : 0.84,
+              "text" : "se"
+            },
+            {
+              "end" : 1.2,
+              "start" : 0.96,
+              "text" : "retrouve"
+            },
+            {
+              "end" : 1.38,
+              "start" : 1.2,
+              "text" : "où"
+            },
+            {
+              "end" : 1.5599999999999998,
+              "start" : 1.38,
+              "text" : "pour"
+            },
+            {
+              "end" : 1.98,
+              "start" : 1.56,
+              "text" : "réviser"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.2383125,
+          "hasWordTimings" : true,
+          "id" : "q13",
+          "latencyMs" : 85,
+          "transcript" : "Vous livrez à domicile",
+          "words" : [
+            {
+              "end" : 0.3,
+              "start" : 0,
+              "text" : "Vous"
+            },
+            {
+              "end" : 0.6,
+              "start" : 0.3,
+              "text" : "livrez"
+            },
+            {
+              "end" : 0.78,
+              "start" : 0.6,
+              "text" : "à"
+            },
+            {
+              "end" : 1.1400000000000001,
+              "start" : 0.78,
+              "text" : "domicile"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.5603125,
+          "hasWordTimings" : true,
+          "id" : "q14",
+          "latencyMs" : 35,
+          "transcript" : "Le poste est à temps partiel",
+          "words" : [
+            {
+              "end" : 0.3,
+              "start" : 0,
+              "text" : "Le"
+            },
+            {
+              "end" : 0.48,
+              "start" : 0.3,
+              "text" : "poste"
+            },
+            {
+              "end" : 0.72,
+              "start" : 0.48,
+              "text" : "est"
+            },
+            {
+              "end" : 0.8999999999999999,
+              "start" : 0.72,
+              "text" : "à"
+            },
+            {
+              "end" : 1.08,
+              "start" : 0.9,
+              "text" : "temps"
+            },
+            {
+              "end" : 1.5,
+              "start" : 1.08,
+              "text" : "partiel"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.6446875,
+          "hasWordTimings" : true,
+          "id" : "q15",
+          "latencyMs" : 99,
+          "transcript" : "Vous fermez à quelle heure ce soir",
+          "words" : [
+            {
+              "end" : 0.36,
+              "start" : 0,
+              "text" : "Vous"
+            },
+            {
+              "end" : 0.6599999999999999,
+              "start" : 0.36,
+              "text" : "fermez"
+            },
+            {
+              "end" : 0.78,
+              "start" : 0.66,
+              "text" : "à"
+            },
+            {
+              "end" : 0.96,
+              "start" : 0.78,
+              "text" : "quelle"
+            },
+            {
+              "end" : 1.08,
+              "start" : 0.96,
+              "text" : "heure"
+            },
+            {
+              "end" : 1.32,
+              "start" : 1.08,
+              "text" : "ce"
+            },
+            {
+              "end" : 1.5,
+              "start" : 1.32,
+              "text" : "soir"
+            }
+          ]
+        }
+      ],
+      "downloaded" : false,
+      "engine" : "speech_transcriber",
+      "installedBefore" : true,
+      "locale" : "fr-CA",
+      "voice" : "amelie"
+    },
+    {
+      "clips" : [
+        {
+          "audioSeconds" : 3.3644375,
+          "hasWordTimings" : true,
+          "id" : "q01",
+          "latencyMs" : 101,
+          "transcript" : "Est-ce que le café cherche encore quelqu'un pour les fins de semaine",
+          "words" : [
+            {
+              "end" : 0.48,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.48,
+              "text" : "que"
+            },
+            {
+              "end" : 0.66,
+              "start" : 0.54,
+              "text" : "le"
+            },
+            {
+              "end" : 0.9,
+              "start" : 0.66,
+              "text" : "café"
+            },
+            {
+              "end" : 1.26,
+              "start" : 0.9,
+              "text" : "cherche"
+            },
+            {
+              "end" : 1.62,
+              "start" : 1.26,
+              "text" : "encore"
+            },
+            {
+              "end" : 2.16,
+              "start" : 1.62,
+              "text" : "quelqu'un"
+            },
+            {
+              "end" : 2.3400000000000003,
+              "start" : 2.16,
+              "text" : "pour"
+            },
+            {
+              "end" : 2.52,
+              "start" : 2.34,
+              "text" : "les"
+            },
+            {
+              "end" : 2.76,
+              "start" : 2.52,
+              "text" : "fins"
+            },
+            {
+              "end" : 2.88,
+              "start" : 2.76,
+              "text" : "de"
+            },
+            {
+              "end" : 3.12,
+              "start" : 2.88,
+              "text" : "semaine"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 3.051125,
+          "hasWordTimings" : true,
+          "id" : "q02",
+          "latencyMs" : 148,
+          "transcript" : "ce qu'il faut réserver une place pour le cours de yoga",
+          "words" : [
+            {
+              "end" : 0.6,
+              "start" : 0,
+              "text" : "ce"
+            },
+            {
+              "end" : 0.8999999999999999,
+              "start" : 0.6,
+              "text" : "qu'il"
+            },
+            {
+              "end" : 1.02,
+              "start" : 0.9,
+              "text" : "faut"
+            },
+            {
+              "end" : 1.5,
+              "start" : 1.02,
+              "text" : "réserver"
+            },
+            {
+              "end" : 1.74,
+              "start" : 1.5,
+              "text" : "une"
+            },
+            {
+              "end" : 1.92,
+              "start" : 1.74,
+              "text" : "place"
+            },
+            {
+              "end" : 2.16,
+              "start" : 1.92,
+              "text" : "pour"
+            },
+            {
+              "end" : 2.3400000000000003,
+              "start" : 2.16,
+              "text" : "le"
+            },
+            {
+              "end" : 2.52,
+              "start" : 2.34,
+              "text" : "cours"
+            },
+            {
+              "end" : 2.7,
+              "start" : 2.52,
+              "text" : "de"
+            },
+            {
+              "end" : 3.0511250000000003,
+              "start" : 2.7,
+              "text" : "yoga"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.1224375,
+          "hasWordTimings" : true,
+          "id" : "q03",
+          "latencyMs" : 37,
+          "transcript" : "Est-ce que vous acceptez les cartes de crédit",
+          "words" : [
+            {
+              "end" : 0.54,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.6000000000000001,
+              "start" : 0.54,
+              "text" : "que"
+            },
+            {
+              "end" : 0.72,
+              "start" : 0.6,
+              "text" : "vous"
+            },
+            {
+              "end" : 1.14,
+              "start" : 0.72,
+              "text" : "acceptez"
+            },
+            {
+              "end" : 1.3199999999999998,
+              "start" : 1.14,
+              "text" : "les"
+            },
+            {
+              "end" : 1.56,
+              "start" : 1.32,
+              "text" : "cartes"
+            },
+            {
+              "end" : 1.8,
+              "start" : 1.56,
+              "text" : "de"
+            },
+            {
+              "end" : 2.1224375,
+              "start" : 1.8,
+              "text" : "crédit"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.2150625,
+          "hasWordTimings" : true,
+          "id" : "q04",
+          "latencyMs" : 116,
+          "transcript" : "Est-ce que tu as déjà les notes du dernier cours",
+          "words" : [
+            {
+              "end" : 0.48,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.6,
+              "start" : 0.48,
+              "text" : "que"
+            },
+            {
+              "end" : 0.6599999999999999,
+              "start" : 0.6,
+              "text" : "tu"
+            },
+            {
+              "end" : 0.78,
+              "start" : 0.66,
+              "text" : "as"
+            },
+            {
+              "end" : 0.9,
+              "start" : 0.78,
+              "text" : "déjà"
+            },
+            {
+              "end" : 1.1400000000000001,
+              "start" : 0.9,
+              "text" : "les"
+            },
+            {
+              "end" : 1.3199999999999998,
+              "start" : 1.14,
+              "text" : "notes"
+            },
+            {
+              "end" : 1.62,
+              "start" : 1.32,
+              "text" : "du"
+            },
+            {
+              "end" : 1.8,
+              "start" : 1.62,
+              "text" : "dernier"
+            },
+            {
+              "end" : 2.16,
+              "start" : 1.8,
+              "text" : "cours"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.6795,
+          "hasWordTimings" : true,
+          "id" : "q05",
+          "latencyMs" : 92,
+          "transcript" : "Est-ce que je peux changer mon rendez-vous à jeudi matin",
+          "words" : [
+            {
+              "end" : 0.54,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.6000000000000001,
+              "start" : 0.54,
+              "text" : "que"
+            },
+            {
+              "end" : 0.6599999999999999,
+              "start" : 0.6,
+              "text" : "je"
+            },
+            {
+              "end" : 0.78,
+              "start" : 0.66,
+              "text" : "peux"
+            },
+            {
+              "end" : 1.08,
+              "start" : 0.78,
+              "text" : "changer"
+            },
+            {
+              "end" : 1.3800000000000001,
+              "start" : 1.08,
+              "text" : "mon"
+            },
+            {
+              "end" : 1.92,
+              "start" : 1.38,
+              "text" : "rendez-vous"
+            },
+            {
+              "end" : 2.04,
+              "start" : 1.92,
+              "text" : "à"
+            },
+            {
+              "end" : 2.34,
+              "start" : 2.04,
+              "text" : "jeudi"
+            },
+            {
+              "end" : 2.6399999999999997,
+              "start" : 2.34,
+              "text" : "matin"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.307875,
+          "hasWordTimings" : true,
+          "id" : "q06",
+          "latencyMs" : 90,
+          "transcript" : "Avez-vous des places libres samedi soir",
+          "words" : [
+            {
+              "end" : 0.6,
+              "start" : 0,
+              "text" : "Avez-vous"
+            },
+            {
+              "end" : 0.72,
+              "start" : 0.6,
+              "text" : "des"
+            },
+            {
+              "end" : 0.96,
+              "start" : 0.72,
+              "text" : "places"
+            },
+            {
+              "end" : 1.38,
+              "start" : 0.96,
+              "text" : "libres"
+            },
+            {
+              "end" : 1.7999999999999998,
+              "start" : 1.38,
+              "text" : "samedi"
+            },
+            {
+              "end" : 2.16,
+              "start" : 1.8,
+              "text" : "soir"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.1203125,
+          "hasWordTimings" : true,
+          "id" : "q07",
+          "latencyMs" : 55,
+          "transcript" : "Pouvez-vous m'expliquer les tâches du poste",
+          "words" : [
+            {
+              "end" : 0.6,
+              "start" : 0,
+              "text" : "Pouvez-vous"
+            },
+            {
+              "end" : 1.08,
+              "start" : 0.6,
+              "text" : "m'expliquer"
+            },
+            {
+              "end" : 1.32,
+              "start" : 1.08,
+              "text" : "les"
+            },
+            {
+              "end" : 1.62,
+              "start" : 1.32,
+              "text" : "tâches"
+            },
+            {
+              "end" : 1.7400000000000002,
+              "start" : 1.62,
+              "text" : "du"
+            },
+            {
+              "end" : 1.98,
+              "start" : 1.74,
+              "text" : "poste"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.472375,
+          "hasWordTimings" : true,
+          "id" : "q08",
+          "latencyMs" : 88,
+          "transcript" : "À quelle heure ouvrez-vous le matin",
+          "words" : [
+            {
+              "end" : 0.3,
+              "start" : 0,
+              "text" : "À"
+            },
+            {
+              "end" : 0.42,
+              "start" : 0.3,
+              "text" : "quelle"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.42,
+              "text" : "heure"
+            },
+            {
+              "end" : 1.1400000000000001,
+              "start" : 0.54,
+              "text" : "ouvrez-vous"
+            },
+            {
+              "end" : 1.2599999999999998,
+              "start" : 1.14,
+              "text" : "le"
+            },
+            {
+              "end" : 1.44,
+              "start" : 1.26,
+              "text" : "matin"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.07475,
+          "hasWordTimings" : true,
+          "id" : "q09",
+          "latencyMs" : 86,
+          "transcript" : "Il faut y apporter une pièce d'identité",
+          "words" : [
+            {
+              "end" : 0.3,
+              "start" : 0,
+              "text" : "Il"
+            },
+            {
+              "end" : 0.42,
+              "start" : 0.3,
+              "text" : "faut"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.42,
+              "text" : "y"
+            },
+            {
+              "end" : 0.9,
+              "start" : 0.54,
+              "text" : "apporter"
+            },
+            {
+              "end" : 1.08,
+              "start" : 0.9,
+              "text" : "une"
+            },
+            {
+              "end" : 1.26,
+              "start" : 1.08,
+              "text" : "pièce"
+            },
+            {
+              "end" : 1.98,
+              "start" : 1.26,
+              "text" : "d'identité"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.8331875,
+          "hasWordTimings" : true,
+          "id" : "q10",
+          "latencyMs" : 60,
+          "transcript" : "Reffrez-vous un rabais pour les étudiants",
+          "words" : [
+            {
+              "end" : 0.72,
+              "start" : 0,
+              "text" : "Reffrez-vous"
+            },
+            {
+              "end" : 0.78,
+              "start" : 0.72,
+              "text" : "un"
+            },
+            {
+              "end" : 1.08,
+              "start" : 0.78,
+              "text" : "rabais"
+            },
+            {
+              "end" : 1.26,
+              "start" : 1.08,
+              "text" : "pour"
+            },
+            {
+              "end" : 1.38,
+              "start" : 1.26,
+              "text" : "les"
+            },
+            {
+              "end" : 1.8331875,
+              "start" : 1.38,
+              "text" : "étudiants"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.5761875,
+          "hasWordTimings" : true,
+          "id" : "q11",
+          "latencyMs" : 88,
+          "transcript" : "Le cours commence à quelle heure",
+          "words" : [
+            {
+              "end" : 0.36,
+              "start" : 0,
+              "text" : "Le"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.36,
+              "text" : "cours"
+            },
+            {
+              "end" : 0.9,
+              "start" : 0.54,
+              "text" : "commence"
+            },
+            {
+              "end" : 1.2,
+              "start" : 0.9,
+              "text" : "à"
+            },
+            {
+              "end" : 1.38,
+              "start" : 1.2,
+              "text" : "quelle"
+            },
+            {
+              "end" : 1.5599999999999998,
+              "start" : 1.38,
+              "text" : "heure"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.982125,
+          "hasWordTimings" : true,
+          "id" : "q12",
+          "latencyMs" : 98,
+          "transcript" : "Tu veux qu'on se retrouve ou pour réviser",
+          "words" : [
+            {
+              "end" : 0.36,
+              "start" : 0,
+              "text" : "Tu"
+            },
+            {
+              "end" : 0.48,
+              "start" : 0.36,
+              "text" : "veux"
+            },
+            {
+              "end" : 0.72,
+              "start" : 0.48,
+              "text" : "qu'on"
+            },
+            {
+              "end" : 0.84,
+              "start" : 0.72,
+              "text" : "se"
+            },
+            {
+              "end" : 1.14,
+              "start" : 0.84,
+              "text" : "retrouve"
+            },
+            {
+              "end" : 1.38,
+              "start" : 1.14,
+              "text" : "ou"
+            },
+            {
+              "end" : 1.5599999999999998,
+              "start" : 1.38,
+              "text" : "pour"
+            },
+            {
+              "end" : 1.98,
+              "start" : 1.56,
+              "text" : "réviser"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.4605625,
+          "hasWordTimings" : true,
+          "id" : "q13",
+          "latencyMs" : 125,
+          "transcript" : "Vous livrez à domicile",
+          "words" : [
+            {
+              "end" : 0.36,
+              "start" : 0,
+              "text" : "Vous"
+            },
+            {
+              "end" : 0.72,
+              "start" : 0.36,
+              "text" : "livrez"
+            },
+            {
+              "end" : 0.84,
+              "start" : 0.72,
+              "text" : "à"
+            },
+            {
+              "end" : 1.26,
+              "start" : 0.84,
+              "text" : "domicile"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.7155,
+          "hasWordTimings" : true,
+          "id" : "q14",
+          "latencyMs" : 75,
+          "transcript" : "Le poste est à temps partiel",
+          "words" : [
+            {
+              "end" : 0.3,
+              "start" : 0,
+              "text" : "Le"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.3,
+              "text" : "poste"
+            },
+            {
+              "end" : 0.8400000000000001,
+              "start" : 0.54,
+              "text" : "est"
+            },
+            {
+              "end" : 1.02,
+              "start" : 0.84,
+              "text" : "à"
+            },
+            {
+              "end" : 1.2,
+              "start" : 1.02,
+              "text" : "temps"
+            },
+            {
+              "end" : 1.56,
+              "start" : 1.2,
+              "text" : "partiel"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.8553125,
+          "hasWordTimings" : true,
+          "id" : "q15",
+          "latencyMs" : 45,
+          "transcript" : "Vous fermez à quelle heure ce soir",
+          "words" : [
+            {
+              "end" : 0.36,
+              "start" : 0,
+              "text" : "Vous"
+            },
+            {
+              "end" : 0.72,
+              "start" : 0.36,
+              "text" : "fermez"
+            },
+            {
+              "end" : 0.8999999999999999,
+              "start" : 0.72,
+              "text" : "à"
+            },
+            {
+              "end" : 1.08,
+              "start" : 0.9,
+              "text" : "quelle"
+            },
+            {
+              "end" : 1.26,
+              "start" : 1.08,
+              "text" : "heure"
+            },
+            {
+              "end" : 1.5,
+              "start" : 1.26,
+              "text" : "ce"
+            },
+            {
+              "end" : 1.68,
+              "start" : 1.5,
+              "text" : "soir"
+            }
+          ]
+        }
+      ],
+      "downloaded" : false,
+      "engine" : "speech_transcriber",
+      "installedBefore" : true,
+      "locale" : "fr-CA",
+      "voice" : "thomas"
+    },
+    {
+      "clips" : [
+        {
+          "audioSeconds" : 3.0380625,
+          "hasWordTimings" : true,
+          "id" : "q01",
+          "latencyMs" : 162,
+          "transcript" : "Est-ce que le café cherche encore quelqu'un pour les fins de semaine",
+          "words" : [
+            {
+              "end" : 0.48,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.48,
+              "text" : "que"
+            },
+            {
+              "end" : 0.6000000000000001,
+              "start" : 0.54,
+              "text" : "le"
+            },
+            {
+              "end" : 0.84,
+              "start" : 0.6,
+              "text" : "café"
+            },
+            {
+              "end" : 1.14,
+              "start" : 0.84,
+              "text" : "cherche"
+            },
+            {
+              "end" : 1.5,
+              "start" : 1.14,
+              "text" : "encore"
+            },
+            {
+              "end" : 1.98,
+              "start" : 1.5,
+              "text" : "quelqu'un"
+            },
+            {
+              "end" : 2.16,
+              "start" : 1.98,
+              "text" : "pour"
+            },
+            {
+              "end" : 2.2800000000000002,
+              "start" : 2.16,
+              "text" : "les"
+            },
+            {
+              "end" : 2.5199999999999996,
+              "start" : 2.28,
+              "text" : "fins"
+            },
+            {
+              "end" : 2.7,
+              "start" : 2.52,
+              "text" : "de"
+            },
+            {
+              "end" : 2.8200000000000003,
+              "start" : 2.7,
+              "text" : "semaine"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.4575625,
+          "hasWordTimings" : true,
+          "id" : "q02",
+          "latencyMs" : 405,
+          "transcript" : "Est-ce qu'il faut réserver une place pour le cours de yoga",
+          "words" : [
+            {
+              "end" : 0.42,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.6599999999999999,
+              "start" : 0.42,
+              "text" : "qu'il"
+            },
+            {
+              "end" : 0.78,
+              "start" : 0.66,
+              "text" : "faut"
+            },
+            {
+              "end" : 1.08,
+              "start" : 0.78,
+              "text" : "réserver"
+            },
+            {
+              "end" : 1.26,
+              "start" : 1.08,
+              "text" : "une"
+            },
+            {
+              "end" : 1.44,
+              "start" : 1.26,
+              "text" : "place"
+            },
+            {
+              "end" : 1.68,
+              "start" : 1.44,
+              "text" : "pour"
+            },
+            {
+              "end" : 1.7999999999999998,
+              "start" : 1.68,
+              "text" : "le"
+            },
+            {
+              "end" : 1.98,
+              "start" : 1.8,
+              "text" : "cours"
+            },
+            {
+              "end" : 2.1,
+              "start" : 1.98,
+              "text" : "de"
+            },
+            {
+              "end" : 2.4575625,
+              "start" : 2.1,
+              "text" : "yoga"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.1783125,
+          "hasWordTimings" : true,
+          "id" : "q03",
+          "latencyMs" : 96,
+          "transcript" : "Est-ce que vous acceptez les cartes de crédit",
+          "words" : [
+            {
+              "end" : 0.48,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.48,
+              "text" : "que"
+            },
+            {
+              "end" : 0.66,
+              "start" : 0.54,
+              "text" : "vous"
+            },
+            {
+              "end" : 1.1400000000000001,
+              "start" : 0.66,
+              "text" : "acceptez"
+            },
+            {
+              "end" : 1.3199999999999998,
+              "start" : 1.14,
+              "text" : "les"
+            },
+            {
+              "end" : 1.5,
+              "start" : 1.32,
+              "text" : "cartes"
+            },
+            {
+              "end" : 1.8,
+              "start" : 1.5,
+              "text" : "de"
+            },
+            {
+              "end" : 2.1783125,
+              "start" : 1.8,
+              "text" : "crédit"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.0505625,
+          "hasWordTimings" : true,
+          "id" : "q04",
+          "latencyMs" : 126,
+          "transcript" : "Est-ce que tu as déjà les notes du dernier cours",
+          "words" : [
+            {
+              "end" : 0.48,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.48,
+              "text" : "que"
+            },
+            {
+              "end" : 0.66,
+              "start" : 0.54,
+              "text" : "tu"
+            },
+            {
+              "end" : 0.72,
+              "start" : 0.66,
+              "text" : "as"
+            },
+            {
+              "end" : 0.8999999999999999,
+              "start" : 0.72,
+              "text" : "déjà"
+            },
+            {
+              "end" : 1.08,
+              "start" : 0.9,
+              "text" : "les"
+            },
+            {
+              "end" : 1.26,
+              "start" : 1.08,
+              "text" : "notes"
+            },
+            {
+              "end" : 1.5,
+              "start" : 1.26,
+              "text" : "du"
+            },
+            {
+              "end" : 1.74,
+              "start" : 1.5,
+              "text" : "dernier"
+            },
+            {
+              "end" : 2.04,
+              "start" : 1.74,
+              "text" : "cours"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.42275,
+          "hasWordTimings" : true,
+          "id" : "q05",
+          "latencyMs" : 398,
+          "transcript" : "Est-ce que je peux changer mon rendez-vous à jeudi matin",
+          "words" : [
+            {
+              "end" : 0.48,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.6,
+              "start" : 0.48,
+              "text" : "que"
+            },
+            {
+              "end" : 0.6599999999999999,
+              "start" : 0.6,
+              "text" : "je"
+            },
+            {
+              "end" : 0.78,
+              "start" : 0.66,
+              "text" : "peux"
+            },
+            {
+              "end" : 0.96,
+              "start" : 0.78,
+              "text" : "changer"
+            },
+            {
+              "end" : 1.26,
+              "start" : 0.96,
+              "text" : "mon"
+            },
+            {
+              "end" : 1.62,
+              "start" : 1.26,
+              "text" : "rendez-vous"
+            },
+            {
+              "end" : 1.86,
+              "start" : 1.62,
+              "text" : "à"
+            },
+            {
+              "end" : 2.1,
+              "start" : 1.86,
+              "text" : "jeudi"
+            },
+            {
+              "end" : 2.34,
+              "start" : 2.1,
+              "text" : "matin"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.0391875,
+          "hasWordTimings" : true,
+          "id" : "q06",
+          "latencyMs" : 207,
+          "transcript" : "Avez-vous des places libres samedi soir",
+          "words" : [
+            {
+              "end" : 0.54,
+              "start" : 0,
+              "text" : "Avez-vous"
+            },
+            {
+              "end" : 0.66,
+              "start" : 0.54,
+              "text" : "des"
+            },
+            {
+              "end" : 0.8400000000000001,
+              "start" : 0.66,
+              "text" : "places"
+            },
+            {
+              "end" : 1.2,
+              "start" : 0.84,
+              "text" : "libres"
+            },
+            {
+              "end" : 1.6199999999999999,
+              "start" : 1.2,
+              "text" : "samedi"
+            },
+            {
+              "end" : 1.9200000000000002,
+              "start" : 1.62,
+              "text" : "soir"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.02725,
+          "hasWordTimings" : true,
+          "id" : "q07",
+          "latencyMs" : 104,
+          "transcript" : "Pouvez-vous m'expliquer les tâches du poste",
+          "words" : [
+            {
+              "end" : 0.6,
+              "start" : 0,
+              "text" : "Pouvez-vous"
+            },
+            {
+              "end" : 1.02,
+              "start" : 0.6,
+              "text" : "m'expliquer"
+            },
+            {
+              "end" : 1.2,
+              "start" : 1.02,
+              "text" : "les"
+            },
+            {
+              "end" : 1.56,
+              "start" : 1.2,
+              "text" : "tâches"
+            },
+            {
+              "end" : 1.6800000000000002,
+              "start" : 1.56,
+              "text" : "du"
+            },
+            {
+              "end" : 1.92,
+              "start" : 1.68,
+              "text" : "poste"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.4121875,
+          "hasWordTimings" : true,
+          "id" : "q08",
+          "latencyMs" : 237,
+          "transcript" : "À quelle heure ouvrez-vous le matin",
+          "words" : [
+            {
+              "end" : 0.3,
+              "start" : 0,
+              "text" : "À"
+            },
+            {
+              "end" : 0.42,
+              "start" : 0.3,
+              "text" : "quelle"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.42,
+              "text" : "heure"
+            },
+            {
+              "end" : 1.02,
+              "start" : 0.54,
+              "text" : "ouvrez-vous"
+            },
+            {
+              "end" : 1.2,
+              "start" : 1.02,
+              "text" : "le"
+            },
+            {
+              "end" : 1.3199999999999998,
+              "start" : 1.2,
+              "text" : "matin"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.9619375,
+          "hasWordTimings" : true,
+          "id" : "q09",
+          "latencyMs" : 48,
+          "transcript" : "Faut-il apporter une pièce d'identité",
+          "words" : [
+            {
+              "end" : 0.54,
+              "start" : 0,
+              "text" : "Faut-il"
+            },
+            {
+              "end" : 0.9,
+              "start" : 0.54,
+              "text" : "apporter"
+            },
+            {
+              "end" : 1.08,
+              "start" : 0.9,
+              "text" : "une"
+            },
+            {
+              "end" : 1.2000000000000002,
+              "start" : 1.08,
+              "text" : "pièce"
+            },
+            {
+              "end" : 1.8599999999999999,
+              "start" : 1.2,
+              "text" : "d'identité"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.8531875,
+          "hasWordTimings" : true,
+          "id" : "q10",
+          "latencyMs" : 321,
+          "transcript" : "Offrez-vous un rabais pour les étudiants",
+          "words" : [
+            {
+              "end" : 0.66,
+              "start" : 0,
+              "text" : "Offrez-vous"
+            },
+            {
+              "end" : 0.78,
+              "start" : 0.66,
+              "text" : "un"
+            },
+            {
+              "end" : 1.08,
+              "start" : 0.78,
+              "text" : "rabais"
+            },
+            {
+              "end" : 1.26,
+              "start" : 1.08,
+              "text" : "pour"
+            },
+            {
+              "end" : 1.38,
+              "start" : 1.26,
+              "text" : "les"
+            },
+            {
+              "end" : 1.8531874999999998,
+              "start" : 1.38,
+              "text" : "étudiants"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.3978125,
+          "hasWordTimings" : true,
+          "id" : "q11",
+          "latencyMs" : 100,
+          "transcript" : "Le cours commence à quelle heure",
+          "words" : [
+            {
+              "end" : 0.3,
+              "start" : 0,
+              "text" : "Le"
+            },
+            {
+              "end" : 0.48,
+              "start" : 0.3,
+              "text" : "cours"
+            },
+            {
+              "end" : 0.78,
+              "start" : 0.48,
+              "text" : "commence"
+            },
+            {
+              "end" : 1.02,
+              "start" : 0.78,
+              "text" : "à"
+            },
+            {
+              "end" : 1.2,
+              "start" : 1.02,
+              "text" : "quelle"
+            },
+            {
+              "end" : 1.38,
+              "start" : 1.2,
+              "text" : "heure"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.981,
+          "hasWordTimings" : true,
+          "id" : "q12",
+          "latencyMs" : 68,
+          "transcript" : "Tu veux qu'on se retrouve où pour réviser",
+          "words" : [
+            {
+              "end" : 0.36,
+              "start" : 0,
+              "text" : "Tu"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.36,
+              "text" : "veux"
+            },
+            {
+              "end" : 0.8400000000000001,
+              "start" : 0.54,
+              "text" : "qu'on"
+            },
+            {
+              "end" : 0.96,
+              "start" : 0.84,
+              "text" : "se"
+            },
+            {
+              "end" : 1.2,
+              "start" : 0.96,
+              "text" : "retrouve"
+            },
+            {
+              "end" : 1.38,
+              "start" : 1.2,
+              "text" : "où"
+            },
+            {
+              "end" : 1.5599999999999998,
+              "start" : 1.38,
+              "text" : "pour"
+            },
+            {
+              "end" : 1.98,
+              "start" : 1.56,
+              "text" : "réviser"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.2383125,
+          "hasWordTimings" : true,
+          "id" : "q13",
+          "latencyMs" : 40,
+          "transcript" : "Vous livrez à domicile",
+          "words" : [
+            {
+              "end" : 0.3,
+              "start" : 0,
+              "text" : "Vous"
+            },
+            {
+              "end" : 0.6,
+              "start" : 0.3,
+              "text" : "livrez"
+            },
+            {
+              "end" : 0.78,
+              "start" : 0.6,
+              "text" : "à"
+            },
+            {
+              "end" : 1.1400000000000001,
+              "start" : 0.78,
+              "text" : "domicile"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.5603125,
+          "hasWordTimings" : true,
+          "id" : "q14",
+          "latencyMs" : 82,
+          "transcript" : "Le poste est à temps partiel",
+          "words" : [
+            {
+              "end" : 0.3,
+              "start" : 0,
+              "text" : "Le"
+            },
+            {
+              "end" : 0.48,
+              "start" : 0.3,
+              "text" : "poste"
+            },
+            {
+              "end" : 0.72,
+              "start" : 0.48,
+              "text" : "est"
+            },
+            {
+              "end" : 0.8999999999999999,
+              "start" : 0.72,
+              "text" : "à"
+            },
+            {
+              "end" : 1.08,
+              "start" : 0.9,
+              "text" : "temps"
+            },
+            {
+              "end" : 1.5,
+              "start" : 1.08,
+              "text" : "partiel"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.6446875,
+          "hasWordTimings" : true,
+          "id" : "q15",
+          "latencyMs" : 90,
+          "transcript" : "Vous fermez à quelle heure ce soir",
+          "words" : [
+            {
+              "end" : 0.36,
+              "start" : 0,
+              "text" : "Vous"
+            },
+            {
+              "end" : 0.6599999999999999,
+              "start" : 0.36,
+              "text" : "fermez"
+            },
+            {
+              "end" : 0.78,
+              "start" : 0.66,
+              "text" : "à"
+            },
+            {
+              "end" : 0.96,
+              "start" : 0.78,
+              "text" : "quelle"
+            },
+            {
+              "end" : 1.08,
+              "start" : 0.96,
+              "text" : "heure"
+            },
+            {
+              "end" : 1.32,
+              "start" : 1.08,
+              "text" : "ce"
+            },
+            {
+              "end" : 1.5,
+              "start" : 1.32,
+              "text" : "soir"
+            }
+          ]
+        }
+      ],
+      "downloaded" : false,
+      "engine" : "speech_transcriber",
+      "installedBefore" : true,
+      "locale" : "fr-FR",
+      "voice" : "amelie"
+    },
+    {
+      "clips" : [
+        {
+          "audioSeconds" : 3.3644375,
+          "hasWordTimings" : true,
+          "id" : "q01",
+          "latencyMs" : 210,
+          "transcript" : "Est-ce que le café cherche encore quelqu'un pour les fins de semaine",
+          "words" : [
+            {
+              "end" : 0.48,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.48,
+              "text" : "que"
+            },
+            {
+              "end" : 0.66,
+              "start" : 0.54,
+              "text" : "le"
+            },
+            {
+              "end" : 0.9,
+              "start" : 0.66,
+              "text" : "café"
+            },
+            {
+              "end" : 1.26,
+              "start" : 0.9,
+              "text" : "cherche"
+            },
+            {
+              "end" : 1.62,
+              "start" : 1.26,
+              "text" : "encore"
+            },
+            {
+              "end" : 2.16,
+              "start" : 1.62,
+              "text" : "quelqu'un"
+            },
+            {
+              "end" : 2.3400000000000003,
+              "start" : 2.16,
+              "text" : "pour"
+            },
+            {
+              "end" : 2.52,
+              "start" : 2.34,
+              "text" : "les"
+            },
+            {
+              "end" : 2.76,
+              "start" : 2.52,
+              "text" : "fins"
+            },
+            {
+              "end" : 2.88,
+              "start" : 2.76,
+              "text" : "de"
+            },
+            {
+              "end" : 3.12,
+              "start" : 2.88,
+              "text" : "semaine"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 3.051125,
+          "hasWordTimings" : true,
+          "id" : "q02",
+          "latencyMs" : 54,
+          "transcript" : "ce qu'il faut réserver une place pour le cours de yoga",
+          "words" : [
+            {
+              "end" : 0.6,
+              "start" : 0,
+              "text" : "ce"
+            },
+            {
+              "end" : 0.8999999999999999,
+              "start" : 0.6,
+              "text" : "qu'il"
+            },
+            {
+              "end" : 1.02,
+              "start" : 0.9,
+              "text" : "faut"
+            },
+            {
+              "end" : 1.5,
+              "start" : 1.02,
+              "text" : "réserver"
+            },
+            {
+              "end" : 1.74,
+              "start" : 1.5,
+              "text" : "une"
+            },
+            {
+              "end" : 1.92,
+              "start" : 1.74,
+              "text" : "place"
+            },
+            {
+              "end" : 2.16,
+              "start" : 1.92,
+              "text" : "pour"
+            },
+            {
+              "end" : 2.3400000000000003,
+              "start" : 2.16,
+              "text" : "le"
+            },
+            {
+              "end" : 2.52,
+              "start" : 2.34,
+              "text" : "cours"
+            },
+            {
+              "end" : 2.7,
+              "start" : 2.52,
+              "text" : "de"
+            },
+            {
+              "end" : 3.0511250000000003,
+              "start" : 2.7,
+              "text" : "yoga"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.1224375,
+          "hasWordTimings" : true,
+          "id" : "q03",
+          "latencyMs" : 241,
+          "transcript" : "Est-ce que vous acceptez les cartes de crédit",
+          "words" : [
+            {
+              "end" : 0.54,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.6000000000000001,
+              "start" : 0.54,
+              "text" : "que"
+            },
+            {
+              "end" : 0.72,
+              "start" : 0.6,
+              "text" : "vous"
+            },
+            {
+              "end" : 1.14,
+              "start" : 0.72,
+              "text" : "acceptez"
+            },
+            {
+              "end" : 1.3199999999999998,
+              "start" : 1.14,
+              "text" : "les"
+            },
+            {
+              "end" : 1.56,
+              "start" : 1.32,
+              "text" : "cartes"
+            },
+            {
+              "end" : 1.8,
+              "start" : 1.56,
+              "text" : "de"
+            },
+            {
+              "end" : 2.1224375,
+              "start" : 1.8,
+              "text" : "crédit"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.2150625,
+          "hasWordTimings" : true,
+          "id" : "q04",
+          "latencyMs" : 66,
+          "transcript" : "Est-ce que tu as déjà les notes du dernier cours",
+          "words" : [
+            {
+              "end" : 0.48,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.6,
+              "start" : 0.48,
+              "text" : "que"
+            },
+            {
+              "end" : 0.6599999999999999,
+              "start" : 0.6,
+              "text" : "tu"
+            },
+            {
+              "end" : 0.78,
+              "start" : 0.66,
+              "text" : "as"
+            },
+            {
+              "end" : 0.9,
+              "start" : 0.78,
+              "text" : "déjà"
+            },
+            {
+              "end" : 1.1400000000000001,
+              "start" : 0.9,
+              "text" : "les"
+            },
+            {
+              "end" : 1.3199999999999998,
+              "start" : 1.14,
+              "text" : "notes"
+            },
+            {
+              "end" : 1.62,
+              "start" : 1.32,
+              "text" : "du"
+            },
+            {
+              "end" : 1.8,
+              "start" : 1.62,
+              "text" : "dernier"
+            },
+            {
+              "end" : 2.16,
+              "start" : 1.8,
+              "text" : "cours"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.6795,
+          "hasWordTimings" : true,
+          "id" : "q05",
+          "latencyMs" : 89,
+          "transcript" : "Est-ce que je peux changer mon rendez-vous à jeudi matin",
+          "words" : [
+            {
+              "end" : 0.54,
+              "start" : 0,
+              "text" : "Est-ce"
+            },
+            {
+              "end" : 0.6000000000000001,
+              "start" : 0.54,
+              "text" : "que"
+            },
+            {
+              "end" : 0.6599999999999999,
+              "start" : 0.6,
+              "text" : "je"
+            },
+            {
+              "end" : 0.78,
+              "start" : 0.66,
+              "text" : "peux"
+            },
+            {
+              "end" : 1.08,
+              "start" : 0.78,
+              "text" : "changer"
+            },
+            {
+              "end" : 1.3800000000000001,
+              "start" : 1.08,
+              "text" : "mon"
+            },
+            {
+              "end" : 1.92,
+              "start" : 1.38,
+              "text" : "rendez-vous"
+            },
+            {
+              "end" : 2.04,
+              "start" : 1.92,
+              "text" : "à"
+            },
+            {
+              "end" : 2.34,
+              "start" : 2.04,
+              "text" : "jeudi"
+            },
+            {
+              "end" : 2.6399999999999997,
+              "start" : 2.34,
+              "text" : "matin"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.307875,
+          "hasWordTimings" : true,
+          "id" : "q06",
+          "latencyMs" : 230,
+          "transcript" : "Avez-vous des places libres samedi soir",
+          "words" : [
+            {
+              "end" : 0.6,
+              "start" : 0,
+              "text" : "Avez-vous"
+            },
+            {
+              "end" : 0.72,
+              "start" : 0.6,
+              "text" : "des"
+            },
+            {
+              "end" : 0.96,
+              "start" : 0.72,
+              "text" : "places"
+            },
+            {
+              "end" : 1.38,
+              "start" : 0.96,
+              "text" : "libres"
+            },
+            {
+              "end" : 1.7999999999999998,
+              "start" : 1.38,
+              "text" : "samedi"
+            },
+            {
+              "end" : 2.16,
+              "start" : 1.8,
+              "text" : "soir"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.1203125,
+          "hasWordTimings" : true,
+          "id" : "q07",
+          "latencyMs" : 80,
+          "transcript" : "Pouvez-vous m'expliquer les tâches du poste",
+          "words" : [
+            {
+              "end" : 0.6,
+              "start" : 0,
+              "text" : "Pouvez-vous"
+            },
+            {
+              "end" : 1.08,
+              "start" : 0.6,
+              "text" : "m'expliquer"
+            },
+            {
+              "end" : 1.32,
+              "start" : 1.08,
+              "text" : "les"
+            },
+            {
+              "end" : 1.62,
+              "start" : 1.32,
+              "text" : "tâches"
+            },
+            {
+              "end" : 1.7400000000000002,
+              "start" : 1.62,
+              "text" : "du"
+            },
+            {
+              "end" : 1.98,
+              "start" : 1.74,
+              "text" : "poste"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.472375,
+          "hasWordTimings" : true,
+          "id" : "q08",
+          "latencyMs" : 148,
+          "transcript" : "À quelle heure ouvrez-vous le matin",
+          "words" : [
+            {
+              "end" : 0.3,
+              "start" : 0,
+              "text" : "À"
+            },
+            {
+              "end" : 0.42,
+              "start" : 0.3,
+              "text" : "quelle"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.42,
+              "text" : "heure"
+            },
+            {
+              "end" : 1.1400000000000001,
+              "start" : 0.54,
+              "text" : "ouvrez-vous"
+            },
+            {
+              "end" : 1.2599999999999998,
+              "start" : 1.14,
+              "text" : "le"
+            },
+            {
+              "end" : 1.44,
+              "start" : 1.26,
+              "text" : "matin"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 2.07475,
+          "hasWordTimings" : true,
+          "id" : "q09",
+          "latencyMs" : 90,
+          "transcript" : "Il faut y apporter une pièce d'identité",
+          "words" : [
+            {
+              "end" : 0.3,
+              "start" : 0,
+              "text" : "Il"
+            },
+            {
+              "end" : 0.42,
+              "start" : 0.3,
+              "text" : "faut"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.42,
+              "text" : "y"
+            },
+            {
+              "end" : 0.9,
+              "start" : 0.54,
+              "text" : "apporter"
+            },
+            {
+              "end" : 1.08,
+              "start" : 0.9,
+              "text" : "une"
+            },
+            {
+              "end" : 1.26,
+              "start" : 1.08,
+              "text" : "pièce"
+            },
+            {
+              "end" : 1.98,
+              "start" : 1.26,
+              "text" : "d'identité"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.8331875,
+          "hasWordTimings" : true,
+          "id" : "q10",
+          "latencyMs" : 364,
+          "transcript" : "Reffrez-vous un rabais pour les étudiants",
+          "words" : [
+            {
+              "end" : 0.72,
+              "start" : 0,
+              "text" : "Reffrez-vous"
+            },
+            {
+              "end" : 0.78,
+              "start" : 0.72,
+              "text" : "un"
+            },
+            {
+              "end" : 1.08,
+              "start" : 0.78,
+              "text" : "rabais"
+            },
+            {
+              "end" : 1.26,
+              "start" : 1.08,
+              "text" : "pour"
+            },
+            {
+              "end" : 1.38,
+              "start" : 1.26,
+              "text" : "les"
+            },
+            {
+              "end" : 1.8331875,
+              "start" : 1.38,
+              "text" : "étudiants"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.5761875,
+          "hasWordTimings" : true,
+          "id" : "q11",
+          "latencyMs" : 37,
+          "transcript" : "Le cours commence à quelle heure",
+          "words" : [
+            {
+              "end" : 0.36,
+              "start" : 0,
+              "text" : "Le"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.36,
+              "text" : "cours"
+            },
+            {
+              "end" : 0.9,
+              "start" : 0.54,
+              "text" : "commence"
+            },
+            {
+              "end" : 1.2,
+              "start" : 0.9,
+              "text" : "à"
+            },
+            {
+              "end" : 1.38,
+              "start" : 1.2,
+              "text" : "quelle"
+            },
+            {
+              "end" : 1.5599999999999998,
+              "start" : 1.38,
+              "text" : "heure"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.982125,
+          "hasWordTimings" : true,
+          "id" : "q12",
+          "latencyMs" : 92,
+          "transcript" : "Tu veux qu'on se retrouve ou pour réviser",
+          "words" : [
+            {
+              "end" : 0.36,
+              "start" : 0,
+              "text" : "Tu"
+            },
+            {
+              "end" : 0.48,
+              "start" : 0.36,
+              "text" : "veux"
+            },
+            {
+              "end" : 0.72,
+              "start" : 0.48,
+              "text" : "qu'on"
+            },
+            {
+              "end" : 0.84,
+              "start" : 0.72,
+              "text" : "se"
+            },
+            {
+              "end" : 1.14,
+              "start" : 0.84,
+              "text" : "retrouve"
+            },
+            {
+              "end" : 1.38,
+              "start" : 1.14,
+              "text" : "ou"
+            },
+            {
+              "end" : 1.5599999999999998,
+              "start" : 1.38,
+              "text" : "pour"
+            },
+            {
+              "end" : 1.98,
+              "start" : 1.56,
+              "text" : "réviser"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.4605625,
+          "hasWordTimings" : true,
+          "id" : "q13",
+          "latencyMs" : 94,
+          "transcript" : "Vous livrez à domicile",
+          "words" : [
+            {
+              "end" : 0.36,
+              "start" : 0,
+              "text" : "Vous"
+            },
+            {
+              "end" : 0.72,
+              "start" : 0.36,
+              "text" : "livrez"
+            },
+            {
+              "end" : 0.84,
+              "start" : 0.72,
+              "text" : "à"
+            },
+            {
+              "end" : 1.26,
+              "start" : 0.84,
+              "text" : "domicile"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.7155,
+          "hasWordTimings" : true,
+          "id" : "q14",
+          "latencyMs" : 407,
+          "transcript" : "Le poste est à temps partiel",
+          "words" : [
+            {
+              "end" : 0.3,
+              "start" : 0,
+              "text" : "Le"
+            },
+            {
+              "end" : 0.54,
+              "start" : 0.3,
+              "text" : "poste"
+            },
+            {
+              "end" : 0.8400000000000001,
+              "start" : 0.54,
+              "text" : "est"
+            },
+            {
+              "end" : 1.02,
+              "start" : 0.84,
+              "text" : "à"
+            },
+            {
+              "end" : 1.2,
+              "start" : 1.02,
+              "text" : "temps"
+            },
+            {
+              "end" : 1.56,
+              "start" : 1.2,
+              "text" : "partiel"
+            }
+          ]
+        },
+        {
+          "audioSeconds" : 1.8553125,
+          "hasWordTimings" : true,
+          "id" : "q15",
+          "latencyMs" : 141,
+          "transcript" : "Vous fermez à quelle heure ce soir",
+          "words" : [
+            {
+              "end" : 0.36,
+              "start" : 0,
+              "text" : "Vous"
+            },
+            {
+              "end" : 0.72,
+              "start" : 0.36,
+              "text" : "fermez"
+            },
+            {
+              "end" : 0.8999999999999999,
+              "start" : 0.72,
+              "text" : "à"
+            },
+            {
+              "end" : 1.08,
+              "start" : 0.9,
+              "text" : "quelle"
+            },
+            {
+              "end" : 1.26,
+              "start" : 1.08,
+              "text" : "heure"
+            },
+            {
+              "end" : 1.5,
+              "start" : 1.26,
+              "text" : "ce"
+            },
+            {
+              "end" : 1.68,
+              "start" : 1.5,
+              "text" : "soir"
+            }
+          ]
+        }
+      ],
+      "downloaded" : false,
+      "engine" : "speech_transcriber",
+      "installedBefore" : true,
+      "locale" : "fr-FR",
+      "voice" : "thomas"
+    },
+    {
+      "clips" : [
+
+      ],
+      "downloaded" : false,
+      "engine" : "sf_speech_recognizer",
+      "installedBefore" : true,
+      "locale" : "fr-CA",
+      "unavailable" : "not authorized on the Mac",
+      "voice" : "amelie"
+    },
+    {
+      "clips" : [
+
+      ],
+      "downloaded" : false,
+      "engine" : "sf_speech_recognizer",
+      "installedBefore" : true,
+      "locale" : "fr-CA",
+      "unavailable" : "not authorized on the Mac",
+      "voice" : "thomas"
+    },
+    {
+      "clips" : [
+
+      ],
+      "downloaded" : false,
+      "engine" : "sf_speech_recognizer",
+      "installedBefore" : true,
+      "locale" : "fr-FR",
+      "unavailable" : "not authorized on the Mac",
+      "voice" : "amelie"
+    },
+    {
+      "clips" : [
+
+      ],
+      "downloaded" : false,
+      "engine" : "sf_speech_recognizer",
+      "installedBefore" : true,
+      "locale" : "fr-FR",
+      "unavailable" : "not authorized on the Mac",
+      "voice" : "thomas"
+    }
+  ],
+  "speechAuthorized" : false,
+  "startedAt" : "2026-11-21T16:26:15Z",
+  "system" : "macOS 26.5.1"
+}
