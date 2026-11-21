@@ -216,8 +216,32 @@ enum ReviewGate {
     if let unknown = Tokenizer.tokens(correction).first(where: { !lexicon.knows($0.key) && !learnerWrote.contains($0.key) }) {
       return decision(.inconclusive, .unknownWord(unknown.text))
     }
-    if sameWords(correction, call.wrong) { return decision(.overturned) }
+    if sameWords(correction, call.wrong) {
+      // Putting the learner's words back needs no fact of its own, but it can't go against the dictionary:
+      // when the dictionary backs the call by itself ("fromage is masculine" for "la fromage → le fromage"),
+      // the review is wrong about it.
+      if let backed = dictionaryBacking(call, lexicon: lexicon) { return decision(.inconclusive, .dictionaryDisagreed(backed)) }
+      return decision(.overturned)
+    }
     return confirmed ? decision(.overturned) : decision(.inconclusive, .noCheckedFact)
+  }
+
+  /// The fact the dictionary gives for the call on its own, as the check screen finds it for a change the
+  /// model didn't explain (`DiffExplainer`): an article's gender before its noun, or être for avoir.
+  static func dictionaryBacking(_ call: ReviewCall, lexicon: Lexicon = .shared) -> String? {
+    let wrong = Tokenizer.tokens(call.wrong).map(\.key)
+    let right = Tokenizer.tokens(call.right).map(\.key)
+    var after: [String] = []
+    if !call.right.isEmpty, let range = Tokenizer.find(call.right, in: call.corrected) {
+      after = Tokenizer.tokens(String(call.corrected[range.upperBound...])).prefix(3).map(\.key)
+    }
+    for hunk in WordDiff.hunks(wrong, right) {
+      let following = Array((right[hunk.new.upperBound...] + after).prefix(3))
+      if let fact = DiffExplainer.explain(wrong: Array(wrong[hunk.old]), right: Array(right[hunk.new]), following: following, lexicon: lexicon) {
+        return fact
+      }
+    }
+    return nil
   }
 
   /// Same words, ignoring case, apostrophe style and punctuation at the edges.
