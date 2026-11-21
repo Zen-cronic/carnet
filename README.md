@@ -14,7 +14,7 @@ Carnet checks your French on the phone with Apple's on-device model through Fire
 |---|---|---|
 | Check one sentence or short answer | On the device (Apple Foundation Models via Firebase AI Logic `HybridModel`) | Small, frequent, must work offline and cost nothing |
 | Grammar facts inside each explanation | The dictionary checker, in code, after the model answers | A gender or conjugation the dictionary contradicts is corrected or dropped before it is shown |
-| Plan next week from a month of mistakes | Cloud (Gemini via Firebase AI Logic) | Too long for the on-device context window |
+| Plan the week from a month of mistakes | Cloud (`gemini-4-hydrogen`, falls back to `gemini-3.5-flash-lite`; first model set by Remote Config) | Too long for the on-device context window, and the newest model plans best |
 | Score a recorded speaking answer | Cloud (Gemini audio input) | Audio is not supported on the device |
 | Write the weekly listening scenes | Cloud (`gemini-4-hydrogen`, falls back to `gemini-3.5-flash-lite`) | Writing six natural Canadian French scenes with exam questions is a job for a large model |
 | Voice the scenes in Canadian French | Cloud (`gemini-3.8-flash-tts`, `fr-CA`) | The phone has no comparable French voice |
@@ -38,11 +38,12 @@ One pack costs at most 3 text calls and 7 speech calls. The app ships four real 
 
 Every correction card, every listening question answered wrong and every line you ask to have explained goes into a notebook in Cloud Firestore, under `users/{uid}/mistakes`. The same word and rule share one entry ("bus is masculine"), so its count says how often it came back.
 
-- **Seen before.** When a new card is about a word and rule already in the notebook, the card says so: "You wrote this last week too", or "You've written this 3 times this month". Code reads the notebook and writes that line. The notebook is never put into a model's prompt: in the past-mistakes test above, the model copied history into its answers, so history stays in code (a unit test checks the prompts and the model-calling files).
+- **Seen before.** When a new card is about a word and rule already in the notebook, the card says so: "You wrote this last week too", or "You've written this 3 times this month". Code reads the notebook and writes that line. The everyday check, "Why?", the challenge review and the listening pack never put the notebook into a prompt: in the past-mistakes test above, the on-device model copied history into its answers, so history stays in code there (a unit test checks those prompts and the model-calling files). The one exception is the weekly plan below, and only when you ask for it.
 - **My mistakes.** A list reachable from the Write tab, grouped by rule (noun gender, être or avoir, verb forms, agreement, other), most frequent first.
 - **Offline first.** Firestore's local cache takes each write at once and sends it when the phone is back online; the list opens from the cache with no signal. If the very first launch has no signal, the notebook waits in a file on the phone and moves into Firestore once the anonymous account exists.
 - **Challenges that survive closing the app.** A challenge sent with no signal is saved under `users/{uid}/challenges` as queued. When the signal returns it runs, even if the app was closed in between; an overturned call updates its notebook entry (or is filed under "You were right").
-- **Locked to its owner.** Security rules (`firestore/firestore.rules`) let only the signed-in owner read or write their own notebook, check every field's type, size and allowed values, keep a challenged call fixed once sent, and deny everything else. 23 rules tests run against the Firestore emulator (`npm run test:rules`).
+- **Locked to its owner.** Security rules (`firestore/firestore.rules`) let only the signed-in owner read or write their own notebook and plans, check every field's type, size and allowed values, keep a challenged call fixed once sent, and deny everything else. 27 rules tests run against the Firestore emulator (`npm run test:rules`).
+- **A deleted account is replaced quietly.** Firebase deletes anonymous accounts 30 days after they were created. The phone still has the old account cached, so at launch, and whenever Firestore refuses the account, the app asks Firebase whether it still exists. If it doesn't, the app signs out on the phone, starts an empty notebook and signs in again. You never see a "permission denied" error (unit-tested with a fake Firebase Auth).
 
 Screens: `docs/screens/notebook/`.
 
@@ -51,7 +52,25 @@ Screens: `docs/screens/notebook/`.
 - An anonymous account id that Firebase makes for this install. No name, email, phone number or sign-in with another service.
 - For each mistake: the words you wrote and the fix, the rule and the word it is about, the dictionary fact shown on the card, your sentence (or the heard line), how many times it came up, and when (the last 30 times).
 - For each challenge: the sentence, the fix you challenged, its reasons, and the review's result and model name.
+- For each weekly plan: the plan as it was shown, which model wrote it, and how many mistakes it read.
 - Nothing else. The data stays in the Firebase project's Cloud Firestore database (Toronto region) and in the app's cache on the phone. Deleting the app loses the anonymous account, and with it the way back to that notebook.
+- **Anonymous accounts are deleted 30 days after they were created** (Firebase's automatic clean-up is on). After that nobody can read that account's mistake log: the security rules only let the account itself read it, and the app starts a new, empty notebook under a new account. The documents themselves are not removed by the clean-up; see "What we'll tell you" below.
+- **What goes to a model.** Only when you tap "Plan my week": a summary of the last 30 days of the notebook, built in code (each rule and word, how often and how recently it came up, where, and your own short sentence, cut to 120 characters), goes to Gemini through Firebase AI Logic. Nothing else from the notebook is ever sent.
+
+## The weekly plan: planned in the cloud, checked in code
+
+"Plan my week" (on My mistakes) is the hybrid split's big job. A month of the notebook is too much for the on-device model, so it goes to Gemini in the cloud.
+
+1. **A summary built in code.** For the last 30 days: one line per rule and word, with how many times it came up, how many days ago, where (writing, Listen, a review), the dictionary fact, your own latest sentence (cut to 120 characters), and whether a review said you were right. No ids, no timestamps, no account.
+2. **The cloud plans.** `gemini-4-hydrogen` through Firebase AI Logic returns JSON (response schema): 3 to 5 focus items, each with a reason that cites your numbers, grammar facts, 2 or 3 practice sentences and a listening scene from the packs on the phone, plus one TCF Canada task. The first model comes from Remote Config (`hybrid_cloud_model`), so it can be swapped without a new build. After a fast server error it is retried once; after a 45 s timeout or a rate limit, `gemini-3.5-flash-lite` plans instead.
+3. **Code checks the plan before you see it.** A focus must be a rule and word in your notebook (not one a review overturned). The counts shown are the notebook's, and a reason whose numbers differ is rewritten by code. Every grammar fact goes through the same dictionary checker as the writing check: wrong ones are shown corrected on the highlighter, unchecked ones are left out. Practice sentences are exercises, not facts, but a sentence that pairs a noun with an article of the other gender, uses the focus verb with the other auxiliary, or mentions family, illness or death is left out. The listening link must name a scene on the phone.
+4. **It opens offline.** The plan is saved in Cloud Firestore under `users/{uid}/plans/{week}` and opens from the cache with no signal.
+
+The screen says who planned it and what it read: "Planning with gemini-4-hydrogen… Read 25 mistakes from the last 30 days of your notebook", then "Planned in the cloud by gemini-4-hydrogen after reading 25 mistakes from 30 days", with "(fallback)" when flash-lite answered, and one line on what code changed.
+
+**Pre-registered check (`eval/results/2026-11-20-weekly-plan/`): PASS.** With a 25-mistake daily-life notebook, 3 runs: every focus came from the notebook (13 of 13), 0 wrong grammar facts shown, every count matched the notebook, median 5.4 s. `gemini-4-hydrogen` answered none of the 3 (one timeout, two HTTP 429 on the free tier), so `gemini-3.5-flash-lite` wrote all three plans and the screen said so.
+
+Screens: `docs/screens/plan/` (planning, the plan, and the plan opened from the cache with Firestore offline; light and dark).
 
 ## Repository layout
 
@@ -89,6 +108,7 @@ Pending. Measured on 20 learner-style sentences with 25 planted errors. Every go
 3. Debug builds use the App Check debug provider: register the token the app prints, or set `AppCheckDebugToken` in the scheme's environment.
 
 4. Turn on **Anonymous** under Authentication, Sign-in method, create the Cloud Firestore database, and deploy the rules: `npx firebase deploy --only firestore:rules --project <your-project>`. Debug builds launched with `-ledgerEmulator` use the Auth and Firestore emulators instead (`npx firebase emulators:start --only auth,firestore`).
+5. Optional: under Remote Config, add the parameter `hybrid_cloud_model` (a Gemini model name) to choose the weekly planner's first model without a new build. Without it the app uses `gemini-4-hydrogen`.
 
 **Lexicon, eval and rules** (Node 22.18 or later; the rules tests need Java for the Firestore emulator):
 
@@ -119,6 +139,8 @@ Carnet pins firebase-ios-sdk 12.19.3 because it is the last release where Fireba
 - On a heard line the on-device model sometimes names a fact the dictionary cannot check (a word it does not hold, such as *accrochage*); those facts are shown as "not in the dictionary", never as checked.
 
 - The notebook belongs to an anonymous account per install. There is no sign-in to carry it to a new phone, and deleting the app loses it.
+- Firebase's 30-day clean-up deletes the anonymous account, not its Firestore documents. Once the account is gone they can't be read (the rules allow only the owner), but they stay in the database until a clean-up job removes them. Spark has no Cloud Functions, so that job isn't there yet.
+- In the weekly plan, the practice sentences are written by the model. They are exercises, not facts: code leaves out a sentence that pairs a noun with an article of the other gender, uses the focus verb with the other auxiliary, or mentions family, illness or death, but it does not check every word of a sentence.
 - The rule on a notebook entry is decided in code from the change and the dictionary. A change the dictionary can't explain is filed under "Other fixes" by its words, so two different wordings of the same slip can be two entries.
 
 Other sections pending.
