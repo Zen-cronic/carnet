@@ -41,3 +41,7 @@ What the misses look like, and why the choice matters for a grammar app:
 - The Mac is a proxy: same Speech framework and model family, different hardware and possibly a different model version. Latency on an iPhone is likely higher than 0.1 s.
 - The keyboard's own dictation can't be driven by code; it was not measured. The Speak tab keeps it as the fallback.
 - The real test is a learner's own voice on an iPhone, not yet run.
+
+## Kill test after the Speak tab
+
+The 20-sentence kill test, rerun on the Simulator build with the Speak tab (`killtest/`), gives the same answers as the last run (`eval/results/2026-11-20-c2-ledger/`): 19/25 caught with tools off and on, 0 wrong facts shown, the same 3 raw wrong facts with tools off and the same 2 with tools on, median 3.5 s with tools off. Tools on took 12.4 s against 10.3 s; the Simulator shares the Mac with other work, and the everyday check runs with tools off.
