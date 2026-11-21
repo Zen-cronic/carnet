@@ -185,6 +185,16 @@ describe("updating a mistake", () => {
     await assertSucceeds(setDoc(mistakeRef(owner()), { ...first, count: 2, lastSeenAt: t, seen: [...first.seen, t] }));
   });
 
+  test("the first-noted time may come back a microsecond off, but no more than a second", async () => {
+    const first = mistake();
+    await seedMistake(first);
+    const created = first.createdAt as Timestamp;
+    const nudged = new Timestamp(created.seconds, Math.max(0, created.nanoseconds - 1000));
+    await assertSucceeds(setDoc(mistakeRef(owner()), { ...first, createdAt: nudged, count: 2 }));
+    const moved = new Timestamp(created.seconds - 5, created.nanoseconds);
+    await assertFails(setDoc(mistakeRef(owner()), { ...first, createdAt: moved, count: 2 }));
+  });
+
   test("an overturned review marks it", async () => {
     await seedMistake();
     await assertSucceeds(updateDoc(mistakeRef(owner()), { overturned: true }));
@@ -221,6 +231,15 @@ describe("challenges", () => {
     await seedChallenge();
     await assertFails(updateDoc(challengeRef(owner()), { right: "a arrivé" }));
     await assertFails(updateDoc(challengeRef(owner()), { sentence: "Autre chose." }));
+  });
+
+  test("a full rewrite with a microsecond-off createdAt still records the result", async () => {
+    const sent = challenge();
+    await seedChallenge(sent);
+    const created = sent.createdAt as Timestamp;
+    const nudged = new Timestamp(created.seconds, Math.max(0, created.nanoseconds - 1000));
+    await assertSucceeds(setDoc(challengeRef(owner()), { ...sent, createdAt: nudged, status: "decided", outcome: "overturned", settled: "a arrivé", model: "gemini-4-hydrogen", updatedAt: now() }));
+    await assertFails(setDoc(challengeRef(owner()), { ...sent, createdAt: new Timestamp(created.seconds - 10, 0), status: "decided" }));
   });
 
   test("rejects bad statuses, outcomes and sizes", async () => {

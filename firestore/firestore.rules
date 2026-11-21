@@ -18,6 +18,10 @@ service cloud.firestore {
       return value is timestamp && value <= request.time + duration.value(1, 'h');
     }
 
+    function sameMoment(a, b) {
+      return a > b - duration.value(1, 's') && a < b + duration.value(1, 's');
+    }
+
     // A document id the app makes from a hash: one letter, an underscore, 16 hex digits.
     function mistakeId(id) {
       return id.matches('^[wl]_[0-9a-f]{16}$');
@@ -70,8 +74,9 @@ service cloud.firestore {
       allow get, list: if isOwner(userId);
       allow create: if isOwner(userId) && mistakeId(id) && validMistake(request.resource.data);
       // The first time it was noted never changes, and the count never goes up by more than one a write.
+      // A client clock's Date can round to a microsecond either side on the way back, hence the second.
       allow update: if isOwner(userId) && validMistake(request.resource.data)
-        && request.resource.data.createdAt == resource.data.createdAt
+        && sameMoment(request.resource.data.createdAt, resource.data.createdAt)
         && request.resource.data.count <= resource.data.count + 1;
       allow delete: if isOwner(userId);
     }
@@ -81,9 +86,11 @@ service cloud.firestore {
       allow create: if isOwner(userId) && id.matches('^[A-Za-z0-9-]{8,40}$')
         && validChallenge(request.resource.data);
       // The challenged call is fixed when it is sent; only the review's progress and result change.
+      // createdAt is compared to the second, as on mistakes (a Date can come back a microsecond off).
       allow update: if isOwner(userId) && validChallenge(request.resource.data)
         && request.resource.data.diff(resource.data).affectedKeys()
-             .hasOnly(['status', 'outcome', 'settled', 'model', 'updatedAt']);
+             .hasOnly(['status', 'outcome', 'settled', 'model', 'updatedAt', 'createdAt'])
+        && sameMoment(request.resource.data.createdAt, resource.data.createdAt);
       allow delete: if isOwner(userId);
     }
 
