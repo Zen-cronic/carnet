@@ -1,0 +1,58 @@
+{
+  "mistakes": 25,
+  "runs": [
+    {
+      "n": 1,
+      "model": "gemini-3.5-flash-lite",
+      "fallback": true,
+      "milliseconds": 3596,
+      "items": 4,
+      "foreignRules": [],
+      "wrongFacts": [],
+      "countMismatches": [],
+      "rawForeignRules": 0,
+      "rawCountMismatches": 0,
+      "practiceClashes": [],
+      "factsShown": 4,
+      "failed": false
+    },
+    {
+      "n": 2,
+      "model": "gemini-3.5-flash-lite",
+      "fallback": true,
+      "milliseconds": 3091,
+      "items": 5,
+      "foreignRules": [],
+      "wrongFacts": [],
+      "countMismatches": [],
+      "rawForeignRules": 0,
+      "rawCountMismatches": 0,
+      "practiceClashes": [],
+      "factsShown": 5,
+      "failed": false
+    },
+    {
+      "n": 3,
+      "model": "gemini-3.5-flash-lite",
+      "fallback": true,
+      "milliseconds": 2927,
+      "items": 4,
+      "foreignRules": [],
+      "wrongFacts": [],
+      "countMismatches": [],
+      "rawForeignRules": 0,
+      "rawCountMismatches": 0,
+      "practiceClashes": [],
+      "factsShown": 4,
+      "failed": false
+    }
+  ],
+  "medianMs": 3091,
+  "checks": {
+    "(a) 3 completed runs, every focus a rule and word in the notebook": true,
+    "(b) 0 wrong grammar facts shown after the dictionary check": true,
+    "(c) every count shown or cited matches the notebook": true,
+    "(d) median time 60 s or less": true
+  },
+  "pass": true
+}
