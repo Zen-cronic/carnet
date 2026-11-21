@@ -91,6 +91,26 @@ final class ChallengeQueue {
     ledger.put(c)
   }
 
+  /// Challenges whose review couldn't finish (both cloud models busy, or the cloud refused it). They are
+  /// shown in "My mistakes" with a way to try again, so a challenge never ends in silence.
+  var unfinished: [StoredChallenge] {
+    ledger.challenges.values.filter { $0.status == .failed }.sorted { $0.updatedAt > $1.updatedAt }
+  }
+
+  /// The learner asked to try an unfinished review again: it is queued and runs here (its card is gone).
+  func retry(id: String) {
+    guard let c = ledger.challenges[id], c.status == .failed, !running.contains(id) else { return }
+    attempts[id] = 0
+    waiting[id] = nil
+    save(id: id, call: c.call, mistakeId: c.mistakeId, status: .queued)
+    // Online: run it now, even while an earlier wait for the signal is still armed.
+    if isOnline(), !waitingForNetwork {
+      Task { @MainActor in await drain() }
+    } else {
+      scheduleDrain()
+    }
+  }
+
   // Running queued challenges
 
   /// Set when a review failed for lack of signal: the queue then waits for a path change or the backoff

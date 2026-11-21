@@ -4,6 +4,7 @@ import SwiftUI
 /// Cloud Firestore's local cache, so it opens with no signal.
 struct MistakesView: View {
   @State private var ledger = MistakeLedger.shared
+  @State private var queue = ChallengeQueue.shared
   #if DEBUG
     @State private var openPlan = false
   #endif
@@ -12,6 +13,10 @@ struct MistakesView: View {
     ScrollViewReader { scroller in
     ScrollView {
       VStack(alignment: .leading, spacing: 16) {
+        // A challenge that couldn't finish comes first, so it is never missed.
+        if !queue.unfinished.isEmpty {
+          unfinishedSection
+        }
         if ledger.mistakes.isEmpty {
           empty
         } else {
@@ -139,6 +144,28 @@ struct MistakesView: View {
     .accessibilityIdentifier("mistakeGroup")
   }
 
+  /// Challenges whose review failed after their card was gone (both cloud models busy, or refused).
+  private var unfinishedSection: some View {
+    VStack(alignment: .leading, spacing: 8) {
+      Text(ReviewCopy.unfinishedTitle)
+        .font(Theme.display(20, weight: 800, relativeTo: .title3))
+        .foregroundStyle(Theme.ink)
+        .accessibilityAddTraits(.isHeader)
+        .padding(.top, 6)
+      NotebookPage(margin: false) {
+        VStack(alignment: .leading, spacing: 0) {
+          ForEach(Array(queue.unfinished.enumerated()), id: \.element.id) { n, challenge in
+            UnfinishedRow(challenge: challenge) { queue.retry(id: challenge.id) }
+              .padding(.vertical, 12)
+              .overlay(alignment: .top) { if n > 0 { Rectangle().fill(Theme.ruling).frame(height: 1) } }
+          }
+        }
+        .padding(.vertical, -6)
+      }
+    }
+    .accessibilityIdentifier("unfinishedReviews")
+  }
+
   private var overturnedSection: some View {
     VStack(alignment: .leading, spacing: 8) {
       Text("You were right")
@@ -171,6 +198,47 @@ struct MistakesView: View {
 
   static func times(_ n: Int) -> String {
     n == 1 ? "once" : n == 2 ? "twice" : "\(n) times"
+  }
+}
+
+/// A challenged correction whose review couldn't finish, with a way to send it again.
+struct UnfinishedRow: View {
+  let challenge: StoredChallenge
+  let retry: () -> Void
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 6) {
+      HStack(alignment: .firstTextBaseline, spacing: 8) {
+        if !challenge.call.wrong.isEmpty {
+          Text(challenge.call.wrong)
+            .font(Theme.display(18, weight: 600, relativeTo: .body))
+            .foregroundStyle(Theme.muted)
+            .strikethrough(true, color: Theme.pen)
+        }
+        Text(challenge.call.right.isEmpty ? "remove" : challenge.call.right)
+          .font(Theme.display(18, weight: 850, relativeTo: .body))
+          .foregroundStyle(Theme.pen)
+      }
+      .accessibilityElement(children: .ignore)
+      .accessibilityLabel(challenge.call.wrong.isEmpty ? "Add \(challenge.call.right)" : "\(challenge.call.wrong), corrected to \(challenge.call.right)")
+      Label {
+        Text(ReviewCopy.unfinished).fixedSize(horizontal: false, vertical: true)
+      } icon: {
+        Image(systemName: "exclamationmark.triangle").fontWeight(.bold)
+      }
+      .labelStyle(TightLabelStyle())
+      .font(.subheadline.weight(.semibold))
+      .foregroundStyle(Theme.ink)
+      Text("\u{201C}\(challenge.call.sentence)\u{201D}")
+        .font(.footnote)
+        .foregroundStyle(Theme.muted)
+        .lineLimit(2)
+      Button(ReviewCopy.retry, action: retry)
+        .buttonStyle(OutlinePillStyle())
+        .accessibilityIdentifier("unfinishedRetry")
+        .padding(.top, 2)
+    }
+    .accessibilityIdentifier("unfinishedReview")
   }
 }
 

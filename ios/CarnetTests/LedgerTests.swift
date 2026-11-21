@@ -462,6 +462,34 @@ struct LedgerTests {
     #expect(resumed == 1)
   }
 
+  @Test func aReviewThatCouldNotFinishIsShownWithATryAgain() async {
+    let store = LocalLedgerStore()
+    let ledger = MistakeLedger(store: store)
+    let queue = ChallengeQueue(ledger: ledger)
+    let calls = Calls()
+    queue.isOnline = { false }
+    queue.whenOnline = { _ in }
+    // Both cloud models are busy the first time.
+    queue.review = { c in
+      calls.count += 1
+      if calls.count == 1 { throw LadderError(failure: .transient("http 503"), attempts: [], underlying: "busy") }
+      return Self.overturned(c)
+    }
+    // Sent with no signal; its card is gone by the time it runs.
+    queue.enqueue(id: "challenge-0011", call: call, mistakeId: "") { false }
+    queue.isOnline = { true }
+    await queue.drain()
+    #expect(store.challenges["challenge-0011"]?.status == .failed)
+    // It is not dropped: "My mistakes" lists it with the line and a way to send it again.
+    #expect(queue.unfinished.map(\.id) == ["challenge-0011"])
+    #expect(ReviewCopy.unfinished == "The review couldn't finish. Try again.")
+    queue.retry(id: "challenge-0011")
+    await eventually { store.challenges["challenge-0011"]?.status == .decided }
+    #expect(store.challenges["challenge-0011"]?.status == .decided)
+    #expect(calls.count == 2)
+    #expect(queue.unfinished.isEmpty)
+  }
+
   @Test func aChallengeIsSentToTheCloudAtMostThreeTimesALaunch() async {
     let store = LocalLedgerStore()
     let ledger = MistakeLedger(store: store)

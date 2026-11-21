@@ -352,6 +352,9 @@ enum ReviewCopy {
   static let waitingBody = "The review runs in the cloud. It will start by itself when this iPhone is back online, and you can close this."
   static let failedTitle = "Couldn't finish the review"
   static let retry = "Try again"
+  /// A challenge whose review failed after its card was gone, in "My mistakes".
+  static let unfinishedTitle = "Reviews that couldn't finish"
+  static let unfinished = "The review couldn't finish. Try again."
   static let refereeProse = "What the referee wrote (not checked)"
 
   static func title(_ outcome: ReviewDecision.Outcome) -> String {
