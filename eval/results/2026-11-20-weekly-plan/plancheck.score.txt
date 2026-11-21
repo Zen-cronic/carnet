@@ -1,0 +1,12 @@
+Project: build-hybrid-ai-2026. Notebook: 25 mistakes in the 30 days before 2026-11-21T04:09:51Z (America/Toronto).
+Run  Answered by               Time (s)  Focus  Facts  Foreign  Wrong facts  Count errors  Raw foreign  Raw count err  Attempts
+1    gemini-3.5-flash-lite (fallback)49.9      5      5      0        0            0             0            0              gemini-4-hydrogen=timeout 46.0s; gemini-3.5-flash-lite=ok 3.8s
+2    gemini-3.5-flash-lite (fallback)5.4       4      4      0        0            0             0            0              gemini-4-hydrogen=http 429 3.1s; gemini-3.5-flash-lite=ok 2.4s
+3    gemini-3.5-flash-lite (fallback)5.2       4      4      0        0            0             0            0              gemini-4-hydrogen=http 429 0.2s; gemini-3.5-flash-lite=ok 5.1s
+
+Median time: 5.4 s (bar 60 s)
+  PASS (a) 3 completed runs, every focus a rule and word in the notebook
+  PASS (b) 0 wrong grammar facts shown after the dictionary check
+  PASS (c) every count shown or cited matches the notebook
+  PASS (d) median time 60 s or less
+Verdict: PASS
