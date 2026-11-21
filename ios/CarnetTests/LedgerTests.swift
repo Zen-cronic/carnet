@@ -374,6 +374,40 @@ struct LedgerTests {
     #expect(calls.count == 0)
   }
 
+  @Test func aQueuedChallengeGoesToTheCloudOnceWhenTwoDrainsOverlap() async throws {
+    let store = LocalLedgerStore()
+    let ledger = MistakeLedger(store: store)
+    let queue = ChallengeQueue(ledger: ledger)
+    let second = ReviewCall(sentence: "Je coupe la fromage pour le pique-nique.", corrected: "Je coupe le fromage pour le pique-nique.", wrong: "la fromage", right: "le fromage")
+    let secondCalls = Calls()
+    var waiters: [@MainActor () -> Void] = []
+    queue.isOnline = { false }
+    queue.whenOnline = { waiters.append($0) }
+    queue.review = { c in
+      if c == second {
+        secondCalls.count += 1
+        return Self.overturned(c)
+      }
+      // The first review is slow: it ends only once the second one, run by a second drain, is decided.
+      for _ in 0 ..< 300 {
+        if await MainActor.run(body: { store.challenges["challenge-0007"]?.status == .decided }) { break }
+        try await Task.sleep(for: .milliseconds(10))
+      }
+      return Self.overturned(c)
+    }
+    // Two challenges sent with no signal; their cards are gone (the app was closed).
+    queue.enqueue(id: "challenge-0006", call: call, mistakeId: "") { false }
+    queue.enqueue(id: "challenge-0007", call: second, mistakeId: "") { false }
+    // The signal comes back. Starting the first review updates the notebook, which starts a second drain.
+    queue.isOnline = { true }
+    waiters[0]()
+    for _ in 0 ..< 400 where store.challenges["challenge-0006"]?.status != .decided { try await Task.sleep(for: .milliseconds(10)) }
+    try await Task.sleep(for: .milliseconds(100))
+    #expect(store.challenges["challenge-0006"]?.status == .decided)
+    #expect(store.challenges["challenge-0007"]?.status == .decided)
+    #expect(secondCalls.count == 1)
+  }
+
   // The notebook never reaches a model
 
   @Test func theEverydayCheckReadsNoHistory() {
