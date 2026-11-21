@@ -72,8 +72,8 @@
           "why" : "The announcer states 'La reprise normale du service est prévue vers quatorze heures trente'."
         }
       ],
-      "situation" : "You are waiting on the platform in a Montréal métro station when a recorded announcement plays.",
-      "speaker" : "STM automated station announcer",
+      "situation" : "You are waiting on a métro platform when a recorded announcement plays.",
+      "speaker" : "Automated station announcer",
       "title" : "Green Line Service Interruption",
       "transcript" : "Attention mesdames et messieurs. En raison d'une panne électrique, le service de métro est présentement interrompu sur la ligne verte, entre les stations Lionel-Groulx et Berri-UQAM, dans les deux directions. Des autobus navettes circulent gratuitement devant les stations concernées toutes les cinq minutes. Nous vous invitons à utiliser la ligne orange si vous le pouvez. La reprise normale du service est prévue vers quatorze heures trente. Merci de votre patience et bonne journée à Montréal."
     },
@@ -90,7 +90,7 @@
       "id" : "s2",
       "keyLines" : [
         {
-          "gloss" : "and a homemade squash soup for $7.25 (spoken Québec 'pis' for 'puis')",
+          "gloss" : "and a homemade squash soup for $7.25 (spoken Canadian French 'pis' for 'puis')",
           "text" : "pis une soupe aux courges maison à sept dollars vingt-cinq"
         },
         {
@@ -98,7 +98,7 @@
           "text" : "ça revient à six dollars soixante-quinze avant taxes"
         },
         {
-          "gloss" : "Do you want that for here or to go? (spoken Québec '-tu' yes/no marker)",
+          "gloss" : "Do you want that for here or to go? (spoken Canadian French '-tu' yes/no marker)",
           "text" : "Vous voulez-tu ça pour manger ici ou pour emporter?"
         }
       ],
@@ -138,7 +138,7 @@
           "why" : "He asks 'Vous voulez-tu ça pour manger ici ou pour emporter?'."
         }
       ],
-      "situation" : "You step up to the counter at a neighbourhood café in Montréal to order breakfast.",
+      "situation" : "You step up to the counter at a neighbourhood café to order breakfast.",
       "speaker" : "A café barista",
       "title" : "Morning Specials at the Café",
       "transcript" : "Bonjour! Bienvenue chez nous. Qu'est-ce que je peux vous servir ce matin? Aujourd'hui, comme spécial du jour, on a un croissant aux amandes tout chaud à quatre dollars cinquante, pis une soupe aux courges maison à sept dollars vingt-cinq avec un petit pain. Si vous prenez un café filtre moyen avec le croissant, ça revient à six dollars soixante-quinze avant taxes. Vous voulez-tu ça pour manger ici ou pour emporter?"
@@ -230,7 +230,7 @@
           "text" : "arrivez quinze minutes d'avance"
         },
         {
-          "gloss" : "your valid Québec health insurance card (RAMQ)",
+          "gloss" : "your valid provincial health insurance card",
           "text" : "votre carte d'assurance maladie valide"
         }
       ],
@@ -288,7 +288,7 @@
       "id" : "s5",
       "keyLines" : [
         {
-          "gloss" : "Good morning everyone (standard Québec greeting)",
+          "gloss" : "Good morning everyone (standard Canadian French greeting)",
           "text" : "Bon matin tout le monde"
         },
         {
@@ -336,7 +336,7 @@
           "why" : "She asks 'pouvez-vous me confirmer par message que vous avez bien reçu le nouveau guide?'."
         }
       ],
-      "situation" : "Your team manager opens a short morning meeting at your workplace in Montréal.",
+      "situation" : "Your team manager opens a short morning meeting at your workplace.",
       "speaker" : "Your team manager",
       "title" : "Weekly Team Huddle",
       "transcript" : "Bon matin tout le monde, merci d'être là à l'heure. On commence vite parce que j'ai deux annonces importantes. Premièrement, la rencontre de vendredi est devancée à demain, jeudi, à treize heures trente, dans la salle B. Deuxièmement, à partir de lundi prochain, on change notre façon de faire pour les factures: il faut maintenant les envoyer par courriel au service de comptabilité au lieu de les laisser sur mon bureau. En fin de journée, pouvez-vous me confirmer par message que vous avez bien reçu le nouveau guide?"
@@ -366,7 +366,7 @@
           "text" : "à cause d'un accrochage qui bloque deux voies sur trois"
         },
         {
-          "gloss" : "Drive safely! (Québec 'char' for car)",
+          "gloss" : "Drive safely! (Canadian French 'char' for car)",
           "text" : "Prudence en char!"
         }
       ],
@@ -406,13 +406,13 @@
           "why" : "He reports 'évitez le pont Jacques-Cartier en direction de la Rive-Sud à cause d'un accrochage qui bloque deux voies sur trois'."
         }
       ],
-      "situation" : "You turn on the radio in Montréal before driving home at the end of the workday.",
+      "situation" : "You turn on the radio before driving home at the end of the workday.",
       "speaker" : "A radio traffic and weather host",
       "title" : "Evening Weather and Traffic Alert",
       "transcript" : "Voici maintenant votre bulletin météo et circulation pour le Grand Montréal. Présentement, il fait moins deux degrés Celsius et le ciel reste très nuageux. Cet après-midi, on attend entre cinq et dix centimètres de neige fondante, qui va se transformer en pluie verglaçante vers dix-huit heures. La chaussée risque d'être vraiment glissante pour le retour à la maison. Côté circulation, évitez le pont Jacques-Cartier en direction de la Rive-Sud à cause d'un accrochage qui bloque deux voies sur trois. Prudence en char!"
     }
   ],
-  "title" : "Montréal Weekly Listening Pack — Week of November 18, 2026",
+  "title" : "Weekly Canadian French Pack — Week of November 18, 2026",
   "voice" : {
     "calls" : 7,
     "failures" : 0,

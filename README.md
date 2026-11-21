@@ -16,22 +16,22 @@ Carnet checks your French on the phone with Apple's on-device model through Fire
 | Grammar facts inside each explanation | The dictionary checker, in code, after the model answers | A gender or conjugation the dictionary contradicts is corrected or dropped before it is shown |
 | Plan next week from a month of mistakes | Cloud (Gemini via Firebase AI Logic) | Too long for the on-device context window |
 | Score a recorded speaking answer | Cloud (Gemini audio input) | Audio is not supported on the device |
-| Write the weekly listening scenes | Cloud (`gemini-4-hydrogen`, falls back to `gemini-3.5-flash-lite`) | Writing six natural Québec scenes with exam questions is a job for a large model |
+| Write the weekly listening scenes | Cloud (`gemini-4-hydrogen`, falls back to `gemini-3.5-flash-lite`) | Writing six natural Canadian French scenes with exam questions is a job for a large model |
 | Voice the scenes in Canadian French | Cloud (`gemini-3.8-flash-tts`, `fr-CA`) | The phone has no comparable French voice |
-| Play, grade and explain a missed line | On the device (Apple's model + the dictionary checker) | Works with no signal: in the métro, on a plane |
+| Play, grade and explain a missed line | On the device (Apple's model + the dictionary checker) | Works with no signal: on the subway, on a plane |
 
 Every answer says in plain words where it ran and which model produced it ("Fixed on this iPhone by Apple Foundation Models, checked against a French dictionary", "Written by gemini-4-hydrogen, voiced by gemini-3.8-flash-tts").
 
 ## Listening: made in the cloud, played offline
 
-The Listen tab holds a weekly pack of six short Montréal scenes, like TCF listening items: a métro announcement, a café counter, a landlord's voicemail, a clinic call, a team meeting and a radio weather bulletin.
+The Listen tab holds a weekly pack of six short everyday Canadian scenes, like TCF listening items: a transit announcement, a café counter, a landlord's voicemail, a clinic call, a team meeting and a radio weather bulletin.
 
-1. **Online, once a week.** `gemini-4-hydrogen` writes the scenes as JSON through Firebase AI Logic (response schema): a transcript in spoken Québec French, two or three exam-style questions and the key lines learners miss, with English glosses. On HTTP 500/503 or a timeout it is retried once, then `gemini-3.5-flash-lite` writes the pack; the screen says which model really wrote it.
+1. **Online, once a week.** `gemini-4-hydrogen` writes the scenes as JSON through Firebase AI Logic (response schema): a transcript in spoken Canadian French, two or three exam-style questions and the key lines learners miss, with English glosses. On HTTP 500/503 or a timeout it is retried once, then `gemini-3.5-flash-lite` writes the pack; the screen says which model really wrote it.
 2. **Code reviews the draft.** Key lines that are not word for word in the transcript, questions with a bad answer index or repeated choices, and empty scenes are dropped and counted.
 3. **Voiced in `fr-CA`.** `gemini-3.8-flash-tts` speaks each scene (if `fr-CA` were rejected the pack falls back to `fr-FR` and says so). The WAV is compressed to AAC on the phone and saved with a `manifest.json` in Application Support.
 4. **Offline.** The phone plays the scene, grades the answers in code, and "Explain this line" runs on Apple's on-device model. Every grammar fact it states goes through the same dictionary checker as the writing check, and the badge says "Explained on this iPhone by Apple Foundation Models".
 
-One pack costs at most 3 text calls and 7 speech calls. The app ships one real pack (`ios/Carnet/Resources/ListeningSeed/`, 1.1 MB), so it has something to play before it is ever online. Screens: `docs/screens/listening/`.
+One pack costs at most 3 text calls and 7 speech calls. The app ships four real packs (`ios/Carnet/Resources/ListeningSeed/`, 4.5 MB), so it has something to play before it is ever online. Screens: `docs/screens/listening/`.
 
 ## Repository layout
 

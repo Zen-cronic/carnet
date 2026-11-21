@@ -24,7 +24,7 @@
       "id" : "s1",
       "keyLines" : [
         {
-          "gloss" : "in room 312 (local is commonly used for classroom in Québec)",
+          "gloss" : "in room 312 (local is commonly used for classroom in Canadian French)",
           "text" : "dans le local trois cent douze"
         },
         {
@@ -90,7 +90,7 @@
       "id" : "s2",
       "keyLines" : [
         {
-          "gloss" : "Do you feel like meeting up (casual Québec phrasing)",
+          "gloss" : "Do you feel like meeting up (casual Canadian French phrasing)",
           "text" : "Est-ce que ça te tente qu'on se rejoigne"
         },
         {
@@ -164,7 +164,7 @@
           "text" : "deux cent quatre-vingt-cinq dollars"
         },
         {
-          "gloss" : "your Québec health insurance card (RAMQ card)",
+          "gloss" : "your provincial health insurance card",
           "text" : "votre carte d'assurance maladie"
         }
       ],
@@ -204,7 +204,7 @@
           "why" : "She asks for \"votre carte d'assurance maladie ou votre permis de travail pour confirmer votre statut.\""
         }
       ],
-      "situation" : "At the front desk of a Montréal language school, a receptionist explains how to sign up for the next term.",
+      "situation" : "At the front desk of a language school, a receptionist explains how to sign up for the next term.",
       "speaker" : "A female receptionist at the language school",
       "title" : "Registering for Winter Session",
       "transcript" : "Bonjour! Pour vous inscrire à la session d'hiver qui commence en janvier, c'est très simple. Vous devez remplir le formulaire en ligne ou passer ici avant le quatre décembre à seize heures, sinon votre place ne sera pas garantie. Les frais d'inscription sont de deux cent quatre-vingt-cinq dollars pour douze semaines de cours, matériel inclus. Lors de votre passage au bureau, n'oubliez surtout pas d'apporter une pièce d'identité avec photo ainsi que votre carte d'assurance maladie ou votre permis de travail pour confirmer votre statut."
@@ -270,8 +270,8 @@
           "why" : "Passengers are told to \"utiliser l'arrêt temporaire installé sur le boulevard De Maisonneuve, juste au coin de la rue Clark.\""
         }
       ],
-      "situation" : "While riding a Montréal bus, you hear the driver announce a route change due to construction.",
-      "speaker" : "A male STM bus driver",
+      "situation" : "While riding a city bus, you hear the driver announce a route change due to construction.",
+      "speaker" : "A male bus driver",
       "title" : "Bus Detour Downtown",
       "transcript" : "Mesdames et messieurs, votre attention s'il vous plaît. En raison de travaux routiers urgents sur la rue Sainte-Catherine, l'autobus quatre-vingts en direction nord doit faire un détour jusqu'à la fin de la journée. Par conséquent, les arrêts Saint-Urbain et Jeanne-Mance ne seront pas desservis présentement. Si vous souhaitez descendre dans ce secteur, veuillez utiliser l'arrêt temporaire installé sur le boulevard De Maisonneuve, juste au coin de la rue Clark, à deux minutes de marche. Merci de votre compréhension et bonne fin de journée."
     },
@@ -336,7 +336,7 @@
           "why" : "She announces that \"le train partira finalement du quai numéro quatre.\""
         }
       ],
-      "situation" : "While waiting at a Montréal train station, you hear an update about your commuter train.",
+      "situation" : "While waiting at a train station, you hear an update about your commuter train.",
       "speaker" : "A female train station announcer",
       "title" : "Commuter Train Delay",
       "transcript" : "Attention aux voyageurs à destination de Saint-Jérôme. Le train de banlieue numéro mille deux cent quarante, qui devait partir à dix-sept heures quinze, accuse présentement un retard d'environ vingt-cinq minutes en raison d'un problème d'aiguillage sur la voie. Le nouveau départ est maintenant prévu pour dix-sept heures quarante. De plus, veuillez noter un changement de quai important : le train partira finalement du quai numéro quatre plutôt que du quai numéro deux. Nous sommes désolés pour ce contretemps et vous remercions de votre patience."
@@ -402,14 +402,14 @@
           "why" : "Normal service \"reprendra lundi matin dès l'ouverture, à cinq heures trente.\""
         }
       ],
-      "situation" : "Inside a Montréal métro station, an announcement informs riders about a service interruption this weekend.",
-      "speaker" : "A male STM announcer",
+      "situation" : "Inside a métro station, an announcement informs riders about a service interruption this weekend.",
+      "speaker" : "A male transit announcer",
       "title" : "Weekend Métro Closure",
       "transcript" : "Avis à la clientèle de la STM. Cette fin de semaine, la ligne orange du métro sera complètement fermée entre les stations Snowdon et Côte-Vertu pour permettre des travaux d'entretien majeurs. Pendant toute la fermeture, des autobus navettes gratuits circuleront aux cinq minutes juste devant chaque station fermée. Le service normal du métro reprendra lundi matin dès l'ouverture, à cinq heures trente. Merci de planifier vos déplacements en conséquence et bonne fin de semaine!"
     }
   ],
   "theme" : "class-transit",
-  "title" : "French Class and Getting Around Montréal",
+  "title" : "French Class and Getting Around the City",
   "voice" : {
     "calls" : 6,
     "failures" : 0,

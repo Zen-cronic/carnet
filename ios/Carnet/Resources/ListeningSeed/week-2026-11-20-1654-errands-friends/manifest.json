@@ -68,7 +68,7 @@
           "why" : "The speaker mentions 'notre fromage cheddar fort à quatre dollars cinquante.'"
         }
       ],
-      "situation" : "You are shopping at a neighbourhood grocery store in Montréal and hear an announcement over the intercom.",
+      "situation" : "You are shopping at a neighbourhood grocery store and hear an announcement over the intercom.",
       "speaker" : "Store announcer",
       "title" : "Weekend Grocery Specials",
       "transcript" : "Chers clients, bonjour et bienvenue chez votre épicier du quartier. Profitez de nos spéciaux de la fin de semaine! Présentement, les pommes McIntosh du Québec sont à trois dollars quatre-vingt-dix-neuf pour le sac de trois livres. Au comptoir des viandes, le poulet entier est en rabais à deux dollars quarante-neuf la livre. N'oubliez pas non plus notre fromage cheddar fort à quatre dollars cinquante. Petit rappel important : ce dimanche vingt-deux novembre, le magasin fermera ses portes exceptionnellement à dix-neuf heures au lieu de vingt-deux heures. Merci et bon magasinage!"
@@ -86,7 +86,7 @@
       "id" : "s2",
       "keyLines" : [
         {
-          "gloss" : "before taxes (in Québec, sales taxes are added at the register)",
+          "gloss" : "before taxes (in Canada, sales taxes are added at the register)",
           "text" : "avant taxes"
         },
         {
@@ -134,7 +134,7 @@
           "why" : "The clerk explains 'Gardez bien votre facture' and 'vous avez trente jours pour nous les rapporter dans leur emballage d'origine et on vous rembourse sans problème.'"
         }
       ],
-      "situation" : "You are in a Montréal hardware store asking a clerk about outdoor light bulbs.",
+      "situation" : "You are in a hardware store asking a clerk about outdoor light bulbs.",
       "speaker" : "Hardware store clerk",
       "title" : "Finding Outdoor Bulbs",
       "transcript" : "Bonjour monsieur! Vous cherchez des ampoules DEL pour l'extérieur? Pas de problème, vous allez trouver ça dans l'allée douze, juste à côté des rallonges électriques et des minuteries. La boîte de quatre ampoules revient à dix-neuf dollars quatre-vingt-quinze avant taxes. Gardez bien votre facture, parce que si jamais ça ne fait pas votre affaire ou si la puissance ne convient pas, vous avez trente jours pour nous les rapporter dans leur emballage d'origine et on vous rembourse sans problème."
@@ -160,7 +160,7 @@
           "text" : "au quatre cent cinquante, rue Saint-Denis"
         },
         {
-          "gloss" : "your provincial health insurance card (RAMQ)",
+          "gloss" : "your provincial health insurance card",
           "text" : "votre carte d'assurance maladie"
         }
       ],
@@ -398,7 +398,7 @@
           "why" : "The speaker advises 'laissez votre char à la maison et prenez la ligne orange du métro jusqu'à la station Lucien-L'Allier.'"
         }
       ],
-      "situation" : "You are listening to a Montréal radio station and hear an ad for a concert happening tonight.",
+      "situation" : "You are listening to a local radio station and hear an ad for a concert happening tonight.",
       "speaker" : "Radio announcer",
       "title" : "Downtown Concert Announcement",
       "transcript" : "Amateurs de musique, ne manquez pas le grand spectacle d'ouverture de la tournée d'hiver au Centre Bell ce vendredi vingt novembre en soirée! Des artistes québécois bien connus monteront sur scène dès vingt heures. Il reste encore quelques billets disponibles en ligne entre quarante-cinq et quatre-vingt-cinq dollars, taxes incluses. Pour éviter le trafic et les frais de stationnement au centre-ville, laissez votre char à la maison et prenez la ligne orange du métro jusqu'à la station Lucien-L'Allier, qui mène directement à l'intérieur!"

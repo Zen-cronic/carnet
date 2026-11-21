@@ -89,7 +89,7 @@ struct ListenView: View {
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityAddTraits(.isHeader)
       HStack(alignment: .bottom, spacing: 12) {
-        Text("Short Montréal scenes with questions. Each week's pack downloads once, then plays with no signal.")
+        Text("Short everyday Canadian scenes with questions. Each week's pack downloads once, then plays with no signal.")
           .font(.subheadline)
           .foregroundStyle(Theme.muted)
           .fixedSize(horizontal: false, vertical: true)
@@ -231,7 +231,7 @@ struct MakePackSection: View {
       .disabled(!library.isOnline)
       .accessibilityIdentifier("makePack")
       Text(library.isOnline
-        ? "Gemini writes \(PackBuilder.defaultSceneCount) Montréal scenes in the cloud and voices them in Canadian French. Takes about a minute."
+        ? "Gemini writes \(PackBuilder.defaultSceneCount) everyday Canadian scenes in the cloud and voices them in Canadian French. Takes about a minute."
         : "Needs the internet once. Connect, then make the pack.")
         .font(.caption).foregroundStyle(Theme.muted)
     }

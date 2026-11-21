@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The young Québec moose ("orignal"), the shortlisted second mascot. Drawn for small sizes: flat
+/// The young moose, the shortlisted second mascot. Drawn for small sizes: flat
 /// paddle antlers, a long drooping muzzle and a heavy outline, pale fur, and the red pen as the
 /// only accent. It acts out the same moods as the ink drop.
 enum MooseArt {

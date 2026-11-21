@@ -18,7 +18,7 @@ struct PackBuilder: Sendable {
   var ladder: ModelLadder = .sceneWriter
   var clock: any ClockSleeping = ContinuousClockSleeper()
   var sceneCount = defaultSceneCount
-  /// The situations to write about; nil uses the default Montréal set.
+  /// The situations to write about; nil uses the default everyday set.
   var theme: PackTheme?
   /// The Firebase project the cloud calls go through, saved in the manifest.
   var project: String? = FirebaseSetup.currentProjectID

@@ -30,7 +30,7 @@ actor Script<T: Sendable> {
 }
 
 let sampleDraftJSON = """
-{"title":"Getting around Montréal","scenes":[
+{"title":"Getting around the city","scenes":[
  {"kind":"metro","title":"Green line stopped","situation":"You are on a métro platform.","speaker":"Station announcer","voice":"female",
   "transcript":"Votre attention, s'il vous plaît. Le service est interrompu sur la ligne verte entre Berri-UQAM et Lionel-Groulx. Des autobus remplacent le métro. Le service devrait reprendre vers dix-huit heures.",
   "questions":[{"prompt":"Quelle ligne est interrompue ?","choices":["La ligne orange","La ligne verte","La ligne jaune","La ligne bleue"],"answer":1,"why":"She says « sur la ligne verte »."},
@@ -46,7 +46,7 @@ struct ListeningPackManifestTests {
   @Test func draftDecodesEvenInsideACodeFence() throws {
     let draft = try SceneDraft.decode("```json\n" + sampleDraftJSON + "\n```")
     #expect(draft.scenes.count == 2)
-    #expect(draft.title == "Getting around Montréal")
+    #expect(draft.title == "Getting around the city")
   }
 
   @Test func codeDropsMisquotedLinesBadQuestionsAndEmptyScenes() throws {

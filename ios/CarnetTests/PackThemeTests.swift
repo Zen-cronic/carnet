@@ -36,6 +36,31 @@ struct PackThemeTests {
     for theme in PackTheme.all {
       for s in theme.situations { #expect(offTopic(s.brief, words: offTopicEnglish).isEmpty, "\(theme.id): \(s.brief)") }
     }
+    for s in SceneDraft.situations { #expect(offTopic(s.brief, words: offTopicEnglish).isEmpty, "default: \(s.brief)") }
+  }
+
+  /// Scenes are framed as everyday Canadian French, set across francophone Canada, not in one province.
+  @Test func promptsFrameCanadianFrench() {
+    let briefs = (SceneDraft.situations + PackTheme.all.flatMap(\.situations)).map(\.brief)
+    for text in [SceneDraft.instructions, LineExplainer.instructions] + briefs {
+      for word in ["Québec", "Quebec", "Montréal", "Montreal"] { #expect(!text.contains(word), "\(word) in: \(text)") }
+    }
+    #expect(SceneDraft.instructions.contains("Canadian French"))
+    for place in ["Ottawa", "Moncton", "Sudbury", "Saint-Boniface"] { #expect(SceneDraft.instructions.contains(place)) }
+  }
+
+  /// The shipped packs' titles, scene set-ups, speakers and glosses don't advertise one city or province.
+  /// (A transcript may still name a place; the audio is left as it was recorded.)
+  @Test func bundledPackLabelsStayCanadian() throws {
+    guard let root = PackStore.bundledSeedRoot else { return }
+    let packs = PackStore(root: root).list()
+    #expect(!packs.isEmpty)
+    for pack in packs {
+      let labels = [pack.title] + pack.scenes.flatMap { [$0.title, $0.situation, $0.speaker] + $0.keyLines.map(\.gloss) }
+      for text in labels {
+        for word in ["Québec", "Quebec", "Montréal", "Montreal", "STM", "RAMQ"] { #expect(!text.contains(word), "\(pack.id): \(text)") }
+      }
+    }
   }
 
   @Test func themedPromptListsTheThemesSituations() {

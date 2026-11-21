@@ -31,7 +31,7 @@ The mascot's name is used only in code and docs. The interface never names it, s
 
 ### Shortlist: the ink drop and a young moose
 
-The ink drop is the default. A young Québec moose (*orignal*) is on the shortlist with the same eight moods behind the same `Mascot` view (`ios/Carnet/Design/Moose.swift`). It is pale stone-grey with a heavy outline, flat paddle antlers with three rounded points, a long drooping nose, and the red pen as the only accent. It holds the yellow highlighter for "Corrected by dictionary". Its antlers droop when it is asleep or after a failed check, and its ears go up at a mistake. Debug builds switch between them with the launch flag `-mascot moose` or `-mascot inkdrop`. There is no setting in the app.
+The ink drop is the default. A young moose is on the shortlist with the same eight moods behind the same `Mascot` view (`ios/Carnet/Design/Moose.swift`). It is pale stone-grey with a heavy outline, flat paddle antlers with three rounded points, a long drooping nose, and the red pen as the only accent. It holds the yellow highlighter for "Corrected by dictionary". Its antlers droop when it is asleep or after a failed check, and its ears go up at a mistake. Debug builds switch between them with the launch flag `-mascot moose` or `-mascot inkdrop`. There is no setting in the app.
 
 ### Why an ink drop
 
@@ -42,7 +42,7 @@ The first mascot, a sparrow drawn from circles, was read as an owl by a fresh re
 - it holds the trust moment: it raises the yellow highlighter exactly when the dictionary overrules the model, and the red pen when it finds a mistake.
 - it is a few curves, so it draws cleanly in code at every size.
 
-The runners-up: the notebook read as a small robot with a screen for a face, and a black notebook with an elastic strap looks like one well-known brand. The moose reads instantly and is a nice Québec link, but it is detailed (wide antlers, a long muzzle), less legible at 32 pt, and it doesn't come from the notebook world.
+The runners-up: the notebook read as a small robot with a screen for a face, and a black notebook with an elastic strap looks like one well-known brand. The moose reads instantly and is a nice Canadian link, but it is detailed (wide antlers, a long muzzle), less legible at 32 pt, and it doesn't come from the notebook world.
 
 ## Palette
 
@@ -128,7 +128,7 @@ The second mascot round (13 images, fal `nano-banana-2` for the 12 direction boa
 | mascot2-a2-notebook-opens.jpg | the notebook opening like a mouth to show ruled pages | the open pages are charming, but too detailed for 32 pt |
 | mascot2-a3-notebook-highlighter.jpg | spiral notebook highlighting a line with the yellow highlighter | strongest notebook board |
 | mascot2-a4-notebook-states.jpg | notebook asleep, failed, writing, holding the highlighter | the elastic strap version looks like one well-known notebook brand |
-| mascot2-b1-moose-moods.jpg | young Québec moose with paddle antlers, red pen, four moods | reads instantly as a moose, charming |
+| mascot2-b1-moose-moods.jpg | young moose with paddle antlers, red pen, four moods | reads instantly as a moose, charming |
 | mascot2-b2-moose-heads.jpg | four moose head simplifications for small sizes | the antlers make it wide and busy at small size |
 | mascot2-b3-moose-highlighter.jpg | moose highlighting a line, pen hooked on an antler | runner-up. Good attitude, but not from the notebook world |
 | mascot2-b4-moose-states.jpg | moose asleep, failed, writing, spotted | |

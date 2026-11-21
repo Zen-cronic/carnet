@@ -24,7 +24,7 @@
       "id" : "s1",
       "keyLines" : [
         {
-          "gloss" : "I hope you had a nice weekend (fin de semaine = weekend in Québec)",
+          "gloss" : "I hope you had a nice weekend (fin de semaine = weekend in Canadian French)",
           "text" : "j'espère que vous avez passé une belle fin de semaine"
         },
         {
@@ -72,7 +72,7 @@
           "why" : "She reminds the team, \"c'est Marc-Antoine qui va faire la présentation du projet devant la direction ce jeudi à dix heures.\""
         }
       ],
-      "situation" : "A manager opens the weekly Monday team meeting at a Montréal office.",
+      "situation" : "A manager opens the weekly Monday team meeting at an office.",
       "speaker" : "A team manager",
       "title" : "Monday Morning Team Briefing",
       "transcript" : "Bonjour tout le monde, j'espère que vous avez passé une belle fin de semaine. Avant de commencer, j'ai trois petits points pour cette semaine. D'abord, la date limite pour le rapport financier a été devancée : on doit l'envoyer mercredi à seize heures plutôt que vendredi. Ensuite, on accueille un nouveau client de Québec, les Épiceries Tremblay, dès demain matin. Finalement, je vous rappelle que c'est Marc-Antoine qui va faire la présentation du projet devant la direction ce jeudi à dix heures. Avez-vous des questions là-dessus ?"
@@ -208,7 +208,7 @@
           "why" : "She specifies, \"au point de rassemblement situé au coin du boulevard René-Lévesque et de la rue Peel, devant la pharmacie.\""
         }
       ],
-      "situation" : "A building announcement plays over the intercom in a downtown Montréal office tower.",
+      "situation" : "A building announcement plays over the intercom in a downtown office tower.",
       "speaker" : "A building coordinator",
       "title" : "Office Tower Fire Drill Notice",
       "transcript" : "Attention à tous les employés de la tour Saint-Laurent. Ce mercredi 25 novembre, à dix heures quinze, nous allons faire un exercice d'évacuation incendie obligatoire pour tout l'immeuble. Quand l'alarme va sonner, laissez vos affaires sur place, fermez la porte de votre bureau et utilisez uniquement les escaliers d'urgence. Il est strictement interdit de prendre les ascenseurs. Une fois dehors, rendez-vous directement au point de rassemblement situé au coin du boulevard René-Lévesque et de la rue Peel, devant la pharmacie. Merci de votre collaboration."
@@ -292,7 +292,7 @@
       "id" : "s5",
       "keyLines" : [
         {
-          "gloss" : "your winter tires are now installed on your car (char = car in Québec)",
+          "gloss" : "your winter tires are now installed on your car (char = car in Canadian French)",
           "text" : "vos pneus d'hiver sont maintenant posés sur votre char"
         },
         {
@@ -344,7 +344,7 @@
           "why" : "He explains, \"Vous pouvez passer chercher votre véhicule dès aujourd'hui à partir de seize heures, ou sinon demain matin à partir de huit heures.\""
         }
       ],
-      "situation" : "A car owner listens to a voicemail from a neighborhood garage in Rosemont.",
+      "situation" : "A car owner listens to a voicemail from a neighbourhood garage.",
       "speaker" : "Michel from Garage Leblanc",
       "title" : "Winter Tires Ready at the Garage",
       "transcript" : "Oui allô, c'est Michel au garage Leblanc sur la rue Beaubien. Je vous appelle pour vous dire que vos pneus d'hiver sont maintenant posés sur votre char, et on a aussi vérifié les freins qui sont encore ben bons. La facture totale est de cent vingt-huit dollars et cinquante sous, taxes incluses. Vous pouvez passer chercher votre véhicule dès aujourd'hui à partir de seize heures, ou sinon demain matin à partir de huit heures. Rappelez-nous au besoin au 514-555-0192. Bonne fin de journée !"
@@ -414,8 +414,8 @@
           "why" : "He confirms, \"la coupe homme reste à trente-huit dollars avant pourboire, comme d'habitude.\""
         }
       ],
-      "situation" : "A receptionist from a hair salon in Verdun calls a client about his appointment.",
-      "speaker" : "Guillaume from Coiffure Verdun",
+      "situation" : "A receptionist from a hair salon calls a client about his appointment.",
+      "speaker" : "Guillaume from the hair salon",
       "title" : "Rescheduling a Haircut",
       "transcript" : "Bonjour monsieur Tremblay, ici Guillaume du salon Coiffure Verdun. Je suis vraiment désolé, mais votre coiffeuse habituelle, Chloé, a eu un imprévu pour votre rendez-vous de vendredi après-midi. Est-ce qu'on pourrait déplacer ça à samedi matin, à onze heures quinze, toujours avec elle ? Pour le prix, la coupe homme reste à trente-huit dollars avant pourboire, comme d'habitude. Si cette plage horaire ne vous convient pas, rappelez-moi avant dix-neuf heures ce soir pour qu'on regarde une autre disponibilité la semaine prochaine."
     }

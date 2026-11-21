@@ -21,7 +21,7 @@ enum MascotMood: Hashable, CaseIterable {
 }
 
 /// Carnet's mascot, drawn in code from flat shapes with a heavy outline. The default is a drop of
-/// black ink holding the teacher's red pen. A young Québec moose with the same moods is on the
+/// black ink holding the teacher's red pen. A young moose with the same moods is on the
 /// shortlist and can be shown in debug builds with `-mascot moose`.
 struct Mascot: View {
   typealias Mood = MascotMood

@@ -44,10 +44,10 @@ struct LineExplainer {
   }
 
   static let instructions = """
-  You help an English-speaking learner understand one line of spoken Québec French that they missed \
+  You help an English-speaking learner understand one line of spoken Canadian French that they missed \
   in a listening exercise. Say what the line means in plain English. Then point out at most three \
   words or phrases from the line that make it hard to catch or understand: fast or reduced speech, \
-  a Québec word or expression, a number or a time. Then list grammar facts about nouns or verbs in \
+  a Canadian French word or expression, a number or a time. Then list grammar facts about nouns or verbs in \
   the line (a noun's gender, a verb form, or which auxiliary a verb takes). Keep every note short.
   """
 

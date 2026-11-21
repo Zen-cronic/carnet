@@ -21,28 +21,37 @@ struct PackDraft: Codable, Sendable, Equatable {
 enum SceneDraft {
   /// The everyday situations a pack covers, in order. A pack of N scenes uses the first N.
   static let situations: [(kind: String, brief: String)] = [
-    ("metro", "A recorded announcement in a Montréal métro station: a service interruption on one line, a shuttle bus replacing it, and when service should resume."),
+    ("metro", "A recorded announcement at a city transit station: a service interruption on one line, a shuttle bus replacing it, and when service should resume."),
     ("cafe", "A barista at a café counter greets a customer, describes today's specials and prices, and asks a question about the order."),
     ("voicemail", "A landlord leaves a voicemail for a tenant: a repair in the apartment, the day and time someone will enter, and what the tenant should do."),
     ("clinic", "A receptionist at a walk-in clinic calls back a patient to move an appointment, and says what to bring (health card) and when to arrive."),
     ("meeting", "A manager opens a short team meeting at work: one change in the schedule, one new procedure, and a request to the team."),
-    ("weather", "A radio weather and traffic bulletin for Montréal: temperatures in Celsius, snow or freezing rain, and one road or bridge to avoid."),
+    ("weather", "A radio weather and traffic bulletin for a Canadian city: temperatures in Celsius, snow or freezing rain, and one road or bridge to avoid."),
     ("pharmacy", "A pharmacist explains to a customer how and when to take a medicine and what to avoid."),
-    ("school", "A daycare or school educator leaves a message for a parent about an outing, a form to sign and a date."),
+    ("school", "An adult French class teacher leaves a message for a student about a class outing, a form to sign and a date."),
+  ]
+
+  /// Where scenes are set: francophone communities across Canada, plus a plain "Canadian city".
+  static let settings = [
+    "Ottawa", "Toronto's francophone community", "Moncton, New Brunswick", "Sudbury",
+    "Saint-Boniface in Winnipeg", "a Canadian city",
   ]
 
   static let instructions = """
-  You write listening practice for adults preparing for the TCF Canada French exam who live in, or \
-  are moving to, Montréal. Write the way people really speak in Montréal and Québec: natural spoken \
-  Québec French with everyday local words where they fit (for example dépanneur, fin de semaine, \
-  présentement, magasiner, char, courriel, le métro, la carte d'assurance maladie), but clear enough \
-  for a B1 to B2 learner. Each scene is ONE speaker talking for about 25 seconds (60 to 95 words), \
-  like a TCF listening item. Use numbers, times, days and prices the listener has to catch. \
+  You write listening practice for adults in Canada preparing for the TCF Canada French exam. \
+  Set the scenes in everyday Canadian life, in a mix of these places: \(settings.joined(separator: ", ")). \
+  Name a place only when it fits the scene, and vary the places across the pack. Write natural \
+  spoken Canadian French with standard Canadian vocabulary where it fits (for example fin de \
+  semaine, courriel, présentement, souper, magasiner, la carte santé), avoiding strong regional \
+  slang, and keep it clear enough for a B1 to B2 learner. Each scene is ONE speaker talking for \
+  about 25 seconds (60 to 95 words), like a TCF listening item. Use numbers, times, days and prices \
+  the listener has to catch. Stay in daily life (school, work, transit, shopping, errands, friends, \
+  going out); never mention family members or deaths. \
   Questions are in French, like the exam: each has 4 choices, exactly one is right, and the answer \
   is said in the transcript. `answer` is the 0-based index of the right choice; vary its position. \
   `why` is one English sentence quoting the words that give the answer. Key lines are 2 to 4 \
   sentences or phrases copied WORD FOR WORD from the transcript that a learner is most likely to \
-  miss (fast speech, a Québec word, a number), each with an English gloss. Do not use stage \
+  miss (fast speech, a Canadian French word, a number), each with an English gloss. Do not use stage \
   directions, sound effects or speaker labels inside the transcript.
   """
 
