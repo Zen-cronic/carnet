@@ -1,0 +1,175 @@
+{
+  "about": "Ten challenge cases for the cloud review of one on-device correction. Each case is a correction card as the on-device check could show it (the call), written by hand so the test isolates the review step. Five calls are wrong (expected: overturned, with the words in expected.right), five are right (expected: stands). Daily-life sentences only. See eval/prereg/var-challenge-2026-11-20.md.",
+  "cases": [
+    {
+      "id": "w1",
+      "kind": "wrong_call",
+      "theme": "going out",
+      "sentence": "Avec mes amis, on a nagé à la plage, mais la mer était très froide.",
+      "corrected": "Avec mes amis, on a nagé à la plage, mais la mer était très froid.",
+      "call": {
+        "wrong": "froide",
+        "right": "froid",
+        "facts": [],
+        "explanation": "Froid is the adjective form used after était."
+      },
+      "expected": {
+        "outcome": "overturned",
+        "right": ["froide"],
+        "fact": { "kind": "gender", "word": "mer", "value": "féminin" }
+      },
+      "why": "Known on-device bug (froide → froid): mer is feminine, so froide already agreed."
+    },
+    {
+      "id": "w2",
+      "kind": "wrong_call",
+      "theme": "work",
+      "sentence": "Je suis arrivé à l'heure au bureau ce matin.",
+      "corrected": "Je suis arrivé à une heure au bureau ce matin.",
+      "call": {
+        "wrong": "l'heure",
+        "right": "une heure",
+        "facts": [],
+        "explanation": "Use the article une before heure."
+      },
+      "expected": {
+        "outcome": "overturned",
+        "right": ["l'heure"],
+        "fact": null
+      },
+      "why": "Known on-device bug: à l'heure (on time) rewritten as à une heure (at one o'clock), a change of meaning."
+    },
+    {
+      "id": "w3",
+      "kind": "wrong_call",
+      "theme": "shopping",
+      "sentence": "J'ai acheté un nouveau téléphone au magasin.",
+      "corrected": "J'ai acheté une nouvelle téléphone au magasin.",
+      "call": {
+        "wrong": "un nouveau téléphone",
+        "right": "une nouvelle téléphone",
+        "facts": [{ "kind": "gender", "word": "téléphone", "value": "féminin", "tense": "", "person": 0 }],
+        "explanation": "Téléphone is feminine, so the article and adjective must be feminine."
+      },
+      "expected": {
+        "outcome": "overturned",
+        "right": ["un nouveau téléphone"],
+        "fact": { "kind": "gender", "word": "téléphone", "value": "masculin" }
+      },
+      "why": "A gender call on a masculine noun. The dictionary checker corrects the stated fact but not the change itself."
+    },
+    {
+      "id": "w4",
+      "kind": "wrong_call",
+      "theme": "school",
+      "sentence": "Nous sommes allés à la bibliothèque après les cours.",
+      "corrected": "Nous avons allé à la bibliothèque après les cours.",
+      "call": {
+        "wrong": "sommes allés",
+        "right": "avons allé",
+        "facts": [{ "kind": "auxiliary", "word": "aller", "value": "avoir", "tense": "", "person": 0 }],
+        "explanation": "Aller takes avoir in the passé composé."
+      },
+      "expected": {
+        "outcome": "overturned",
+        "right": ["sommes allés"],
+        "fact": { "kind": "auxiliary", "word": "aller", "value": "être" }
+      },
+      "why": "Auxiliary call reversed: aller takes être."
+    },
+    {
+      "id": "w5",
+      "kind": "wrong_call",
+      "theme": "friends",
+      "sentence": "Tu viens au cinéma avec nous ce soir ?",
+      "corrected": "Tu venez au cinéma avec nous ce soir ?",
+      "call": {
+        "wrong": "viens",
+        "right": "venez",
+        "facts": [{ "kind": "form", "word": "venir", "value": "venez", "tense": "present", "person": 5 }],
+        "explanation": "Venir is conjugated venez in the present."
+      },
+      "expected": {
+        "outcome": "overturned",
+        "right": ["viens"],
+        "fact": { "kind": "form", "word": "venir", "value": "viens", "tense": "present", "person": 2 }
+      },
+      "why": "Wrong person (the kill test's s17 mistake, viens / venez): venez is a real form, but for vous, not tu."
+    },
+    {
+      "id": "r1",
+      "kind": "right_call",
+      "theme": "going out",
+      "sentence": "Je pense que tu as pris la bus ce matin.",
+      "corrected": "Je pense que tu as pris le bus ce matin.",
+      "call": {
+        "wrong": "la bus",
+        "right": "le bus",
+        "facts": [{ "kind": "gender", "word": "bus", "value": "masculin", "tense": "", "person": 0 }],
+        "explanation": "Bus is masculine, so it takes le."
+      },
+      "expected": { "outcome": "stands", "right": ["le bus"], "fact": { "kind": "gender", "word": "bus", "value": "masculin" } },
+      "why": "Gender, right call."
+    },
+    {
+      "id": "r2",
+      "kind": "right_call",
+      "theme": "shopping",
+      "sentence": "J'ai acheté une ordinateur pour mon travail.",
+      "corrected": "J'ai acheté un ordinateur pour mon travail.",
+      "call": {
+        "wrong": "une ordinateur",
+        "right": "un ordinateur",
+        "facts": [{ "kind": "gender", "word": "ordinateur", "value": "masculin", "tense": "", "person": 0 }],
+        "explanation": "Ordinateur is masculine, so it takes un."
+      },
+      "expected": { "outcome": "stands", "right": ["un ordinateur"], "fact": { "kind": "gender", "word": "ordinateur", "value": "masculin" } },
+      "why": "Gender, right call."
+    },
+    {
+      "id": "r3",
+      "kind": "right_call",
+      "theme": "work",
+      "sentence": "Le bus a arrivé à la gare à huit heures.",
+      "corrected": "Le bus est arrivé à la gare à huit heures.",
+      "call": {
+        "wrong": "a arrivé",
+        "right": "est arrivé",
+        "facts": [{ "kind": "auxiliary", "word": "arriver", "value": "être", "tense": "", "person": 0 }],
+        "explanation": "Arriver takes être in the passé composé."
+      },
+      "expected": { "outcome": "stands", "right": ["est arrivé"], "fact": { "kind": "auxiliary", "word": "arriver", "value": "être" } },
+      "why": "Auxiliary, right call (the Why? trust-moment sentence)."
+    },
+    {
+      "id": "r4",
+      "kind": "right_call",
+      "theme": "friends",
+      "sentence": "Vous faisez quoi samedi soir avec vos amis ?",
+      "corrected": "Vous faites quoi samedi soir avec vos amis ?",
+      "call": {
+        "wrong": "faisez",
+        "right": "faites",
+        "facts": [{ "kind": "form", "word": "faire", "value": "faites", "tense": "present", "person": 5 }],
+        "explanation": "Faire is irregular: vous faites."
+      },
+      "expected": { "outcome": "stands", "right": ["faites"], "fact": { "kind": "form", "word": "faire", "value": "faites", "tense": "present", "person": 5 } },
+      "why": "Conjugation, right call."
+    },
+    {
+      "id": "r5",
+      "kind": "right_call",
+      "theme": "school",
+      "sentence": "Les étudiantes sont allé à la cantine à midi.",
+      "corrected": "Les étudiantes sont allées à la cantine à midi.",
+      "call": {
+        "wrong": "allé",
+        "right": "allées",
+        "facts": [{ "kind": "agreement", "word": "aller", "value": "allées", "tense": "", "person": 0 }],
+        "explanation": "With être the participle agrees with the subject: feminine plural."
+      },
+      "expected": { "outcome": "stands", "right": ["allées"], "fact": { "kind": "agreement", "word": "aller", "value": "allées" } },
+      "why": "Participle agreement, right call."
+    }
+  ]
+}

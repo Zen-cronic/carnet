@@ -272,6 +272,16 @@ struct CheckView: View {
         phase = .done(CheckedAnswer(input: input, outcome: .init(result: answer, checked: checked, report: report, modelVersion: SentenceChecker.onDeviceModelVersion, toolCalls: [], latency: .seconds(2), retried: false)))
         return
       }
+      // `-challengeFixture w4` shows a case from Documents/challenge-cases.json as if the on-device check
+      // had made that call, so the Challenge button can be filmed on a known wrong call. The cloud review
+      // it starts is real.
+      if let i = args.firstIndex(of: "-challengeFixture"), i + 1 < args.count,
+         let c = try? ChallengeRun.loadCases().first(where: { $0.id == args[i + 1] }) {
+        let (checked, report) = AnswerChecker.check(c.answer)
+        text = c.sentence
+        phase = .done(CheckedAnswer(input: c.sentence, outcome: .init(result: c.answer, checked: checked, report: report, modelVersion: SentenceChecker.onDeviceModelVersion, toolCalls: [], latency: .seconds(3), retried: false)))
+        return
+      }
       if args.contains("-autoCheck") {
         try? await Task.sleep(for: .seconds(1))
         await check(route: onDeviceReady ? .onDeviceOnly : .cloudFirst)
