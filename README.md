@@ -19,6 +19,7 @@ Carnet checks your French on the phone with Apple's on-device model through Fire
 | Write the weekly listening scenes | Cloud (`gemini-4-hydrogen`, falls back to `gemini-3.5-flash-lite`) | Writing six natural Canadian French scenes with exam questions is a job for a large model |
 | Voice the scenes in Canadian French | Cloud (`gemini-3.8-flash-tts`, `fr-CA`) | The phone has no comparable French voice |
 | Play, grade and explain a missed line | On the device (Apple's model + the dictionary checker) | Works with no signal: on the subway, on a plane |
+| Keep the mistake notebook | Cloud Firestore (local cache first, synced when online) under Firebase anonymous Auth | Survives closing the app, works offline, and is read in code only |
 
 Every answer says in plain words where it ran and which model produced it ("Fixed on this iPhone by Apple Foundation Models, checked against a French dictionary", "Written by gemini-4-hydrogen, voiced by gemini-3.8-flash-tts").
 
@@ -33,6 +34,25 @@ The Listen tab holds a weekly pack of six short everyday Canadian scenes, like T
 
 One pack costs at most 3 text calls and 7 speech calls. The app ships four real packs (`ios/Carnet/Resources/ListeningSeed/`, 4.5 MB), so it has something to play before it is ever online. Screens: `docs/screens/listening/`.
 
+## The mistake notebook: Cloud Firestore, offline first
+
+Every correction card, every listening question answered wrong and every line you ask to have explained goes into a notebook in Cloud Firestore, under `users/{uid}/mistakes`. The same word and rule share one entry ("bus is masculine"), so its count says how often it came back.
+
+- **Seen before.** When a new card is about a word and rule already in the notebook, the card says so: "You wrote this last week too", or "You've written this 3 times this month". Code reads the notebook and writes that line. The notebook is never put into a model's prompt: in the past-mistakes test above, the model copied history into its answers, so history stays in code (a unit test checks the prompts and the model-calling files).
+- **My mistakes.** A list reachable from the Write tab, grouped by rule (noun gender, être or avoir, verb forms, agreement, other), most frequent first.
+- **Offline first.** Firestore's local cache takes each write at once and sends it when the phone is back online; the list opens from the cache with no signal. If the very first launch has no signal, the notebook waits in a file on the phone and moves into Firestore once the anonymous account exists.
+- **Challenges that survive closing the app.** A challenge sent with no signal is saved under `users/{uid}/challenges` as queued. When the signal returns it runs, even if the app was closed in between; an overturned call updates its notebook entry (or is filed under "You were right").
+- **Locked to its owner.** Security rules (`firestore/firestore.rules`) let only the signed-in owner read or write their own notebook, check every field's type, size and allowed values, keep a challenged call fixed once sent, and deny everything else. 23 rules tests run against the Firestore emulator (`npm run test:rules`).
+
+Screens: `docs/screens/notebook/`.
+
+### What's stored
+
+- An anonymous account id that Firebase makes for this install. No name, email, phone number or sign-in with another service.
+- For each mistake: the words you wrote and the fix, the rule and the word it is about, the dictionary fact shown on the card, your sentence (or the heard line), how many times it came up, and when (the last 30 times).
+- For each challenge: the sentence, the fix you challenged, its reasons, and the review's result and model name.
+- Nothing else. The data stays in the Firebase project's Cloud Firestore database (Toronto region) and in the app's cache on the phone. Deleting the app loses the anonymous account, and with it the way back to that notebook.
+
 ## Repository layout
 
 | Folder | What is in it |
@@ -41,7 +61,8 @@ One pack costs at most 3 text calls and 7 speech calls. The app ships four real 
 | `web/` | The Chrome web app (Firebase AI Logic Web SDK) |
 | `lexicon/` | Build scripts, tests and the generated offline French dictionary |
 | `eval/` | The test sentences, gold labels and the scorer behind the headline number |
-| `docs/` | Architecture notes |
+| `firestore/` | Security rules for the mistake notebook and their emulator tests |
+| `docs/` | Architecture notes and screens |
 
 ## Proof table
 
@@ -67,9 +88,13 @@ Pending. Measured on 20 learner-style sentences with 25 planted errors. Every go
 2. `open ios/Carnet.xcodeproj` (the project is generated from `ios/project.yml` with XcodeGen), pick your team under Signing & Capabilities, and run on the phone.
 3. Debug builds use the App Check debug provider: register the token the app prints, or set `AppCheckDebugToken` in the scheme's environment.
 
-**Lexicon and eval** (Node 22.18 or later, no dependencies):
+4. Turn on **Anonymous** under Authentication, Sign-in method, create the Cloud Firestore database, and deploy the rules: `npx firebase deploy --only firestore:rules --project <your-project>`. Debug builds launched with `-ledgerEmulator` use the Auth and Firestore emulators instead (`npx firebase emulators:start --only auth,firestore`).
+
+**Lexicon, eval and rules** (Node 22.18 or later; the rules tests need Java for the Firestore emulator):
 
 ```bash
+npm install                 # only for the rules tests
+npm run test:rules          # Firestore security rules, in the emulator
 npm test                    # lexicon and scorer tests
 npm run eval:check-gold     # confirm every gold fact against the lexicon
 npm run eval:score -- eval/results/simulator-2026-11-16/b-verb-table-tool.json
@@ -92,5 +117,8 @@ Carnet pins firebase-ios-sdk 12.19.3 because it is the last release where Fireba
 - Each scene has one speaker: firebase-ios-sdk 12.19.3 has no per-turn speaker metadata for the speech model, so two-person dialogues are not voiced yet.
 - In "Explain this line", only grammar facts are checked. The English notes on meaning come from the on-device model and can be wrong (on the Simulator it called the imperative *arrivez* a question); the pack's own gloss is given to the model to keep it on track.
 - On a heard line the on-device model sometimes names a fact the dictionary cannot check (a word it does not hold, such as *accrochage*); those facts are shown as "not in the dictionary", never as checked.
+
+- The notebook belongs to an anonymous account per install. There is no sign-in to carry it to a new phone, and deleting the app loses it.
+- The rule on a notebook entry is decided in code from the change and the dictionary. A change the dictionary can't explain is filed under "Other fixes" by its words, so two different wordings of the same slip can be two entries.
 
 Other sections pending.
