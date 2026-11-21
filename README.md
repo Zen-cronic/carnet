@@ -1,27 +1,50 @@
 # Carnet
 
-**[Headline number pending: wrong grammar facts stated by the on-device model, tools off vs tools on, measured on the iPhone in airplane mode.]**
+**0 wrong grammar facts shown on 20 test sentences, where Apple's on-device model on its own stated 3. 19 of 25 planted errors caught, 3.3 s median per sentence, on an iPhone 17 Pro with no network call** ([pre-registered accuracy test](#proof-table), `eval/results/2026-11-18-past-mistakes/`).
 
-French exam practice (TCF Canada, TEF, DELF) that never makes up grammar, even offline.
+French writing practice that never shows you a gender or verb rule the dictionary contradicts, even offline.
 
-Carnet checks your French on the phone with Apple's on-device model through Firebase AI Logic hybrid inference. Every grammar fact the model states (noun gender, conjugation, être or avoir) is checked in code against a bundled dictionary before you see it. Long jobs, like reading a month of your mistakes and planning next week, go to Gemini in the cloud.
+Carnet is for learners preparing for the French exams used in Canada and France: TCF Canada (Test de connaissance du français pour le Canada) and TEF Canada (Test d'évaluation de français), which Immigration, Refugees and Citizenship Canada accepts as proof of French for immigration and citizenship, and the DELF (Diplôme d'études en langue française).
+
+Carnet checks your French on the phone with Apple's on-device model through Firebase AI Logic. Every grammar fact the model states (noun gender, conjugation, être or avoir) is checked in code against a bundled dictionary before you see it. Long jobs, like reading a month of your mistakes and planning next week, go to Gemini in the cloud through Firebase AI Logic.
 
 > Status: early build. Sections marked "pending" are filled in as each part lands.
 
-## How the work is split
+## How the work is split: inference mode per feature
 
-| Job | Where it runs | Why |
-|---|---|---|
-| Check one sentence or short answer | On the device (Apple Foundation Models via Firebase AI Logic `HybridModel`) | Small, frequent, must work offline and cost nothing |
-| Grammar facts inside each explanation | The dictionary checker, in code, after the model answers | A gender or conjugation the dictionary contradicts is corrected or dropped before it is shown |
-| Plan the week from a month of mistakes | Cloud (`gemini-4-hydrogen`, falls back to `gemini-3.5-flash-lite`; first model set by Remote Config) | Too long for the on-device context window, and the newest model plans best |
-| Score a recorded speaking answer | Cloud (Gemini audio input) | Audio is not supported on the device |
-| Write the weekly listening scenes | Cloud (`gemini-4-hydrogen`, falls back to `gemini-3.5-flash-lite`) | Writing six natural Canadian French scenes with exam questions is a job for a large model |
-| Voice the scenes in Canadian French | Cloud (`gemini-3.8-flash-tts`, `fr-CA`) | The phone has no comparable French voice |
-| Play, grade and explain a missed line | On the device (Apple's model + the dictionary checker) | Works with no signal: on the subway, on a plane |
-| Keep the mistake notebook | Cloud Firestore (local cache first, synced when online) under Firebase anonymous Auth | Survives closing the app, works offline, and is read in code only |
+Each feature has a chosen Firebase AI Logic inference mode. Your own writing stays on the phone when it can; jobs that need a month of data, audio or a large model go to the cloud. Every grammar fact any model states goes through the same dictionary checker (`ios/Carnet/AI/AnswerChecker.swift`) before it is shown.
 
-Every answer says in plain words where it ran and which model produced it ("Fixed on this iPhone by Apple Foundation Models, checked against a French dictionary", "Written by gemini-4-hydrogen, voiced by gemini-3.8-flash-tts").
+| Feature | Inference mode (Firebase AI Logic terms) | Model | Why this mode | Code |
+|---|---|---|---|---|
+| Check one sentence | **ONLY_ON_DEVICE** when Apple Intelligence is on: the app runs Apple's on-device model alone (`.systemModel()`), with no tool calls, then the dictionary checker | Apple Foundation Models | Small and frequent; works offline, costs nothing, and the learner's writing never leaves the phone | `ios/Carnet/AI/SentenceChecker.swift`, route chosen in `ios/Carnet/Views/CheckView.swift` |
+| Check one sentence, on an iPhone without Apple Intelligence | **PREFER_IN_CLOUD**: a `HybridModel` asks Gemini first and Apple's model second | `gemini-3.5-flash-lite` (Remote Config `check_cloud_model`) | Apple's model isn't there, so the cloud does the check; the screen says so | same files, route `cloudFirst` |
+| "Why?" on one change | **ONLY_ON_DEVICE**; the model may call three dictionary tools (noun gender, conjugation, agreement) before it answers, then the dictionary checker rules on what it wrote | Apple Foundation Models | Works offline; the slower tool-calling path is used only when you ask why | `ios/Carnet/Check/WhyExplainer.swift`, `ios/Carnet/AI/LexiconTools.swift` |
+| Explain a missed listening line | **ONLY_ON_DEVICE**, then the dictionary checker | Apple Foundation Models | Works with no signal: on the subway, on a plane | `ios/Carnet/Listening/LineExplainer.swift` |
+| Plan the week from a month of mistakes | **ONLY_IN_CLOUD**, response schema; falls back to the fast model, and the screen says "(fallback)" | `gemini-4-hydrogen`, then `gemini-3.5-flash-lite` (Remote Config `hybrid_cloud_model`) | Too long for the on-device context window | `ios/Carnet/Plan/WeeklyPlanner.swift`, `ios/Carnet/Plan/PlanGate.swift` |
+| Challenge a correction | **ONLY_IN_CLOUD**, response schema; the fast model first, the newest only as a second opinion | `gemini-3.5-flash-lite`, then `gemini-4-hydrogen` | A second, larger model referees one call; the dictionary still rules on its facts | `ios/Carnet/Check/CallReviewer.swift`, `ios/Carnet/Check/CallReview.swift` |
+| Write the weekly listening scenes | **ONLY_IN_CLOUD**, response schema; falls back to the fast model | `gemini-4-hydrogen`, then `gemini-3.5-flash-lite` (Remote Config `scene_model`) | Six natural Canadian French scenes with exam questions need a large model | `ios/Carnet/Listening/PackCloud.swift`, `ios/Carnet/Listening/PackBuilder.swift` |
+| Voice the scenes | **ONLY_IN_CLOUD** | `gemini-3.8-flash-tts`, `fr-CA` | The phone has no comparable French voice; the audio is saved and plays offline | `ios/Carnet/Listening/PackCloud.swift` |
+| Keep the mistake notebook | No model: Cloud Firestore, local cache first, under Firebase anonymous Auth | none | Survives closing the app, works offline, and is read in code only | `ios/Carnet/Ledger/`, `firestore/firestore.rules` |
+
+Why the everyday check doesn't use the `HybridModel` when Apple Intelligence is on: in firebase-ios-sdk 12.19.3 a `HybridModel` falls back to the cloud on any on-device error, so a learner's sentence could leave the phone without them knowing, and the app's own retry (one seeded retry after a decoding failure) would be replaced by a cloud call. Choosing the on-device model directly keeps the sentence on the phone and keeps the measured accuracy above unchanged.
+
+Every answer says in plain words where it ran and which model produced it ("Fixed on this iPhone by Apple Foundation Models, checked against a French dictionary", "Written by gemini-4-hydrogen, voiced by gemini-3.8-flash-tts", "Reviewed in the cloud by gemini-3.5-flash-lite, checked against a French dictionary").
+
+## Built with Firebase
+
+| Tag | Firebase product | What it does for the learner | Where in the code | Where to see it |
+|---|---|---|---|---|
+| firebase-ai-logic | Firebase AI Logic, Apple's on-device model | Checks each sentence, explains "Why?" and explains missed listening lines on the phone, offline and free | `ios/Carnet/AI/SentenceChecker.swift`, `ios/Carnet/Check/WhyExplainer.swift`, `ios/Carnet/Listening/LineExplainer.swift` | Write tab: "Fixed on this iPhone by Apple Foundation Models, checked against a French dictionary", with the signal off |
+| firebase-ai-logic | Firebase AI Logic `HybridModel` (Gemini first, Apple's model second) | The same check on iPhones without Apple Intelligence | `ios/Carnet/AI/SentenceChecker.swift` (route `cloudFirst`) | The source line names `gemini-3.5-flash-lite` |
+| gemini-4-hydrogen, gemini-3.5-flash-lite | Firebase AI Logic, Gemini in the cloud with response schemas and a fallback model | Plans your week from 30 days of mistakes, referees a correction you challenge, writes the weekly listening scenes | `ios/Carnet/Plan/WeeklyPlanner.swift`, `ios/Carnet/Check/CallReviewer.swift`, `ios/Carnet/Listening/PackCloud.swift` | "Planned in the cloud by …", the Challenge sheet, the pack page "Written by …" |
+| gemini-tts | Firebase AI Logic, `gemini-3.8-flash-tts` (`fr-CA`) | Voices the scenes in Canadian French; they play offline | `ios/Carnet/Listening/PackCloud.swift`, `ios/Carnet/Listening/PackBuilder.swift` | Listen tab |
+| cloud-firestore | Cloud Firestore, offline persistence and security rules | Your mistake notebook, queued challenges and plans, on the phone and synced | `ios/Carnet/Ledger/FirestoreLedgerStore.swift`, `firestore/firestore.rules` | My mistakes with the signal off; `npm run test:rules` (27 tests) |
+| firebase-authentication | Firebase Authentication, anonymous | A private notebook with no sign-up | `ios/Carnet/Ledger/LedgerAccount.swift` | "What's stored" below |
+| firebase-app-check | Firebase App Check (debug provider in Debug builds, App Attest in Release) | Only the Carnet app can call the models; Firebase AI Logic enforces it | `ios/Carnet/CarnetApp.swift` | Firebase console, App Check |
+| firebase-remote-config | Firebase Remote Config | The cloud models for the weekly plan, the listening scenes and the check's cloud fallback, and `gemini-4-hydrogen`'s thinking level, can change without an app update | `ios/Carnet/Setup/CloudModelConfig.swift`, `remoteconfig.template.json` | Firebase console, Remote Config |
+| firebase-performance-monitoring | Firebase Performance Monitoring custom trace `hybrid_inference` on every AI call, tagged `feature`, `inference_source` (on_device, in_cloud, failed), `model`, `route`, `fallback` | Shows on-device and cloud latency per feature side by side; Firebase AI monitoring sees only the cloud calls | `ios/Carnet/Setup/AITrace.swift` | Firebase console, Performance, Custom traces |
+
+Not used, on purpose: Analytics and Crashlytics (nothing a learner sees would change), Cloud Storage and Hosting (no files to store, no web app). Cloud Functions and every model that needs the Blaze plan are out: the project runs on the free Spark plan with billing off.
 
 ## Listening: made in the cloud, played offline
 
@@ -72,12 +95,23 @@ The screen says who planned it and what it read: "Planning with gemini-4-hydroge
 
 Screens: `docs/screens/plan/` (planning, the plan, and the plan opened from the cache with Firestore offline; light and dark).
 
+## Challenge a correction: a cloud referee, checked in code
+
+Every correction card has a Challenge button. The phone made the call offline; a challenge asks a cloud model to referee that one change.
+
+1. **The fast model first.** `gemini-3.5-flash-lite` reviews the change through Firebase AI Logic (response schema): stands, overturned or unsure, with the facts that decide it.
+2. **The newest model as a second opinion.** Only when the first review is unsure, fails the dictionary check or doesn't come back, `gemini-4-hydrogen` is asked once (20 s limit).
+3. **Code decides.** Every fact in the review goes through the dictionary checker. A review overturns the call only with a fact the dictionary confirms; a review that relies on a fact the dictionary corrects or removes, or on a word it doesn't know, is shown as inconclusive and the call stays.
+4. **Offline, it waits.** A challenge sent with no signal is saved in Cloud Firestore and runs when the phone is back online, even after the app was closed.
+
+The order above was chosen by a pre-registered test of three orders on the same 10 cases (`eval/results/2026-11-21-var-latency/`): 5 of 5 wrong calls overturned, 5 of 5 right calls upheld, 0 wrong facts shown, 0.9 s median. The earlier test of the review itself (`eval/results/2026-11-20-var-challenge/`) overturned 4 of 5 and upheld 5 of 5 with 0 wrong facts.
+
 ## Repository layout
 
 | Folder | What is in it |
 |---|---|
 | `ios/` | The SwiftUI app (firebase-ios-sdk 12.19.3, `FirebaseAILogic`) |
-| `web/` | The Chrome web app (Firebase AI Logic Web SDK) |
+| `web/` | Two capability checks for Chrome's on-device model and Gemini speech (Firebase AI Logic Web SDK); not an app |
 | `lexicon/` | Build scripts, tests and the generated offline French dictionary |
 | `eval/` | The test sentences, gold labels and the scorer behind the headline number |
 | `firestore/` | Security rules for the mistake notebook and their emulator tests |
@@ -85,13 +119,19 @@ Screens: `docs/screens/plan/` (planning, the plan, and the plan opened from the 
 
 ## Proof table
 
-Pending. Measured on 20 learner-style sentences with 25 planted errors. Every gold fact is checked against the published lexicon (Lexique 3.83), not against our own judgement.
+The pre-registered accuracy test: 20 learner-style sentences with 25 planted errors (11 gender, 7 conjugation, 4 être or avoir, 3 agreement) and 3 correct sentences (`eval/killtest/sentences.json`). Every gold fact is checked against the published lexicon (Lexique 3.83), not against our own judgement (`npm run eval:check-gold`). The baseline is Apple's on-device model asked plainly, with the same prompt, before the dictionary checker. Scored with `npm run eval:score`.
 
-| Measure | Tools off | Tools on |
+| Measure | Apple's on-device model alone | What Carnet shows (after the dictionary checker) |
 |---|---|---|
-| Wrong grammar facts stated | pending | pending |
-| Planted errors caught (of 25) | pending | pending |
-| Median latency per sentence | pending | pending |
+| Wrong grammar facts stated | 3 | **0** |
+| Planted errors caught (of 25) | 19 | **19** |
+| False alarms on the 3 correct sentences | 1 | 1 on the iPhone; **0** on the current build (Simulator) |
+| Median time per sentence, iPhone 17 Pro | 3.3 s | **3.3 s** (the checker takes under a millisecond) |
+
+- iPhone 17 Pro (iOS 26.7.1), on-device route only, 2026-11-18: `eval/results/2026-11-18-past-mistakes/` (run A, `iphone-killtest-2026-11-19T03-58-33Z.json`) and `eval/results/iphone17pro-2026-11-18-checked/`.
+- The current build gives the same answers on the Simulator: 19 of 25 caught, 0 wrong facts and 0 false alarms shown, 3.5 s median (`eval/results/2026-11-20-weekly-plan/simulator-killtest.score.txt`). Display rules added since then keep that one false alarm off the screen.
+- The 3 wrong facts the model stated on its own: *devoirs* and *parents* called feminine, and an agreement fact that gave the infinitive *trouver*. The checker corrected or removed each one.
+- What the checker can't do: it rules on facts, not on which words the model changes, so it does not raise the catch count: the 6 planted errors the model misses stay missed.
 
 ### Tool calls on the device: measured, then dropped
 
@@ -108,7 +148,7 @@ Pending. Measured on 20 learner-style sentences with 25 planted errors. Every go
 3. Debug builds use the App Check debug provider: register the token the app prints, or set `AppCheckDebugToken` in the scheme's environment.
 
 4. Turn on **Anonymous** under Authentication, Sign-in method, create the Cloud Firestore database, and deploy the rules: `npx firebase deploy --only firestore:rules --project <your-project>`. Debug builds launched with `-ledgerEmulator` use the Auth and Firestore emulators instead (`npx firebase emulators:start --only auth,firestore`).
-5. Optional: under Remote Config, add the parameter `hybrid_cloud_model` (a Gemini model name) to choose the weekly planner's first model without a new build. Without it the app uses `gemini-4-hydrogen`.
+5. Optional: publish the Remote Config template, `npx firebase deploy --only remoteconfig --project <your-project>` (`remoteconfig.template.json`: the cloud models for the plan, the scenes and the check's cloud fallback, `gemini-4-hydrogen`'s thinking level, a switch for the Performance traces, and the Challenge order and model for the reviewer to read). Every value in it equals the app's built-in default, so the app behaves the same without it.
 
 **Lexicon, eval and rules** (Node 22.18 or later; the rules tests need Java for the Firestore emulator):
 
@@ -122,6 +162,23 @@ npm run eval:score -- eval/results/simulator-2026-11-16/b-verb-table-tool.json
 
 **Web**: see `web/README.md`.
 
+## Security
+
+Mapped to Firebase AI Logic's security checklist and production checklist. Only what is done is marked done.
+
+| Checklist item | Status in Carnet |
+|---|---|
+| App Check on every Firebase AI Logic request | **Done in Debug builds** (debug provider, registered token; AI Logic enforcement on). Release builds use App Attest; the TestFlight build's attestation is still to be verified, so it isn't claimed yet |
+| Limited-use App Check tokens (replay protection) | Not yet |
+| API key restricted to the app | Not yet |
+| Require signed-in users for AI requests (authenticated-users mode) | Not yet. Every install has an anonymous Firebase account, but AI requests don't require it today |
+| Firestore locked down | **Done**: rules allow only the signed-in owner to read or write their own notebook, check every field's type, size and allowed values, and deny everything else (27 emulator tests, `npm run test:rules`). Firestore App Check enforcement is not on yet |
+| Model names changeable without a new build | **Done** for the weekly plan, the listening scenes and the check's cloud fallback: Remote Config (`ios/Carnet/Setup/CloudModelConfig.swift`). The Challenge review's models are still constants in `ios/Carnet/Check/CallReviewer.swift` |
+| Monitoring | **Done in code**: a Performance Monitoring trace on every AI call, on-device and cloud (`ios/Carnet/Setup/AITrace.swift`). Firebase AI monitoring (console) for the cloud half is not turned on yet |
+| Server prompt templates, template-only mode | Not used. Template-only mode would block the check's cloud fallback and the speech calls, which have no template |
+| Budget alerts and spend caps | Not needed: the project is on the Spark plan with billing off, so nothing can be charged |
+| What goes to a model | Your sentences go to Apple's on-device model only (on iPhones with Apple Intelligence). Only "Plan my week" sends a code-built summary of the notebook to Gemini; a challenge sends the one sentence and change. See "What's stored" |
+
 ## Why firebase-ios-sdk 12.19.3
 
 Carnet pins firebase-ios-sdk 12.19.3 because it is the last release where Firebase AI Logic itself runs Apple's on-device Foundation Models model and falls back to Gemini in the cloud (`HybridModel`). Version 13 removed that path, and its Foundation Models integration (cloud Gemini only) needs Xcode 27 and iOS 27.
@@ -134,7 +191,8 @@ Carnet pins firebase-ios-sdk 12.19.3 because it is the last release where Fireba
 ## What we'll tell you before you find it
 
 - The listening scenes are written by a model, not recorded by people. They are reviewed in code (quotes, answer keys), not by a teacher.
-- Each scene has one speaker: firebase-ios-sdk 12.19.3 has no per-turn speaker metadata for the speech model, so two-person dialogues are not voiced yet.
+- Each scene has one speaker. Two-person dialogues aren't voiced yet.
+- On the free tier, `gemini-4-hydrogen` rarely answers. It takes 20 requests a day for the whole Firebase project (the limit the server names in its HTTP 429 reply), and it timed out on long answers in our runs, so most plans and reviews come from `gemini-3.5-flash-lite`, and the screen says so ("(fallback)", or the reviewer's name). The four listening packs in the app were all written by `gemini-4-hydrogen` (`eval/results/2026-11-21-thinking-level/`).
 - In "Explain this line", only grammar facts are checked. The English notes on meaning come from the on-device model and can be wrong (on the Simulator it called the imperative *arrivez* a question); the pack's own gloss is given to the model to keep it on track.
 - On a heard line the on-device model sometimes names a fact the dictionary cannot check (a word it does not hold, such as *accrochage*); those facts are shown as "not in the dictionary", never as checked.
 
