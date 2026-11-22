@@ -130,37 +130,61 @@ struct OnboardingState {
   }
 }
 
-/// The plain-words line about where this iPhone checks French, from Apple's on-device model availability
+/// The plain words about where this iPhone checks French, from Apple's on-device model availability
 /// (`SentenceChecker.onDeviceAvailability`). Every line that names Apple Intelligence says what it is.
 enum DeviceLine {
   struct Copy: Equatable {
+    /// The screen's title: six words or fewer.
     let headline: String
+    /// The one line under it.
+    let line: String
+    /// The full account, in the details sheet.
     let detail: String
     let onDevice: Bool
   }
 
-  static let whatItIs = "Apple Intelligence, the AI model Apple builds into newer iPhones"
+  static let whatItIs = "Apple Intelligence, Apple's built-in AI"
 
   static func copy(for availability: String) -> Copy {
     if availability == "available" {
       return Copy(
-        headline: "This iPhone can check your French with no signal",
-        detail: "Carnet uses \(whatItIs). It runs on the phone itself, so checking a sentence needs no signal and works in airplane mode. The check itself sends your sentence nowhere.",
+        headline: "Checks work in airplane mode",
+        line: "Apple's built-in AI checks each sentence on this iPhone.",
+        detail: "Carnet uses \(whatItIs) on newer iPhones. It runs on the phone itself, so checking a sentence needs no signal and works in airplane mode. The check itself sends your sentence nowhere.",
         onDevice: true
       )
     }
-    let headline = "This iPhone checks your French in the cloud instead"
+    let headline = "Checks need a signal for now"
     let cloud = "Until then, your sentence goes over the internet to Google's Gemini model, so checks need a signal."
-    let detail = if availability.contains("appleIntelligenceNotEnabled") {
-      "\(whatItIs), is turned off. Turn it on in Settings, Apple Intelligence & Siri, and checks run on the phone with no signal. \(cloud)"
+    let (line, detail) = if availability.contains("appleIntelligenceNotEnabled") {
+      ("\(whatItIs), is off. Turn it on in iPhone Settings.",
+       "\(whatItIs), is turned off. Turn it on in Settings, Apple Intelligence & Siri, and checks run on the phone with no signal. \(cloud)")
     } else if availability.contains("deviceNotEligible") {
-      "This iPhone can't run \(whatItIs) (iPhone 15 Pro and later). So your sentence goes over the internet to Google's Gemini model, and checks need a signal."
+      ("This iPhone can't run Apple's built-in AI, so Google's Gemini checks online.",
+       "This iPhone can't run \(whatItIs) (iPhone 15 Pro and later). So your sentence goes over the internet to Google's Gemini model, and checks need a signal.")
     } else if availability.contains("modelNotReady") {
-      "\(whatItIs), is still downloading to this iPhone. Keep it on Wi-Fi and charging. \(cloud)"
+      ("Apple's built-in AI is still downloading. Google's Gemini checks online until then.",
+       "\(whatItIs), is still downloading to this iPhone. Keep it on Wi-Fi and charging. \(cloud)")
     } else {
-      "\(whatItIs), isn't available on this iPhone right now. \(cloud)"
+      ("Apple's built-in AI isn't available now. Google's Gemini checks online.",
+       "\(whatItIs), isn't available on this iPhone right now. \(cloud)")
     }
-    return Copy(headline: headline, detail: detail, onDevice: false)
+    return Copy(headline: headline, line: line, detail: detail, onDevice: false)
+  }
+
+  static let dictionaryDetail = "Then a French dictionary in the app checks every gender, verb form and helper verb (être or avoir) the AI states. A rule the dictionary contradicts is never shown as right."
+  static let cloudJobsDetail = "Big jobs go to Google's Gemini in the cloud through Firebase: writing this week's listening scenes, planning your week from a month of mistakes, and reviewing a correction you challenge."
+
+  /// The short labels on the welcome screen's two columns. The details sheet has the full lists.
+  static func signalLabels(onDevice: Bool) -> (offline: [String], online: [String]) {
+    var offline = ["Listening scenes", "Your notebook"]
+    var online = ["New listening scenes", "Plan my week", "Challenging a fix"]
+    if onDevice {
+      offline.insert(contentsOf: ["Checking your French", "Speaking practice"], at: 0)
+    } else {
+      online.insert(contentsOf: ["Checking your French", "Speaking practice"], at: 0)
+    }
+    return (offline, online)
   }
 
   /// What works with no signal and what needs one, for this iPhone.

@@ -90,7 +90,11 @@ import Testing
   @Test func availableSaysNoSignalNeeded() {
     let copy = DeviceLine.copy(for: "available")
     #expect(copy.onDevice)
-    #expect(copy.headline == "This iPhone can check your French with no signal")
+    #expect(copy.headline == "Checks work in airplane mode")
+    // The details keep the exact claim: the check itself sends the sentence nowhere.
+    #expect(copy.detail.contains("works in airplane mode"))
+    #expect(copy.detail.contains("The check itself sends your sentence nowhere."))
+    #expect(!copy.line.localizedCaseInsensitiveContains("nowhere"))
   }
 
   @Test(arguments: [
@@ -102,19 +106,33 @@ import Testing
   func unavailableSaysCloudAndWhy(availability: String, reason: String) {
     let copy = DeviceLine.copy(for: availability)
     #expect(!copy.onDevice)
-    #expect(copy.headline == "This iPhone checks your French in the cloud instead")
+    #expect(copy.headline == "Checks need a signal for now")
     #expect(copy.detail.contains(reason))
     #expect(copy.detail.contains("Gemini"))
+    // The one line on the screen says why too: Settings, or the cloud model that takes over.
+    #expect(copy.line.contains("Settings") || copy.line.contains("Gemini"))
   }
 
   /// The lay reader stalled on "Apple Intelligence": every line that names it says what it is.
   @Test(arguments: ["available", "unavailable (appleIntelligenceNotEnabled)", "unavailable (deviceNotEligible)", "unavailable (modelNotReady)", "unavailable (x)"])
   func appleIntelligenceIsAlwaysExplained(availability: String) {
     let copy = DeviceLine.copy(for: availability)
-    for text in [copy.headline, copy.detail] where text.contains("Apple Intelligence") {
+    for text in [copy.headline, copy.line, copy.detail] where text.contains("Apple Intelligence") {
       #expect(text.contains(DeviceLine.whatItIs), "\(text)")
     }
     #expect(!copy.headline.contains("Apple Intelligence"))
+  }
+
+  @Test func signalLabelsFollowTheDevice() {
+    let on = DeviceLine.signalLabels(onDevice: true)
+    #expect(on.offline.first == "Checking your French")
+    #expect(!on.online.contains("Checking your French"))
+    let off = DeviceLine.signalLabels(onDevice: false)
+    #expect(off.online.first == "Checking your French")
+    #expect(!off.offline.contains("Checking your French"))
+    for label in on.offline + on.online + off.offline + off.online {
+      #expect(label.split(separator: " ").count <= 4, "\(label)")
+    }
   }
 
   @Test func offlineListFollowsTheDevice() {
@@ -178,6 +196,57 @@ import Testing
   }
 }
 
+/// The welcome screens are read in a few seconds: a title of six words or fewer and one short line.
+@Suite struct OnboardingCopyTests {
+  static func words(_ text: String) -> Int { text.split(whereSeparator: { $0 == " " }).count }
+
+  @Test func titlesAreSixWordsOrFewer() {
+    var titles = [OnboardingCopy.welcomeTitle, OnboardingCopy.goalTitle, OnboardingCopy.readyTitle]
+    for availability in ["available", "unavailable (appleIntelligenceNotEnabled)", "unavailable (deviceNotEligible)", "unavailable (modelNotReady)", "unavailable (x)"] {
+      titles.append(DeviceLine.copy(for: availability).headline)
+    }
+    for title in titles {
+      #expect(Self.words(title) <= 6, "\(title)")
+    }
+  }
+
+  @Test func linesAreShort() {
+    var lines = [OnboardingCopy.welcomeLine, OnboardingCopy.goalLine, OnboardingCopy.readyLine(nil), OnboardingCopy.tryItLine]
+    for availability in ["available", "unavailable (appleIntelligenceNotEnabled)", "unavailable (deviceNotEligible)", "unavailable (modelNotReady)", "unavailable (x)"] {
+      lines.append(DeviceLine.copy(for: availability).line)
+    }
+    for line in lines {
+      #expect(Self.words(line) <= 13, "\(line)")
+    }
+  }
+
+  @Test func houseRules() {
+    let banned = ["mère", "père", "frère", "sœur", "famille", "mother", "father", "brother", "sister", "family", "Québec", "Quebec"]
+    for text in OnboardingCopy.all + [OnboardingCopy.tryItLine, OnboardingCopy.replayTitle(nil)] {
+      #expect(!text.contains("·"), "\(text)")
+      #expect(!text.contains(";"), "\(text)")
+      for word in banned {
+        #expect(!text.localizedCaseInsensitiveContains(word), "\(text)")
+      }
+    }
+  }
+
+  @Test func replayLinkNamesTheGoal() {
+    #expect(OnboardingCopy.replayTitle(LearnerGoal(exam: .tcfCanada, level: .b2)) == "For TCF Canada, aiming at B2. Change it")
+    #expect(OnboardingCopy.replayTitle(nil) == "Pick your exam and see the intro")
+  }
+}
+
+/// The tab header keeps "Carnet" on one line: from XXXL its actions move to a second row.
+@Suite struct CarnetHeaderTests {
+  @Test func stacksFromXXXL() {
+    #expect(!CarnetHeader.stacks(at: .large))
+    #expect(!CarnetHeader.stacks(at: .xxLarge))
+    #expect(CarnetHeader.stacks(at: .xxxLarge))
+    #expect(CarnetHeader.stacks(at: .accessibility1))
+  }
+}
+
 @Suite struct TryItContentTests {
   @Test func everyStepHasFrenchAndAGloss() {
     #expect(TryItStep.allCases.count == 5)
@@ -187,6 +256,19 @@ import Testing
       for text in [step.title, step.intro, step.french, step.gloss, step.buttonTitle] {
         #expect(!text.contains("·"))
       }
+      // One short line on top of each step: a title of six words or fewer, an intro of twelve or fewer.
+      #expect(OnboardingCopyTests.words(step.title) <= 6, "\(step.title)")
+      #expect(OnboardingCopyTests.words(step.intro) <= 12, "\(step.intro)")
+      #expect(!step.intro.contains(";"))
+      #expect(!(step.caption ?? "").contains("·"))
+    }
+    let whereLines = [TryItWhere.check(onDevice: true), TryItWhere.check(onDevice: false), TryItWhere.challengeBefore,
+                      TryItWhere.listen, TryItWhere.speak(onDevice: true), TryItWhere.speak(onDevice: false),
+                      TryItWhere.challengePrepared, TryItWhere.wordsPrepared, TryItWhere.wordsNoRepro]
+    for line in whereLines {
+      #expect(!line.contains("·"), "\(line)")
+      #expect(!line.contains(";"), "\(line)")
+      #expect(OnboardingCopyTests.words(line) <= 24, "\(line)")
     }
   }
 
@@ -195,6 +277,7 @@ import Testing
     for step in TryItStep.allCases {
       for word in banned {
         #expect(!step.french.localizedCaseInsensitiveContains(word))
+        #expect(!step.gloss.localizedCaseInsensitiveContains(word))
       }
     }
   }

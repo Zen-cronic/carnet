@@ -42,10 +42,7 @@ struct TryItView: View {
               .foregroundStyle(Theme.muted)
               .fixedSize(horizontal: false, vertical: true)
 
-            if step == .speak, let scenario = SpeakScenario.all.first(where: { $0.id == TryItContent.speakScenarioID }) {
-              ScenarioCard(scenario: scenario, canChange: false) {}
-            }
-            FrenchCard(french: step.french, gloss: step.gloss, caption: step == .listen ? "A line from the scene" : nil)
+            FrenchCard(french: step.french, gloss: step.gloss, caption: step.caption)
 
             stepBody
               .id("result")
@@ -159,9 +156,11 @@ struct TryItView: View {
         }
         .buttonStyle(FilledPillStyle())
         .accessibilityIdentifier("tryItRun")
-        Text("Try-it checks aren't added to your notebook.")
-          .font(.caption)
-          .foregroundStyle(Theme.muted)
+        if step == .gender {
+          Text("Try-it checks aren't added to your notebook.")
+            .font(.caption)
+            .foregroundStyle(Theme.muted)
+        }
       }
     case .running:
       HStack(spacing: 10) {
@@ -183,7 +182,7 @@ struct TryItView: View {
       VStack(alignment: .leading, spacing: 10) {
         ExampleLabel(
           title: "Prepared example, not a live check",
-          detail: "Apple's on-device model mixed up viens and venez in our accuracy test; this card shows that kind of wrong call. The dictionary check on it ran on this iPhone just now, and the review you start is live, in the cloud."
+          detail: TryItWhere.challengePrepared
         )
         ResultView(answer: answer, mood: Self.mood(answer))
       }
@@ -211,14 +210,13 @@ struct TryItView: View {
       WhereLine(text: TryItWhere.check(onDevice: answer.ranOnDevice), systemImage: answer.ranOnDevice ? "iphone" : "cloud")
       if step == .wordsWereRight, answer.presentation.upheld.isEmpty {
         // The live model didn't make the change this time: say so, then show the recorded answer.
-        Text("This time the model didn't change salle, so there was nothing for the dictionary to turn down. Here is the live result, then a prepared answer that shows what happens when it does.")
+        Text(TryItWhere.wordsNoRepro)
           .font(.subheadline)
           .foregroundStyle(Theme.ink)
           .fixedSize(horizontal: false, vertical: true)
           .accessibilityIdentifier("tryItNoRepro")
       } else {
-        Label("Live result", systemImage: "dot.radiowaves.left.and.right")
-          .labelStyle(TightLabelStyle())
+        Text("Live result")
           .font(.footnote.weight(.semibold))
           .foregroundStyle(Theme.muted)
           .accessibilityIdentifier("tryItLive")
@@ -227,7 +225,7 @@ struct TryItView: View {
       if let recorded {
         ExampleLabel(
           title: "Prepared example, not a live check",
-          detail: "We wrote this model answer to show the turned-down card: it calls salle masculine. The dictionary check on it ran on this iPhone just now. In our Simulator test the live model didn't make a change like this on 45 everyday sentences, so it's rare."
+          detail: TryItWhere.wordsPrepared
         )
         .padding(.top, 8)
         ResultView(answer: recorded, mood: Self.mood(recorded))
@@ -408,8 +406,9 @@ struct WhereLine: View {
       Image(systemName: systemImage)
     }
     .labelStyle(TightLabelStyle())
-    .font(.subheadline.weight(.semibold))
-    .foregroundStyle(Theme.ink)
+    // A quiet metadata line, so the French and the result stay the loudest things on the step.
+    .font(.footnote)
+    .foregroundStyle(Theme.muted)
     .accessibilityIdentifier("tryItWhere")
   }
 }

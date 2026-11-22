@@ -14,7 +14,7 @@ enum TryItStep: Int, CaseIterable, Identifiable, Sendable {
   var title: String {
     switch self {
     case .gender: "Spot a mistake"
-    case .wordsWereRight: "When the AI is wrong, your words stay"
+    case .wordsWereRight: "The dictionary catches AI mistakes"
     case .challenge: "Challenge a correction"
     case .listen: "Listen with no signal"
     case .speak: "Ask a question"
@@ -46,15 +46,24 @@ enum TryItStep: Int, CaseIterable, Identifiable, Sendable {
   var intro: String {
     switch self {
     case .gender:
-      "One word is wrong. Tap Check: Carnet marks it in red pen and says the rule."
+      "One word is wrong. Check the sentence to find it."
     case .wordsWereRight:
-      "This sentence is already right. If the AI model \"fixes\" a right word with a wrong rule, the French dictionary in the app turns the change down, and Carnet keeps your words and tells you."
+      "This sentence is right. A wrong AI fix gets turned down."
     case .challenge:
-      "Here the phone made a wrong call: it changed viens to venez. Tap Challenge on the card. A bigger model in the cloud reviews the change, and the French dictionary decides."
+      "The phone wrongly changes viens to venez. Show it, then tap Challenge."
     case .listen:
-      "Each week Gemini writes and voices short everyday Canadian scenes in the cloud. They're saved on the phone, so they play and get graded in airplane mode."
+      "Each week's scenes download once, then play with no signal."
     case .speak:
-      "In TCF Canada speaking task 2 you ask the examiner questions. On an iPhone you can say them on the Speak tab; here, check this one as typed text."
+      "In the TCF Canada speaking test, you ask the examiner questions."
+    }
+  }
+
+  /// A small label over the French: where the line comes from.
+  var caption: String? {
+    switch self {
+    case .listen: "A line from the scene"
+    case .speak: "Role-play: a part-time job at a café"
+    default: nil
     }
   }
 
@@ -116,16 +125,26 @@ enum TryItContent {
 enum TryItWhere {
   static func check(onDevice: Bool) -> String {
     onDevice
-      ? "Ran on this iPhone: Apple's on-device model, then the French dictionary in the app. No internet used."
-      : "Ran in the cloud: Google's Gemini, because this iPhone can't run Apple's model. Then the French dictionary on this iPhone."
+      ? "Checked on this iPhone by Apple's AI and the dictionary. No internet used."
+      : "Checked in the cloud by Google's Gemini, then by the dictionary on this iPhone."
   }
 
-  static let challengeBefore = "The correction is a prepared example. The dictionary check on it runs on this iPhone; the review runs in the cloud and needs a signal."
+  static let challengeBefore = "A prepared example. A challenge goes to a cloud AI, so it needs a signal."
 
-  static let listen = "Plays from this iPhone with no signal. Written and voiced in the cloud ahead of time, then saved on the phone. Answers are graded on the phone."
+  static let listen = "Made in the cloud earlier. Plays and grades on this iPhone, no signal needed."
+
+  /// Under "Prepared example, not a live check" on step 3.
+  static let challengePrepared = "Apple's AI made this mix-up in our test. Venez is a real form, so the dictionary passes it. Your challenge is live."
+
+  /// Under "Prepared example, not a live check" on step 2, when the live check made no wrong fix.
+  static let wordsPrepared = "We wrote this AI answer, which calls salle (room) masculine. The dictionary check on it is live."
+
+  /// Step 2, when the live check left salle alone.
+  static let wordsNoRepro = "The AI got it right this time. Below: the live result, then a prepared wrong fix."
 
   static func speak(onDevice: Bool) -> String {
-    let grammar = onDevice ? "grammar checked on this iPhone by Apple's on-device model and the French dictionary" : "grammar checked in the cloud by Gemini, then by the French dictionary on this iPhone"
-    return "Questions counted by code on this iPhone, \(grammar)."
+    onDevice
+      ? "Questions counted and grammar checked on this iPhone."
+      : "Questions counted on this iPhone. Grammar checked by Gemini in the cloud, then the dictionary."
   }
 }

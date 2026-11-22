@@ -66,18 +66,19 @@ struct FirstRunCover: View {
   }
 }
 
-/// "New to French? Try it in 60 seconds", on the Write tab's empty state and the last welcome screen.
+/// "New to French? Try it in 60 seconds", on the Write tab's empty state. The last welcome screen
+/// offers the same tour as a button.
 struct TryItCard: View {
   let start: () -> Void
 
   var body: some View {
     NotebookPage(margin: false) {
       VStack(alignment: .leading, spacing: 10) {
-        Text("New to French? Try it in 60 seconds")
+        Text(OnboardingCopy.tryIt)
           .displayFont(22, weight: 850, relativeTo: .title3)
           .foregroundStyle(Theme.ink)
           .fixedSize(horizontal: false, vertical: true)
-        Text("Five one-tap steps, each French sentence with its English meaning. Every step says what ran on this iPhone and what ran in the cloud.")
+        Text(OnboardingCopy.tryItLine)
           .font(.subheadline)
           .foregroundStyle(Theme.muted)
           .fixedSize(horizontal: false, vertical: true)
@@ -105,7 +106,7 @@ struct FirstRunLinks: View {
         Button {
           firstRun.replayOnboarding()
         } label: {
-          Label(firstRun.state.goal?.headerLine.map { "\($0). Change it, or see how Carnet works" } ?? "Pick your exam, or see how Carnet works", systemImage: "info.circle")
+          Label(OnboardingCopy.replayTitle(firstRun.state.goal), systemImage: "info.circle")
             .labelStyle(TightLabelStyle())
             .font(.footnote.weight(.semibold))
             .foregroundStyle(Theme.ink)
