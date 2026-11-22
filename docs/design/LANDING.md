@@ -27,7 +27,7 @@ Real product sites in four groups, looked at in a browser at 1440 wide on 2026-1
 | Kind of site | What we took | What we left |
 |---|---|---|
 | A character-led iPhone app | One neutral grey ground for the whole page, the character on the first screen, short heavy two-line headings, real phones beside each heading, one dark pill button | Its rounded face, its background graphic, its colours |
-| A consumer hardware product | Very large heavy statements, full-width bands that change the ground between sections | Its photography and its yellow |
+| A consumer hardware product | Very large heavy statements, one clear focal object per section | Its photography, its colour bands and its yellow |
 | A business data product | A head-to-head comparison of counts as the proof, a strike through the old way that draws on scroll | Its dark theme, its yellow-green, its glows |
 | Two language-learning apps | The mascot acting out each section, a footer built as a solid block with a large wordmark and link columns, a questions list that opens in place | Their green and blue, their illustration style |
 
