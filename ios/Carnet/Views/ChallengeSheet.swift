@@ -405,7 +405,8 @@ struct ReviewVerdictView: View {
               } icon: {
                 Image(systemName: ReviewCopy.icon(d.outcome)).fontWeight(.heavy)
               }
-              .font(Theme.display(30, relativeTo: .title))
+              // 26 pt keeps "Correction overturned" and its icon on one line on a 6.3 inch iPhone.
+              .font(Theme.display(26, relativeTo: .title2))
               .foregroundStyle(d.outcome == .overturned ? Theme.pen : Theme.ink)
               .accessibilityIdentifier("challengeOutcome")
               Text(ReviewCopy.body(d))
