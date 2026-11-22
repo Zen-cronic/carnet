@@ -432,6 +432,7 @@ struct CarnetHeader: View {
 struct OfflineReadyChip: View {
   @Binding var availability: String
   var forceUnavailable = false
+  @Environment(\.scenePhase) private var scenePhase
 
   var body: some View {
     let ready = availability == "available" && !forceUnavailable
@@ -440,13 +441,27 @@ struct OfflineReadyChip: View {
       .foregroundStyle(ready ? Theme.ink : Theme.muted)
       .fixedSize()
       .accessibilityIdentifier("offlineReadyChip")
-      .task {
+      // Restarts whenever readiness flips, so polling resumes if the model stops being available.
+      .task(id: Self.polls(availability)) {
         // The model can finish downloading while the screen is open; check again every few seconds until ready.
-        while !Task.isCancelled, availability != "available" {
+        while !Task.isCancelled, Self.polls(availability) {
           try? await Task.sleep(for: .seconds(3))
           availability = SentenceChecker.onDeviceAvailability
         }
       }
+      // Apple Intelligence is turned off in Settings, outside the app: look again on coming back.
+      .onChange(of: scenePhase) { _, phase in
+        let now = Self.availability(after: phase, current: availability) { SentenceChecker.onDeviceAvailability }
+        if now != availability { availability = now }
+      }
+  }
+
+  /// Whether to keep asking every few seconds: until the model is ready.
+  static func polls(_ availability: String) -> Bool { availability != "available" }
+
+  /// The availability to show after the app's scene phase changes: read again on return to the foreground.
+  static func availability(after phase: ScenePhase, current: String, read: () -> String) -> String {
+    phase == .active ? read() : current
   }
 }
 

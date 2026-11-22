@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 import Testing
 @testable import Carnet
 
@@ -589,4 +590,18 @@ struct CheckPresentationTests {
     #expect(CheckView.plainError(OnDeviceError.decodingFailure("partial"), route: .cloudFirst).hasPrefix("The model's answer came back incomplete"))
     #expect(CheckView.plainError(URLError(.notConnectedToInternet), route: .onDeviceOnly) == "Something went wrong during the check. Try again.")
   }
+
+  // The "Ready offline" chip
+
+  /// Apple Intelligence turned off in Settings while Carnet is open: on return the chip reads again,
+  /// and polling starts again until the model is back.
+  @Test func theOfflineChipLooksAgainOnReturningToTheApp() {
+    let off = "unavailable (appleIntelligenceNotEnabled)"
+    #expect(OfflineReadyChip.availability(after: .active, current: "available") { off } == off)
+    #expect(OfflineReadyChip.availability(after: .background, current: "available") { off } == "available")
+    #expect(OfflineReadyChip.availability(after: .inactive, current: "available") { off } == "available")
+    #expect(OfflineReadyChip.polls(off))
+    #expect(!OfflineReadyChip.polls("available"))
+  }
 }
+
