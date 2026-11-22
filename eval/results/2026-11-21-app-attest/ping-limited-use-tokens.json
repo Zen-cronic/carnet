@@ -1,0 +1,15 @@
+{
+  "limitedUseAppCheckTokens" : true,
+  "packs" : [
+
+  ],
+  "ping" : {
+    "detail" : "Bonjour.",
+    "milliseconds" : 1275,
+    "model" : "gemini-3.5-flash-lite",
+    "outcome" : "ok",
+    "servedVersion" : "gemini-3.5-flash-lite"
+  },
+  "project" : "build-hybrid-ai-2026",
+  "startedAt" : "2026-11-22T03:09:44Z"
+}
