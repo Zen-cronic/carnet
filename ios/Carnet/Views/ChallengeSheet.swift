@@ -119,7 +119,7 @@ final class SignalRetry {
   }
 }
 
-/// One card's challenge: the state machine plus the cloud call it starts./// One card's challenge: the state machine plus the cloud call it starts. Each challenge is kept in the
+/// One card's challenge: the state machine plus the cloud call it starts. Each challenge is kept in the
 /// notebook (`ChallengeQueue`), so one queued with no signal survives closing the app.
 @MainActor
 @Observable
