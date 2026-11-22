@@ -213,7 +213,7 @@ struct OnboardingView: View {
 /// The welcome screens' words, in one place so tests can hold them to the house rules.
 enum OnboardingCopy {
   static let welcomeTitle = "French practice for your exam"
-  static let welcomeLine = "It never shows a gender or verb rule that a French dictionary contradicts."
+  static let welcomeLine = "A French dictionary checks each gender and verb rule before you see it."
   static let goalTitle = "Which exam are you taking?"
   static let goalLine = "Your pick stays on this iPhone. Never sent to an AI."
   static let readyTitle = "Ready when you are"
