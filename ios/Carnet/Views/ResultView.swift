@@ -352,7 +352,7 @@ struct UpheldCard: View {
                 .fontWeight(.bold)
             }
             .labelStyle(TightLabelStyle())
-            .font(.caption)
+            .font(.footnote)
             .foregroundStyle(Theme.ink)
           }
         }
@@ -411,7 +411,8 @@ struct FactRow: View {
           .foregroundStyle(iconColor)
       }
       .labelStyle(TightLabelStyle())
-      .font(.caption)
+      // The dictionary's verdict is the proof on the card, so it is footnote size, not caption.
+      .font(.footnote)
       .foregroundStyle(fact.status.isCorrection ? Theme.ink : Theme.muted)
     }
     .accessibilityElement(children: .combine)
