@@ -124,7 +124,7 @@ struct SentenceChecker {
   }
 
   func check(_ text: String) async throws -> Outcome {
-    let ai = FirebaseAI.firebaseAI(backend: .googleAI())
+    let ai = AppCheckConfig.ai()
     let model: any LanguageModelProvider = switch route {
     case .onDeviceOnly:
       .systemModel()

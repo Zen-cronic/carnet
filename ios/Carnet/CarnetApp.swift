@@ -1,17 +1,11 @@
-import FirebaseAppCheck
 import FirebaseCore
 import SwiftUI
 
 @main
 struct CarnetApp: App {
   init() {
-    #if DEBUG
-      // Debug builds attest with a registered debug token (set AppCheckDebugToken in the
-      // scheme's environment). Release builds use App Attest.
-      AppCheck.setAppCheckProviderFactory(AppCheckDebugProviderFactory())
-    #else
-      AppCheck.setAppCheckProviderFactory(CarnetAppCheckProviderFactory())
-    #endif
+    // App Check before Firebase starts: App Attest in Release builds, the debug provider in Debug builds.
+    AppCheckConfig.installProvider()
     // The bundled project, or in Debug builds a second project named with -firebaseConfig.
     FirebaseSetup.configure()
     // Firestore's local cache (and the emulators with -ledgerEmulator), before anything reads it.
@@ -73,11 +67,5 @@ struct MainTabs: View {
     .environment(firstRun)
     .fullScreenCover(item: $firstRun.screen) { FirstRunCover(firstRun: firstRun, screen: $0) }
     .task { firstRun.launch() }
-  }
-}
-
-final class CarnetAppCheckProviderFactory: NSObject, AppCheckProviderFactory {
-  func createProvider(with app: FirebaseApp) -> AppCheckProvider? {
-    AppAttestProvider(app: app)
   }
 }

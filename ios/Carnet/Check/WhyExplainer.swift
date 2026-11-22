@@ -74,7 +74,7 @@ struct WhyExplainer {
   }
 
   func explain(sentence: String, corrected: String? = nil, wrong: String, right: String) async throws -> Outcome {
-    let ai = FirebaseAI.firebaseAI(backend: .googleAI())
+    let ai = AppCheckConfig.ai()
     let prompt = Self.prompt(sentence: sentence, corrected: corrected, wrong: wrong, right: right)
     let trace = AITrace.start(.why, route: .onDeviceOnly)
     let clock = ContinuousClock()

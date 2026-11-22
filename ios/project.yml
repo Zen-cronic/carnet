@@ -74,8 +74,14 @@ targets:
       configs:
         # File sharing exposes the app's Documents folder in Finder and the Files app. Only Debug builds
         # need it (the test exports are copied off the phone that way), so Release builds leave it off.
+        # App Attest (Firebase App Check): Release builds (TestFlight, App Store) attest in Apple's
+        # production environment, the only one App Check accepts. Debug builds use App Check's debug
+        # provider, so their entitlement stays on Apple's sandbox ("development").
         Debug:
           INFOPLIST_PREPROCESSOR_DEFINITIONS: CARNET_FILE_SHARING=1
+          CODE_SIGN_ENTITLEMENTS: Carnet/Carnet-Debug.entitlements
+        Release:
+          CODE_SIGN_ENTITLEMENTS: Carnet/Carnet-Release.entitlements
   CarnetTests:
     type: bundle.unit-test
     platform: iOS

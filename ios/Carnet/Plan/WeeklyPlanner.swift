@@ -17,7 +17,7 @@ struct FirebasePlanWriter: PlanWriting {
   var thinking: HydrogenThinking = CloudModelConfig.hydrogenThinking
 
   func write(model: String, prompt: String, packs: [String]) async throws -> (text: String, modelVersion: String?) {
-    let ai = FirebaseAI.firebaseAI(backend: .googleAI())
+    let ai = AppCheckConfig.ai()
     let generativeModel = ai.generativeModel(
       modelName: model,
       generationConfig: GenerationConfig(

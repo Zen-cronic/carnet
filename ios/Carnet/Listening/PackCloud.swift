@@ -18,7 +18,7 @@ struct FirebaseSceneWriter: SceneWriting {
   var thinking: HydrogenThinking = CloudModelConfig.hydrogenThinking
 
   func write(model: String, prompt: String) async throws -> (text: String, servedVersion: String?) {
-    let ai = FirebaseAI.firebaseAI(backend: .googleAI())
+    let ai = AppCheckConfig.ai()
     let generativeModel = ai.generativeModel(
       modelName: model,
       generationConfig: GenerationConfig(
@@ -39,7 +39,7 @@ struct FirebaseSpeechMaker: SpeechMaking {
   var timeout: TimeInterval = 90
 
   func speak(_ text: String, voiceName: String, languageCode: String) async throws -> (data: Data, mimeType: String) {
-    let ai = FirebaseAI.firebaseAI(backend: .googleAI())
+    let ai = AppCheckConfig.ai()
     let generativeModel = ai.generativeModel(
       modelName: Self.model,
       generationConfig: GenerationConfig(

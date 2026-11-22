@@ -44,6 +44,8 @@ enum CloudModelConfig {
       reviewModelKey: defaultReviewModel as NSObject,
       thinkingLevelKey: defaultThinkingLevel.rawValue as NSObject,
       tracesEnabledKey: "true" as NSObject,
+      // App Check limited-use tokens (`AppCheckConfig`), off until the TestFlight smoke passes with it on.
+      AppCheckConfig.limitedUseKey: (AppCheckConfig.defaultLimitedUse ? "true" : "false") as NSObject,
     ]
   }
 
@@ -63,7 +65,8 @@ enum CloudModelConfig {
   /// One line for the log: every value the app is using now.
   static var summary: String {
     "planner \(plannerModel), scenes \(sceneModel), check \(checkCloudModel), review \(reviewOrder.rawValue)/\(reviewModel), "
-      + "hydrogen thinking \(hydrogenThinking.label), traces \(tracesEnabled ? "on" : "off")"
+      + "hydrogen thinking \(hydrogenThinking.label), traces \(tracesEnabled ? "on" : "off"), "
+      + "limited-use App Check tokens \(AppCheckConfig.limitedUse ? "on" : "off")"
   }
 
   /// The published string for `key`, or nil in unit tests (which never touch Firebase).
