@@ -31,11 +31,13 @@ struct RecordView: View {
         }
       #endif
     }
-    .contentMargins(.bottom, Theme.tabBarClearance, for: .scrollContent)
+    .contentMargins(.bottom, Theme.pageEndClearance, for: .scrollContent)
     .background(Theme.desk.ignoresSafeArea())
     .navigationTitle("Dictionary record")
     .navigationBarTitleDisplayMode(.inline)
     .toolbar(.visible, for: .navigationBar)
+    // A drill-down from the header: the floating tab bar steps aside so it never covers the last lines.
+    .toolbar(.hidden, for: .tabBar)
     .accessibilityIdentifier("recordView")
     .onAppear { record.refreshOwner() }
   }

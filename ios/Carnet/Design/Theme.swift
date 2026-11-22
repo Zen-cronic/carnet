@@ -34,6 +34,8 @@ enum Theme {
   static let disabled = dynamic(0xE0E0E0, 0x383838)
   /// Room under the last item of every scroll view, on top of the floating tab bar's own safe area.
   static let tabBarClearance: CGFloat = 96
+  /// Room under the last item of a drill-down screen that hides the tab bar (My mistakes, the record, the plan).
+  static let pageEndClearance: CGFloat = 32
 
   // Type: Gabarito (SIL Open Font License, bundled) for display and the quoted sentence;
   // the system text face for running English so Dynamic Type and accents stay native.

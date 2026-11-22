@@ -47,11 +47,13 @@ struct MistakesView: View {
       }
     #endif
     }
-    .contentMargins(.bottom, Theme.tabBarClearance, for: .scrollContent)
+    .contentMargins(.bottom, Theme.pageEndClearance, for: .scrollContent)
     .background(Theme.desk.ignoresSafeArea())
     .navigationTitle("My mistakes")
     .navigationBarTitleDisplayMode(.inline)
     .toolbar(.visible, for: .navigationBar)
+    // A drill-down from the header: the floating tab bar steps aside so it never covers the last lines.
+    .toolbar(.hidden, for: .tabBar)
     .accessibilityIdentifier("mistakesView")
     #if DEBUG
       // `-openPlan YES` opens the plan, for screenshots. The real path is the "Plan my week" link above.

@@ -24,11 +24,13 @@ struct WeeklyPlanView: View {
       .padding(.top, 8)
       .animation(.easeOut(duration: 0.2), value: model.phase)
     }
-    .contentMargins(.bottom, Theme.tabBarClearance, for: .scrollContent)
+    .contentMargins(.bottom, Theme.pageEndClearance, for: .scrollContent)
     .background(Theme.desk.ignoresSafeArea())
     .navigationTitle(PlanCopy.title)
     .navigationBarTitleDisplayMode(.inline)
     .toolbar(.visible, for: .navigationBar)
+    // A drill-down from the header: the floating tab bar steps aside so it never covers the last lines.
+    .toolbar(.hidden, for: .tabBar)
     .navigationDestination(for: ListenRoute.self) { route in
       PlanListenDestination(route: route)
     }
