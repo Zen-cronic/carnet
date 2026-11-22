@@ -98,6 +98,25 @@ extension UIColor {
   }
 }
 
+/// A small outlined action on a card or in the header: Why?, Challenge, Explain this line, Another,
+/// My mistakes. The outline stays compact, and the tap area is at least 44 pt tall, Apple's minimum.
+/// The outline is ink at 60%, which keeps at least 3 to 1 against the page and the desk in both modes.
+struct ChipButtonStyle: ButtonStyle {
+  var font: Font = .subheadline.weight(.semibold)
+
+  func makeBody(configuration: Configuration) -> some View {
+    configuration.label
+      .font(font)
+      .foregroundStyle(Theme.ink)
+      .padding(.horizontal, 12)
+      .padding(.vertical, 7)
+      .background(configuration.isPressed ? Theme.ruling : .clear, in: Capsule())
+      .overlay(Capsule().strokeBorder(Theme.ink.opacity(0.6), lineWidth: 1))
+      .frame(minHeight: 44)
+      .contentShape(Rectangle())
+  }
+}
+
 /// A white notebook page with the red margin line set in from the left edge.
 struct NotebookPage<Content: View>: View {
   var ruled = false

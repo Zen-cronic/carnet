@@ -204,14 +204,8 @@ struct ChallengeButton: View {
         showing = true
       } label: {
         Label(label, systemImage: icon)
-          .font(.subheadline.weight(.semibold))
-          .foregroundStyle(Theme.ink)
-          .padding(.horizontal, 12)
-          .padding(.vertical, 6)
-          .overlay(Capsule().strokeBorder(Theme.ink.opacity(0.6), lineWidth: 1))
-          .contentShape(Capsule())
       }
-      .buttonStyle(.plain)
+      .buttonStyle(ChipButtonStyle())
       .accessibilityLabel(accessibilityText)
       .accessibilityIdentifier("challengeButton")
       .sheet(isPresented: $showing) {

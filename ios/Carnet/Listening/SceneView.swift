@@ -325,15 +325,8 @@ struct LineRow: View {
       }
       Button(action: explain) {
         Label("Explain this line", systemImage: "text.magnifyingglass")
-          .font(.subheadline.weight(.semibold))
-          .foregroundStyle(Theme.ink)
-          .padding(.horizontal, 12)
-          .padding(.vertical, 6)
-          .overlay(Capsule().strokeBorder(Theme.ink.opacity(0.6), lineWidth: 1))
-          .contentShape(Capsule())
       }
-      .buttonStyle(.plain)
-      .padding(.top, 2)
+      .buttonStyle(ChipButtonStyle())
       .accessibilityIdentifier("explainLine")
     }
     .frame(maxWidth: .infinity, alignment: .leading)

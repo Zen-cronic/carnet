@@ -425,15 +425,9 @@ struct ScenarioCard: View {
           Spacer(minLength: 0)
           if canChange {
             Button(action: next) {
-              Label("Another", systemImage: "arrow.trianglehead.2.clockwise")
-                .font(.caption.weight(.bold))
-                .foregroundStyle(Theme.ink)
-                .padding(.horizontal, 10)
-                .padding(.vertical, 6)
-                .overlay(Capsule().strokeBorder(Theme.ink.opacity(0.45), lineWidth: 1))
-                .contentShape(Capsule())
+              Label("Another role-play", systemImage: "arrow.trianglehead.2.clockwise")
             }
-            .buttonStyle(.plain)
+            .buttonStyle(ChipButtonStyle(font: .footnote.weight(.bold)))
             .accessibilityIdentifier("anotherScenarioButton")
           }
         }

@@ -50,14 +50,8 @@ struct WhyButton: View {
         showing = true
       } label: {
         Label("Why?", systemImage: "questionmark.bubble")
-          .font(.subheadline.weight(.semibold))
-          .foregroundStyle(Theme.ink)
-          .padding(.horizontal, 12)
-          .padding(.vertical, 6)
-          .overlay(Capsule().strokeBorder(Theme.ink.opacity(0.6), lineWidth: 1))
-          .contentShape(Capsule())
       }
-      .buttonStyle(.plain)
+      .buttonStyle(ChipButtonStyle())
       .accessibilityLabel("Why is \(card.wrong.isEmpty ? "adding \(card.right)" : "\(card.wrong) corrected to \(card.right)")?")
       .accessibilityIdentifier("whyButton")
       .sheet(isPresented: $showing) {
