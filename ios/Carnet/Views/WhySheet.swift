@@ -125,7 +125,8 @@ final class WhyModel {
     let (sentence, corrected, wrong, right) = (context.sentence, context.corrected, card.wrong, card.right)
     var explainer = WhyExplainer()
     #if DEBUG
-      if UserDefaults.standard.string(forKey: "whyTools") == "off" { explainer.useTools = false }
+      // `-whyTools on` hands the model the dictionary tools, for comparisons; the app runs without them.
+      if UserDefaults.standard.string(forKey: "whyTools") == "on" { explainer.useTools = true }
     #endif
     let chosen = explainer
     let result: Result<WhyExplainer.Outcome, any Error> = await WhyQueue.run {
@@ -355,6 +356,10 @@ struct WhyAnswer: View {
       let shown: [FactLine]?
       let overruled: Bool?
       let hidden: Int?
+      /// The model's explanation is shown as the answer (not behind a disclosure).
+      var explanationShown: Bool? = nil
+      /// Whether the model was handed the dictionary tools.
+      var tools: Bool? = nil
     }
 
     static func checked(_ answer: CheckedAnswer) {
@@ -381,7 +386,8 @@ struct WhyAnswer: View {
           raw: ExportMistake(Mistake(span: c.wrong, type: "other", facts: o.raw.facts, correction: c.right, explanation: o.raw.explanation)),
           checkedExplanation: o.checked.explanation, records: o.report.records, toolCalls: o.toolCalls,
           shown: p.facts.map { FactLine(text: $0.text, status: status($0.status), modelSaid: modelSaid($0.status)) },
-          overruled: p.overruled, hidden: p.hidden
+          overruled: p.overruled, hidden: p.hidden, explanationShown: p.showsExplanation,
+          tools: UserDefaults.standard.string(forKey: "whyTools") == "on"
         )
       case let .failed(text):
         line = ResultLine(sentence: context.sentence, card: card(c), outcome: "failed", error: text, modelVersion: nil, latencyMs: nil, retried: nil, raw: nil, checkedExplanation: nil, records: nil, toolCalls: nil, shown: nil, overruled: nil, hidden: nil)

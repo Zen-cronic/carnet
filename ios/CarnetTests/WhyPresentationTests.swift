@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 @testable import Carnet
 
@@ -158,5 +159,19 @@ struct WhyPresentationTests {
       == "Sentence: Je coupe la fromage.\nCorrected sentence: Je coupe le fromage.\nChange: « la » → « le »")
     #expect(WhyExplainer.prompt(sentence: "Je coupe fromage.", wrong: "", right: "le").hasSuffix("Change: add « le »"))
     #expect(WhyExplainer.prompt(sentence: "Je le coupe le fromage.", wrong: "le", right: "").hasSuffix("Change: remove « le »"))
+  }
+
+  /// "Why?" in the app is the plain on-device model, with no tool calls: the dictionary rules on what it
+  /// states afterwards. Only a Debug launch flag hands it the dictionary tools, for comparisons.
+  @Test func theAppExplainsWithoutTools() throws {
+    #expect(WhyExplainer().useTools == false)
+    let app = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Carnet")
+    let sheet = try String(contentsOf: app.appendingPathComponent("Views/WhySheet.swift"), encoding: .utf8)
+    let lines = sheet.split(separator: "\n", omittingEmptySubsequences: false).map(String.init)
+    let turnsOn = try #require(lines.firstIndex { $0.contains("explainer.useTools = true") })
+    // The only place that turns the tools on sits inside `#if DEBUG`.
+    #expect(lines.filter { $0.contains("useTools = true") }.count == 1)
+    let opened = try #require(lines[..<turnsOn].lastIndex { $0.contains("#if DEBUG") })
+    #expect(!lines[opened ..< turnsOn].contains { $0.contains("#endif") })
   }
 }

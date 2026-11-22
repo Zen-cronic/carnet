@@ -12,8 +12,9 @@ struct ChangeExplanation: Equatable {
 }
 
 /// "Why?" for one change on a mistake card. Apple's on-device model, through Firebase AI Logic,
-/// looks the words up with the dictionary tools and explains the change; the dictionary checker then
-/// rules on every grammar fact it states before anything is shown.
+/// explains the change from what it knows, with no tool calls; the dictionary checker then rules on
+/// every grammar fact it states before anything is shown, so a wrong gender or auxiliary is shown
+/// corrected on the highlighter. Debug builds can hand the model the dictionary tools to compare.
 struct WhyExplainer {
   struct Outcome: Sendable {
     /// The model's answer as it came back.
@@ -47,9 +48,11 @@ struct WhyExplainer {
 
   static let maxResponseTokens = 600
 
-  /// The model looks words up in the dictionary before stating them. Debug runs can turn this off
-  /// (`-whyTools off`) to measure the plain model on the same changes.
-  var useTools = true
+  /// Whether the model may call the dictionary tools before it answers. Off in the app: measured on
+  /// 2026-11-19 and 2026-11-22, the tools made "Why?" slower and hid the model's wrong facts from the
+  /// dictionary instead of letting it correct them (`eval/results/2026-11-22-why-tools-off/`). Debug
+  /// runs can turn them on (`-whyTools on`) to compare on the same changes.
+  var useTools = false
 
   /// Whether Apple's on-device model can run here.
   static var onDeviceReady: Bool {
