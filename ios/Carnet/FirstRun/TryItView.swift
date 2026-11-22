@@ -261,7 +261,7 @@ struct TryItView: View {
 
   private func check(_ step: TryItStep) async {
     do {
-      let outcome = try await SentenceChecker(route: route, tools: .default).check(step.french)
+      let outcome = try await SentenceChecker(route: route, tools: .default).checkSignedIn(step.french)
       let answer = CheckedAnswer(input: step.french, outcome: outcome)
       Self.log(step, outcome)
       var recorded: CheckedAnswer?
@@ -285,7 +285,7 @@ struct TryItView: View {
     do {
       var checker = SentenceChecker(route: route, tools: .default)
       checker.traceFeature = .speak
-      let outcome = try await checker.check(input)
+      let outcome = try await checker.checkSignedIn(input)
       Self.log(.speak, outcome)
       states[.speak] = .spoken(SpokenCheck(answer: CheckedAnswer(input: input, outcome: outcome), report: report, pace: nil, scenario: scenario, source: .keyboard))
     } catch {

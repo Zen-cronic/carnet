@@ -103,7 +103,13 @@
     }
 
     private func ping() async -> Bool {
-      let model = AppCheckConfig.ai().generativeModel(
+      guard let ai = try? await AppCheckConfig.cloudAI() else {
+        report.ping = .init(model: PackRun.pingModel, outcome: "offline", milliseconds: 0, servedVersion: nil, detail: "not signed in")
+        save()
+        say("Ping \(PackRun.pingModel): not signed in")
+        return false
+      }
+      let model = ai.generativeModel(
         modelName: PackRun.pingModel,
         generationConfig: GenerationConfig(maxOutputTokens: 16),
         requestOptions: RequestOptions(timeout: 30)

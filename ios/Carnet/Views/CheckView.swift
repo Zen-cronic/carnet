@@ -243,7 +243,7 @@ struct CheckView: View {
     editorFocused = false
     phase = .checking
     do {
-      let outcome = try await SentenceChecker(route: route, tools: .default).check(input)
+      let outcome = try await SentenceChecker(route: route, tools: .default).checkSignedIn(input)
       show(CheckedAnswer(input: input, outcome: outcome))
     } catch {
       phase = .failed(Self.plainError(error))

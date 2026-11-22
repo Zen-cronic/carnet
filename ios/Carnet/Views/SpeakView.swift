@@ -362,7 +362,7 @@ struct SpeakView: View {
     do {
       var checker = SentenceChecker(route: onDeviceReady ? .onDeviceOnly : .cloudFirst, tools: .default)
       checker.traceFeature = .speak
-      let outcome = try await checker.check(input)
+      let outcome = try await checker.checkSignedIn(input)
       let answer = CheckedAnswer(input: input, outcome: outcome)
       // The one notebook call: each correction card goes into "My mistakes", as on the Write tab.
       seenNotes = MistakeLedger.shared.noteCheck(answer.presentation, sentence: input)

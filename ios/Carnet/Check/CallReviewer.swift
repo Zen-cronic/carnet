@@ -24,7 +24,7 @@ struct FirebaseReferee: RefereeCalling {
   }
 
   func ask(model: String, prompt: String, timeout: TimeInterval) async throws -> (text: String, modelVersion: String?) {
-    let ai = AppCheckConfig.ai()
+    let ai = try await AppCheckConfig.cloudAI()
     let generativeModel = ai.generativeModel(
       modelName: model,
       generationConfig: GenerationConfig(
