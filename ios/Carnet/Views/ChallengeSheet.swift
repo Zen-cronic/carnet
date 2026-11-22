@@ -407,7 +407,8 @@ struct ReviewVerdictView: View {
               }
               // 26 pt keeps "Correction overturned" and its icon on one line on a 6.3 inch iPhone.
               .font(Theme.display(26, relativeTo: .title2))
-              .foregroundStyle(d.outcome == .overturned ? Theme.pen : Theme.ink)
+              // Ink for every outcome: red marks only what was wrong, and an overturned correction is the learner's win.
+              .foregroundStyle(Theme.ink)
               .accessibilityIdentifier("challengeOutcome")
               Text(ReviewCopy.body(d))
                 .font(.callout)
