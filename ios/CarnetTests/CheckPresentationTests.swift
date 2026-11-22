@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 @testable import Carnet
 
@@ -547,5 +548,45 @@ struct CheckPresentationTests {
   @Test func tokenizerKeepsElisionsApart() {
     #expect(Tokenizer.tokens("J’ai vu l'arbre.").map(\.key) == ["j'", "ai", "vu", "l'", "arbre"])
     #expect(WordDiff.hunks(["a", "b", "c"], ["a", "x", "y", "c"]) == [WordDiff.Hunk(old: 1 ..< 2, new: 1 ..< 3)])
+  }
+
+  // Error copy names the real cause
+
+  /// Stand-in for the SDK's error when Apple's model can't start (its Context initializer is internal).
+  private enum OnDeviceError: Error {
+    case assetsUnavailable(String)
+    case decodingFailure(String)
+  }
+
+  /// On the cloud-first route Apple's model only runs after the cloud call failed. On an iPhone without
+  /// Apple Intelligence its "unavailable" error is what comes back, but the cause is the cloud call.
+  @Test func aFailedCloudCheckDoesNotBlameApplesModel() {
+    let standIn = OnDeviceError.assetsUnavailable("The Foundation Models `SystemLanguageModel` is unavailable: appleIntelligenceNotEnabled")
+    let cloud = CheckView.plainError(standIn, route: .cloudFirst)
+    #expect(!cloud.contains("Apple"), "\(cloud)")
+    #expect(cloud.contains("cloud check didn't go through"))
+    #expect(cloud.contains("internet connection"))
+    // On the on-device route the same error is about Apple's model.
+    #expect(CheckView.plainError(standIn, route: .onDeviceOnly) == "Apple's on-device model is not ready on this iPhone yet.")
+  }
+
+  @Test func cloudErrorsSayWhatWentWrongInTheCloud() {
+    // A busy Gemini server answers 503 UNAVAILABLE: busy, not "Apple's model is not ready".
+    let busy = CheckView.plainError(backendError(503, "The model is overloaded."), route: .cloudFirst)
+    #expect(busy == "The cloud model was busy. Try again in a minute.")
+    #expect(CheckView.plainError(URLError(.notConnectedToInternet), route: .cloudFirst) == "The cloud check needs an internet connection.")
+    // The wait for the anonymous sign-in had no signal.
+    #expect(CheckView.plainError(CloudSignInError.offline, route: .cloudFirst) == "The cloud check needs an internet connection.")
+    #expect(CheckView.plainError(backendError(429, "Quota exceeded."), route: .cloudFirst) == "The cloud model couldn't take the check right now. Try again later.")
+    for e: any Error in [backendError(503), URLError(.notConnectedToInternet), CloudSignInError.timedOut, backendError(403)] {
+      #expect(!CheckView.plainError(e, route: .cloudFirst).contains("Apple"))
+    }
+  }
+
+  @Test func onDeviceErrorsKeepTheirOwnWords() {
+    #expect(CheckView.plainError(OnDeviceError.decodingFailure("partial"), route: .onDeviceOnly).hasPrefix("The model's answer came back incomplete"))
+    // Apple's model standing in on the cloud-first route still speaks for its own answer.
+    #expect(CheckView.plainError(OnDeviceError.decodingFailure("partial"), route: .cloudFirst).hasPrefix("The model's answer came back incomplete"))
+    #expect(CheckView.plainError(URLError(.notConnectedToInternet), route: .onDeviceOnly) == "Something went wrong during the check. Try again.")
   }
 }

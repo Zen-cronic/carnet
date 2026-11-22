@@ -359,8 +359,9 @@ struct SpeakView: View {
     phase = .checking
     let report = QuestionMeasurer.measure(input)
     let pace = source == .keyboard ? nil : SpeakingPace(recordings: recordings)
+    let route: SentenceChecker.Route = onDeviceReady ? .onDeviceOnly : .cloudFirst
     do {
-      var checker = SentenceChecker(route: onDeviceReady ? .onDeviceOnly : .cloudFirst, tools: .default)
+      var checker = SentenceChecker(route: route, tools: .default)
       checker.traceFeature = .speak
       let outcome = try await checker.checkSignedIn(input)
       let answer = CheckedAnswer(input: input, outcome: outcome)
@@ -369,7 +370,7 @@ struct SpeakView: View {
       ProofRecord.shared.noteCheck(answer)
       phase = .done(SpokenCheck(answer: answer, report: report, pace: pace, scenario: scenario, source: source))
     } catch {
-      phase = .failed(CheckView.plainError(error))
+      phase = .failed(CheckView.plainError(error, route: route))
     }
   }
 
