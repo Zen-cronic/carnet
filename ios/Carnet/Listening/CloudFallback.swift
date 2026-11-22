@@ -94,7 +94,7 @@ struct LadderError: Error, CustomStringConvertible {
   /// screen that shows it says which job failed ("Couldn't make the pack").
   var description: String {
     switch failure {
-    case .offline: "You're offline. This needs the internet; saved packs, checks and notes still work offline."
+    case .offline: "You're offline. This needs the internet. Saved packs, checks and notes still work offline."
     default: "No cloud model could finish this (\(attempts.map { "\($0.model): \($0.outcome)" }.joined(separator: "; ")))."
     }
   }
