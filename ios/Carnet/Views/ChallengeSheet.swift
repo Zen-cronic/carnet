@@ -459,8 +459,8 @@ struct ReviewVerdictView: View {
       } icon: {
         Image(systemName: "cloud")
       }
-      .font(.subheadline.weight(.semibold))
-      .foregroundStyle(Theme.ink)
+      .font(.footnote.weight(.semibold))
+      .foregroundStyle(Theme.muted)
       .accessibilityIdentifier("challengeBadge")
 
       Text(ReviewCopy.took(milliseconds: result.milliseconds) + ".")

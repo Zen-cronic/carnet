@@ -141,8 +141,9 @@ struct SourceLine: View {
     } icon: {
       Image(systemName: answer.ranOnDevice ? "iphone" : "cloud")
     }
-    .font(.subheadline.weight(.semibold))
-    .foregroundStyle(Theme.ink)
+    // Where the answer came from is metadata under the headline: footnote size, secondary grey.
+    .font(.footnote.weight(.semibold))
+    .foregroundStyle(Theme.muted)
     .accessibilityElement(children: .combine)
     .accessibilityIdentifier("modelBadge")
   }

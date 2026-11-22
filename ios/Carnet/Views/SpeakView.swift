@@ -599,8 +599,8 @@ struct SpokenFeedback: View {
         .accessibilityIdentifier("questionCount")
       Label("Counted on this iPhone by code, not by the model", systemImage: "number")
         .labelStyle(TightLabelStyle())
-        .font(.subheadline.weight(.semibold))
-        .foregroundStyle(Theme.ink)
+        .font(.footnote.weight(.semibold))
+        .foregroundStyle(Theme.muted)
 
       NotebookPage(margin: false) {
         VStack(alignment: .leading, spacing: 16) {

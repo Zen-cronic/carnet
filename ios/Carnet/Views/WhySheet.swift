@@ -235,8 +235,8 @@ struct WhyAnswer: View {
       } icon: {
         Image(systemName: outcome.ranOnDevice ? "iphone" : "cloud")
       }
-      .font(.subheadline.weight(.semibold))
-      .foregroundStyle(Theme.ink)
+      .font(.footnote.weight(.semibold))
+      .foregroundStyle(Theme.muted)
       .accessibilityIdentifier("whyBadge")
 
       NotebookPage(margin: false) {

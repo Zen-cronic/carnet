@@ -212,8 +212,8 @@ struct PlanResult: View {
         Image(systemName: "cloud")
       }
       .labelStyle(TightLabelStyle())
-      .font(.subheadline.weight(.semibold))
-      .foregroundStyle(Theme.ink)
+      .font(.footnote.weight(.semibold))
+      .foregroundStyle(Theme.muted)
       .accessibilityIdentifier("planSource")
       ForEach(PlanCopy.checks(plan.checks), id: \.self) { line in
         Label {
