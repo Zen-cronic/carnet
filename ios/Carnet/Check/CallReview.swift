@@ -237,10 +237,8 @@ enum ReviewGate {
   static func dictionaryBacking(_ call: ReviewCall, lexicon: Lexicon = .shared) -> String? {
     let wrong = Tokenizer.tokens(call.wrong).map(\.key)
     let right = Tokenizer.tokens(call.right).map(\.key)
-    var after: [String] = []
-    if !call.right.isEmpty, let range = Tokenizer.find(call.right, in: call.corrected) {
-      after = Tokenizer.tokens(String(call.corrected[range.upperBound...])).prefix(3).map(\.key)
-    }
+    // The words after the change at its own place: a bare article ("le") may also appear earlier.
+    let after = ChangeSite.following(wrong: call.wrong, right: call.right, sentence: call.sentence, corrected: call.corrected, at: call.at).map(\.key)
     for hunk in WordDiff.hunks(wrong, right) {
       let following = Array((right[hunk.new.upperBound...] + after).prefix(3))
       if let fact = DiffExplainer.explain(wrong: Array(wrong[hunk.old]), right: Array(right[hunk.new]), following: following, lexicon: lexicon) {

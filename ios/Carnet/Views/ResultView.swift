@@ -121,9 +121,13 @@ struct ResultView: View {
 struct SourceLine: View {
   let answer: CheckedAnswer
 
-  private var text: String {
+  private var text: String { Self.text(for: answer) }
+
+  /// "Fixed on this iPhone by Apple Foundation Models, checked against a French dictionary", or in the
+  /// cloud "Fixed in the cloud by gemini-3.5-flash-lite, …": every answer names the model that produced it.
+  static func text(for answer: CheckedAnswer) -> String {
     let p = answer.presentation
-    let place = answer.ranOnDevice ? "on this iPhone by Apple Foundation Models" : "in the cloud by Gemini"
+    let place = answer.ranOnDevice ? "on this iPhone by Apple Foundation Models" : "in the cloud by \(answer.cloudModel)"
     if p.isClean { return p.upheld.isEmpty ? "Checked \(place)" : "Checked \(place), then against a French dictionary" }
     if p.chip == .unchecked { return "Fixed \(place)" }
     return "Fixed \(place), checked against a French dictionary"

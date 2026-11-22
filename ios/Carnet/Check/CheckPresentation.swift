@@ -286,9 +286,18 @@ struct CheckPresentation: Equatable {
         let old = inputTokens[h.old.lowerBound].range.lowerBound ..< inputTokens[h.old.upperBound - 1].range.upperBound
         return old.overlaps(spanRange) && !Set(correctedTokens[h.new].map(\.key)).isDisjoint(with: added)
       }
-      guard let first = made.first else { continue }
+      // Only the changes the fact refutes go back. One listed mistake can make two changes ("j'ai entré dans
+      // la salle" → "je suis entré dans le salle"): a wrong "le" doesn't undo the right "je suis", which
+      // stays in the sentence as a change of its own.
+      let refuted = made.filter { k in
+        let h = hunks[k]
+        let after = Array(correctedTokens[h.new.upperBound...].prefix(3).map(\.key))
+        return ChangeRefutation.refutes(kind: record.kind, word: record.word, dictionary: record.dictionary!, wrong: inputTokens[h.old].map(\.key), right: correctedTokens[h.new].map(\.key), following: after, lexicon: lexicon)
+      }
+      let reverting = refuted.isEmpty ? made : refuted
+      guard let first = reverting.first else { continue }
       mistakes.insert(i)
-      for k in made where reverted.insert(k).inserted {
+      for k in reverting where reverted.insert(k).inserted {
         let h = hunks[k]
         edits.append((correctedTokens[h.new.lowerBound].range.lowerBound ..< correctedTokens[h.new.upperBound - 1].range.upperBound, Tokenizer.text(of: Array(inputTokens[h.old]), in: input)))
       }
@@ -534,6 +543,44 @@ enum Tokenizer {
       return hay[start].range.lowerBound ..< hay[start + needle.count - 1].range.upperBound
     }
     return nil
+  }
+}
+
+/// Where one change sits in the corrected sentence. A card or a challenge names its words ("la" → "le"),
+/// and a short word such as an article can appear several times, so the first match can be another
+/// place ("Il a le stylo et la clé" → "… et le clé": the first "le" is before "stylo"). The change's own
+/// place in the learner's sentence finds the right one.
+enum ChangeSite {
+  /// Up to `limit` words after `right` in `corrected`, for the change of `wrong` at word index `at` of
+  /// `sentence`. Without `at`, the first place `wrong` appears where the corrected sentence differs; with
+  /// no such place, the first place `right` appears.
+  static func following(wrong: String, right: String, sentence: String, corrected: String, at: Int?, limit: Int = 3) -> [Tokenizer.Token] {
+    let s = Tokenizer.tokens(sentence), c = Tokenizer.tokens(corrected)
+    let w = Tokenizer.tokens(wrong).map(\.key), r = Tokenizer.tokens(right).map(\.key)
+    let hunks = WordDiff.hunks(s.map(\.key), c.map(\.key))
+    func hunk(at place: Int) -> WordDiff.Hunk? {
+      let span = place ..< place + w.count
+      return hunks.first { h in
+        span.isEmpty ? h.old.lowerBound == place : (h.old.overlaps(span) || (h.old.isEmpty && span.contains(h.old.lowerBound)))
+      }
+    }
+    var found: WordDiff.Hunk?
+    if let at, at >= 0, at + w.count <= s.count, s[at ..< at + w.count].map(\.key) == w { found = hunk(at: at) }
+    if found == nil, !w.isEmpty, s.count >= w.count {
+      for start in 0 ... s.count - w.count where s[start ..< start + w.count].map(\.key) == w {
+        if let h = hunk(at: start) { found = h; break }
+      }
+    }
+    guard let h = found else {
+      guard !right.isEmpty, let range = Tokenizer.find(right, in: corrected) else { return [] }
+      return Array(c.filter { $0.range.lowerBound >= range.upperBound }.prefix(limit))
+    }
+    var end = h.new.upperBound
+    if !r.isEmpty {
+      let start = CheckPresentation.start(of: right, in: c, near: h.new)
+      if start + r.count <= c.count, c[start ..< start + r.count].map(\.key) == r { end = start + r.count }
+    }
+    return Array(c[end...].prefix(limit))
   }
 }
 
@@ -851,18 +898,26 @@ enum DiffExplainer {
   /// (élève, livre) settles nothing, so there is none. A noun Lexique uses mostly as an adjective or
   /// determiner (`Lexicon.isModifier`: autre, seul, petite) is the adjective of the word after it, so
   /// "une autre fois" is about "fois"; with no noun or adjective after it, nothing settles the article.
+  /// The word after it must not be a verb form either: "est" and "sort" are nouns too (east, fate), so
+  /// in "la vidéo est drôle" the modifier list would otherwise hand the article to "est".
   static func firstNoun(in words: [String], lexicon: Lexicon) -> Lexicon.NounFact? {
     for (i, word) in words.enumerated() {
       guard let noun = lexicon.lookupNoun(word) else { continue }
       if lexicon.isModifier(word) {
         let next = i + 1 < words.count ? words[i + 1] : nil
-        if let next, lexicon.lookupNoun(next) != nil || lexicon.adjectiveForms(of: next) != nil { continue }
+        if let next, lexicon.lookupNoun(next) != nil || lexicon.adjectiveForms(of: next) != nil,
+           !isVerbForm(next, lexicon: lexicon) { continue }
         return nil
       }
       if noun.gender != "mf" { return noun }
       if lexicon.adjectiveForms(of: word) == nil { return nil }
     }
     return nil
+  }
+
+  /// A form of a verb the dictionary conjugates ("est", "sort", "porte"), or its past participle.
+  static func isVerbForm(_ word: String, lexicon: Lexicon) -> Bool {
+    lexicon.lemmas(of: word).contains { lexicon.verbs[$0] != nil }
   }
 }
 

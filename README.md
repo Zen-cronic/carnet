@@ -186,7 +186,7 @@ Mapped to Firebase AI Logic's security checklist and production checklist. Only 
 | API key restricted to the app | Not yet |
 | Require signed-in users for AI requests (authenticated-users mode) | Not yet. Every install has an anonymous Firebase account, but AI requests don't require it today |
 | Firestore locked down | **Done**: rules allow only the signed-in owner to read or write their own notebook, check every field's type, size and allowed values, and deny everything else (27 emulator tests, `npm run test:rules`). Firestore App Check enforcement is not on yet |
-| Model names changeable without a new build | **Done** for the weekly plan, the listening scenes and the check's cloud fallback: Remote Config (`ios/Carnet/Setup/CloudModelConfig.swift`). The Challenge review's models are still constants in `ios/Carnet/Check/CallReviewer.swift` |
+| Model names changeable without a new build | **Done** for the weekly plan, the listening scenes, the check's cloud fallback and the Challenge review (its model, order and thinking level): Remote Config (`ios/Carnet/Setup/CloudModelConfig.swift`) |
 | Monitoring | **Done in code**: a Performance Monitoring trace on every AI call, on-device and cloud (`ios/Carnet/Setup/AITrace.swift`). Firebase AI monitoring (console) for the cloud half is not turned on yet |
 | Server prompt templates, template-only mode | Not used. Template-only mode would block the check's cloud fallback and the speech calls, which have no template |
 | Budget alerts and spend caps | Not needed: the project is on the Spark plan with billing off, so nothing can be charged |

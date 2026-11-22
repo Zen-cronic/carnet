@@ -102,14 +102,15 @@ enum LedgerKey {
 enum LedgerMapping {
   /// One draft per correction card. `corrected` is the corrected sentence, for the words after the change.
   static func draft(card: CheckPresentation.Card, sentence: String, corrected: String, lexicon: Lexicon = .shared) -> MistakeDraft {
-    let (rule, lemma) = classify(wrong: card.wrong, right: card.right, facts: card.facts, corrected: corrected, lexicon: lexicon)
+    // The words after the change at the card's own place, not after the first "le" in the sentence.
+    let after = ChangeSite.following(wrong: card.wrong, right: card.right, sentence: sentence, corrected: corrected, at: card.at)
+    let (rule, lemma) = classify(wrong: card.wrong, right: card.right, facts: card.facts, corrected: corrected, following: after.map(\.key), lexicon: lexicon)
     let fact = card.facts.first { $0.status == .checked || $0.status.isCorrection || $0.status == .fromDictionary }?.text ?? ""
     var wrong = card.wrong, right = card.right
     // "la → le" reads better in the notebook as "la bus → le bus": add the noun the article goes with.
     if rule == .gender, !wrong.isEmpty, !right.isEmpty,
        !Tokenizer.tokens(right).contains(where: { lexicon.lookupNoun($0.key)?.lemma == lemma }),
-       let range = Tokenizer.find(right, in: corrected),
-       let next = Tokenizer.tokens(String(corrected[range.upperBound...])).first,
+       let next = after.first,
        lexicon.lookupNoun(next.key)?.lemma == lemma {
       wrong += " " + next.text
       right += " " + next.text
@@ -141,12 +142,16 @@ enum LedgerMapping {
   }
 
   /// A heard line the learner asked to have explained. The rule comes from the first fact the dictionary
-  /// confirmed or corrected about a word in the line; with none, it is filed under other fixes.
+  /// confirmed or corrected about a word in the line, and shown on the sheet (`shown`), so the entry's
+  /// word and its fact are the same; with none, it is filed under other fixes.
   static func explainedLine(_ line: String, facts: [GrammarFact], report: CheckReport, shown: [CheckPresentation.FactLine]) -> MistakeDraft {
     var rule = RuleKind.other
     var lemma = ""
+    let shownTexts = Set(shown.map { $0.text.lowercased() })
     for (i, fact) in facts.enumerated() {
-      guard let status = report.status(mistake: 0, fact: i)?.status, status == .confirmed || status == .corrected,
+      let record = report.status(mistake: 0, fact: i)
+      guard let status = record?.status, status == .confirmed || status == .corrected,
+            shownTexts.contains(CheckPresentation.factLine(fact, record: record).text.lowercased()),
             let kind = RuleKind(rawValue: Lexicon.normalize(fact.kind)), kind != .other else { continue }
       rule = kind
       lemma = Lexicon.normalize(fact.word)
@@ -161,14 +166,16 @@ enum LedgerMapping {
 
   /// The rule and the word it is about. A fact the dictionary stands behind decides first (its sentence
   /// is one `CheckPresentation.claim` wrote); otherwise the change itself is read against the dictionary.
-  static func classify(wrong: String, right: String, facts: [CheckPresentation.FactLine], corrected: String, lexicon: Lexicon = .shared) -> (RuleKind, String) {
+  /// `following` is the words after the change in the corrected sentence (`ChangeSite`); without it, the
+  /// words after the first place `right` appears.
+  static func classify(wrong: String, right: String, facts: [CheckPresentation.FactLine], corrected: String, following given: [String]? = nil, lexicon: Lexicon = .shared) -> (RuleKind, String) {
     for line in facts where line.status == .checked || line.status.isCorrection || line.status == .fromDictionary {
       if let parsed = parse(claim: line.text, lexicon: lexicon) { return parsed }
     }
     let w = Tokenizer.tokens(wrong).map(\.key)
     let r = Tokenizer.tokens(right).map(\.key)
-    var following: [String] = []
-    if !right.isEmpty, let range = Tokenizer.find(right, in: corrected) {
+    var following: [String] = given.map { Array($0.prefix(3)) } ?? []
+    if given == nil, !right.isEmpty, let range = Tokenizer.find(right, in: corrected) {
       following = Array(Tokenizer.tokens(String(corrected[range.upperBound...])).prefix(3).map(\.key))
     }
     let ws = Set(w), rs = Set(r)
@@ -257,8 +264,11 @@ enum LedgerRules {
     }
     if isRecheck(e, draft: draft, now: now) { return e }
     if e.overturned {
-      // The review put the learner's words back last time; this is a fresh mistake on the same word.
+      // The review put the learner's words back last time; this is a fresh mistake on the same word. The
+      // overturned sighting leaves the list too, so the times seen (the weekly plan's counts, "You've
+      // written this 3 times") agree with the count.
       e.overturned = false
+      if !e.seen.isEmpty { e.seen.removeLast() }
     } else {
       e.count += 1
     }

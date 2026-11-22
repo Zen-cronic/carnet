@@ -217,10 +217,10 @@ enum QuestionMeasurer {
   }
 }
 
-/// Speaking pace and the longest pause, from the word timings of a recording.
+/// Speaking pace and the longest pause, from the word timings of one or more recordings.
 struct SpeakingPace: Equatable, Sendable {
   let words: Int
-  /// From the first word's start to the last word's end.
+  /// From the first word's start to the last word's end, summed over the recordings.
   let seconds: Double
   let wordsPerMinute: Int
   let longestPause: Double
@@ -230,19 +230,29 @@ struct SpeakingPace: Equatable, Sendable {
   /// Nil without timings for at least two words: typed and keyboard-dictated text has none, and a pace
   /// is never guessed for it.
   init?(_ heard: [HeardWord]) {
+    self.init(recordings: [heard])
+  }
+
+  /// Each recording keeps its own clock. The time between two recordings (the learner stopped the
+  /// microphone and started it again) is neither speaking time nor a pause, so it counts as neither.
+  init?(recordings: [[HeardWord]]) {
     // Punctuation the model writes as its own piece ("libre ?" gives "?") is not a word.
-    let timed = heard.filter { $0.end >= $0.start && $0.text.contains { $0.isLetter || $0.isNumber } }.sorted { $0.start < $1.start }
-    guard timed.count >= 2, let first = timed.first, let last = timed.last else { return nil }
-    let span = last.end - first.start
-    guard span > 0 else { return nil }
-    words = timed.count
+    let timed = recordings.map { words in
+      words.filter { $0.end >= $0.start && $0.text.contains { $0.isLetter || $0.isNumber } }.sorted { $0.start < $1.start }
+    }.filter { !$0.isEmpty }
+    let count = timed.reduce(0) { $0 + $1.count }
+    let span = timed.reduce(0.0) { $0 + ($1.last!.end - $1.first!.start) }
+    guard count >= 2, span > 0 else { return nil }
+    words = count
     seconds = span
-    wordsPerMinute = Int((Double(timed.count) / span * 60).rounded())
+    wordsPerMinute = Int((Double(count) / span * 60).rounded())
     var longest = 0.0
     var after: String?
-    for (a, b) in zip(timed, timed.dropFirst()) where b.start - a.end > longest {
-      longest = b.start - a.end
-      after = a.text
+    for recording in timed {
+      for (a, b) in zip(recording, recording.dropFirst()) where b.start - a.end > longest {
+        longest = b.start - a.end
+        after = a.text
+      }
     }
     longestPause = longest
     pauseAfter = after

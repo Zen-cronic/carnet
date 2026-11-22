@@ -33,6 +33,17 @@ targets:
         buildPhase: resources
       - path: ../eval/history/past-mistakes-seed.json
         buildPhase: resources
+      # The measured results on the dictionary record, read from the committed score files.
+      - path: ../eval/results/2026-11-21-review-fixes-2/killtest-2026-11-21T17-20-11Z.json.score.json
+        buildPhase: resources
+      - path: ../eval/results/2026-11-18-past-mistakes/iphone-past_mistakes.score.json
+        buildPhase: resources
+      - path: ../eval/results/2026-11-20-var-challenge/challenge.score.json
+        buildPhase: resources
+      - path: ../eval/results/2026-11-21-var-latency/latency.score.json
+        buildPhase: resources
+      - path: ../eval/results/2026-11-20-weekly-plan/plancheck.score.json
+        buildPhase: resources
     dependencies:
       - package: Firebase
         product: FirebaseCore

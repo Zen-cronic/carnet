@@ -38,7 +38,8 @@ struct SpeakView: View {
 
   @AppStorage("speakScenario") private var scenarioIndex = 0
   @State private var text = ""
-  @State private var heard: [HeardWord] = []
+  /// Word timings, one list per recording, each on its own clock.
+  @State private var recordings: [[HeardWord]] = []
   @State private var heardText = ""
   @State private var phase: Phase = .editing
   @State private var mic = MicRecorder()
@@ -141,6 +142,8 @@ struct SpeakView: View {
       .task { await debugAutoplay() }
     }
     .tint(Theme.ink)
+    // Leaving the Speak tab cancels a recording in progress, so the microphone never stays on behind another tab.
+    .onDisappear { mic.cancel() }
   }
 
   // Header
@@ -284,7 +287,7 @@ struct SpeakView: View {
 
   private func clear() {
     text = ""
-    heard = []
+    recordings = []
     heardText = ""
     phase = .editing
   }
@@ -321,10 +324,12 @@ struct SpeakView: View {
           let result = try await mic.stop()
           // A new recording is added after what is already written.
           let joined = [trimmed, result.text].filter { !$0.isEmpty }.joined(separator: " ")
-          let offset = heard.last.map { $0.end + 1 } ?? 0
-          heard += result.words.map { HeardWord(text: $0.text, start: $0.start + offset, end: $0.end + offset) }
+          // Its timings stay apart from the earlier recordings', so the gap between two recordings is never a pause.
+          recordings.append(result.words)
           text = joined
           heardText = joined
+        } catch MicRecorder.MicError.cancelled {
+          // Cancelled by leaving the tab: nothing to say.
         } catch {
           micError = "Nothing came through. Try again, a little closer to the microphone."
         }
@@ -332,6 +337,8 @@ struct SpeakView: View {
         editorFocused = false
         do {
           try await mic.start(engine: SpeakingConfig.engine, locale: SpeakingConfig.locale)
+        } catch MicRecorder.MicError.cancelled {
+          // Cancelled by leaving the tab while the microphone was starting.
         } catch MicRecorder.MicError.microphoneDenied {
           micError = "Carnet can't use the microphone. Allow it in Settings, Carnet."
         } catch {
@@ -348,7 +355,7 @@ struct SpeakView: View {
     editorFocused = false
     phase = .checking
     let report = QuestionMeasurer.measure(input)
-    let pace = source == .keyboard ? nil : SpeakingPace(heard)
+    let pace = source == .keyboard ? nil : SpeakingPace(recordings: recordings)
     do {
       var checker = SentenceChecker(route: onDeviceReady ? .onDeviceOnly : .cloudFirst, tools: .default)
       checker.traceFeature = .speak
@@ -356,6 +363,7 @@ struct SpeakView: View {
       let answer = CheckedAnswer(input: input, outcome: outcome)
       // The one notebook call: each correction card goes into "My mistakes", as on the Write tab.
       seenNotes = MistakeLedger.shared.noteCheck(answer.presentation, sentence: input)
+      ProofRecord.shared.noteCheck(answer)
       phase = .done(SpokenCheck(answer: answer, report: report, pace: pace, scenario: scenario, source: source))
     } catch {
       phase = .failed(CheckView.plainError(error))
@@ -376,7 +384,7 @@ struct SpeakView: View {
          let fixture = try? JSONDecoder().decode(SpeakFixture.self, from: data) {
         text = fixture.text
         heardText = fixture.text
-        heard = fixture.words
+        recordings = [fixture.words]
       }
       if let i = args.firstIndex(of: "-speakText"), i + 1 < args.count { text = args[i + 1] }
       if args.contains("-speakAutoCheck") {
