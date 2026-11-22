@@ -62,7 +62,8 @@ final class MicRecorder {
     engine?.inputNode.removeTap(onBus: 0)
     engine?.stop()
     defer { teardown() }
-    return try await withSpeechTimeout(10) { try await session.finish() }
+    // A session that never finishes is stopped, so the recorder doesn't stay "finishing" for good.
+    return try await withSpeechTimeout(10, onTimeout: { session.cancel() }) { try await session.finish() }
   }
 
   func cancel() {

@@ -112,6 +112,37 @@ struct LedgerTests {
     #expect(lemma != "bain")
   }
 
+  @Test func aCardIsFiledByTheWordsAfterItsOwnPlace() {
+    // A wrong "la → le" before "clé", on a card with no fact. The sentence has an earlier "le", before
+    // "stylo": the learner never wrote "la stylo", so the notebook must not file it under "stylo".
+    let sentence = "Il a le stylo et la clé."
+    let corrected = "Il a le stylo et le clé."
+    let placed = CheckPresentation.Card(id: 0, wrong: "la", right: "le", explanation: nil, facts: [], source: .diff, at: 5)
+    let d = LedgerMapping.draft(card: placed, sentence: sentence, corrected: corrected)
+    #expect(d.lemma != "stylo")
+    #expect(d.wrong == "la")
+    #expect(d.right == "le")
+    // Without a recorded place, where the two sentences differ finds it.
+    #expect(LedgerMapping.draft(card: card("la", "le"), sentence: sentence, corrected: corrected).lemma != "stylo")
+  }
+
+  @Test func anExplainedLineIsFiledUnderAFactTheSheetShows() {
+    // The model also named "train", which isn't in the line, so the sheet hides that fact. The notebook
+    // entry must be about "gare", the fact it shows, not about "train".
+    let line = "Le bus arrive à la gare."
+    let e = LineExplanation(meaning: "", points: [], facts: [
+      GrammarFact(kind: "gender", word: "train", value: "masculin", tense: "", person: 0),
+      GrammarFact(kind: "gender", word: "gare", value: "féminin", tense: "", person: 0),
+    ])
+    let (checked, report) = LineExplainer.check(e, line: line)
+    let shown = LineExplainPresentation(line: line, gloss: nil, explanation: checked, report: report).facts
+    #expect(shown.map(\.text) == ["gare is feminine"])
+    let d = LedgerMapping.explainedLine(line, facts: checked.facts, report: report, shown: shown)
+    #expect(d.rule == .gender)
+    #expect(d.lemma == "gare")
+    #expect(d.fact == "gare is feminine")
+  }
+
   @Test func anAgreementFactFilesTheCardUnderAgreement() {
     // The card's fact line for an agreement reads like a verb form ("aller: allées"); it is agreement.
     let agreed = [CheckPresentation.FactLine(text: "aller: allées", status: .checked)]
@@ -265,6 +296,21 @@ struct LedgerTests {
     // A call that stands changes nothing.
     #expect(LedgerRules.applyReview(one, outcome: .stands, learnersWords: false, settled: "le bus", fact: nil) == nil)
     #expect(LedgerRules.applyReview(one, outcome: .inconclusive, learnersWords: false, settled: "le bus", fact: nil) == nil)
+  }
+
+  @Test func aFreshMistakeAfterAnOverturnCountsOnlyItself() throws {
+    // Last week a review said the learner was right; today they write the same slip for real.
+    let one = LedgerRules.merge(nil, draft: busDraft("J'attends la bus."), now: days(8))
+    let marked = try #require(LedgerRules.applyReview(one, outcome: .overturned, learnersWords: true, settled: "la bus", fact: nil))
+    let fresh = LedgerRules.merge(marked, draft: busDraft(), now: now)
+    #expect(fresh.count == 1)
+    #expect(fresh.seen == [now])
+    // The weekly plan reads the same count as "My mistakes".
+    #expect(PlanSummary.build([fresh], now: now, calendar: calendar).items.first?.count == 1)
+    // And the next time, "seen before" counts two sightings, not three.
+    let again = LedgerRules.merge(fresh, draft: busDraft("Je prends la bus demain."), now: now.addingTimeInterval(3600))
+    #expect(again.count == 2)
+    #expect(again.seen.count == 2)
   }
 
   @Test func aCheckNotesItsCardsAndReadsTheNotebookAsItWasBefore() {
@@ -460,6 +506,62 @@ struct LedgerTests {
     clock.advance()
     await eventually { resumed == 1 }
     #expect(resumed == 1)
+  }
+
+  @Test func aCardWhoseReviewLosesTheSignalMidCallRunsAgainOnTheTimer() async {
+    // The card's review starts online, then the call fails as offline while the network path stays up.
+    let store = LocalLedgerStore()
+    let ledger = MistakeLedger(store: store)
+    let queue = ChallengeQueue(ledger: ledger)
+    let clock = ManualClock()
+    queue.clock = clock
+    queue.isOnline = { true }
+    queue.whenOnline = { _ in }
+    let referee = CallReviewTests.ScriptedReferee([
+      .failure(URLError(.cannotConnectToHost)),
+      .success(#"{"facts":[{"kind":"gender","word":"garage","value":"masculin","tense":"","person":0}],"verdict":"overturned","correction":"le garage","explanation":"Garage is masculine."}"#),
+    ])
+    let model = ChallengeModel(queue: queue)
+    model.reviewer = CallReviewer(referee: referee, clock: NoSleep(), plan: .init(.fastFirst))
+    model.challenge(call)
+    await eventually { if case .waitingForSignal = model.phase { true } else { false } }
+    await eventually { clock.requested.count == 1 }
+    // The timer fires: the queue hands the challenge back to its card, which reviews it again.
+    clock.advance()
+    await eventually { if case .decided = model.phase { true } else { false } }
+    #expect(referee.asked.count == 2)
+    #expect(store.challenges[model.id]?.status == .decided)
+  }
+
+  @Test func aChallengeReviewedTwiceTakesBackItsSightingOnce() async {
+    // The card's review couldn't finish; the learner sent it again from "My mistakes", then from the card.
+    let store = LocalLedgerStore()
+    let ledger = MistakeLedger(store: store)
+    var clock = days(8)
+    ledger.now = { clock }
+    let card = card("le garage", "la garage")
+    let draft = { (s: String) in LedgerMapping.draft(card: card, sentence: s, corrected: s.replacingOccurrences(of: "le garage", with: "la garage")) }
+    ledger.note(draft("Le garage ferme tôt."))
+    clock = days(4)
+    ledger.note(draft("Je passe au garage demain."))
+    clock = now
+    ledger.note(draft(call.sentence))
+    let id = draft(call.sentence).id
+    #expect(store.mistakes[id]?.count == 3)
+    let queue = ChallengeQueue(ledger: ledger)
+    queue.isOnline = { true }
+    queue.whenOnline = { _ in }
+    let learnerWasRight = Self.overturned(call)
+    #expect(learnerWasRight.decision.learnersWords)
+    queue.started(id: "challenge-0013", call: call, mistakeId: id)
+    queue.failed(id: "challenge-0013")
+    // "Try again" in My mistakes: the queue reviews it.
+    queue.finished(id: "challenge-0013", result: learnerWasRight, mistakeId: id)
+    #expect(store.mistakes[id]?.count == 2)
+    // "Try again" on the card, still on screen in its failed state: the same challenge comes back the same way.
+    queue.started(id: "challenge-0013", call: call, mistakeId: id)
+    queue.finished(id: "challenge-0013", result: learnerWasRight, mistakeId: id)
+    #expect(store.mistakes[id]?.count == 2)
   }
 
   @Test func aChangeTheDictionaryTurnedDownIsNotNoted() {

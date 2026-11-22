@@ -13,6 +13,8 @@ struct MistakesView: View {
     ScrollViewReader { scroller in
     ScrollView {
       VStack(alignment: .leading, spacing: 16) {
+        // What the dictionary caught on this iPhone, and the measured test results.
+        RecordLink()
         // A challenge that couldn't finish comes first, so it is never missed.
         if !queue.unfinished.isEmpty {
           unfinishedSection
