@@ -145,7 +145,7 @@ enum DeviceLine {
     if availability == "available" {
       return Copy(
         headline: "This iPhone can check your French with no signal",
-        detail: "Carnet uses \(whatItIs). It runs on the phone itself, so your sentences stay on this iPhone and checks work in airplane mode.",
+        detail: "Carnet uses \(whatItIs). It runs on the phone itself, so checking a sentence needs no signal and works in airplane mode. The check itself sends your sentence nowhere.",
         onDevice: true
       )
     }
