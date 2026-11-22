@@ -197,6 +197,7 @@ struct PlanResult: View {
             .font(Theme.display(32))
             .foregroundStyle(Theme.ink)
             .accessibilityAddTraits(.isHeader)
+          GoalLine()
           Text(PlanCopy.planned(plan))
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(Theme.muted)

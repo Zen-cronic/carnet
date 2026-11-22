@@ -67,6 +67,9 @@ struct CheckView: View {
             if !onDeviceReady {
               UnavailablePanel(reason: availability)
             }
+            if phase == .editing, text.isEmpty {
+              FirstRunLinks()
+            }
             if showsWaitingScene {
               MascotScene(kind: .waiting)
                 .padding(.top, 18)

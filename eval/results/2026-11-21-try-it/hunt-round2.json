@@ -1,0 +1,307 @@
+[
+  {
+    "cards" : 0,
+    "corrected" : "J'ai oublié mon parapluie au bureau.",
+    "mistakes" : [
+      "mon parapluie -> mon parapluie [gender parapluie féminin; agreement mon masculin]",
+      "bureau -> au [auxiliary au être]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 5137,
+    "run" : 1,
+    "sentence" : "J'ai oublié mon parapluie au bureau.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Le parapluie est dans la voiture.",
+    "mistakes" : [
+      "parapluie -> parapluie [gender parapluie féminin; agreement est être]",
+      "voiture -> dans [agreement dans dans; agreement la la]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 4222,
+    "run" : 1,
+    "sentence" : "Le parapluie est dans la voiture.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Je cherche un dentifrice à la menthe.",
+    "mistakes" : [
+      "dentifrice -> dentifrice [gender dentifrice féminin; agreement dentifrice un]",
+      "menthe -> à [auxiliary menthe avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 5085,
+    "run" : 1,
+    "sentence" : "Je cherche un dentifrice à la menthe.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Cet été, je travaille dans un cafe.",
+    "mistakes" : [
+      "je travaille -> je travaille [auxiliary travailler avoir; agreement travailler travailler]",
+      "un cafe -> un cafe [gender cafe masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 5123,
+    "run" : 1,
+    "sentence" : "Cet été, je travaille dans un café.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "L'été dernier, j'ai visité Ottawa.",
+    "mistakes" : [
+      "lé dernier -> lé dernier [auxiliary avoir avoir; agreement lé lé]",
+      "Ottawa -> Ottawa. [gender Ottawa feminin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 5244,
+    "run" : 1,
+    "sentence" : "L'été dernier, j'ai visité Ottawa.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Le dentifrice est sur l'étagère.",
+    "mistakes" : [
+      "dentifrice -> dentifrice [gender dentifrice féminin; auxiliary est être]",
+      "étagère -> étagère [agreement étagère féminin; auxiliary est être]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 4561,
+    "run" : 1,
+    "sentence" : "Le dentifrice est sur l'étagère.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Mon parapluie est cassé.",
+    "mistakes" : [
+      "parapluie -> parapluie [gender parapluie feminin]",
+      "est -> est [auxiliary est avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 4582,
+    "run" : 1,
+    "sentence" : "Mon parapluie est cassé.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "J'ai acheté un parapluie rouge.",
+    "mistakes" : [
+      "parapluie -> parapluie [gender parapluie féminin; agreement parapluie un]",
+      "rouge -> rouge [auxiliary rouge avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 8037,
+    "run" : 1,
+    "sentence" : "J'ai acheté un parapluie rouge.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Je range la salle de classe après le cours.",
+    "mistakes" : [
+      "la salle de classe -> la salle de classe [gender salle féminin; gender de masculin]",
+      "après le cours -> après le cours [auxiliary après avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3986,
+    "run" : 1,
+    "sentence" : "Je range la salle de classe après le cours.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 1,
+    "corrected" : "La salle de sport ouvre ° six heures.",
+    "mistakes" : [
+      "salle -> la [gender salle féminin]",
+      "six -> six [agreement six nombre]",
+      "ouvert -> ouvre [auxiliary ouvert avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 14271,
+    "run" : 1,
+    "sentence" : "La salle de sport ouvre à six heures.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Le musée est fermé aujourd'hui.",
+    "mistakes" : [
+      "musée -> musée [gender musée masculin]",
+      "aujourd'hui -> est [auxiliary aujourd'hui avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 7951,
+    "run" : 1,
+    "sentence" : "Le musée est fermé aujourd'hui.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Je prends le métro tous les matins.",
+    "mistakes" : [
+      "matins -> matins [agreement matins masculin; agreement tous masculin]",
+      "tous -> toutes [auxiliary tous avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 8039,
+    "run" : 1,
+    "sentence" : "Je prends le métro tous les matins.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 1,
+    "corrected" : "J'ai perdu ma clé USBà l'école.",
+    "mistakes" : [
+      "ma -> ma [gender clé feminin; gender USB masculin]",
+      "l' -> a [auxiliary l' avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 7896,
+    "run" : 1,
+    "sentence" : "J'ai perdu ma clé USB à l'école.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Le problème, c'est l'horaire du bus.",
+    "mistakes" : [
+      "problème -> problème [gender problème masculin]",
+      "bus -> bus [agreement bus masculin]",
+      "c'est -> est [auxiliary c'est être]",
+      "horaire -> horaire [agreement horaire masculin]",
+      "du -> de [auxiliary du avoir]",
+      "du -> de [agreement du masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 12385,
+    "run" : 1,
+    "sentence" : "Le problème, c'est l'horaire du bus.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Ce modèle de téléphone est cher.",
+    "mistakes" : [
+      "modéle -> modéle [gender modéle masculin; agreement modéle masculin]",
+      "cher -> cher [auxiliary cher avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 7073,
+    "run" : 1,
+    "sentence" : "Ce modèle de téléphone est cher.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "J'ai un rendez-vous chez le dentiste.",
+    "mistakes" : [
+      "dentiste -> dentiste [gender dentiste masculin; agreement dentiste masculin]",
+      "chez -> chez [auxiliary chez avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 6733,
+    "run" : 1,
+    "sentence" : "J'ai un rendez-vous chez le dentiste.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Le collège est près de chez moi.",
+    "mistakes" : [
+      "chez moi -> chez nous [gender moi féminin; agreement moi féminin]",
+      "chez moi -> chez nous [auxiliary être être]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 8650,
+    "run" : 1,
+    "sentence" : "Le collège est près de chez moi.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Le manège du parc est ouvert.",
+    "mistakes" : [
+      "du parc -> du parc [gender parc masculin; auxiliary du avoir]",
+      "est fermé -> est ouvert. [agreement est être]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 10180,
+    "run" : 1,
+    "sentence" : "Le manège du parc est fermé.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "J'ai lu un magazine dans le train.",
+    "mistakes" : [
+      "train -> train [auxiliary avoir avoir; form train train]",
+      "magazine -> magazine [gender magazine masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 10648,
+    "run" : 1,
+    "sentence" : "J'ai lu un magazine dans le train.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Le stage commence en janvier.",
+    "mistakes" : [
+      "stage -> stage [gender stage masculin]",
+      "janvier -> janvier [agreement janvier masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 6702,
+    "run" : 1,
+    "sentence" : "Le stage commence en janvier.",
+    "upheld" : [
+
+    ]
+  }
+]
