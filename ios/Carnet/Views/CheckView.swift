@@ -247,6 +247,7 @@ struct CheckView: View {
   /// before gets a small line saying when. The notebook is read here, in code, and never sent to a model.
   private func show(_ answer: CheckedAnswer) {
     seenNotes = MistakeLedger.shared.noteCheck(answer.presentation, sentence: answer.input)
+    ProofRecord.shared.noteCheck(answer)
     phase = .done(answer)
   }
 

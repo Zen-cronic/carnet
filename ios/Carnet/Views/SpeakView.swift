@@ -356,6 +356,7 @@ struct SpeakView: View {
       let answer = CheckedAnswer(input: input, outcome: outcome)
       // The one notebook call: each correction card goes into "My mistakes", as on the Write tab.
       seenNotes = MistakeLedger.shared.noteCheck(answer.presentation, sentence: input)
+      ProofRecord.shared.noteCheck(answer)
       phase = .done(SpokenCheck(answer: answer, report: report, pace: pace, scenario: scenario, source: source))
     } catch {
       phase = .failed(CheckView.plainError(error))
