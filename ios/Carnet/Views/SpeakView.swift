@@ -143,6 +143,8 @@ struct SpeakView: View {
       .task { await debugAutoplay() }
     }
     .tint(Theme.ink)
+    // Leaving the Speak tab cancels a recording in progress, so the microphone never stays on behind another tab.
+    .onDisappear { mic.cancel() }
   }
 
   // Header
@@ -329,6 +331,8 @@ struct SpeakView: View {
           recordings.append(result.words)
           text = joined
           heardText = joined
+        } catch MicRecorder.MicError.cancelled {
+          // Cancelled by leaving the tab: nothing to say.
         } catch {
           micError = "Nothing came through. Try again, a little closer to the microphone."
         }
@@ -336,6 +340,8 @@ struct SpeakView: View {
         editorFocused = false
         do {
           try await mic.start(engine: SpeakingConfig.engine, locale: SpeakingConfig.locale)
+        } catch MicRecorder.MicError.cancelled {
+          // Cancelled by leaving the tab while the microphone was starting.
         } catch MicRecorder.MicError.microphoneDenied {
           micError = "Carnet can't use the microphone. Allow it in Settings, Carnet."
         } catch {
