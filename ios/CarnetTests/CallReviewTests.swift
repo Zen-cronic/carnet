@@ -497,8 +497,8 @@ struct CallReviewTests {
   @Test func copyReadsLikeAReviewWithNoMiddleDots() {
     let stands = decide(rightCall, "stands", "le fromage", [fact("gender", "fromage", "masculin")])
     let overturned = decide(wrongCall, "overturned", "le garage", [fact("gender", "garage", "masculin")])
-    #expect(ReviewCopy.title(.stands) == "Call stands")
-    #expect(ReviewCopy.title(.overturned) == "Call overturned")
+    #expect(ReviewCopy.title(.stands) == "Correction upheld")
+    #expect(ReviewCopy.title(.overturned) == "Correction overturned")
     #expect(ReviewCopy.title(.inconclusive) == "Inconclusive")
     #expect(ReviewCopy.body(overturned) == "Your words were right. The correction is withdrawn.")
     #expect(ReviewCopy.waitingButton == "Waiting for signal")

@@ -343,7 +343,7 @@ enum ReviewCopy {
   static let reviewingButton = "Reviewing"
   static let waitingButton = "Waiting for signal"
   static let sheetTitle = "Challenge"
-  static let callHeading = "The call on this iPhone"
+  static let callHeading = "The correction on this iPhone"
   static let reviewHeading = "The review"
   static let reviewing = "Reviewing this correction in the cloud…"
   static let waitingTitle = "Waiting for signal"
@@ -357,8 +357,8 @@ enum ReviewCopy {
 
   static func title(_ outcome: ReviewDecision.Outcome) -> String {
     switch outcome {
-    case .stands: "Call stands"
-    case .overturned: "Call overturned"
+    case .stands: "Correction upheld"
+    case .overturned: "Correction overturned"
     case .inconclusive: "Inconclusive"
     }
   }
