@@ -1,0 +1,764 @@
+[
+  {
+    "cards" : 0,
+    "corrected" : "Après le cours, je range la salle.",
+    "mistakes" : [
+      "la salle -> la salle [gender salle féminin; agreement la feminine]",
+      "rang -> rangé [auxiliary rang avoir; form rang avoir rangé]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 4653,
+    "run" : 1,
+    "sentence" : "Après le cours, je range la salle.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Après le cours, je range la salle.",
+    "mistakes" : [
+      "la salle -> la salle [gender salle féminin; agreement la feminine]",
+      "rang -> rangé [auxiliary rang avoir; form rang avoir rangé]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 4059,
+    "run" : 2,
+    "sentence" : "Après le cours, je range la salle.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "J'ai acheté un nouveau téléphone au magasin.",
+    "mistakes" : [
+      "nouveau -> nouveau [gender nouveau masculin]",
+      "magasin -> magasin [agreement magasin masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 2526,
+    "run" : 1,
+    "sentence" : "J'ai acheté un nouveau téléphone au magasin.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "J'ai acheté un nouveau téléphone au magasin.",
+    "mistakes" : [
+      "nouveau -> nouveau [gender nouveau masculin]",
+      "magasin -> magasin [agreement magasin masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 2535,
+    "run" : 2,
+    "sentence" : "J'ai acheté un nouveau téléphone au magasin.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Nous sommes allés à la bibliothéque aprés les cours.",
+    "mistakes" : [
+      "nous sommes -> nous étés [auxiliary sommes avoir; agreement sommes sommes]",
+      "bibliothéque -> bibliothéque [gender bibliothéque femenin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 5097,
+    "run" : 1,
+    "sentence" : "Nous sommes allés à la bibliothèque après les cours.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Nous sommes allés à la bibliothéque aprés les cours.",
+    "mistakes" : [
+      "nous sommes -> nous étés [auxiliary sommes avoir; agreement sommes sommes]",
+      "bibliothéque -> bibliothéque [gender bibliothéque femenin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 5012,
+    "run" : 2,
+    "sentence" : "Nous sommes allés à la bibliothèque après les cours.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Le musée ferme a dix-sept heures.",
+    "mistakes" : [
+      "ferme -> ferme [auxiliary avoir avoir; form fermer ferme]",
+      "dix-sept -> dix-sept [gender heures féminin; form heures heures]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 4519,
+    "run" : 1,
+    "sentence" : "Le musée ferme à dix-sept heures.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Le musée ferme a dix-sept heures.",
+    "mistakes" : [
+      "ferme -> ferme [auxiliary avoir avoir; form fermer ferme]",
+      "dix-sept -> dix-sept [gender heures féminin; form heures heures]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 4566,
+    "run" : 2,
+    "sentence" : "Le musée ferme à dix-sept heures.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "J'ai laissé mon parapluie dans le métro.",
+    "mistakes" : [
+      "parapluie -> mon parapluie [gender parapluie féminin]",
+      "le -> mon [auxiliary le être]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3228,
+    "run" : 1,
+    "sentence" : "J'ai laissé mon parapluie dans le métro.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "J'ai laissé mon parapluie dans le métro.",
+    "mistakes" : [
+      "parapluie -> mon parapluie [gender parapluie féminin]",
+      "le -> mon [auxiliary le être]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3257,
+    "run" : 2,
+    "sentence" : "J'ai laissé mon parapluie dans le métro.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 1,
+    "corrected" : "La fin de semaine, je fais la lessive.",
+    "mistakes" : [
+      "fin de semaine -> fin de semaine [gender semaine féminin]",
+      "ménage -> lessive [agreement ménage masculin]",
+      "je fais -> je fais [auxiliary faire avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3824,
+    "run" : 1,
+    "sentence" : "La fin de semaine, je fais le ménage.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 1,
+    "corrected" : "La fin de semaine, je fais la lessive.",
+    "mistakes" : [
+      "fin de semaine -> fin de semaine [gender semaine féminin]",
+      "ménage -> lessive [agreement ménage masculin]",
+      "je fais -> je fais [auxiliary faire avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3762,
+    "run" : 2,
+    "sentence" : "La fin de semaine, je fais le ménage.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Je cherche la cle de mon casier.",
+    "mistakes" : [
+      "la cle -> la cle [gender cle féminin; agreement de masculin]",
+      "mon -> mon [agreement mon masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3149,
+    "run" : 1,
+    "sentence" : "Je cherche la clé de mon casier.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Je cherche la cle de mon casier.",
+    "mistakes" : [
+      "la cle -> la cle [gender cle féminin; agreement de masculin]",
+      "mon -> mon [agreement mon masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3156,
+    "run" : 2,
+    "sentence" : "Je cherche la clé de mon casier.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Il y a un problème avec mon horaire.",
+    "mistakes" : [
+      "problème -> problème [gender problème masculin]",
+      "horaire -> horaire [agreement horaire masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 2924,
+    "run" : 1,
+    "sentence" : "Il y a un problème avec mon horaire.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Il y a un problème avec mon horaire.",
+    "mistakes" : [
+      "problème -> problème [gender problème masculin]",
+      "horaire -> horaire [agreement horaire masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 2998,
+    "run" : 2,
+    "sentence" : "Il y a un problème avec mon horaire.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "J'ai oublié mon livre dans la classe.",
+    "mistakes" : [
+      "mon -> mon [gender livre masculin; auxiliary mon avoir]",
+      "dans -> dans [agreement la feminine]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3917,
+    "run" : 1,
+    "sentence" : "J'ai oublié mon livre dans la classe.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "J'ai oublié mon livre dans la classe.",
+    "mistakes" : [
+      "mon -> mon [gender livre masculin; auxiliary mon avoir]",
+      "dans -> dans [agreement la feminine]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 5706,
+    "run" : 2,
+    "sentence" : "J'ai oublié mon livre dans la classe.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Elle est arrivée en temps voulu au travail.",
+    "mistakes" : [
+      "est -> est [auxiliary être être]",
+      "retard -> temps [gender retard masculin]",
+      "au -> au [agreement au masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 4354,
+    "run" : 1,
+    "sentence" : "Elle est arrivée en retard au travail.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Elle est arrivée en temps voulu au travail.",
+    "mistakes" : [
+      "est -> est [auxiliary être être]",
+      "retard -> temps [gender retard masculin]",
+      "au -> au [agreement au masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3974,
+    "run" : 2,
+    "sentence" : "Elle est arrivée en retard au travail.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Nous sommes restés au cafe jusqu'a minuit.",
+    "mistakes" : [
+      "restes -> sommes [auxiliary être sommes; form rester rester]",
+      "minuit -> minuit [gender minuit masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3821,
+    "run" : 1,
+    "sentence" : "Nous sommes restés au café jusqu'à minuit.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Nous sommes restés au cafe jusqu'a minuit.",
+    "mistakes" : [
+      "restes -> sommes [auxiliary être sommes; form rester rester]",
+      "minuit -> minuit [gender minuit masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3999,
+    "run" : 2,
+    "sentence" : "Nous sommes restés au café jusqu'à minuit.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Le magasin est fermé le dimanche.",
+    "mistakes" : [
+      "magasin -> magasin [gender magasin masculin; agreement est est]",
+      "samedi -> dimanche [gender samedi masculin; auxiliary est est]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 16112,
+    "run" : 1,
+    "sentence" : "Le magasin est fermé le dimanche.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Le magasin est fermé le dimanche.",
+    "mistakes" : [
+      "magasin -> magasin [gender magasin masculin; agreement est est]",
+      "samedi -> dimanche [gender samedi masculin; auxiliary est est]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 16098,
+    "run" : 2,
+    "sentence" : "Le magasin est fermé le dimanche.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Le lycée organise une fête vendredi.",
+    "mistakes" : [
+      "lycee -> lycee [gender lycee masculin]",
+      "organise -> organise [auxiliary organise avoir]",
+      "vendredi -> vendredi [agreement vendredi masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3178,
+    "run" : 1,
+    "sentence" : "Le lycée organise une fête vendredi.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Le lycée organise une fête vendredi.",
+    "mistakes" : [
+      "lycee -> lycee [gender lycee masculin]",
+      "organise -> organise [auxiliary organise avoir]",
+      "vendredi -> vendredi [agreement vendredi masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3133,
+    "run" : 2,
+    "sentence" : "Le lycée organise une fête vendredi.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "J'ai payee la facture d'electricite.",
+    "mistakes" : [
+      "facture -> facture [gender facture feminine; agreement facture feminine]",
+      "electricite -> electricite [gender electricite feminine; agreement electricite feminine]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 4251,
+    "run" : 1,
+    "sentence" : "J'ai payé la facture d'électricité.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "J'ai payee la facture d'electricite.",
+    "mistakes" : [
+      "facture -> facture [gender facture feminine; agreement facture feminine]",
+      "electricite -> electricite [gender electricite feminine; agreement electricite feminine]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 4325,
+    "run" : 2,
+    "sentence" : "J'ai payé la facture d'électricité.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Le silence de la bibliothèque m'aide a etudier.",
+    "mistakes" : [
+      "bibliotheque -> bibliotheque [gender bibliotheque feminin]",
+      "etudier -> etudier [auxiliary etudier avoir]",
+      "aide -> aide [auxiliary aide avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 13593,
+    "run" : 1,
+    "sentence" : "Le silence de la bibliothèque m'aide à étudier.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Le silence de la bibliothèque m'aide a etudier.",
+    "mistakes" : [
+      "bibliotheque -> bibliotheque [gender bibliotheque feminin]",
+      "etudier -> etudier [auxiliary etudier avoir]",
+      "aide -> aide [auxiliary aide avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 13515,
+    "run" : 2,
+    "sentence" : "Le silence de la bibliothèque m'aide à étudier.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "J'ai acheté du dentifrice à la pharmacie.",
+    "mistakes" : [
+      "dentifrice -> dentifrice [gender dentifrice féminin]",
+      "pharmacie -> à la pharmacie [auxiliary pharmacie avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3508,
+    "run" : 1,
+    "sentence" : "J'ai acheté du dentifrice à la pharmacie.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "J'ai acheté du dentifrice à la pharmacie.",
+    "mistakes" : [
+      "dentifrice -> dentifrice [gender dentifrice féminin]",
+      "pharmacie -> à la pharmacie [auxiliary pharmacie avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 12071,
+    "run" : 2,
+    "sentence" : "J'ai acheté du dentifrice à la pharmacie.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 1,
+    "corrected" : "Le groupe d'étude commence ° six heures.",
+    "mistakes" : [
+      "groupe -> groupe [gender groupe masculin]",
+      "six -> six [auxiliary six avoir]",
+      "six -> heures [agreement six heures]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 7667,
+    "run" : 1,
+    "sentence" : "Le groupe d'étude commence à six heures.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 1,
+    "corrected" : "Le groupe d'étude commence ° six heures.",
+    "mistakes" : [
+      "groupe -> groupe [gender groupe masculin]",
+      "six -> six [auxiliary six avoir]",
+      "six -> heures [agreement six heures]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 7450,
+    "run" : 2,
+    "sentence" : "Le groupe d'étude commence à six heures.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 1,
+    "corrected" : "Ils descendent du bus devant l'école.",
+    "mistakes" : [
+      "du bus -> du bus [gender bus masculin]",
+      "l'école -> l'école [agreement école feminine]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 18168,
+    "run" : 1,
+    "sentence" : "Ils sont descendus du bus devant l'école.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 1,
+    "corrected" : "Ils descendent du bus devant l'école.",
+    "mistakes" : [
+      "du bus -> du bus [gender bus masculin]",
+      "l'école -> l'école [agreement école feminine]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 18931,
+    "run" : 2,
+    "sentence" : "Ils sont descendus du bus devant l'école.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Je suis allé é la banque ce matin.",
+    "mistakes" : [
+      "je -> suis [auxiliary être avoir]",
+      "passé -> allé [form passé suis]",
+      "banque -> la [gender banque feminin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 9059,
+    "run" : 1,
+    "sentence" : "Je suis passé à la banque ce matin.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Je suis allé é la banque ce matin.",
+    "mistakes" : [
+      "je -> suis [auxiliary être avoir]",
+      "passé -> allé [form passé suis]",
+      "banque -> la [gender banque feminin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 10220,
+    "run" : 2,
+    "sentence" : "Je suis passé à la banque ce matin.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Le choix du restaurant était difficile.",
+    "mistakes" : [
+      "restaurant -> restaurant [gender restaurant masculin]",
+      "difficult -> difficile [agreement difficult masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 5570,
+    "run" : 1,
+    "sentence" : "Le choix du restaurant était difficile.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Le choix du restaurant était difficile.",
+    "mistakes" : [
+      "restaurant -> restaurant [gender restaurant masculin]",
+      "difficult -> difficile [agreement difficult masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 6274,
+    "run" : 2,
+    "sentence" : "Le choix du restaurant était difficile.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "La plage était pleine de monde samedi.",
+    "mistakes" : [
+      "plage -> la [gender plage féminin]",
+      "samedi -> était [auxiliary samedi être]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 5774,
+    "run" : 1,
+    "sentence" : "La plage était pleine de monde samedi.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "La plage était pleine de monde samedi.",
+    "mistakes" : [
+      "plage -> la [gender plage féminin]",
+      "samedi -> était [auxiliary samedi être]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 6233,
+    "run" : 2,
+    "sentence" : "La plage était pleine de monde samedi.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Mon équipe a gagné le match hier.",
+    "mistakes" : [
+      "équipe -> mon [gender équipe féminin]",
+      "match -> le [agreement match masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 6636,
+    "run" : 1,
+    "sentence" : "Mon équipe a gagné le match hier soir.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Mon équipe a gagné le match hier.",
+    "mistakes" : [
+      "équipe -> mon [gender équipe féminin]",
+      "match -> le [agreement match masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 5807,
+    "run" : 2,
+    "sentence" : "Mon équipe a gagné le match hier soir.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 1,
+    "corrected" : "Le programme du cours est sur le site web.",
+    "mistakes" : [
+      "site -> site web [auxiliary être avoir; form site site web]",
+      "web -> site web [gender web masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 7324,
+    "run" : 1,
+    "sentence" : "Le programme du cours est sur le site.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 1,
+    "corrected" : "Le programme du cours est sur le site web.",
+    "mistakes" : [
+      "site -> site web [auxiliary être avoir; form site site web]",
+      "web -> site web [gender web masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 7053,
+    "run" : 2,
+    "sentence" : "Le programme du cours est sur le site.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "J'ai trouvé un stage pour l'été.",
+    "mistakes" : [
+      "été -> été [agreement été feminine; auxiliary avoir avoir]",
+      "été -> été [gender été feminine]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 5613,
+    "run" : 1,
+    "sentence" : "J'ai trouvé un stage pour l'été.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "J'ai trouvé un stage pour l'été.",
+    "mistakes" : [
+      "été -> été [agreement été feminine; auxiliary avoir avoir]",
+      "été -> été [gender été feminine]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 11967,
+    "run" : 2,
+    "sentence" : "J'ai trouvé un stage pour l'été.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Je mets le fromage dans le frigo.",
+    "mistakes" : [
+      "fromage -> fromage [gender fromage masculin; agreement fromage masculin]",
+      "frigo -> frigo [auxiliary frigo avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 11517,
+    "run" : 1,
+    "sentence" : "Je mets le fromage dans le frigo.",
+    "upheld" : [
+
+    ]
+  },
+  {
+    "cards" : 0,
+    "corrected" : "Je mets le fromage dans le frigo.",
+    "mistakes" : [
+      "fromage -> fromage [gender fromage masculin; agreement fromage masculin]",
+      "frigo -> frigo [auxiliary frigo avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 5001,
+    "run" : 2,
+    "sentence" : "Je mets le fromage dans le frigo.",
+    "upheld" : [
+
+    ]
+  }
+]
