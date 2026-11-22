@@ -48,3 +48,9 @@ and level and scan the model-calling files. The 20-sentence kill test was run ag
 Median 3.6 s per sentence with tools off and 10.7 s with tools on. Compared item by item with
 `2026-11-21-review-fixes-2/killtest-2026-11-21T17-20-11Z.json`, all 40 answers (20 sentences, tools
 off and on) are byte-identical: the model's output, the checked answer and what the screen shows.
+
+After merging the third review round and the Dictionary record screen, the test was run again on the
+merged build (started 19:40 EST): `killtest-2026-11-22T00-51-49Z.json`. Same numbers (19 / 25 caught,
+0 wrong facts shown, 0 false alarms shown with tools off), and all 40 answers are byte-identical to
+the run above and to `2026-11-21-review-xhigh/killtest-2026-11-21T23-02-47Z.json`. Median 4.3 s with
+tools off and 11.8 s with tools on, with other Simulators running on the Mac.
