@@ -1,0 +1,14 @@
+Run: no tools (the app's default) on iOS 26.5 Simulator (carnet-d2, iPhone 17 Pro) (fix/why-and-guards 94a5030, Debug)
+Sentences 39, cards 27, explained 27, failed 0
+Wrong grammar facts the model stated (model alone): 9
+  of which the dictionary corrected or removed: 8
+Wrong grammar facts shown: 0 (bar 0)
+Visible dictionary overrides: 2
+  d06 ont entré -> sont entrés: entrer takes être in the passé composé (model said avoir)
+  e04 a -> est: arriver takes être in the passé composé (model said avoir)
+Cards showing a confirmed fact: 5; explanation shown 5, held back 22
+Tool calls: 0
+Median "Why?" time: 1.9 s; median check time: 3.6 s
+  not ruled on (fact row) d21 avons rentré -> sommes rentrés: form rentrer=rentrer (lexicon: rentrons)
+Wrong claims in held-back explanation text (behind a tap, labelled as the model's): 0
+VERDICT: PASS

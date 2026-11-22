@@ -1,0 +1,62 @@
+{
+  "why": "dictionary tools on (-whyTools on, Debug only)",
+  "device": "iOS 26.5 Simulator (carnet-d2, iPhone 17 Pro)",
+  "build": "fix/why-and-guards 94a5030, Debug",
+  "sentences": 20,
+  "cards": 17,
+  "explained": 17,
+  "failed": 0,
+  "modelWrongFacts": 8,
+  "caught": 5,
+  "visibleOverrides": [],
+  "wrongShown": [],
+  "uncaught": [
+    {
+      "id": "h17",
+      "change": "à -> dans",
+      "where": "fact row",
+      "fact": {
+        "kind": "form",
+        "person": 3,
+        "tense": "présent",
+        "value": "acheter",
+        "word": "acheter"
+      },
+      "expected": "achète"
+    },
+    {
+      "id": "h17",
+      "change": "une -> un",
+      "where": "fact row",
+      "fact": {
+        "kind": "form",
+        "person": 3,
+        "tense": "présent",
+        "value": "acheter",
+        "word": "acheter"
+      },
+      "expected": "achète"
+    },
+    {
+      "id": "h19",
+      "change": "Le -> La",
+      "where": "fact row",
+      "fact": {
+        "kind": "form",
+        "person": 1,
+        "tense": "present",
+        "value": "fermer",
+        "word": "fermer"
+      },
+      "expected": "ferme"
+    }
+  ],
+  "wrongInHeldText": [],
+  "explanationsShown": 1,
+  "explanationsHeld": 16,
+  "checkedFactShown": 1,
+  "toolCalls": 34,
+  "medianWhyMs": 5910,
+  "medianCheckMs": 3769.5,
+  "pass": true
+}

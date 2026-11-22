@@ -85,7 +85,7 @@ for (const s of sentences) {
 }
 if (sim) {
   try {
-    execFileSync("xcrun", ["simctl", "terminate", sim, BUNDLE]);
+    execFileSync("xcrun", ["simctl", "terminate", sim, BUNDLE], { stdio: "ignore" });
   } catch {}
 }
 const run: WhyRun = {

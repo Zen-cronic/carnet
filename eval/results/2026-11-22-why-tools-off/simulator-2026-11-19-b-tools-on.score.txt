@@ -1,0 +1,18 @@
+Run: dictionary tools on (-whyTools on, Debug only) on iOS 26.5 Simulator (carnet-d2, iPhone 17 Pro) (fix/why-and-guards 94a5030, Debug)
+Sentences 39, cards 27, explained 27, failed 0
+Wrong grammar facts the model stated (model alone): 13
+  of which the dictionary corrected or removed: 6
+Wrong grammar facts shown: 0 (bar 0)
+Visible dictionary overrides: 0
+Cards showing a confirmed fact: 5; explanation shown 5, held back 22
+Tool calls: 64
+Median "Why?" time: 6.6 s; median check time: 3.6 s
+  not ruled on (fact row) d03 a -> est: form partir=partir (lexicon: pars)
+  not ruled on (fact row) d10 allé -> allés: form aller=aller (lexicon: allons)
+  not ruled on (fact row) d14 une -> un: form acheter=acheter (lexicon: achète)
+  not ruled on (fact row) d16 Le -> La: form commencer=commencer (lexicon: commence)
+  not ruled on (fact row) d18 un -> une: form chercher=chercher (lexicon: cherche)
+  not ruled on (fact row) d20 fermé -> fermée: form fermer=fermer (lexicon: ferme)
+  not ruled on (fact row) d22 arrivé -> arrivée: form arriver=arriver (lexicon: arrive)
+Wrong claims in held-back explanation text (behind a tap, labelled as the model's): 0
+VERDICT: PASS
