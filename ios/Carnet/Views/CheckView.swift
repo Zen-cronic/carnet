@@ -385,9 +385,9 @@ struct CarnetHeader: View {
   @Environment(\.dynamicTypeSize) private var typeSize
 
   var body: some View {
-    // At the accessibility text sizes the wordmark takes its own row and the actions sit under it, so
-    // nothing is cut off. The header is pinned, so it stops growing at the first accessibility size.
-    let stacked = typeSize.isAccessibilitySize
+    // From XXXL up the wordmark takes its own row and the actions sit under it, so nothing is cut off
+    // and the wordmark never wraps. The header is pinned, so it stops growing at the first accessibility size.
+    let stacked = Self.stacks(at: typeSize)
     VStack(alignment: .leading, spacing: 2) {
       HStack(spacing: 10) {
         wordmark
@@ -403,10 +403,15 @@ struct CarnetHeader: View {
     .dynamicTypeSize(...DynamicTypeSize.accessibility1)
   }
 
+  /// Whether the actions go on a row under the wordmark: at XXXL and up, where one row runs out of width.
+  nonisolated static func stacks(at size: DynamicTypeSize) -> Bool { size >= .xxxLarge }
+
   private var wordmark: some View {
     Text("Carnet")
       .displayFont(22, relativeTo: .headline)
       .foregroundStyle(Theme.ink)
+      .lineLimit(1)
+      .fixedSize()
       .accessibilityAddTraits(.isHeader)
     #if DEBUG
       .onLongPressGesture(minimumDuration: 0.8) { onDebugLongPress() }
