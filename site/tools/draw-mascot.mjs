@@ -200,9 +200,5 @@ const moods = {
   failed: 'Ink drop with x eyes, ink spilled and pen dropped',
 };
 fs.mkdirSync(outDir, { recursive: true });
-for (const [m, t] of Object.entries(moods)) {
-  fs.writeFileSync(path.join(outDir, `${m}.svg`), svg(m, t));
-  // For the ink-black footer band: the light edge is always on, as in the app's dark mode.
-  fs.writeFileSync(path.join(outDir, `${m}-on-ink.svg`), svg(m, t).replace(/<style>.*<\/style>/, `<style>.dk{fill:${C.edge};stroke:${C.edge}}path.dk[fill=none]{fill:none}</style>`));
-}
+for (const [m, t] of Object.entries(moods)) fs.writeFileSync(path.join(outDir, `${m}.svg`), svg(m, t));
 console.log('wrote', Object.keys(moods).length, 'moods to', outDir);

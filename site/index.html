@@ -37,37 +37,24 @@
   <main id="main">
     <!-- Hero -->
     <section class="hero" id="top">
-      <div class="wrap hero-grid">
-        <div class="hero-title">
-          <p class="eyebrow">French practice for TCF Canada, TEF Canada and the DELF</p>
-          <h1><span class="line">Write in French.</span><span class="line">Get every fix checked.</span></h1>
-        </div>
-        <div>
+      <div class="wrap">
+        <p class="eyebrow">French practice for TCF Canada, TEF Canada and the DELF</p>
+        <h1><span class="line">Write in French.</span><span class="line">Get every fix checked.</span></h1>
+        <div class="hero-sub">
           <p class="lead">Carnet marks your French like a teacher, right on your iPhone and even with no signal. A French dictionary checks every gender and verb rule first, so you never see one the dictionary contradicts.</p>
-          <div class="actions">
-            <!-- PLACEHOLDER: TestFlight link -->
-            <a class="btn btn-primary" href="#get" data-placeholder="testflight">Get it on TestFlight</a>
-            <a class="btn btn-secondary" href="#how">See how it works</a>
-          </div>
-          <div class="hero-demo">
-            <div class="sheet draw" data-reveal>
-              <p class="marked" lang="fr">Hier, <span class="wrong">j'ai</span> <span class="fix">je suis</span> entré dans la salle de classe.</p>
-              <p class="reason"><strong>entrer takes être in the passé composé.</strong> Matches the French dictionary.</p>
-            </div>
-            <img class="mascot hop" data-reveal src="assets/mascot/spotted.svg" alt="" width="76" height="84">
-          </div>
+          <!-- PLACEHOLDER: TestFlight link -->
+          <a class="btn btn-primary" href="#get" data-placeholder="testflight">Get it on TestFlight</a>
         </div>
-        <div class="hero-phone">
-          <figure class="phone">
-            <img src="assets/screens/hero-fix-light.webp" width="600" height="1304" fetchpriority="high"
-              alt="Carnet on an iPhone. The sentence Hier, j'ai entré dans la salle de classe is marked in red: j'ai is struck through and je suis written beside it. A card below says entrer takes être in the passé composé, and a second card, Your words were right, shows salle is feminine on a yellow highlight.">
-          </figure>
+        <div class="hero-page sheet ruled draw" data-reveal>
+          <p class="marked" lang="fr">Hier, <span class="wrong">j'ai</span> <span class="fix">je suis</span> entré dans la salle de classe.</p>
+          <p class="reason"><strong>entrer takes être in the passé composé.</strong> Matches the French dictionary.</p>
+          <img class="hero-mascot hop" data-reveal src="assets/mascot/spotted.svg" alt="" width="260" height="288">
         </div>
       </div>
     </section>
 
     <!-- Trust moment -->
-    <section class="section" id="trust" aria-labelledby="trust-title" style="padding-top:24px">
+    <section class="section" id="trust" aria-labelledby="trust-title">
       <div class="wrap trust-grid">
         <div>
           <div class="section-head" style="margin-bottom:36px">
@@ -85,7 +72,7 @@
           </div>
         </div>
         <div class="trust-side">
-          <img class="mascot hop" data-reveal src="assets/mascot/highlighting.svg" alt="" width="104" height="115">
+          <img class="mascot hop" data-reveal src="assets/mascot/highlighting.svg" alt="" width="150" height="166">
           <figure class="phone">
             <img src="assets/screens/trust-light.webp" width="600" height="1304" loading="lazy"
               alt="Carnet result titled Nothing to fix for the sentence Après le cours, je range la salle. A note explains the dictionary turned down the model's change, so the sentence stays as written. A card, Your words were right, shows la salle next to a struck-through le salle and salle is feminine on a yellow highlight.">
@@ -95,7 +82,7 @@
     </section>
 
     <!-- How the work is split -->
-    <section class="section" id="how" aria-labelledby="how-title" style="padding-top:24px">
+    <section class="section" id="how" aria-labelledby="how-title">
       <div class="wrap">
         <div class="section-head">
           <h2 id="how-title">Quick checks on your iPhone. Long jobs in the cloud.</h2>
@@ -108,7 +95,7 @@
                 <h3>On this iPhone</h3>
                 <p>Apple Foundation Models. Works with no signal.</p>
               </div>
-              <img src="assets/mascot/writing.svg" alt="" width="64" height="71" loading="lazy">
+              <img src="assets/mascot/writing.svg" alt="" width="84" height="93" loading="lazy">
             </div>
             <ul class="jobs">
               <li><span class="job">Check a sentence</span><span class="tag">about 3 s</span><span class="why">Each sentence you write or say is marked on the phone.</span></li>
@@ -123,7 +110,7 @@
                 <h3>In the cloud</h3>
                 <p>Gemini through Firebase AI Logic. Needs a signal.</p>
               </div>
-              <img src="assets/mascot/thinking.svg" alt="" width="64" height="71" loading="lazy">
+              <img src="assets/mascot/thinking.svg" alt="" width="84" height="93" loading="lazy">
             </div>
             <ul class="jobs">
               <li><span class="job">Review a correction you challenge</span><span class="tag">0.9 s</span><span class="why">If you think a fix is wrong, a cloud model looks at that one change.</span></li>
@@ -132,48 +119,51 @@
             </ul>
           </div>
         </div>
-        <div class="dictionary">
+        <div class="dictionary sheet">
           <h3>The cloud reviews the call. <span class="red">The dictionary decides.</span></h3>
-          <p>Every gender, verb and agreement fact from either side is looked up in a French dictionary that lives on the phone. A review can overturn a correction only with a fact the dictionary confirms. <span class="muted-band">Without Apple Intelligence on the iPhone, the everyday check runs on Gemini instead, and the screen says so.</span></p>
+          <p>Every gender, verb and agreement fact from either side is looked up in a French dictionary that lives on the phone. A review can overturn a correction only with a fact the dictionary confirms. <span class="muted">Without Apple Intelligence on the iPhone, the everyday check runs on Gemini instead, and the screen says so.</span></p>
         </div>
       </div>
     </section>
 
     <!-- Test results -->
-    <section class="section proof" id="proof" aria-labelledby="proof-title">
+    <section class="section" id="proof" aria-labelledby="proof-title">
       <div class="wrap">
-        <div class="section-head">
-          <h2 id="proof-title">Tested on 25 planted mistakes.</h2>
-          <p class="lead">20 learner-style sentences with 25 mistakes we planted, checked against a published French dictionary. The rules of the test were written down before it ran.</p>
-        </div>
-        <div class="figures">
-          <div class="figure grow" data-reveal>
-            <div class="bars" role="img" aria-label="Wrong grammar facts stated: Apple's on-device model alone 3, what Carnet shows 0.">
-              <div class="bar"><span class="who">Apple's on-device model on its own</span><span class="track"><span class="fill"></span></span><span class="count">3</span></div>
-              <div class="bar carnet"><span class="who">What Carnet shows you</span><span class="track"></span><span class="count">0</span></div>
+        <div class="test-sheet sheet ruled">
+          <img class="test-mascot" src="assets/mascot/happy.svg" alt="" width="150" height="166" loading="lazy">
+          <div class="section-head">
+            <h2 id="proof-title">Tested on 25 planted mistakes.</h2>
+            <p class="lead">20 learner-style sentences with 25 mistakes we planted, checked against a published French dictionary. The rules of the test were written down before it ran.</p>
+          </div>
+          <div class="figures">
+            <div class="figure wide grow" data-reveal>
+              <div class="bars" role="img" aria-label="Wrong grammar facts stated: Apple's on-device model alone 3, what Carnet shows 0.">
+                <div class="bar model"><span class="who">Apple's on-device model on its own</span><span class="track"><span class="fill"></span></span><span class="count">3</span></div>
+                <div class="bar carnet"><span class="who">What Carnet shows you</span><span class="track"></span><span class="count">0</span></div>
+              </div>
+              <p class="label">wrong grammar facts on screen. <span>The dictionary corrected or removed each of the 3.</span></p>
             </div>
-            <p class="label">wrong grammar facts on screen. <span>The dictionary corrected or removed each of the 3.</span></p>
+            <div class="figure">
+              <div class="num">19<small>of 25</small></div>
+              <p class="label">planted mistakes caught</p>
+            </div>
+            <div class="figure">
+              <div class="num">3.3<small>s</small></div>
+              <p class="label">per sentence, median, <span>on an iPhone 17 Pro</span></p>
+            </div>
+            <div class="figure">
+              <div class="num">0</div>
+              <p class="label">network calls during a check</p>
+            </div>
           </div>
-          <div class="figure">
-            <div class="num">19<small>of 25</small></div>
-            <p class="label">planted mistakes caught</p>
+          <div class="proof-links">
+            <p>Challenging a correction was tested the same way. On 10 cases, 5 of 5 wrong corrections were overturned and 5 of 5 right ones were kept, with 0 wrong facts shown.</p>
+            <div class="link-row">
+              <a class="btn btn-secondary btn-small" href="https://github.com/Zen-cronic/carnet/tree/main/eval/results/2026-11-18-past-mistakes">Accuracy results</a>
+              <a class="btn btn-secondary btn-small" href="https://github.com/Zen-cronic/carnet/tree/main/eval/results/iphone17pro-2026-11-18-checked">iPhone 17 Pro run</a>
+              <a class="btn btn-secondary btn-small" href="https://github.com/Zen-cronic/carnet/tree/main/eval/results/2026-11-21-var-latency">Challenge results</a>
+            </div>
           </div>
-          <div class="figure">
-            <div class="num">3.3<small>s</small></div>
-            <p class="label">per sentence, median, <span>on an iPhone 17 Pro</span></p>
-          </div>
-          <div class="figure">
-            <div class="num">0</div>
-            <p class="label">network calls during a check</p>
-          </div>
-        </div>
-        <div class="proof-links">
-          <p>Challenging a correction was tested the same way: on 10 cases, 5 of 5 wrong corrections were overturned and 5 of 5 right ones were kept, with 0 wrong facts shown.</p>
-          <ul>
-            <li><a href="https://github.com/Zen-cronic/carnet/tree/main/eval/results/2026-11-18-past-mistakes">Accuracy test results on GitHub</a></li>
-            <li><a href="https://github.com/Zen-cronic/carnet/tree/main/eval/results/iphone17pro-2026-11-18-checked">The iPhone 17 Pro run</a></li>
-            <li><a href="https://github.com/Zen-cronic/carnet/tree/main/eval/results/2026-11-21-var-latency">Challenge test results</a></li>
-          </ul>
         </div>
       </div>
     </section>
@@ -192,19 +182,22 @@
               <h3>Write a sentence. See it marked in red pen.</h3>
               <p>Type or dictate French. Each mistake is struck through in red with the fix beside it, and each card says the rule in a few words. Tap Why? for the reason, or Challenge if you think Carnet got it wrong.</p>
             </div>
-            <div class="phones">
-              <figure class="phone small">
-                <picture>
-                  <source srcset="assets/screens/write-dark.webp" media="(prefers-color-scheme: dark)">
-                  <img src="assets/screens/write-light.webp" width="600" height="1304" loading="lazy" alt="A checked sentence, Je pense que tu as pris la bus ce matin, with la struck through and le written in red. The card below says bus is masculine, looked up in the French dictionary.">
-                </picture>
-              </figure>
-              <figure class="phone small">
-                <picture>
-                  <source srcset="assets/screens/challenge-dark.webp" media="(prefers-color-scheme: dark)">
-                  <img src="assets/screens/challenge-light.webp" width="600" height="1304" loading="lazy" alt="The Challenge sheet. Call overturned: your words were right and the correction is withdrawn, because téléphone is masculine, which matches the French dictionary.">
-                </picture>
-              </figure>
+            <div class="stage sheet ruled">
+              <img class="stage-mascot" src="assets/mascot/writing.svg" alt="" width="130" height="144" loading="lazy">
+              <div class="phones">
+                <figure class="phone small">
+                  <picture>
+                    <source srcset="assets/screens/write-dark.webp" media="(prefers-color-scheme: dark)">
+                    <img src="assets/screens/hero-fix-light.webp" width="600" height="1304" loading="lazy" alt="A checked sentence with a mistake struck through in red and the fix written beside it, then cards that state each rule and say it matches the French dictionary.">
+                  </picture>
+                </figure>
+                <figure class="phone small">
+                  <picture>
+                    <source srcset="assets/screens/challenge-dark.webp" media="(prefers-color-scheme: dark)">
+                    <img src="assets/screens/challenge-light.webp" width="600" height="1304" loading="lazy" alt="The Challenge sheet. Call overturned: your words were right and the correction is withdrawn, because téléphone is masculine, which matches the French dictionary.">
+                  </picture>
+                </figure>
+              </div>
             </div>
           </article>
 
@@ -214,36 +207,53 @@
               <h3>Ask the examiner your questions, out loud.</h3>
               <p>In TCF Canada speaking task 2 you play a role and ask the questions. Carnet hears you on the phone, counts your questions and how you formed them, checks <span lang="fr">tu</span> or <span lang="fr">vous</span>, and times your pace and pauses.</p>
             </div>
-            <div class="phones">
-              <figure class="phone small">
-                <picture>
-                  <source srcset="assets/screens/speak-dark.webp" media="(prefers-color-scheme: dark)">
-                  <img src="assets/screens/speak-light.webp" width="600" height="1304" loading="lazy" alt="Speak results listing five questions the learner asked, each labelled with its question form, such as est-ce que, inversion or intonation, with tu crossed out in red where vous was needed.">
-                </picture>
-              </figure>
+            <div class="stage sheet ruled">
+              <img class="stage-mascot" src="assets/mascot/idle.svg" alt="" width="130" height="144" loading="lazy">
+              <div class="phones">
+                <figure class="phone small">
+                  <picture>
+                    <source srcset="assets/screens/speakfb-dark.webp" media="(prefers-color-scheme: dark)">
+                    <img src="assets/screens/speakfb-light.webp" width="600" height="1304" loading="lazy" alt="Speak results: 5 questions asked, 2 with est-ce que, 2 with inversion and 1 with intonation. One question doesn't use vous with the café manager. Pace 122 words a minute, longest pause 2.4 seconds.">
+                  </picture>
+                </figure>
+                <figure class="phone small">
+                  <picture>
+                    <source srcset="assets/screens/speak-dark.webp" media="(prefers-color-scheme: dark)">
+                    <img src="assets/screens/speak-light.webp" width="600" height="1304" loading="lazy" alt="The learner's five questions, each labelled with its question form, with tu crossed out in red where vous was needed.">
+                  </picture>
+                </figure>
+              </div>
             </div>
           </article>
 
-          <article class="feature">
+          <article class="feature full">
             <div class="copy">
               <p class="place">Listen</p>
               <h3>Canadian French listening that plays with no signal.</h3>
               <p>Each week the cloud writes six short everyday scenes, like a café counter, a transit announcement or a voicemail, and voices them in Canadian French. They download once and play offline, with exam-style questions. The app comes with four packs, so you can start right away.</p>
-              <img class="mascot" src="assets/mascot/happy.svg" alt="" width="72" height="80" loading="lazy">
             </div>
-            <div class="phones">
-              <figure class="phone small">
-                <picture>
-                  <source srcset="assets/screens/listen-dark.webp" media="(prefers-color-scheme: dark)">
-                  <img src="assets/screens/listen-light.webp" width="600" height="1304" loading="lazy" alt="The Listen tab with weekly packs such as Errands and friends, Work and appointments, and Class and transit, each with six scenes and about three minutes of audio, made in the cloud and played offline.">
-                </picture>
-              </figure>
-              <figure class="phone small">
-                <picture>
-                  <source srcset="assets/screens/scene-dark.webp" media="(prefers-color-scheme: dark)">
-                  <img src="assets/screens/scene-light.webp" width="600" height="1304" loading="lazy" alt="A scene called Green Line Service Interruption, graded 3 of 3 right, with lines people often miss and an Explain this line button under each.">
-                </picture>
-              </figure>
+            <div class="stage sheet ruled">
+              <img class="stage-mascot" src="assets/mascot/happy.svg" alt="" width="130" height="144" loading="lazy">
+              <div class="phones">
+                <figure class="phone small">
+                  <picture>
+                    <source srcset="assets/screens/listen-dark.webp" media="(prefers-color-scheme: dark)">
+                    <img src="assets/screens/listen-light.webp" width="600" height="1304" loading="lazy" alt="The Listen tab with weekly packs such as Errands and friends, Work and appointments, and Class and transit, each with six scenes and about three minutes of audio, made in the cloud and played offline.">
+                  </picture>
+                </figure>
+                <figure class="phone small">
+                  <picture>
+                    <source srcset="assets/screens/scene-dark.webp" media="(prefers-color-scheme: dark)">
+                    <img src="assets/screens/scene-light.webp" width="600" height="1304" loading="lazy" alt="A scene called Green Line Service Interruption, graded 3 of 3 right, with lines people often miss and an Explain this line button under each.">
+                  </picture>
+                </figure>
+                <figure class="phone small">
+                  <picture>
+                    <source srcset="assets/screens/explain-dark.webp" media="(prefers-color-scheme: dark)">
+                    <img src="assets/screens/explain-light.webp" width="600" height="1304" loading="lazy" alt="One line explained on the phone, with its grammar facts checked against the French dictionary.">
+                  </picture>
+                </figure>
+              </div>
             </div>
           </article>
 
@@ -253,19 +263,22 @@
               <h3>Your mistakes, counted. Your week, planned.</h3>
               <p>Every correction lands in your notebook, grouped by rule, with how often it came back. Tap Plan my week and Gemini reads the last 30 days to pick three to five things to practise. Code checks the plan against your notebook and the dictionary before you see it.</p>
             </div>
-            <div class="phones">
-              <figure class="phone small">
-                <picture>
-                  <source srcset="assets/screens/mistakes-dark.webp" media="(prefers-color-scheme: dark)">
-                  <img src="assets/screens/mistakes-light.webp" width="600" height="1304" loading="lazy" alt="My mistakes: 14 mistakes noted, grouped by noun gender and être or avoir, each with the fix, the rule and how many times it came up.">
-                </picture>
-              </figure>
-              <figure class="phone small">
-                <picture>
-                  <source srcset="assets/screens/plan-dark.webp" media="(prefers-color-scheme: dark)">
-                  <img src="assets/screens/plan-light.webp" width="600" height="1304" loading="lazy" alt="Your week, planned in the cloud after reading 25 mistakes from 30 days. The first focus is feminine nouns, réunion, seen 3 times, with practice sentences.">
-                </picture>
-              </figure>
+            <div class="stage sheet ruled">
+              <img class="stage-mascot" src="assets/mascot/thinking.svg" alt="" width="130" height="144" loading="lazy">
+              <div class="phones">
+                <figure class="phone small">
+                  <picture>
+                    <source srcset="assets/screens/mistakes-dark.webp" media="(prefers-color-scheme: dark)">
+                    <img src="assets/screens/mistakes-light.webp" width="600" height="1304" loading="lazy" alt="My mistakes: 14 mistakes noted, grouped by noun gender and être or avoir, each with the fix, the rule and how many times it came up.">
+                  </picture>
+                </figure>
+                <figure class="phone small">
+                  <picture>
+                    <source srcset="assets/screens/plan-dark.webp" media="(prefers-color-scheme: dark)">
+                    <img src="assets/screens/plan-light.webp" width="600" height="1304" loading="lazy" alt="Your week, planned in the cloud after reading 25 mistakes from 30 days. The first focus is feminine nouns, réunion, seen 3 times, with practice sentences.">
+                  </picture>
+                </figure>
+              </div>
             </div>
           </article>
         </div>
@@ -273,7 +286,7 @@
     </section>
 
     <!-- What's stored -->
-    <section class="section" id="stored" aria-labelledby="stored-title" style="padding-top:24px">
+    <section class="section" id="stored" aria-labelledby="stored-title">
       <div class="wrap">
         <div class="section-head">
           <h2 id="stored-title">What's stored, and what's sent.</h2>
@@ -307,29 +320,30 @@
     </section>
 
     <!-- Built with Firebase -->
-    <section class="section" id="built" aria-labelledby="built-title" style="padding-top:24px">
+    <section class="section" id="built" aria-labelledby="built-title">
       <div class="wrap">
-        <div class="section-head">
+        <div class="sheet built-sheet">
           <h2 id="built-title">Built with Firebase.</h2>
+          <dl class="built">
+            <div><dt>Firebase AI Logic, hybrid</dt><dd>Runs the everyday check on Apple's on-device model, and the weekly plan, reviews and listening packs on Gemini in the cloud.</dd></div>
+            <div><dt>Apple Foundation Models</dt><dd>Checks and explains your French on the phone, offline.</dd></div>
+            <div><dt>Gemini</dt><dd>Plans your week, reviews a challenged correction, and writes and voices the listening scenes.</dd></div>
+            <div><dt>Cloud Firestore</dt><dd>Keeps your mistake notebook, offline first, locked to its owner by security rules.</dd></div>
+            <div><dt>Firebase Authentication</dt><dd>An anonymous account per install, so there is nothing to sign up for.</dd></div>
+            <div><dt>Firebase App Check</dt><dd>Checks that each request to a model comes from the Carnet app.</dd></div>
+            <div><dt>Firebase Remote Config</dt><dd>Swaps the cloud models without an app update.</dd></div>
+            <div><dt>Firebase Performance Monitoring</dt><dd>Times every AI call, on the phone and in the cloud, side by side.</dd></div>
+          </dl>
         </div>
-        <dl class="built">
-          <div><dt>Firebase AI Logic, hybrid</dt><dd>Runs the everyday check on Apple's on-device model, and the weekly plan, reviews and listening packs on Gemini in the cloud.</dd></div>
-          <div><dt>Apple Foundation Models</dt><dd>Checks and explains your French on the phone, offline.</dd></div>
-          <div><dt>Gemini</dt><dd>Plans your week, reviews a challenged correction, and writes and voices the listening scenes.</dd></div>
-          <div><dt>Cloud Firestore</dt><dd>Keeps your mistake notebook, offline first, locked to its owner by security rules.</dd></div>
-          <div><dt>Firebase Authentication</dt><dd>An anonymous account per install, so there is nothing to sign up for.</dd></div>
-          <div><dt>Firebase App Check</dt><dd>Checks that each request to a model comes from the Carnet app.</dd></div>
-          <div><dt>Firebase Remote Config</dt><dd>Swaps the cloud models without an app update.</dd></div>
-          <div><dt>Firebase Performance Monitoring</dt><dd>Times every AI call, on the phone and in the cloud, side by side.</dd></div>
-        </dl>
       </div>
     </section>
 
     <!-- Questions -->
-    <section class="section" id="faq" aria-labelledby="faq-title" style="padding-top:24px">
-      <div class="wrap">
-        <div class="section-head">
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <div>
           <h2 id="faq-title">Questions.</h2>
+          <img class="faq-mascot" src="assets/mascot/idle.svg" alt="" width="120" height="133" loading="lazy">
         </div>
         <div class="faq">
           <details>
@@ -357,25 +371,22 @@
     </section>
 
     <!-- Maker note and get the app -->
-    <section class="section" id="get" aria-labelledby="get-title" style="padding-top:24px">
+    <section class="section" id="get" aria-labelledby="get-title">
       <div class="wrap closing">
-        <div class="sheet ruled">
+        <div class="sheet maker">
           <h3>Why Carnet</h3>
           <p class="placeholder">[PLACEHOLDER — operator's own words]</p>
         </div>
         <div class="get">
-          <h2 id="get-title" style="font-size:clamp(34px,3.6vw,48px)">Try Carnet.</h2>
-          <p style="margin:0">For iPhone on iOS 26, through Apple's TestFlight beta.</p>
+          <h2 id="get-title">Try Carnet.</h2>
+          <p>For iPhone on iOS 26, through Apple's TestFlight beta.</p>
           <div class="row">
             <!-- PLACEHOLDER: TestFlight link -->
             <a class="btn btn-primary" href="#get" data-placeholder="testflight">Get it on TestFlight</a>
-            <span class="ph">[TestFlight link — coming]</span>
-          </div>
-          <div class="row">
             <!-- PLACEHOLDER: GitHub link, the repository is still private -->
             <a class="btn btn-secondary" href="#get" data-placeholder="github">Source code on GitHub</a>
-            <span class="ph">[GitHub link — repository still private]</span>
           </div>
+          <p class="ph">[TestFlight link — coming] [GitHub link — repository still private]</p>
         </div>
       </div>
     </section>
@@ -385,7 +396,7 @@
     <div class="wrap">
       <div class="footer-top">
         <div class="footer-brand">
-          <a class="wordmark" href="#top"><img src="assets/mascot/idle-on-ink.svg" alt="" width="30" height="34">Carnet</a>
+          <a class="wordmark" href="#top"><img src="assets/mascot/idle.svg" alt="" width="30" height="34">Carnet</a>
           <p>Write in French. Get every fix checked. Practice for TCF Canada, TEF Canada and the DELF.</p>
           <!-- PLACEHOLDER: TestFlight link -->
           <a class="btn btn-primary btn-small" href="#get" data-placeholder="testflight">Get it on TestFlight</a>
@@ -419,7 +430,7 @@
           </div>
         </div>
       </div>
-      <p class="footer-big" aria-hidden="true">Carnet<img src="assets/mascot/writing-on-ink.svg" alt="" width="100" height="111"></p>
+      <p class="footer-big" aria-hidden="true">Carnet<img src="assets/mascot/writing.svg" alt="" width="100" height="111"></p>
       <div class="footer-base">
         <p>Built with Firebase AI Logic, Apple Foundation Models, Gemini and Cloud Firestore.</p>
         <p>© 2026 Carnet</p>
