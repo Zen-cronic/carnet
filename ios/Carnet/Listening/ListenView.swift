@@ -5,6 +5,8 @@ struct ListenView: View {
   @State private var library = ListeningLibrary()
   @State private var path: [ListenRoute] = []
   @State private var availability = SentenceChecker.onDeviceAvailability
+  @Environment(\.dynamicTypeSize) private var typeSize
+  @State private var showMistakes = false
 
   var body: some View {
     NavigationStack(path: $path) {
@@ -49,8 +51,8 @@ struct ListenView: View {
         .padding(.horizontal, 16)
       }
       .safeAreaInset(edge: .top, spacing: 0) {
-        // The same header as the Write tab: the wordmark and whether checks work offline.
-        CarnetHeader(availability: $availability)
+        // The same header as the Write and Speak tabs: the wordmark, My mistakes and whether checks work offline.
+        CarnetHeader(availability: $availability, onMistakes: { showMistakes = true })
           .padding(.horizontal, 16)
           .padding(.bottom, 8)
           .background(Theme.desk)
@@ -60,6 +62,7 @@ struct ListenView: View {
       .background(Theme.desk.ignoresSafeArea())
       .toolbar(.hidden, for: .navigationBar)
       .navigationTitle("Listen")
+      .navigationDestination(isPresented: $showMistakes) { MistakesView() }
       .navigationDestination(for: ListenRoute.self) { route in
         switch route {
         case let .pack(id):

@@ -353,41 +353,54 @@ struct CheckedAnswer: Equatable {
 struct CarnetHeader: View {
   @Binding var availability: String
   var forceUnavailable = false
-  /// The Write tab's link to "My mistakes"; nil on tabs without it.
+  /// The link to "My mistakes", the same on every tab.
   var onMistakes: (() -> Void)? = nil
   /// Debug builds only: a long press on the wordmark opens the measurement screen.
   var onDebugLongPress: () -> Void = {}
 
+  @Environment(\.dynamicTypeSize) private var typeSize
+
   var body: some View {
-    HStack(spacing: 10) {
-      Text("Carnet")
-        .font(Theme.display(22, relativeTo: .headline))
-        .foregroundStyle(Theme.ink)
-        .accessibilityAddTraits(.isHeader)
-      #if DEBUG
-        .onLongPressGesture(minimumDuration: 0.8) { onDebugLongPress() }
-        .accessibilityAction(named: "Measure (debug build)") { onDebugLongPress() }
-        .accessibilityIdentifier("killTestLink")
-      #endif
-      Spacer(minLength: 0)
-      if let onMistakes {
-        Button(action: onMistakes) {
-          Label("My mistakes", systemImage: "book.closed")
-            .font(.caption.weight(.bold))
-            .foregroundStyle(Theme.ink)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 6)
-            .overlay(Capsule().strokeBorder(Theme.ink.opacity(0.45), lineWidth: 1))
-            .contentShape(Capsule())
-            .fixedSize()
-        }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("myMistakesButton")
+    // At the accessibility text sizes the wordmark takes its own row and the actions sit under it, so
+    // nothing is cut off. The header is pinned, so it stops growing at the first accessibility size.
+    let stacked = typeSize.isAccessibilitySize
+    VStack(alignment: .leading, spacing: 2) {
+      HStack(spacing: 10) {
+        wordmark
+        Spacer(minLength: 0)
+        if !stacked { actions }
       }
-      OfflineReadyChip(availability: $availability, forceUnavailable: forceUnavailable)
+      if stacked {
+        HStack(spacing: 12) { actions }
+      }
     }
     .frame(minHeight: 36)
     .padding(.top, 6)
+    .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+  }
+
+  private var wordmark: some View {
+    Text("Carnet")
+      .font(Theme.display(22, relativeTo: .headline))
+      .foregroundStyle(Theme.ink)
+      .accessibilityAddTraits(.isHeader)
+    #if DEBUG
+      .onLongPressGesture(minimumDuration: 0.8) { onDebugLongPress() }
+      .accessibilityAction(named: "Measure (debug build)") { onDebugLongPress() }
+      .accessibilityIdentifier("killTestLink")
+    #endif
+  }
+
+  @ViewBuilder private var actions: some View {
+    if let onMistakes {
+      Button(action: onMistakes) {
+        Label("My mistakes", systemImage: "book.closed")
+          .fixedSize()
+      }
+      .buttonStyle(ChipButtonStyle(font: .footnote.weight(.bold)))
+      .accessibilityIdentifier("myMistakesButton")
+    }
+    OfflineReadyChip(availability: $availability, forceUnavailable: forceUnavailable)
   }
 }
 
