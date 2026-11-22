@@ -467,7 +467,7 @@ struct ReviewVerdictView: View {
       }
 
       Label {
-        Text(ReviewCopy.source(model: result.model, asked: CallReviewer.ladder.primary))
+        Text(ReviewCopy.source(model: result.model, attempts: result.attempts))
           .fixedSize(horizontal: false, vertical: true)
       } icon: {
         Image(systemName: "cloud")

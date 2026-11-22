@@ -237,7 +237,7 @@ struct CallReviewTests {
     #expect(r.modelVersion == "gemini-3.5-flash-lite-001")
     #expect(r.attempts.map(\.outcome) == ["http 503", "http 503", "ok"])
     #expect(r.decision.outcome == .overturned)
-    #expect(ReviewCopy.source(model: r.model, asked: "gemini-4-hydrogen") == "Reviewed in the cloud by gemini-3.5-flash-lite (gemini-4-hydrogen was busy), checked against a French dictionary")
+    #expect(ReviewCopy.source(model: r.model, attempts: r.attempts) == "Reviewed in the cloud by gemini-3.5-flash-lite (gemini-4-hydrogen was busy), checked against a French dictionary")
   }
 
   @Test func offlineFailsFastAsOffline() async {
@@ -367,11 +367,11 @@ struct CallReviewTests {
     let fastOnly = ModelScript(["gemini-3.5-flash-lite": [.json(Self.overturnJSON)]])
     let r1 = try await CallReviewer(referee: fastOnly, clock: NoSleep()).review(wrongCall)
     #expect(fastOnly.asked == ["gemini-3.5-flash-lite"])
-    #expect(ReviewCopy.source(model: r1.model, asked: CallReviewer.ladder.primary) == "Reviewed in the cloud by gemini-3.5-flash-lite, checked against a French dictionary")
+    #expect(ReviewCopy.source(model: r1.model, attempts: r1.attempts) == "Reviewed in the cloud by gemini-3.5-flash-lite, checked against a French dictionary")
     let escalated = ModelScript(["gemini-3.5-flash-lite": [.json(Self.unsureJSON)], "gemini-4-hydrogen": [.json(Self.overturnJSON)]])
     let r2 = try await CallReviewer(referee: escalated, clock: NoSleep()).review(wrongCall)
     #expect(r2.model == "gemini-4-hydrogen")
-    #expect(ReviewCopy.source(model: r2.model, asked: CallReviewer.ladder.primary) == "Reviewed in the cloud by gemini-4-hydrogen after gemini-3.5-flash-lite couldn't settle it, checked against a French dictionary")
+    #expect(ReviewCopy.source(model: r2.model, attempts: r2.attempts) == "Reviewed in the cloud by gemini-4-hydrogen after gemini-3.5-flash-lite couldn't settle it, checked against a French dictionary")
   }
 
   @Test func orderAKeepsItsRetryAndTheRefereesOwnTimeout() async throws {
@@ -400,7 +400,7 @@ struct CallReviewTests {
     #expect(script.asked == ["gemini-4-hydrogen", "gemini-3.5-flash-lite"])
     #expect(r.attempts.map(\.outcome) == ["timeout", "ok"])
     #expect(r.model == "gemini-3.5-flash-lite")
-    #expect(ReviewCopy.source(model: r.model, asked: "gemini-4-hydrogen") == "Reviewed in the cloud by gemini-3.5-flash-lite (gemini-4-hydrogen was busy), checked against a French dictionary")
+    #expect(ReviewCopy.source(model: r.model, attempts: r.attempts) == "Reviewed in the cloud by gemini-3.5-flash-lite (gemini-4-hydrogen was busy), checked against a French dictionary")
   }
 
   @Test func orderCAsksOnlyTheFastModelWhenItsReviewIsDecided() async throws {
@@ -409,7 +409,7 @@ struct CallReviewTests {
     #expect(script.asked == ["gemini-3.5-flash-lite"])
     #expect(r.model == "gemini-3.5-flash-lite")
     #expect(r.decision.outcome == .overturned)
-    #expect(ReviewCopy.source(model: r.model, asked: "gemini-3.5-flash-lite") == "Reviewed in the cloud by gemini-3.5-flash-lite, checked against a French dictionary")
+    #expect(ReviewCopy.source(model: r.model, attempts: r.attempts) == "Reviewed in the cloud by gemini-3.5-flash-lite, checked against a French dictionary")
   }
 
   @Test func orderCAsksTheNewestModelWhenTheFastOneIsUnsure() async throws {
@@ -421,7 +421,7 @@ struct CallReviewTests {
     #expect(r.modelVersion == "gemini-4-hydrogen-001")
     #expect(r.attempts.map(\.model) == ["gemini-3.5-flash-lite", "gemini-4-hydrogen"])
     #expect(r.decision.outcome == .overturned)
-    #expect(ReviewCopy.source(model: r.model, asked: "gemini-3.5-flash-lite") == "Reviewed in the cloud by gemini-4-hydrogen after gemini-3.5-flash-lite couldn't settle it, checked against a French dictionary")
+    #expect(ReviewCopy.source(model: r.model, attempts: r.attempts) == "Reviewed in the cloud by gemini-4-hydrogen after gemini-3.5-flash-lite couldn't settle it, checked against a French dictionary")
   }
 
   @Test func orderCAsksTheNewestModelWhenTheFastOneFailsTheDictionaryGate() async throws {
@@ -502,7 +502,17 @@ struct CallReviewTests {
     #expect(ReviewCopy.title(.inconclusive) == "Inconclusive")
     #expect(ReviewCopy.body(overturned) == "Your words were right. The correction is withdrawn.")
     #expect(ReviewCopy.waitingButton == "Waiting for signal")
-    #expect(ReviewCopy.source(model: "gemini-4-hydrogen", asked: "gemini-4-hydrogen") == "Reviewed in the cloud by gemini-4-hydrogen, checked against a French dictionary")
+    #expect(ReviewCopy.source(model: "gemini-4-hydrogen", attempts: [ModelAttempt(model: "gemini-4-hydrogen", outcome: "ok", milliseconds: 900)]) == "Reviewed in the cloud by gemini-4-hydrogen, checked against a French dictionary")
+    #expect(ReviewCopy.source(model: "gemini-4-hydrogen", attempts: []) == "Reviewed in the cloud by gemini-4-hydrogen, checked against a French dictionary")
+    // The fast model was busy, not unsure: the sheet says so.
+    let busyFirst = [ModelAttempt(model: "gemini-3.5-flash-lite", outcome: "http 503", milliseconds: 300), ModelAttempt(model: "gemini-4-hydrogen", outcome: "ok", milliseconds: 4000)]
+    #expect(ReviewCopy.source(model: "gemini-4-hydrogen", attempts: busyFirst) == "Reviewed in the cloud by gemini-4-hydrogen (gemini-3.5-flash-lite was busy), checked against a French dictionary")
+    let timedOut = [ModelAttempt(model: "gemini-4-hydrogen", outcome: "timeout", milliseconds: 20000), ModelAttempt(model: "gemini-3.5-flash-lite", outcome: "ok", milliseconds: 900)]
+    #expect(ReviewCopy.source(model: "gemini-3.5-flash-lite", attempts: timedOut) == "Reviewed in the cloud by gemini-3.5-flash-lite (gemini-4-hydrogen was busy), checked against a French dictionary")
+    let quota = [ModelAttempt(model: "gemini-4-hydrogen", outcome: "http 429", milliseconds: 200), ModelAttempt(model: "gemini-3.5-flash-lite", outcome: "ok", milliseconds: 900)]
+    #expect(ReviewCopy.source(model: "gemini-3.5-flash-lite", attempts: quota) == "Reviewed in the cloud by gemini-3.5-flash-lite (gemini-4-hydrogen was busy), checked against a French dictionary")
+    let garbled = [ModelAttempt(model: "gemini-3.5-flash-lite", outcome: "bad json", milliseconds: 800), ModelAttempt(model: "gemini-4-hydrogen", outcome: "ok", milliseconds: 4000)]
+    #expect(ReviewCopy.source(model: "gemini-4-hydrogen", attempts: garbled) == "Reviewed in the cloud by gemini-4-hydrogen (gemini-3.5-flash-lite gave no usable answer), checked against a French dictionary")
     let reasons: [ReviewDecision.Reason] = [.none, .refereeUnsure, .dictionaryDisagreed("garage is masculine"), .dictionaryDisagreed(""), .sameAsCall, .unknownWord("garrage"), .noCheckedFact]
     var lines = [ReviewCopy.button, ReviewCopy.reviewingButton, ReviewCopy.waitingButton, ReviewCopy.sheetTitle, ReviewCopy.callHeading, ReviewCopy.reviewHeading, ReviewCopy.reviewing, ReviewCopy.waitingTitle, ReviewCopy.waitingBody, ReviewCopy.failedTitle, ReviewCopy.retry, ReviewCopy.refereeProse, ReviewCopy.body(stands), ReviewCopy.body(overturned), ReviewCopy.took(milliseconds: 2345)]
     for reason in reasons {
