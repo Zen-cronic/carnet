@@ -202,6 +202,43 @@ struct MarkedSentence: View {
   }
 }
 
+/// One change as a single line of text that wraps like a sentence: the struck words, then the fix.
+/// Used wherever a change is quoted (cards, Why?, Challenge, My mistakes, the plan), so it reads the
+/// same everywhere and never splits into two narrow columns at large text sizes.
+struct ChangeText: View {
+  let wrong: String
+  let right: String
+  var size: CGFloat = 17
+  var relativeTo: Font.TextStyle = .body
+  /// The learner's words stand (a review or the dictionary put them back): ink, not struck.
+  var wrongKept = false
+  /// The fix was taken back: muted and struck in ink, not red.
+  var rightWithdrawn = false
+
+  var body: some View {
+    Text(attributed)
+      .fixedSize(horizontal: false, vertical: true)
+  }
+
+  private var attributed: AttributedString {
+    var out = AttributedString()
+    if !wrong.isEmpty {
+      var w = AttributedString(wrong)
+      w.font = Theme.display(size, weight: wrongKept ? 850 : 600, relativeTo: relativeTo)
+      w.foregroundColor = wrongKept ? Theme.ink : Theme.muted
+      if !wrongKept { w.strikethroughStyle = Text.LineStyle(pattern: .solid, color: Theme.pen) }
+      out += w
+      out += AttributedString("  ")
+    }
+    var r = AttributedString(right.isEmpty ? "remove" : right)
+    r.font = Theme.display(size, weight: rightWithdrawn ? 600 : 850, relativeTo: relativeTo)
+    r.foregroundColor = rightWithdrawn ? Theme.muted : Theme.pen
+    if rightWithdrawn { r.strikethroughStyle = Text.LineStyle(pattern: .solid, color: Theme.ink) }
+    out += r
+    return out
+  }
+}
+
 /// Said only when none of the fixes is a fact the dictionary can look up. Otherwise the source line
 /// and each fact's own mark (a tick, or the highlighter where the dictionary overruled the model)
 /// already say what the dictionary found.
@@ -225,22 +262,13 @@ struct MistakeCard: View {
   var showsChange = true
   /// From the notebook, when the same word and rule came up before: "You wrote this last week too".
   var seenNote: String? = nil
+  @Environment(\.dynamicTypeSize) private var typeSize
 
   var body: some View {
     NotebookPage(margin: false) {
       VStack(alignment: .leading, spacing: 10) {
         if showsChange {
-          HStack(alignment: .firstTextBaseline, spacing: 8) {
-            if !card.wrong.isEmpty {
-              Text(card.wrong)
-                .font(Theme.display(17, weight: 600, relativeTo: .body))
-                .foregroundStyle(Theme.muted)
-                .strikethrough(true, color: Theme.pen)
-            }
-            Text(card.right.isEmpty ? "remove" : card.right)
-              .font(Theme.display(17, weight: 850, relativeTo: .body))
-              .foregroundStyle(Theme.pen)
-          }
+          ChangeText(wrong: card.wrong, right: card.right)
           .accessibilityElement(children: .ignore)
           .accessibilityLabel(card.wrong.isEmpty ? "Add \(card.right)" : "\(card.wrong), corrected to \(card.right)")
         }
@@ -272,12 +300,15 @@ struct MistakeCard: View {
         if let seenNote {
           SeenBeforeLine(text: seenNote)
         }
-        HStack(spacing: 8) {
+        // Side by side, or one under the other at the accessibility text sizes.
+        let buttons = typeSize.isAccessibilitySize
+          ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+          : AnyLayout(HStackLayout(spacing: 8))
+        buttons {
           WhyButton(card: card)
           // Sends this one correction to a cloud model for review; its answer passes the dictionary too.
           ChallengeButton(card: card)
         }
-        .padding(.top, 2)
       }
     }
     .accessibilityIdentifier("mistakeCard")
@@ -303,15 +334,7 @@ struct UpheldCard: View {
           .foregroundStyle(Theme.ink)
           .fixedSize(horizontal: false, vertical: true)
         // The learner's words in ink; the model's change struck through.
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
-          Text(item.words)
-            .font(Theme.display(17, weight: 850, relativeTo: .body))
-            .foregroundStyle(Theme.ink)
-          Text(item.rejected)
-            .font(Theme.display(17, weight: 600, relativeTo: .body))
-            .foregroundStyle(Theme.muted)
-            .strikethrough(true, color: Theme.ink)
-        }
+        ChangeText(wrong: item.words, right: item.rejected, wrongKept: true, rightWithdrawn: true)
         VStack(alignment: .leading, spacing: 4) {
           Text(item.fact.text)
             .font(Theme.display(22, weight: 800, relativeTo: .title3))

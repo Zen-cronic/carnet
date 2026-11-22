@@ -181,15 +181,7 @@ struct MistakesView: View {
       NotebookPage(margin: false) {
         VStack(alignment: .leading, spacing: 8) {
           ForEach(ledger.overturned) { entry in
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-              Text(entry.wrong)
-                .font(Theme.display(17, weight: 800, relativeTo: .body))
-                .foregroundStyle(Theme.ink)
-              Text(entry.right)
-                .font(Theme.display(17, weight: 600, relativeTo: .body))
-                .foregroundStyle(Theme.muted)
-                .strikethrough(true, color: Theme.ink)
-            }
+            ChangeText(wrong: entry.wrong, right: entry.right, wrongKept: true, rightWithdrawn: true)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("\(entry.wrong) was right; the correction to \(entry.right) was withdrawn")
           }
@@ -210,17 +202,7 @@ struct UnfinishedRow: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 6) {
-      HStack(alignment: .firstTextBaseline, spacing: 8) {
-        if !challenge.call.wrong.isEmpty {
-          Text(challenge.call.wrong)
-            .font(Theme.display(18, weight: 600, relativeTo: .body))
-            .foregroundStyle(Theme.muted)
-            .strikethrough(true, color: Theme.pen)
-        }
-        Text(challenge.call.right.isEmpty ? "remove" : challenge.call.right)
-          .font(Theme.display(18, weight: 850, relativeTo: .body))
-          .foregroundStyle(Theme.pen)
-      }
+      ChangeText(wrong: challenge.call.wrong, right: challenge.call.right, size: 18)
       .accessibilityElement(children: .ignore)
       .accessibilityLabel(challenge.call.wrong.isEmpty ? "Add \(challenge.call.right)" : "\(challenge.call.wrong), corrected to \(challenge.call.right)")
       Label {
@@ -297,17 +279,7 @@ struct MistakeRow: View {
         .foregroundStyle(Theme.ink)
         .fixedSize(horizontal: false, vertical: true)
     } else {
-      HStack(alignment: .firstTextBaseline, spacing: 8) {
-        if !entry.wrong.isEmpty {
-          Text(entry.wrong)
-            .font(Theme.display(18, weight: 600, relativeTo: .body))
-            .foregroundStyle(Theme.muted)
-            .strikethrough(true, color: Theme.pen)
-        }
-        Text(entry.right.isEmpty ? "remove" : entry.right)
-          .font(Theme.display(18, weight: 850, relativeTo: .body))
-          .foregroundStyle(Theme.pen)
-      }
+      ChangeText(wrong: entry.wrong, right: entry.right, size: 18)
       .accessibilityElement(children: .ignore)
       .accessibilityLabel(entry.wrong.isEmpty ? "Add \(entry.right)" : "\(entry.wrong), corrected to \(entry.right)")
     }

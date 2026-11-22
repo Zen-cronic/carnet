@@ -268,17 +268,7 @@ struct FocusPage: View {
           .accessibilityElement(children: .combine)
         }
         if !focus.wrong.isEmpty || !focus.right.isEmpty {
-          HStack(alignment: .firstTextBaseline, spacing: 8) {
-            if !focus.wrong.isEmpty {
-              Text(focus.wrong)
-                .font(Theme.display(18, weight: 600, relativeTo: .body))
-                .foregroundStyle(Theme.muted)
-                .strikethrough(true, color: Theme.pen)
-            }
-            Text(focus.right.isEmpty ? "remove" : focus.right)
-              .font(Theme.display(18, weight: 850, relativeTo: .body))
-              .foregroundStyle(Theme.pen)
-          }
+          ChangeText(wrong: focus.wrong, right: focus.right, size: 18)
           .accessibilityElement(children: .ignore)
           .accessibilityLabel(focus.wrong.isEmpty ? "Add \(focus.right)" : "You wrote \(focus.wrong); it is \(focus.right)")
         }

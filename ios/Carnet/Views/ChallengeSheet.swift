@@ -381,18 +381,7 @@ private struct CallLine: View {
         .font(.caption.weight(.bold))
         .foregroundStyle(Theme.muted)
         .textCase(.uppercase)
-      HStack(alignment: .firstTextBaseline, spacing: 10) {
-        if !wrong.isEmpty {
-          Text(wrong)
-            .font(Theme.display(24, weight: restored ? 850 : 600, relativeTo: .title3))
-            .foregroundStyle(restored ? Theme.ink : Theme.muted)
-            .strikethrough(!restored, color: Theme.pen)
-        }
-        Text(right.isEmpty ? "remove" : right)
-          .font(Theme.display(24, weight: overturned ? 600 : 850, relativeTo: .title3))
-          .foregroundStyle(overturned ? Theme.muted : Theme.pen)
-          .strikethrough(overturned, color: Theme.ink)
-      }
+      ChangeText(wrong: wrong, right: right, size: 24, relativeTo: .title3, wrongKept: restored, rightWithdrawn: overturned)
     }
     .accessibilityElement(children: .ignore)
     .accessibilityLabel("\(heading): \(wrong.isEmpty ? "add \(right)" : "\(wrong), corrected to \(right)")\(overturned ? ", overturned" : "")")

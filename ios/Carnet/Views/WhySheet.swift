@@ -179,17 +179,7 @@ struct WhySheet: View {
   }
 
   private var change: some View {
-    HStack(alignment: .firstTextBaseline, spacing: 10) {
-      if !card.wrong.isEmpty {
-        Text(card.wrong)
-          .font(Theme.display(24, weight: 600, relativeTo: .title3))
-          .foregroundStyle(Theme.muted)
-          .strikethrough(true, color: Theme.pen)
-      }
-      Text(card.right.isEmpty ? "remove" : card.right)
-        .font(Theme.display(24, weight: 850, relativeTo: .title3))
-        .foregroundStyle(Theme.pen)
-    }
+    ChangeText(wrong: card.wrong, right: card.right, size: 24, relativeTo: .title3)
     .accessibilityElement(children: .ignore)
     .accessibilityLabel(card.wrong.isEmpty ? "Add \(card.right)" : "\(card.wrong), corrected to \(card.right)")
   }
