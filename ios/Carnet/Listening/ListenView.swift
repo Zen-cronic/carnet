@@ -40,9 +40,16 @@ struct ListenView: View {
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("emptyPacks")
           } else {
-            ForEach(library.packs) { pack in
-              NavigationLink(value: ListenRoute.pack(pack.id)) { PackRow(pack: pack) }
-                .buttonStyle(.plain)
+            // One page with a ruled line between packs, like the scene list inside a pack.
+            NotebookPage(margin: false) {
+              VStack(alignment: .leading, spacing: 0) {
+                ForEach(Array(library.packs.enumerated()), id: \.element.id) { n, pack in
+                  NavigationLink(value: ListenRoute.pack(pack.id)) { PackRow(pack: pack) }
+                    .buttonStyle(.plain)
+                    .overlay(alignment: .top) { if n > 0 { Rectangle().fill(Theme.ruling).frame(height: 1) } }
+                }
+              }
+              .padding(.vertical, -6)
             }
           }
           MakePackSection(library: library)
@@ -133,28 +140,30 @@ enum ListenRoute: Hashable {
 struct PackRow: View {
   let pack: ListeningPack
   var body: some View {
-    NotebookPage(margin: false) {
-      HStack(spacing: 12) {
-        VStack(alignment: .leading, spacing: 4) {
-          Text(pack.displayTitle)
-            .font(Theme.display(24, weight: 850, relativeTo: .title2))
-            .foregroundStyle(Theme.ink)
-          if let week = pack.weekSubtitle {
-            Text(week)
-              .font(.subheadline.weight(.semibold))
-              .foregroundStyle(Theme.muted)
-          }
-          // Where packs come from is said once, in the tab's intro and on the pack page, not on every row.
-          Text(pack.summary)
-            .font(.subheadline)
-            .foregroundStyle(Theme.ink)
+    HStack(spacing: 12) {
+      VStack(alignment: .leading, spacing: 4) {
+        // The card-title level, below the page title, so a list of packs doesn't read as a stack of headlines.
+        Text(pack.displayTitle)
+          .font(Theme.display(20, weight: 800, relativeTo: .title3))
+          .foregroundStyle(Theme.ink)
+          .multilineTextAlignment(.leading)
+        if let week = pack.weekSubtitle {
+          Text(week)
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(Theme.muted)
         }
-        Spacer(minLength: 0)
-        Image(systemName: "chevron.right")
-          .font(.subheadline.weight(.semibold))
-          .foregroundStyle(Theme.muted)
+        // Where packs come from is said once, in the tab's intro and on the pack page, not on every row.
+        Text(pack.summary)
+          .font(.subheadline)
+          .foregroundStyle(Theme.ink)
       }
+      Spacer(minLength: 0)
+      Image(systemName: "chevron.right")
+        .font(.subheadline.weight(.semibold))
+        .foregroundStyle(Theme.muted)
     }
+    .padding(.vertical, 14)
+    .contentShape(Rectangle())
     .accessibilityElement(children: .combine)
   }
 }
