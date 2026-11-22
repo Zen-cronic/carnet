@@ -144,12 +144,10 @@ struct PackRow: View {
               .font(.subheadline.weight(.semibold))
               .foregroundStyle(Theme.muted)
           }
+          // Where packs come from is said once, in the tab's intro and on the pack page, not on every row.
           Text(pack.summary)
             .font(.subheadline)
             .foregroundStyle(Theme.ink)
-          Label("Made in the cloud, plays offline", systemImage: "icloud.and.arrow.down")
-            .font(.caption)
-            .foregroundStyle(Theme.muted)
         }
         Spacer(minLength: 0)
         Image(systemName: "chevron.right")
