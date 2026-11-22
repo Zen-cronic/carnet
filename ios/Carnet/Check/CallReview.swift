@@ -352,7 +352,7 @@ enum ReviewCopy {
   static let retry = "Try again"
   /// A challenge whose review failed after its card was gone, in "My mistakes".
   static let unfinishedTitle = "Reviews that couldn't finish"
-  static let unfinished = "The review couldn't finish. Try again."
+  static let unfinished = "The cloud models were busy or turned the review down. The correction is unchanged."
   static let refereeProse = "What the referee wrote (not checked)"
 
   static func title(_ outcome: ReviewDecision.Outcome) -> String {
