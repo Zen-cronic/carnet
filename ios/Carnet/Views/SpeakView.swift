@@ -49,6 +49,7 @@ struct SpeakView: View {
   @State private var seenNotes: [Int: String] = [:]
   @State private var showMistakes = false
   @FocusState private var editorFocused: Bool
+  @Environment(\.dynamicTypeSize) private var typeSize
 
   private var scenario: SpeakScenario { SpeakScenario.all[scenarioIndex % SpeakScenario.all.count] }
   private var trimmed: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -160,10 +161,12 @@ struct SpeakView: View {
           .fixedSize(horizontal: false, vertical: true)
           .padding(.bottom, 6)
         Spacer(minLength: 0)
-        Mascot(mood: mood)
-          .frame(width: 84)
-          .padding(.top, -40)
-          .padding(.bottom, -2)
+        if !typeSize.isAccessibilitySize {
+          Mascot(mood: mood)
+            .frame(width: 84)
+            .padding(.top, -40)
+            .padding(.bottom, -2)
+        }
       }
     }
     .padding(.top, 14)

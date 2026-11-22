@@ -196,11 +196,14 @@ struct ChallengeButton: View {
   @State private var model = ChallengeModel()
   @State private var showing = false
   @State private var detent: PresentationDetent = .medium
+  @Environment(\.dynamicTypeSize) private var typeSize
 
   var body: some View {
     if let context, ChallengeFeature.enabled {
       Button {
         if case .idle = model.phase { model.challenge(ReviewCall(card: card, context: context), mistakeId: mistakeId(context)) }
+        // Full height at the accessibility text sizes, where half a screen holds only the change.
+        if typeSize.isAccessibilitySize { detent = .large }
         showing = true
       } label: {
         Label(label, systemImage: icon)

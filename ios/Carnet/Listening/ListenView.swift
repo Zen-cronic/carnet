@@ -98,7 +98,7 @@ struct ListenView: View {
           .fixedSize(horizontal: false, vertical: true)
           .padding(.bottom, 6)
         Spacer(minLength: 0)
-        if !library.packs.isEmpty {
+        if !library.packs.isEmpty, !typeSize.isAccessibilitySize {
           Mascot(mood: .idle)
             .frame(width: 84)
             .padding(.top, -40)

@@ -43,6 +43,7 @@ struct WhyButton: View {
   @Environment(\.whyContext) private var context
   @State private var model = WhyModel()
   @State private var showing = false
+  @Environment(\.dynamicTypeSize) private var typeSize
 
   var body: some View {
     if let context {
@@ -56,7 +57,8 @@ struct WhyButton: View {
       .accessibilityIdentifier("whyButton")
       .sheet(isPresented: $showing) {
         WhySheet(card: card, context: context, model: model)
-          .presentationDetents([.medium, .large])
+          // Full height at the accessibility text sizes, where half a screen holds only the change.
+          .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.medium, .large])
       }
       #if DEBUG
       .task { await debugAuto(context) }

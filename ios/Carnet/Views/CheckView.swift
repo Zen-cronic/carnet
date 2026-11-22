@@ -18,6 +18,7 @@ struct CheckView: View {
   @State private var showMistakes = false
   /// The "seen before" line for each card of the current result, from the notebook as it was before it.
   @State private var seenNotes: [Int: String] = [:]
+  @Environment(\.dynamicTypeSize) private var typeSize
 
   static let example = "Je pense que tu as pris la bus ce matin."
 
@@ -144,7 +145,10 @@ struct CheckView: View {
         Spacer(minLength: 0)
         // When the mascot has the stage below (empty or asleep), it isn't repeated up here,
         // but its slot stays, so the line above keeps the same width in every state.
-        if onDeviceReady, !showsWaitingScene {
+        if typeSize.isAccessibilitySize {
+          // At the largest text sizes the line gets the full width; the mascot is decoration.
+          EmptyView()
+        } else if onDeviceReady, !showsWaitingScene {
           Mascot(mood: mood)
             .frame(width: 84)
             .padding(.top, -40)

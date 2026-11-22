@@ -8,6 +8,7 @@ struct ResultView: View {
   /// "You wrote this last week too", by card id.
   var seenNotes: [Int: String] = [:]
   @State private var showDetails = false
+  @Environment(\.dynamicTypeSize) private var typeSize
 
   private var p: CheckPresentation { answer.presentation }
 
@@ -23,7 +24,7 @@ struct ResultView: View {
         SourceLine(answer: answer)
           .padding(.bottom, 8)
         Spacer(minLength: 0)
-        if !p.isClean || !p.upheld.isEmpty {
+        if !p.isClean || !p.upheld.isEmpty, !typeSize.isAccessibilitySize {
           Mascot(mood: mood)
             .frame(width: 84)
             .padding(.top, -40)
