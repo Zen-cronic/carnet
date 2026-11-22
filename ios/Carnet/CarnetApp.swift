@@ -67,6 +67,8 @@ struct MainTabs: View {
     }
     // The selected tab takes the red pen, the app's one loud colour.
     .tint(Theme.pen)
+    // The floating tab bar shrinks while the page scrolls down, so it doesn't sit over what is being read.
+    .tabBarMinimizeBehavior(.onScrollDown)
     // Onboarding once, and "Try it" from the Write tab or the last welcome screen.
     .environment(firstRun)
     .fullScreenCover(item: $firstRun.screen) { FirstRunCover(firstRun: firstRun, screen: $0) }
