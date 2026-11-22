@@ -8,6 +8,8 @@ Carnet is for learners preparing for the French exams used in Canada and France:
 
 Carnet checks your French on the phone with Apple's on-device model through Firebase AI Logic. Every grammar fact the model states (noun gender, conjugation, être or avoir) is checked in code against a bundled dictionary before you see it. Long jobs, like reading a month of your mistakes and planning next week, go to Gemini in the cloud through Firebase AI Logic.
 
+![How Carnet checks your French: Apple Foundation Models checks the sentence on the iPhone, a French dictionary in the app confirms, corrects or removes every grammar fact before the screen shows it, and the Challenge review, the weekly plan and the listening packs run in the cloud through Firebase AI Logic](docs/architecture.png)
+
 > Status: early build. Sections marked "pending" are filled in as each part lands.
 
 ## How the work is split: inference mode per feature
@@ -128,7 +130,7 @@ The order above was chosen by a pre-registered test of three orders on the same 
 | `lexicon/` | Build scripts, tests and the generated offline French dictionary |
 | `eval/` | The test sentences, gold labels and the scorer behind the headline number |
 | `firestore/` | Security rules for the mistake notebook and their emulator tests |
-| `docs/` | Architecture notes and screens |
+| `docs/` | The architecture diagram (source `docs/architecture/architecture.html`, rendered by `docs/architecture/render.mjs`), the design direction and screens |
 
 ## Proof table
 

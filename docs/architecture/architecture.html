@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Carnet checks your French</title>
+<!--
+  The architecture diagram. One source, rendered at several sizes by render.mjs:
+  1600x1000 (README), 1800x1200 (Devpost gallery and story) and 1920x1080 (video).
+  Add ?step=N to show only steps 1 to N, for frames that build up the flow.
+  Tokens follow docs/design/DIRECTION.md: desk, page, ink, red pen, and the highlighter
+  only where the dictionary overrules the model.
+-->
+<style>
+  @font-face {
+    font-family: "Gabarito";
+    src: url("../../ios/Carnet/Resources/Fonts/Gabarito-Variable.ttf") format("truetype");
+    font-weight: 400 900;
+  }
+  :root {
+    --desk: #EDEDED; --page: #FFFFFF; --ink: #111111; --muted: #5E5E5E;
+    --pen: #D7261E; --highlighter: #FAC609; --ruling: #E3E3E3;
+    --display: "Gabarito", "Helvetica Neue", Arial, sans-serif;
+    --text: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  }
+  /* 1 rem = 10 px at 1600x1000; everything scales with the frame. */
+  html { font-size: min(1vh, 0.625vw); }
+  html, body { margin: 0; height: 100%; background: var(--desk); color: var(--ink); font-family: var(--text); }
+  body { overflow: hidden; }
+  .frame { position: relative; box-sizing: border-box; width: 100vw; height: 100vh;
+           padding: 4.4rem 5.2rem 3.6rem; display: grid; grid-template-rows: auto 1fr auto auto; gap: 2.2rem; }
+
+  header { display: flex; align-items: flex-end; justify-content: space-between; gap: 3rem; }
+  h1 { font: 900 5.2rem/0.95 var(--display); margin: 0; letter-spacing: -0.02em; }
+  .sub { font: 500 2rem/1.3 var(--text); color: var(--muted); margin: 1rem 0 0; max-width: 92rem; }
+  .legend { display: flex; flex-direction: column; gap: 0.9rem; font: 600 1.6rem/1.2 var(--text); white-space: nowrap; }
+  .legend span { display: flex; align-items: center; gap: 0.9rem; }
+
+  .lanes { display: grid; grid-template-rows: 1.6fr 1fr; gap: 4.6rem; min-height: 0; }
+  .lane { position: relative; background: var(--page); border-radius: 1.8rem; padding: 2rem 2.4rem 2rem 4.8rem; min-height: 0;
+          display: grid; grid-template-rows: auto 1fr; gap: 1.4rem; }
+  /* The notebook's red margin line. */
+  .lane::before { content: ""; position: absolute; left: 2.6rem; top: 0; bottom: 0; width: 0.3rem; background: var(--pen); opacity: .85; }
+  .lane.cloud { background: transparent; border: 0.3rem dashed var(--ink); grid-template-rows: 1fr auto; }
+  .lane.cloud::before { display: none; }
+  .lane.cloud { padding-left: 4.8rem; }
+  .lane-title { display: flex; align-items: center; gap: 1.2rem; font: 800 2.4rem/1 var(--display); }
+  .lane-title small { font: 600 1.6rem/1 var(--text); color: var(--muted); }
+
+  .grid-device { display: grid; grid-template-columns: 1fr 1.05fr 1.15fr 1.2fr; grid-template-rows: repeat(3, 1fr);
+                 column-gap: 4.2rem; row-gap: 1.4rem; min-height: 0; }
+  .grid-cloud { display: grid; grid-template-columns: 1fr 1.05fr 1.15fr 1.2fr; column-gap: 4.2rem; min-height: 0; }
+
+  .box { position: relative; border: 0.25rem solid var(--ink); border-radius: 1.4rem; background: var(--page);
+         padding: 1.2rem 1.5rem; display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; min-height: 0; }
+  .lane.cloud .box { background: var(--desk); }
+  .box .t { display: flex; align-items: center; gap: 1rem; font: 800 2.1rem/1.05 var(--display); }
+  .box p { margin: 0; font: 500 1.55rem/1.3 var(--text); }
+  .box .m { font: 600 1.4rem/1.25 var(--text); color: var(--muted); }
+  .box.gate { border-width: 0.45rem; }
+  .box.screen { border-color: var(--pen); }
+  .num { flex: none; display: inline-grid; place-items: center; width: 2.8rem; height: 2.8rem; border-radius: 50%;
+         background: var(--ink); color: var(--page); font: 800 1.5rem/1 var(--display); }
+  svg.i { flex: none; width: 2.8rem; height: 2.8rem; fill: none; stroke: var(--ink); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Where code decides: a red-pen stamp. */
+  .stamp { display: inline-flex; align-self: flex-start; align-items: center; gap: 0.6rem; margin-top: 0.3rem;
+           border: 0.22rem solid var(--pen); color: var(--pen); border-radius: 0.7rem; padding: 0.35rem 0.8rem;
+           font: 800 1.35rem/1 var(--display); letter-spacing: 0.04em; text-transform: uppercase; }
+  .stamp::before { content: ""; width: 1.1rem; height: 1.1rem; background: var(--pen); transform: rotate(45deg); border-radius: 0.15rem; }
+  .hl { background: var(--highlighter); padding: 0 0.4rem; border-radius: 0.3rem; }
+  .strike { color: var(--pen); text-decoration: line-through; text-decoration-thickness: 0.2rem; }
+  .fix { color: var(--pen); font-weight: 700; }
+  .fr { font-family: var(--display); font-weight: 700; }
+
+  .span-rows { grid-row: 1 / span 3; }
+
+  .strip { display: grid; grid-template-columns: auto repeat(5, 1fr); gap: 1.4rem; align-items: stretch; }
+  .strip .label { font: 800 1.9rem/1.1 var(--display); align-self: center; padding-right: 0.6rem; }
+  .chip { border: 0.22rem solid var(--ink); border-radius: 1.2rem; background: var(--page); padding: 0.9rem 1.2rem;
+          display: flex; align-items: center; gap: 1rem; }
+  .chip b { display: block; font: 800 1.65rem/1.1 var(--display); }
+  .chip span { display: block; font: 500 1.3rem/1.25 var(--text); color: var(--muted); }
+
+  footer { display: flex; justify-content: space-between; font: 500 1.45rem/1.3 var(--text); color: var(--muted); }
+
+  svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .wire { fill: none; stroke: var(--ink); stroke-width: 2.6; }
+  .wire.cloudwire { stroke-dasharray: 9 7; }
+  .wire-label { font: 700 1.45rem/1 -apple-system, "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+  .wire-label-bg { fill: var(--desk); }
+
+  [data-step].hidden { visibility: hidden; }
+</style>
+</head>
+<body>
+<div class="frame" id="frame">
+  <header>
+    <div>
+      <h1>How Carnet checks your French</h1>
+      <p class="sub">Your writing is checked on the iPhone, with no signal. Big jobs go to the cloud through Firebase AI Logic. Every grammar fact any model states goes through the dictionary before you see it.</p>
+    </div>
+    <div class="legend">
+      <span><span class="stamp" style="margin:0">Code decides</span></span>
+      <span><span class="hl">Highlighter</span>&nbsp;the dictionary overruled the model</span>
+    </div>
+  </header>
+
+  <div class="lanes">
+    <!-- On the iPhone -->
+    <section class="lane" id="devicelane">
+      <div class="lane-title">
+        <svg class="i" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 5h3"/></svg>
+        On your iPhone <small>works in airplane mode</small>
+      </div>
+      <div class="grid-device">
+        <!-- Column 1: what goes in -->
+        <div class="box" id="write" data-step="1" style="grid-column:1;grid-row:1">
+          <div class="t"><span class="num">1</span>Write</div>
+          <p class="fr">Je pense que tu as pris <span class="strike">la</span> <span class="fix">le</span> bus ce matin.</p>
+        </div>
+        <div class="box" id="speak" data-step="4" style="grid-column:1;grid-row:2">
+          <div class="t">
+            <svg class="i" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v4"/></svg>Speak</div>
+          <p>SpeechTranscriber hears you in Canadian French</p>
+        </div>
+        <div class="box" id="listen" data-step="4" style="grid-column:1;grid-row:3">
+          <div class="t">
+            <svg class="i" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="7" rx="1.5"/></svg>Listen</div>
+          <p>Offline packs: scenes, audio, questions</p>
+        </div>
+
+        <!-- Column 2: the model on the phone -->
+        <div class="box" id="afm" data-step="1" style="grid-column:2;grid-row:1 / span 2">
+          <div class="t"><span class="num">2</span>Apple Foundation Models</div>
+          <p>Checks the sentence on the phone, through Firebase AI Logic</p>
+          <p class="m">No Apple Intelligence? The check goes to gemini-3.5-flash-lite in the cloud.</p>
+          <span class="stamp">Code picks the route</span>
+        </div>
+        <div class="box" id="measure" data-step="4" style="grid-column:2;grid-row:3">
+          <div class="t">
+            <svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Counted in code</div>
+          <p>Questions, tu or vous, pace. Answers graded</p>
+        </div>
+
+        <!-- Column 3: the dictionary gate -->
+        <div class="box gate span-rows" id="gate" data-step="2" style="grid-column:3">
+          <div class="t"><span class="num">3</span>
+            <svg class="i" viewBox="0 0 24 24"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H19v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H19v-3"/><path d="M8 7.5h7M8 11h5"/></svg>Dictionary gate</div>
+          <p>Every gender, verb form and être or avoir the model states is looked up in a French dictionary bundled in the app.</p>
+          <p><b>Confirmed</b> stays. <b>Wrong</b> is corrected or removed. A change that rests on a wrong fact is turned down.</p>
+          <span class="stamp">Code decides</span>
+        </div>
+
+        <!-- Column 4: the screen -->
+        <div class="box screen span-rows" id="screen" data-step="3" style="grid-column:4">
+          <div class="t"><span class="num">4</span>Your screen</div>
+          <p><b>bus is masculine</b><br><span class="m">Looked up in the French dictionary</span></p>
+          <p><b>Your words were right</b><br><span class="fr">la salle</span> <span class="hl">salle is feminine</span><br><span class="m">The model said masculine.</span></p>
+          <p class="m">Every result says where it ran and which model answered.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- In the cloud -->
+    <section class="lane cloud" id="cloudlane">
+
+      <div class="grid-cloud">
+        <div class="box" id="scenes" data-step="7">
+          <div class="t">
+            <svg class="i" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5L9 20H4v-5z"/><path d="M12.5 6.5l5 5"/></svg>Pack writing</div>
+          <p>gemini-4-hydrogen writes six everyday Canadian scenes with exam questions</p>
+        </div>
+        <div class="box" id="tts" data-step="7">
+          <div class="t">
+            <svg class="i" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l5 4v-13l-5 4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>Gemini TTS</div>
+          <p>gemini-3.8-flash-tts voices them in Canadian French</p>
+        </div>
+        <div class="box" id="review" data-step="5">
+          <div class="t">
+            <svg class="i" viewBox="0 0 24 24"><path d="M5 21V4M5 4.5h12l-2.5 4 2.5 4H5"/></svg>Challenge review</div>
+          <p>gemini-3.5-flash-lite reviews the phone's correction; gemini-4-hydrogen gives a second opinion</p>
+          <p class="m">Correction upheld or overturned</p>
+        </div>
+        <div class="box" id="plan" data-step="6">
+          <div class="t">
+            <svg class="i" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>Weekly plan</div>
+          <p>gemini-4-hydrogen reads a month of your notebook. Code checks every focus, count and fact</p>
+          <span class="stamp">Code decides</span>
+        </div>
+      </div>
+    <div class="lane-title">
+        <svg class="i" viewBox="0 0 24 24"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.75 4.75 0 0 0 7 18.5z"/></svg>
+        In the cloud, through Firebase AI Logic <small>needs a signal</small>
+      </div>
+    </section>
+  </div>
+
+  <!-- Firebase around it -->
+  <div class="strip" data-step="8">
+    <div class="label">Also Firebase</div>
+    <div class="chip">
+      <svg class="i" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></svg>
+      <div><b>Cloud Firestore</b><span>Mistake notebook, offline first</span></div></div>
+    <div class="chip">
+      <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+      <div><b>Authentication</b><span>Anonymous; signed in before every cloud call</span></div></div>
+    <div class="chip">
+      <svg class="i" viewBox="0 0 24 24"><path d="M12 2.5l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+      <div><b>App Check</b><span>App Attest in Release builds</span></div></div>
+    <div class="chip">
+      <svg class="i" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      <div><b>Remote Config</b><span>Cloud model names, no app update</span></div></div>
+    <div class="chip">
+      <svg class="i" viewBox="0 0 24 24"><path d="M3.5 16a8.5 8.5 0 1 1 17 0"/><path d="M12 16l4-5"/></svg>
+      <div><b>Performance</b><span>A trace on every AI call, phone and cloud</span></div></div>
+  </div>
+
+  <footer>
+    <span>Apple's on-device model and Gemini both run through Firebase AI Logic (firebase-ios-sdk 12.19.3).</span>
+    <span>Carnet · iOS</span>
+  </footer>
+
+  <svg class="wires" id="wires" aria-hidden="true"></svg>
+</div>
+
+<script>
+  const step = Number(new URLSearchParams(location.search).get("step")) || 99;
+  for (const el of document.querySelectorAll("[data-step]")) {
+    if (Number(el.dataset.step) > step) el.classList.add("hidden");
+  }
+  const shown = (id) => { const el = document.getElementById(id); return el && !el.classList.contains("hidden"); };
+
+  // Wires: [from, to, fromSide, toSide, label, dashed, minStep]
+  const wires = [
+    ["write", "afm", "right", "left"],
+    ["speak", "afm", "right", "left"],
+    ["listen", "measure", "right", "left"],
+    ["afm", "gate", "right", "left"],
+    ["measure", "gate", "right", "left"],
+    ["gate", "screen", "right", "left"],
+    ["scenes", "tts", "right", "left"],
+    ["tts", "listen", "up", "", "saved on the phone, plays offline", true],
+    ["review", "gate", "up", "", "Challenge: the dictionary decides", true, true],
+    ["plan", "screen", "up", "", "Plan my week", true],
+  ];
+
+  function anchor(el, side, frameBox) {
+    const r = el.getBoundingClientRect();
+    const x = r.left - frameBox.left, y = r.top - frameBox.top;
+    if (side === "right") return [x + r.width, y + r.height / 2];
+    if (side === "left") return [x, y + r.height / 2];
+    if (side === "top") return [x + r.width / 2, y];
+    return [x + r.width / 2, y + r.height];
+  }
+
+  function draw() {
+    const svg = document.getElementById("wires");
+    const frame = document.getElementById("frame").getBoundingClientRect();
+    svg.setAttribute("viewBox", `0 0 ${frame.width} ${frame.height}`);
+    const ns = "http://www.w3.org/2000/svg";
+    svg.innerHTML = `<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111111"/></marker></defs>`;
+    const labels = [];
+    const rel = (el) => { const r = el.getBoundingClientRect(); return { l: r.left - frame.left, t: r.top - frame.top, r: r.right - frame.left, b: r.bottom - frame.top }; };
+    for (const [from, to, fs, ts, label, dashed, both] of wires) {
+      if (!shown(from) || !shown(to)) continue;
+      const a = rel(document.getElementById(from)), b = rel(document.getElementById(to));
+      let d;
+      if (fs === "right") {
+        const x1 = a.r, y1 = (a.t + a.b) / 2, x2 = b.l, y2 = (b.t + b.b) / 2, mx = (x1 + x2) / 2;
+        d = `M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2 - 3} ${y2}`;
+      } else {
+        // Up from a cloud box to the box above it, straight where the two overlap.
+        const lo = Math.max(a.l, b.l), hi = Math.min(a.r, b.r);
+        const x = lo < hi ? (lo + hi) / 2 : null;
+        const y1 = a.t, y2 = b.b;
+        const gapY = (rel(document.getElementById("devicelane")).b + rel(document.getElementById("cloudlane")).t) / 2;
+        if (x !== null) d = `M${x} ${y1 - 3} L${x} ${y2 + 3}`;
+        else {
+          const x1 = (a.l + a.r) / 2, x2 = (b.l + b.r) / 2;
+          d = `M${x1} ${y1 - 3} L${x1} ${gapY} L${x2} ${gapY} L${x2} ${y2 + 3}`;
+        }
+        if (label) labels.push([label, x ?? ((a.l + a.r) / 2 + (b.l + b.r) / 2) / 2, gapY]);
+      }
+      const p = document.createElementNS(ns, "path");
+      p.setAttribute("d", d);
+      p.setAttribute("class", "wire" + (dashed ? " cloudwire" : ""));
+      p.setAttribute("marker-end", "url(#arrow)");
+      if (both) p.setAttribute("marker-start", "url(#arrow)");
+      svg.appendChild(p);
+    }
+    for (const [text, x, y] of labels) {
+      const t = document.createElementNS(ns, "text");
+      t.setAttribute("class", "wire-label");
+      t.setAttribute("x", x); t.setAttribute("y", y + 5); t.setAttribute("text-anchor", "middle");
+      t.textContent = text;
+      svg.appendChild(t);
+      const bb = t.getBBox();
+      const bg = document.createElementNS(ns, "rect");
+      bg.setAttribute("class", "wire-label-bg");
+      bg.setAttribute("x", bb.x - 6); bg.setAttribute("y", bb.y - 3);
+      bg.setAttribute("width", bb.width + 12); bg.setAttribute("height", bb.height + 6); bg.setAttribute("rx", 5);
+      svg.insertBefore(bg, t);
+    }
+    document.body.dataset.ready = "1";
+  }
+  document.fonts.ready.then(() => requestAnimationFrame(draw));
+</script>
+</body>
+</html>
