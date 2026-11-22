@@ -406,7 +406,7 @@ struct ReviewVerdictView: View {
                 Image(systemName: ReviewCopy.icon(d.outcome)).fontWeight(.heavy)
               }
               // 26 pt keeps "Correction overturned" and its icon on one line on a 6.3 inch iPhone.
-              .font(Theme.display(26, relativeTo: .title2))
+              .displayFont(26, relativeTo: .title2)
               // Ink for every outcome: red marks only what was wrong, and an overturned correction is the learner's win.
               .foregroundStyle(Theme.ink)
               .accessibilityIdentifier("challengeOutcome")
@@ -422,7 +422,7 @@ struct ReviewVerdictView: View {
                 .foregroundStyle(Theme.muted)
                 .textCase(.uppercase)
               Text(d.settled.isEmpty ? "remove" : d.settled)
-                .font(Theme.display(24, weight: 850, relativeTo: .title3))
+                .displayFont(24, weight: 850, relativeTo: .title3)
                 .foregroundStyle(Theme.ink)
                 .accessibilityIdentifier("challengeSettled")
             }

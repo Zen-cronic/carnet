@@ -152,7 +152,7 @@ struct SpeakView: View {
   private var header: some View {
     VStack(alignment: .leading, spacing: 6) {
       Text("Ask the questions")
-        .font(Theme.display(34))
+        .displayFont(34)
         .foregroundStyle(Theme.ink)
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityAddTraits(.isHeader)
@@ -442,7 +442,7 @@ struct ScenarioCard: View {
           }
         }
         Text(scenario.title)
-          .font(Theme.display(22, weight: 800, relativeTo: .title3))
+          .displayFont(22, weight: 800, relativeTo: .title3)
           .foregroundStyle(Theme.ink)
           .fixedSize(horizontal: false, vertical: true)
           .accessibilityIdentifier("scenarioTitle")
@@ -592,7 +592,7 @@ struct SpokenFeedback: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 14) {
       Text(r.questions.count == 1 ? "1 question asked" : "\(r.questions.count) questions asked")
-        .font(Theme.display(34))
+        .displayFont(34)
         .foregroundStyle(Theme.ink)
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityAddTraits(.isHeader)
@@ -621,7 +621,7 @@ struct SpokenFeedback: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 Text("\(r.count(form))")
-                  .font(Theme.display(26, weight: 850, relativeTo: .title2))
+                  .displayFont(26, weight: 850, relativeTo: .title2)
                   .foregroundStyle(Theme.ink)
               }
               .padding(.vertical, 9)
@@ -738,7 +738,7 @@ struct MeasureLine: View {
             .foregroundStyle(mark == .tick ? Theme.ink : Theme.pen)
         }
         Text(value)
-          .font(Theme.display(20, weight: 800, relativeTo: .title3))
+          .displayFont(20, weight: 800, relativeTo: .title3)
           .foregroundStyle(Theme.ink)
           .fixedSize(horizontal: false, vertical: true)
       }
@@ -762,7 +762,7 @@ struct QuestionRow: View {
   var body: some View {
     HStack(alignment: .firstTextBaseline, spacing: 10) {
       Text("\(number)")
-        .font(Theme.display(17, weight: 850, relativeTo: .body))
+        .displayFont(17, weight: 850, relativeTo: .body)
         .foregroundStyle(Theme.muted)
         .frame(width: 18, alignment: .trailing)
       VStack(alignment: .leading, spacing: 3) {

@@ -68,7 +68,7 @@ struct OnboardingView: View {
   private var topBar: some View {
     HStack(spacing: 10) {
       Text("Carnet")
-        .font(Theme.display(22, relativeTo: .headline))
+        .displayFont(22, relativeTo: .headline)
         .foregroundStyle(Theme.ink)
         .accessibilityAddTraits(.isHeader)
       Spacer()
@@ -152,7 +152,7 @@ struct OnboardingView: View {
       SectionCaption("Where your French is checked")
       HStack(alignment: .bottom, spacing: 12) {
         Text(device.headline)
-          .font(Theme.display(30))
+          .displayFont(30)
           .foregroundStyle(Theme.ink)
           .fixedSize(horizontal: false, vertical: true)
           .accessibilityIdentifier("deviceHeadline")
@@ -228,7 +228,7 @@ private struct PageTitle: View {
     HStack(alignment: .bottom, spacing: 12) {
       VStack(alignment: .leading, spacing: 8) {
         Text(title)
-          .font(Theme.display(32))
+          .displayFont(32)
           .foregroundStyle(Theme.ink)
           .fixedSize(horizontal: false, vertical: true)
           .accessibilityAddTraits(.isHeader)
@@ -283,7 +283,7 @@ private struct ChoiceRow: View {
         if compact {
           HStack(alignment: .firstTextBaseline, spacing: 10) {
             Text(title)
-              .font(Theme.display(19, weight: 800, relativeTo: .headline))
+              .displayFont(19, weight: 800, relativeTo: .headline)
               .foregroundStyle(Theme.ink)
               .frame(width: 30, alignment: .leading)
             Text(detail)
@@ -294,7 +294,7 @@ private struct ChoiceRow: View {
         } else {
           VStack(alignment: .leading, spacing: 3) {
             Text(title)
-              .font(Theme.display(19, weight: 800, relativeTo: .headline))
+              .displayFont(19, weight: 800, relativeTo: .headline)
               .foregroundStyle(Theme.ink)
             Text(detail)
               .font(.footnote)

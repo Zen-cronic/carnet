@@ -28,7 +28,7 @@ struct ListenView: View {
                 Mascot(mood: .idle)
                   .frame(width: 110)
                 Text("No listening pack yet")
-                  .font(Theme.display(24, relativeTo: .title2))
+                  .displayFont(24, relativeTo: .title2)
                   .foregroundStyle(Theme.ink)
                 Text("Make this week's pack while you're online. It plays with no signal afterwards.")
                   .font(.subheadline)
@@ -94,7 +94,7 @@ struct ListenView: View {
   private var header: some View {
     VStack(alignment: .leading, spacing: 6) {
       Text("Listen to French")
-        .font(Theme.display(34))
+        .displayFont(34)
         .foregroundStyle(Theme.ink)
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityAddTraits(.isHeader)
@@ -144,7 +144,7 @@ struct PackRow: View {
       VStack(alignment: .leading, spacing: 4) {
         // The card-title level, below the page title, so a list of packs doesn't read as a stack of headlines.
         Text(pack.displayTitle)
-          .font(Theme.display(20, weight: 800, relativeTo: .title3))
+          .displayFont(20, weight: 800, relativeTo: .title3)
           .foregroundStyle(Theme.ink)
           .multilineTextAlignment(.leading)
         if let week = pack.weekSubtitle {

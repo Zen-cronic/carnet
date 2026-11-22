@@ -39,12 +39,22 @@ enum Theme {
 
   // Type: Gabarito (SIL Open Font License, bundled) for display and the quoted sentence;
   // the system text face for running English so Dynamic Type and accents stay native.
+  //
+  // A Gabarito `Font` is a fixed-size UIFont, so SwiftUI does not rescale it when the text size changes.
+  // Views set it with `.displayFont(…)`, which reads the view's Dynamic Type size: the text follows a
+  // change made while the screen is open, and a `.dynamicTypeSize(…)` limit on a part of the screen.
+  // Code that builds a font outside a view modifier (an AttributedString run) passes `typeSize` itself.
 
-  static func display(_ size: CGFloat, weight: CGFloat = 900, relativeTo style: Font.TextStyle = .largeTitle) -> Font {
-    Font(gabarito(size: size, weight: weight, style: style.uiKit))
+  static func display(_ size: CGFloat, weight: CGFloat = 900, relativeTo style: Font.TextStyle = .largeTitle, typeSize: DynamicTypeSize? = nil) -> Font {
+    Font(gabarito(size: size, weight: weight, style: style.uiKit, typeSize: typeSize))
   }
 
-  private static func gabarito(size: CGFloat, weight: CGFloat, style: UIFont.TextStyle) -> UIFont {
+  /// The point size Gabarito gets at a Dynamic Type size (for tests).
+  static func displayPointSize(_ size: CGFloat, relativeTo style: Font.TextStyle, typeSize: DynamicTypeSize) -> CGFloat {
+    gabarito(size: size, weight: 900, style: style.uiKit, typeSize: typeSize).pointSize
+  }
+
+  private static func gabarito(size: CGFloat, weight: CGFloat, style: UIFont.TextStyle, typeSize: DynamicTypeSize? = nil) -> UIFont {
     registerFonts
     let wght = 0x7767_6874 // 'wght'
     let descriptor = UIFontDescriptor(fontAttributes: [
@@ -52,7 +62,10 @@ enum Theme {
       UIFontDescriptor.AttributeName(rawValue: kCTFontVariationAttribute as String): [wght: weight],
     ])
     let base = UIFont(descriptor: descriptor, size: size)
-    return UIFontMetrics(forTextStyle: style).scaledFont(for: base)
+    let metrics = UIFontMetrics(forTextStyle: style)
+    guard let typeSize else { return metrics.scaledFont(for: base) }
+    let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(typeSize))
+    return metrics.scaledFont(for: base, compatibleWith: traits)
   }
 
   /// Navigation bar titles in Gabarito and ink, for every screen that shows one (the Listen tab, Measure).
@@ -150,5 +163,24 @@ struct NotebookPage<Content: View>: View {
         }
       }
       .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+  }
+}
+
+/// Gabarito at a size that follows the view's Dynamic Type size (see `Theme.display`).
+struct DisplayFont: ViewModifier {
+  let size: CGFloat
+  let weight: CGFloat
+  let style: Font.TextStyle
+  @Environment(\.dynamicTypeSize) private var typeSize
+
+  func body(content: Content) -> some View {
+    content.font(Theme.display(size, weight: weight, relativeTo: style, typeSize: typeSize))
+  }
+}
+
+extension View {
+  /// Sets Gabarito, scaled for this view's Dynamic Type size and updated when it changes.
+  func displayFont(_ size: CGFloat, weight: CGFloat = 900, relativeTo style: Font.TextStyle = .largeTitle) -> some View {
+    modifier(DisplayFont(size: size, weight: weight, style: style))
   }
 }

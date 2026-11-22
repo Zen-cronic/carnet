@@ -136,7 +136,7 @@ struct CheckView: View {
   private var header: some View {
     VStack(alignment: .leading, spacing: 6) {
       Text("Check your French")
-        .font(Theme.display(34))
+        .displayFont(34)
         .foregroundStyle(Theme.ink)
         .fixedSize(horizontal: false, vertical: true)
       HStack(alignment: .bottom, spacing: 12) {
@@ -405,7 +405,7 @@ struct CarnetHeader: View {
 
   private var wordmark: some View {
     Text("Carnet")
-      .font(Theme.display(22, relativeTo: .headline))
+      .displayFont(22, relativeTo: .headline)
       .foregroundStyle(Theme.ink)
       .accessibilityAddTraits(.isHeader)
     #if DEBUG

@@ -97,7 +97,7 @@ struct MistakesView: View {
   private var summary: some View {
     VStack(alignment: .leading, spacing: 6) {
       Text(total == 1 ? "1 mistake noted" : "\(total) mistakes noted")
-        .font(Theme.display(32))
+        .displayFont(32)
         .foregroundStyle(Theme.ink)
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityAddTraits(.isHeader)
@@ -112,7 +112,7 @@ struct MistakesView: View {
   private var empty: some View {
     VStack(alignment: .leading, spacing: 10) {
       Text("Nothing noted yet")
-        .font(Theme.display(32))
+        .displayFont(32)
         .foregroundStyle(Theme.ink)
         .accessibilityAddTraits(.isHeader)
       Text("Each fix from a check, each listening question you miss and each line you ask about is noted here, with how often it comes back.")
@@ -131,7 +131,7 @@ struct MistakesView: View {
     VStack(alignment: .leading, spacing: 8) {
       HStack(alignment: .firstTextBaseline) {
         Text(rule.title)
-          .font(Theme.display(20, weight: 800, relativeTo: .title3))
+          .displayFont(20, weight: 800, relativeTo: .title3)
           .foregroundStyle(Theme.ink)
           .accessibilityAddTraits(.isHeader)
         Spacer(minLength: 8)
@@ -158,7 +158,7 @@ struct MistakesView: View {
   private var unfinishedSection: some View {
     VStack(alignment: .leading, spacing: 8) {
       Text(ReviewCopy.unfinishedTitle)
-        .font(Theme.display(20, weight: 800, relativeTo: .title3))
+        .displayFont(20, weight: 800, relativeTo: .title3)
         .foregroundStyle(Theme.ink)
         .accessibilityAddTraits(.isHeader)
         .padding(.top, 6)
@@ -179,7 +179,7 @@ struct MistakesView: View {
   private var overturnedSection: some View {
     VStack(alignment: .leading, spacing: 8) {
       Text("You were right")
-        .font(Theme.display(20, weight: 800, relativeTo: .title3))
+        .displayFont(20, weight: 800, relativeTo: .title3)
         .foregroundStyle(Theme.ink)
         .padding(.top, 6)
       Text("A challenge review put your own words back, so these don't count.")
@@ -266,7 +266,7 @@ struct MistakeRow: View {
       .frame(maxWidth: .infinity, alignment: .leading)
       VStack(spacing: 0) {
         Text("\(entry.count)")
-          .font(Theme.display(26, relativeTo: .title2))
+          .displayFont(26, relativeTo: .title2)
           .foregroundStyle(Theme.ink)
         Text(entry.count == 1 ? "time" : "times")
           .font(.caption2.weight(.semibold))
@@ -283,7 +283,7 @@ struct MistakeRow: View {
   @ViewBuilder private var change: some View {
     if entry.wrong.isEmpty, entry.right.isEmpty {
       Text(entry.sentence)
-        .font(Theme.display(17, weight: 700, relativeTo: .body))
+        .displayFont(17, weight: 700, relativeTo: .body)
         .foregroundStyle(Theme.ink)
         .fixedSize(horizontal: false, vertical: true)
     } else {

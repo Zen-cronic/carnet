@@ -15,7 +15,7 @@ struct ResultView: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 14) {
       Text(p.isClean ? (p.upheld.isEmpty ? "Nothing flagged" : "Nothing to fix") : (p.cards.count == 1 ? "1 thing to fix" : "\(p.cards.count) things to fix"))
-        .font(Theme.display(34))
+        .displayFont(34)
         .foregroundStyle(Theme.ink)
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityAddTraits(.isHeader)
@@ -152,10 +152,11 @@ struct SourceLine: View {
 /// The learner's words in blue ink; each change struck through in red with the fix written beside it.
 struct MarkedSentence: View {
   let runs: [CheckPresentation.Run]
+  @Environment(\.dynamicTypeSize) private var typeSize
 
   var body: some View {
     Text(attributed)
-      .font(Theme.display(23, weight: 560, relativeTo: .title2))
+      .displayFont(23, weight: 560, relativeTo: .title2)
       .lineSpacing(1)
       .fixedSize(horizontal: false, vertical: true)
       .accessibilityLabel(spoken)
@@ -185,7 +186,7 @@ struct MarkedSentence: View {
         }
         var r = AttributedString(right)
         r.foregroundColor = Theme.pen
-        r.font = Theme.display(23, weight: 800, relativeTo: .title2)
+        r.font = Theme.display(23, weight: 800, relativeTo: .title2, typeSize: typeSize)
         out += r
       }
     }
@@ -215,6 +216,7 @@ struct ChangeText: View {
   var wrongKept = false
   /// The fix was taken back: muted and struck in ink, not red.
   var rightWithdrawn = false
+  @Environment(\.dynamicTypeSize) private var typeSize
 
   var body: some View {
     Text(attributed)
@@ -225,14 +227,14 @@ struct ChangeText: View {
     var out = AttributedString()
     if !wrong.isEmpty {
       var w = AttributedString(wrong)
-      w.font = Theme.display(size, weight: wrongKept ? 850 : 600, relativeTo: relativeTo)
+      w.font = Theme.display(size, weight: wrongKept ? 850 : 600, relativeTo: relativeTo, typeSize: typeSize)
       w.foregroundColor = wrongKept ? Theme.ink : Theme.muted
       if !wrongKept { w.strikethroughStyle = Text.LineStyle(pattern: .solid, color: Theme.pen) }
       out += w
       out += AttributedString("  ")
     }
     var r = AttributedString(right.isEmpty ? "remove" : right)
-    r.font = Theme.display(size, weight: rightWithdrawn ? 600 : 850, relativeTo: relativeTo)
+    r.font = Theme.display(size, weight: rightWithdrawn ? 600 : 850, relativeTo: relativeTo, typeSize: typeSize)
     r.foregroundColor = rightWithdrawn ? Theme.muted : Theme.pen
     if rightWithdrawn { r.strikethroughStyle = Text.LineStyle(pattern: .solid, color: Theme.ink) }
     out += r
@@ -331,14 +333,14 @@ struct UpheldCard: View {
     NotebookPage(margin: false) {
       VStack(alignment: .leading, spacing: 10) {
         Text("Your words were right")
-          .font(Theme.display(20, weight: 850, relativeTo: .title3))
+          .displayFont(20, weight: 850, relativeTo: .title3)
           .foregroundStyle(Theme.ink)
           .fixedSize(horizontal: false, vertical: true)
         // The learner's words in ink; the model's change struck through.
         ChangeText(wrong: item.words, right: item.rejected, wrongKept: true, rightWithdrawn: true)
         VStack(alignment: .leading, spacing: 4) {
           Text(item.fact.text)
-            .font(Theme.display(22, weight: 800, relativeTo: .title3))
+            .displayFont(22, weight: 800, relativeTo: .title3)
             .foregroundStyle(Theme.onHighlighter)
             .padding(.horizontal, 4)
             .background(Theme.highlighter, in: RoundedRectangle(cornerRadius: 3))
@@ -392,11 +394,12 @@ struct FactRow: View {
   let fact: CheckPresentation.FactLine
   /// On a result card the fact is the reason for the change, so it is the largest text on the card.
   var prominent = false
+  @Environment(\.dynamicTypeSize) private var typeSize
 
   var body: some View {
     VStack(alignment: .leading, spacing: 4) {
       Text(fact.text)
-        .font(prominent ? Theme.display(22, weight: 800, relativeTo: .title3) : .headline)
+        .font(prominent ? Theme.display(22, weight: 800, relativeTo: .title3, typeSize: typeSize) : .headline)
         .foregroundStyle(fact.status.isCorrection ? Theme.onHighlighter : Theme.ink)
         .padding(.horizontal, fact.status.isCorrection ? 4 : 0)
         .background(fact.status.isCorrection ? Theme.highlighter : .clear, in: RoundedRectangle(cornerRadius: 3))

@@ -32,7 +32,7 @@ struct TryItView: View {
               .foregroundStyle(Theme.muted)
               .textCase(.uppercase)
             Text(step.title)
-              .font(Theme.display(30))
+              .displayFont(30)
               .foregroundStyle(Theme.ink)
               .fixedSize(horizontal: false, vertical: true)
               .accessibilityAddTraits(.isHeader)
@@ -95,7 +95,7 @@ struct TryItView: View {
   private var topBar: some View {
     HStack {
       Text("Try Carnet")
-        .font(Theme.display(22, relativeTo: .headline))
+        .displayFont(22, relativeTo: .headline)
         .foregroundStyle(Theme.ink)
       Spacer()
       Button("Close", action: onClose)
@@ -380,7 +380,7 @@ struct FrenchCard: View {
             .textCase(.uppercase)
         }
         Text(french)
-          .font(Theme.display(22, weight: 700, relativeTo: .title3))
+          .displayFont(22, weight: 700, relativeTo: .title3)
           .foregroundStyle(Theme.ink)
           .fixedSize(horizontal: false, vertical: true)
           .environment(\.locale, Locale(identifier: "fr-CA"))

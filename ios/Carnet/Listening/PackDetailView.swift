@@ -36,7 +36,7 @@ struct PackDetailView: View {
                     .foregroundStyle(Theme.ink)
                   VStack(alignment: .leading, spacing: 2) {
                     Text(scene.title)
-                      .font(Theme.display(18, weight: 750, relativeTo: .body))
+                      .displayFont(18, weight: 750, relativeTo: .body)
                       .foregroundStyle(Theme.ink)
                       .multilineTextAlignment(.leading)
                     Text(scene.audio.map { "\(SceneView.clock($0.seconds)), \(scene.questions.count) questions" } ?? "Transcript only, \(scene.questions.count) questions")

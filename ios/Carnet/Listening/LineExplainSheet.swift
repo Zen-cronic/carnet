@@ -16,7 +16,7 @@ struct LineExplainSheet: View {
       ScrollView {
         VStack(alignment: .leading, spacing: 14) {
           Text(line)
-            .font(Theme.display(22, weight: 700, relativeTo: .title3))
+            .displayFont(22, weight: 700, relativeTo: .title3)
             .foregroundStyle(Theme.ink)
             .fixedSize(horizontal: false, vertical: true)
           if let outcome {
