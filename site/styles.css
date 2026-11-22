@@ -239,33 +239,59 @@ section { scroll-margin-top: 12px; }
 .proof-links p { margin: 0; font-size: 17px; }
 .link-row { display: flex; flex-wrap: wrap; gap: 10px; }
 
-/* Features: one row per place in the app, screens laid on a notebook page */
-.features { display: grid; gap: 80px; }
-.feature { display: grid; gap: 28px; align-items: center; }
-.feature .copy p { margin: 18px 0 0; max-width: 31em; }
+/* The app: four rows, three different shapes. One phone per feature, with the key panel enlarged. */
+.feature { margin-top: 72px; }
+@media (min-width: 900px) { .feature { margin-top: 112px; } }
 .feature h3 { font-size: clamp(32px, 3.8vw, 52px); font-weight: 820; letter-spacing: -0.025em; line-height: 1.02; }
-.feature .place { font-family: var(--display); font-weight: 750; font-size: 18px; color: var(--muted); margin: 0 0 14px; }
-.stage { padding: 32px 16px 32px 40px; }
-.stage .phones { display: flex; gap: 16px; justify-content: center; align-items: flex-start; }
-.stage-mascot { position: absolute; width: 76px; right: 10px; top: -52px; z-index: 1; }
-@media (min-width: 760px) {
-  .stage { padding: 44px 32px 44px 76px; }
-  .stage { display: flex; align-items: flex-end; justify-content: center; gap: 8px; }
-  .stage-mascot { position: static; width: 120px; flex: none; order: 2; margin: 0 -40px -24px 0; }
-}
+.feature p { margin: 18px 0 0; max-width: 31em; }
+
+.zoom { margin: 0; border-radius: 14px; overflow: hidden; background: var(--page); outline: 2px solid var(--ink); outline-offset: 0; }
+.zoom img { width: 100%; height: auto; }
+.feature .phone { width: min(100%, 300px); flex: none; }
+
+/* Shape 1: copy beside a phone, with the close-up laid over the phone's edge */
+.feature-grid { display: grid; gap: 36px; align-items: center; }
+.callout .visual { position: relative; display: flex; justify-content: flex-end; }
+.callout .zoom { position: absolute; left: 0; bottom: 48px; width: min(56%, 380px); z-index: 1; }
+.callout.flip .visual { justify-content: flex-start; }
+.callout.flip .zoom { left: auto; right: 0; }
 @media (min-width: 900px) {
-  .feature { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 56px; }
-  .feature.flip { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
-  .feature.flip .copy { order: 2; }
-  .feature.full { grid-template-columns: 1fr; gap: 32px; }
-  .feature.full .copy { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 0 56px; align-items: end; }
-  .feature.full .copy .place, .feature.full .copy h3 { grid-column: 1; }
-  .feature.full .copy p:not(.place) { grid-column: 2; grid-row: 1 / span 2; align-self: end; margin: 0; }
+  .feature-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 64px; }
+  .callout.flip .copy { order: 2; }
+  .callout.flip .feature-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
 }
-@media (max-width: 520px) {
-  .stage .phones { gap: 10px; }
-  .stage .phone.small { padding: 5px; border-radius: 26px; flex: 1 1 0; min-width: 0; }
-  .stage .phone.small img { border-radius: 22px; }
+
+/* Shape 2: heading row, then one wide page holding the close-up and the phone */
+.feature-head { display: grid; gap: 8px; margin-bottom: 32px; }
+@media (min-width: 900px) { .feature-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: end; } .feature-head p { margin: 0; } }
+.wide-page { display: grid; gap: 28px; align-items: center; justify-items: center; }
+.wide-page .zoom { width: 100%; max-width: 560px; justify-self: stretch; }
+@media (min-width: 900px) { .wide-page { grid-template-columns: minmax(0, 1fr) 300px; gap: 64px; padding-right: 64px; } .wide-page .zoom { justify-self: end; } }
+
+/* Shape 3: a full-width white page across the screen, centred */
+.band-page { position: relative; background: var(--page); padding: 64px 0; }
+.band-page::before { content: ""; position: absolute; top: 0; bottom: 0; left: 22px; width: 2px; background: var(--pen); }
+@media (min-width: 760px) { .band-page { padding: 96px 0; } .band-page::before { left: 44px; } }
+.band-page .wrap { padding-left: 40px; }
+@media (min-width: 760px) { .band-page .wrap { padding-left: var(--gutter); } }
+.band-head { max-width: 46rem; margin: 0 auto 44px; text-align: center; }
+.band-head p { margin: 18px auto 0; }
+.band-row { display: grid; gap: 28px; justify-items: center; align-items: end; }
+.band-side { display: grid; gap: 14px; max-width: 460px; width: 100%; }
+.band-side .zoom { width: 100%; }
+.band-side .note { margin: 0; font-size: 16px; color: var(--muted); max-width: none; }
+.band-mascot { width: 110px; }
+@media (min-width: 900px) {
+  .band-row { grid-template-columns: minmax(0, 1fr) 300px minmax(0, 1fr); gap: 48px; align-items: center; }
+  .band-mascot { width: 170px; justify-self: end; align-self: end; }
+  .band-side { justify-self: start; }
+}
+
+@media (max-width: 899px) {
+  .callout .visual { justify-content: center; padding-bottom: 8px; }
+  .callout .zoom, .callout.flip .zoom { left: 0; right: auto; bottom: 24px; width: 62%; }
+  .callout.flip .zoom { left: auto; right: 0; }
+  .feature .phone { width: min(76%, 300px); }
 }
 
 /* What's stored */
@@ -310,17 +336,20 @@ section { scroll-margin-top: 12px; }
 .faq details[open] summary .sign::after { transform: rotate(0deg); }
 .faq .answer { padding: 0 44px 24px 0; margin: 0; font-size: 18px; }
 
-/* Maker note and get-the-app */
-.closing { display: grid; gap: 16px; align-items: stretch; }
-@media (min-width: 900px) { .closing { grid-template-columns: 1fr 1fr; gap: 20px; } }
-.placeholder { border: 2px dashed var(--pen); border-radius: 10px; padding: 14px 16px; font-family: var(--display); font-weight: 700; font-size: 20px; margin: 0; }
-.maker h3 { font-size: 30px; margin-bottom: 18px; }
+/* Get the app, and the maker's note */
+.closing { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (min-width: 900px) { .closing { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; } }
 .get { background: var(--page); border-radius: var(--radius); padding: 28px 24px; display: flex; flex-direction: column; gap: 14px; }
 @media (min-width: 760px) { .get { padding: 44px; } }
 .get h2 { font-size: clamp(34px, 3.6vw, 48px); }
 .get p { margin: 0; }
 .get .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 6px; }
-.get .ph { font-size: 14px; color: var(--muted); }
+.get .btn { white-space: normal; text-align: left; }
+.soon { font-family: var(--text); font-weight: 600; font-size: 13px; padding: 3px 9px; border-radius: 999px; background: color-mix(in srgb, currentColor 16%, transparent); }
+@media (max-width: 520px) { .site-header .soon { display: none; } }
+.maker { padding: 28px 24px; border-radius: var(--radius); border: 1.5px solid color-mix(in srgb, var(--ink) 25%, transparent); }
+.maker-label { margin: 0 0 10px; font-family: var(--display); font-weight: 700; font-size: 16px; color: var(--muted); }
+.maker-text { margin: 0; font-size: 18px; }
 
 /* Footer: the last notebook page */
 .site-footer { position: relative; background: var(--page); padding: 72px 0 32px; }

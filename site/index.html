@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Carnet: French writing practice that checks every rule</title>
-  <meta name="description" content="French practice for TCF Canada, TEF Canada and the DELF. Carnet checks your sentences on your iPhone, offline, and never shows a gender or verb rule a French dictionary contradicts.">
+  <title>Carnet: French practice, checked against a dictionary</title>
+  <meta name="description" content="French practice for TCF Canada, TEF Canada and the DELF. Carnet checks your sentences on your iPhone, offline, and checks every gender and verb rule it shows you against a French dictionary.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#EDEDED" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1E1E1E" media="(prefers-color-scheme: dark)">
-  <meta property="og:title" content="Carnet: French writing practice that checks every rule">
+  <meta property="og:title" content="Carnet: French practice, checked against a dictionary">
   <meta property="og:description" content="Write in French on your iPhone. Carnet marks each mistake in red pen and checks every gender and verb rule against a French dictionary, even offline.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/mascot/idle.svg" type="image/svg+xml">
@@ -30,7 +30,7 @@
         <a href="#faq">Questions</a>
       </nav>
       <!-- PLACEHOLDER: TestFlight link. Replace href="#get" with the public TestFlight URL. -->
-      <a class="btn btn-primary btn-small" href="#get" data-placeholder="testflight">Get it on TestFlight</a>
+      <a class="btn btn-primary btn-small" href="#get" data-placeholder="testflight">Get it on TestFlight <span class="soon">Link coming</span></a>
     </div>
   </header>
 
@@ -39,11 +39,11 @@
     <section class="hero" id="top">
       <div class="wrap">
         <p class="eyebrow">French practice for TCF Canada, TEF Canada and the DELF</p>
-        <h1><span class="line">Write in French.</span><span class="line">Get every fix checked.</span></h1>
+        <h1><span class="line">Write in French.</span><span class="line">Get the rules checked.</span></h1>
         <div class="hero-sub">
-          <p class="lead">Carnet marks your French like a teacher, right on your iPhone and even with no signal. A French dictionary checks every gender and verb rule first, so you never see one the dictionary contradicts.</p>
+          <p class="lead">Carnet marks your French like a teacher, right on your iPhone and even with no signal. A French dictionary checks every gender and verb rule before you see it, so the rules it shows you match the dictionary.</p>
           <!-- PLACEHOLDER: TestFlight link -->
-          <a class="btn btn-primary" href="#get" data-placeholder="testflight">Get it on TestFlight</a>
+          <a class="btn btn-primary" href="#get" data-placeholder="testflight">Get it on TestFlight <span class="soon">Link coming</span></a>
         </div>
         <div class="hero-page sheet draw" data-reveal>
           <p class="marked" lang="fr">Hier, <span class="wrong">j'ai</span> <span class="fix">je suis</span> entré dans la salle de classe.</p>
@@ -145,7 +145,7 @@
             </div>
             <div class="figure">
               <div class="num">19<small>of 25</small></div>
-              <p class="label">planted mistakes caught</p>
+              <p class="label">planted mistakes caught. <span>The dictionary checks the fixes the model suggests, so the other 6 slipped through.</span></p>
             </div>
             <div class="figure">
               <div class="num">3.3<small>s</small></div>
@@ -175,112 +175,109 @@
           <h2 id="app-title">Write, speak, listen, then review.</h2>
           <p class="lead">Four places in the app, one notebook. Every mistake you make in any of them is kept, so a mistake you repeat shows up with a count.</p>
         </div>
-        <div class="features">
-          <article class="feature">
-            <div class="copy">
-              <p class="place">Write</p>
-              <h3>Write a sentence. See it marked in red pen.</h3>
-              <p>Type or dictate French. Each mistake is struck through in red with the fix beside it, and each card says the rule in a few words. Tap Why? for the reason, or Challenge if you think Carnet got it wrong.</p>
-            </div>
-            <div class="stage sheet ruled">
-              <img class="stage-mascot" src="assets/mascot/writing.svg" alt="" width="130" height="144" loading="lazy">
-              <div class="phones">
-                <figure class="phone small">
-                  <picture>
-                    <source srcset="assets/screens/write-dark.webp" media="(prefers-color-scheme: dark)">
-                    <img src="assets/screens/hero-fix-light.webp" width="600" height="1304" loading="lazy" alt="A checked sentence with a mistake struck through in red and the fix written beside it, then cards that state each rule and say it matches the French dictionary.">
-                  </picture>
-                </figure>
-                <figure class="phone small">
-                  <picture>
-                    <source srcset="assets/screens/challenge-dark.webp" media="(prefers-color-scheme: dark)">
-                    <img src="assets/screens/challenge-light.webp" width="600" height="1304" loading="lazy" alt="The Challenge sheet. Call overturned: your words were right and the correction is withdrawn, because téléphone is masculine, which matches the French dictionary.">
-                  </picture>
-                </figure>
-              </div>
-            </div>
-          </article>
+      </div>
 
-          <article class="feature flip">
-            <div class="copy">
-              <p class="place">Speak</p>
-              <h3>Ask the examiner your questions, out loud.</h3>
-              <p>In TCF Canada speaking task 2 you play a role and ask the questions. Carnet hears you on the phone, counts your questions and how you formed them, checks <span lang="fr">tu</span> or <span lang="fr">vous</span>, and times your pace and pauses.</p>
-            </div>
-            <div class="stage sheet ruled">
-              <div class="phones">
-                <figure class="phone small">
+      <!-- Write: copy beside a phone, with the marked card enlarged over it -->
+      <article class="feature callout">
+        <div class="wrap feature-grid">
+          <div class="copy">
+            <h3>Write a sentence. See it marked in red pen.</h3>
+            <p>Type or dictate French. Each mistake is struck through in red with the fix beside it, and each card says the rule in a few words. Tap Why? for the reason, or Challenge if you think Carnet got it wrong.</p>
+          </div>
+          <div class="visual">
+            <figure class="zoom">
                   <picture>
-                    <source srcset="assets/screens/speakfb-dark.webp" media="(prefers-color-scheme: dark)">
-                    <img src="assets/screens/speakfb-light.webp" width="600" height="1304" loading="lazy" alt="Speak results: 5 questions asked, 2 with est-ce que, 2 with inversion and 1 with intonation. One question doesn't use vous with the café manager. Pace 122 words a minute, longest pause 2.4 seconds.">
+                    <source srcset="assets/screens/crop-fix-dark.webp" media="(prefers-color-scheme: dark)">
+                    <img src="assets/screens/crop-fix-light.webp" width="900" height="795" loading="lazy" alt="Close-up of a checked sentence: in Hier, j'ai entré dans la salle de classe, j'ai is struck through in red and je suis written beside it. The card below says entrer takes être in the passé composé and matches the French dictionary.">
                   </picture>
                 </figure>
-                <figure class="phone small">
-                  <picture>
-                    <source srcset="assets/screens/speak-dark.webp" media="(prefers-color-scheme: dark)">
-                    <img src="assets/screens/speak-light.webp" width="600" height="1304" loading="lazy" alt="The learner's five questions, each labelled with its question form, with tu crossed out in red where vous was needed.">
-                  </picture>
-                </figure>
-              </div>
-            </div>
-          </article>
+            <figure class="phone">
+              <picture>
+                <source srcset="assets/screens/challenge-dark.webp" media="(prefers-color-scheme: dark)">
+                <img src="assets/screens/challenge-light.webp" width="600" height="1304" loading="lazy" alt="The Challenge sheet. Call overturned: your words were right and the correction is withdrawn, because téléphone is masculine, which matches the French dictionary.">
+              </picture>
+            </figure>
+          </div>
+        </div>
+      </article>
 
-          <article class="feature full">
-            <div class="copy">
-              <p class="place">Listen</p>
+      <!-- Speak: heading row, then one wide page with the measured panel and the phone -->
+      <article class="feature wide">
+        <div class="wrap">
+          <div class="feature-head">
+            <h3>Ask the examiner your questions, out loud.</h3>
+            <p>In TCF Canada speaking task 2 you play a role and ask the questions. Carnet hears you on the phone, counts your questions and how you formed them, checks <span lang="fr">tu</span> or <span lang="fr">vous</span>, and times your pace and pauses.</p>
+          </div>
+          <div class="sheet wide-page">
+            <figure class="zoom">
+                  <picture>
+                    <source srcset="assets/screens/crop-speak-dark.webp" media="(prefers-color-scheme: dark)">
+                    <img src="assets/screens/crop-speak-light.webp" width="900" height="810" loading="lazy" alt="Close-up of Speak results: 2 questions with est-ce que, 2 with inversion, 1 with intonation. One question doesn't use vous with the café manager. Pace 122 words a minute, longest pause 2.4 seconds after travail.">
+                  </picture>
+                </figure>
+            <figure class="phone">
+              <picture>
+                <source srcset="assets/screens/speak-dark.webp" media="(prefers-color-scheme: dark)">
+                <img src="assets/screens/speak-light.webp" width="600" height="1304" loading="lazy" alt="The learner's five questions, each labelled with its question form, with tu crossed out in red where vous was needed.">
+              </picture>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <!-- Listen: a full-width page, centred -->
+      <article class="feature band">
+        <div class="band-page">
+          <div class="wrap">
+            <div class="band-head">
               <h3>Canadian French listening that plays with no signal.</h3>
               <p>Each week the cloud writes six short everyday scenes, like a café counter, a transit announcement or a voicemail, and voices them in Canadian French. They download once and play offline, with exam-style questions. The app comes with four packs, so you can start right away.</p>
             </div>
-            <div class="stage sheet ruled">
-              <img class="stage-mascot" src="assets/mascot/happy.svg" alt="" width="130" height="144" loading="lazy">
-              <div class="phones">
-                <figure class="phone small">
+            <div class="band-row">
+              <img class="band-mascot" src="assets/mascot/happy.svg" alt="" width="150" height="166" loading="lazy">
+              <figure class="phone">
+                <picture>
+                  <source srcset="assets/screens/listen-dark.webp" media="(prefers-color-scheme: dark)">
+                  <img src="assets/screens/listen-light.webp" width="600" height="1304" loading="lazy" alt="The Listen tab with weekly packs such as Errands and friends, Work and appointments, and Class and transit, each with six scenes and about three minutes of audio, made in the cloud and played offline.">
+                </picture>
+              </figure>
+              <div class="band-side">
+                <figure class="zoom">
                   <picture>
-                    <source srcset="assets/screens/listen-dark.webp" media="(prefers-color-scheme: dark)">
-                    <img src="assets/screens/listen-light.webp" width="600" height="1304" loading="lazy" alt="The Listen tab with weekly packs such as Errands and friends, Work and appointments, and Class and transit, each with six scenes and about three minutes of audio, made in the cloud and played offline.">
+                    <source srcset="assets/screens/crop-explain-dark.webp" media="(prefers-color-scheme: dark)">
+                    <img src="assets/screens/crop-explain-light.webp" width="900" height="509" loading="lazy" alt="Close-up of Explain this line for prévue vers quatorze heures trente, explained on this iPhone. heures is feminine, which matches the French dictionary. Meaning, from the lesson: expected around 2:30 p.m.">
                   </picture>
                 </figure>
-                <figure class="phone small">
-                  <picture>
-                    <source srcset="assets/screens/scene-dark.webp" media="(prefers-color-scheme: dark)">
-                    <img src="assets/screens/scene-light.webp" width="600" height="1304" loading="lazy" alt="A scene called Green Line Service Interruption, graded 3 of 3 right, with lines people often miss and an Explain this line button under each.">
-                  </picture>
-                </figure>
-                <figure class="phone small">
-                  <picture>
-                    <source srcset="assets/screens/explain-dark.webp" media="(prefers-color-scheme: dark)">
-                    <img src="assets/screens/explain-light.webp" width="600" height="1304" loading="lazy" alt="One line explained on the phone, with its grammar facts checked against the French dictionary.">
-                  </picture>
-                </figure>
+                <p class="note">Tap Explain this line on any line you missed. The grammar facts are checked against the dictionary, offline.</p>
               </div>
             </div>
-          </article>
-
-          <article class="feature flip">
-            <div class="copy">
-              <p class="place">My mistakes and the weekly plan</p>
-              <h3>Your mistakes, counted. Your week, planned.</h3>
-              <p>Every correction lands in your notebook, grouped by rule, with how often it came back. Tap Plan my week and Gemini reads the last 30 days to pick three to five things to practise. Code checks the plan against your notebook and the dictionary before you see it.</p>
-            </div>
-            <div class="stage sheet ruled">
-              <div class="phones">
-                <figure class="phone small">
-                  <picture>
-                    <source srcset="assets/screens/mistakes-dark.webp" media="(prefers-color-scheme: dark)">
-                    <img src="assets/screens/mistakes-light.webp" width="600" height="1304" loading="lazy" alt="My mistakes: 14 mistakes noted, grouped by noun gender and être or avoir, each with the fix, the rule and how many times it came up.">
-                  </picture>
-                </figure>
-                <figure class="phone small">
-                  <picture>
-                    <source srcset="assets/screens/plan-dark.webp" media="(prefers-color-scheme: dark)">
-                    <img src="assets/screens/plan-light.webp" width="600" height="1304" loading="lazy" alt="Your week, planned in the cloud after reading 25 mistakes from 30 days. The first focus is feminine nouns, réunion, seen 3 times, with practice sentences.">
-                  </picture>
-                </figure>
-              </div>
-            </div>
-          </article>
+          </div>
         </div>
-      </div>
+      </article>
+
+      <!-- My mistakes and the plan: phone on the left, notebook close-up over it -->
+      <article class="feature callout flip">
+        <div class="wrap feature-grid">
+          <div class="copy">
+            <h3>Your mistakes, counted. Your week, planned.</h3>
+            <p>Every correction lands in your notebook, grouped by rule, with how often it came back. Tap Plan my week and Gemini reads the last 30 days to pick three to five things to practise. Code checks the plan against your notebook and the dictionary before you see it.</p>
+          </div>
+          <div class="visual">
+            <figure class="zoom">
+                  <picture>
+                    <source srcset="assets/screens/crop-mistakes-dark.webp" media="(prefers-color-scheme: dark)">
+                    <img src="assets/screens/crop-mistakes-light.webp" width="900" height="888" loading="lazy" alt="Close-up of My mistakes under Noun gender: une ordinateur corrected to un ordinateur, 3 times. la bus corrected to le bus, 2 times. un chaise corrected to une chaise, 1 time. Each with the rule and the learner's sentence.">
+                  </picture>
+                </figure>
+            <figure class="phone">
+              <picture>
+                <source srcset="assets/screens/plan-dark.webp" media="(prefers-color-scheme: dark)">
+                <img src="assets/screens/plan-light.webp" width="600" height="1304" loading="lazy" alt="Your week, planned in the cloud after reading 25 mistakes from 30 days. The first focus is feminine nouns, réunion, seen 3 times, with practice sentences.">
+              </picture>
+            </figure>
+          </div>
+        </div>
+      </article>
     </section>
 
     <!-- What's stored -->
@@ -370,21 +367,21 @@
     <!-- Maker note and get the app -->
     <section class="section" id="get" aria-labelledby="get-title">
       <div class="wrap closing">
-        <div class="sheet maker">
-          <h3>Why Carnet</h3>
-          <p class="placeholder">[PLACEHOLDER — operator's own words]</p>
-        </div>
         <div class="get">
           <h2 id="get-title">Try Carnet.</h2>
           <p>For iPhone on iOS 26, through Apple's TestFlight beta.</p>
           <div class="row">
             <!-- PLACEHOLDER: TestFlight link -->
-            <a class="btn btn-primary" href="#get" data-placeholder="testflight">Get it on TestFlight</a>
+            <a class="btn btn-primary" href="#get" data-placeholder="testflight">Get it on TestFlight <span class="soon">Link coming</span></a>
             <!-- PLACEHOLDER: GitHub link, the repository is still private -->
-            <a class="btn btn-secondary" href="#get" data-placeholder="github">Source code on GitHub</a>
+            <a class="btn btn-secondary" href="#get" data-placeholder="github">Source code on GitHub <span class="soon">Link coming</span></a>
           </div>
-          <p class="ph">[TestFlight link — coming] [GitHub link — repository still private]</p>
         </div>
+        <aside class="maker" aria-label="From the maker">
+          <p class="maker-label">From the maker</p>
+          <!-- PLACEHOLDER: the maker's own words. Replace the line below. -->
+          <p class="maker-text">[PLACEHOLDER — the maker's own words]</p>
+        </aside>
       </div>
     </section>
   </main>
@@ -394,9 +391,9 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="wordmark" href="#top"><img src="assets/mascot/idle.svg" alt="" width="30" height="34">Carnet</a>
-          <p>Write in French. Get every fix checked. Practice for TCF Canada, TEF Canada and the DELF.</p>
+          <p>Write in French. Get the rules checked. Practice for TCF Canada, TEF Canada and the DELF.</p>
           <!-- PLACEHOLDER: TestFlight link -->
-          <a class="btn btn-primary btn-small" href="#get" data-placeholder="testflight">Get it on TestFlight</a>
+          <a class="btn btn-primary btn-small" href="#get" data-placeholder="testflight">Get it on TestFlight <span class="soon">Link coming</span></a>
         </div>
         <div class="footer-cols">
           <div>

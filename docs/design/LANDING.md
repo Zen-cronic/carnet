@@ -4,7 +4,7 @@ The website in `site/` uses the app's notebook look from `DIRECTION.md`. It is p
 
 ## Who it is for and what it has to do
 
-A French learner preparing for TCF Canada, TEF Canada or the DELF, and a judge seeing Carnet for the first time. In the first screen they should understand three things: you write French on your iPhone, each mistake is marked like a teacher would, and every gender and verb rule is checked against a French dictionary before you see it, even offline.
+A French learner preparing for TCF Canada, TEF Canada or the DELF, and a judge seeing Carnet for the first time. In the first screen they should understand three things: you write French on your iPhone, each mistake is marked like a teacher would, and every gender and verb rule it shows you is checked against a French dictionary first, even offline. The page also says plainly that a mistake can still slip through (19 of 25 caught in the test).
 
 ## Look
 
@@ -14,7 +14,8 @@ A French learner preparing for TCF Canada, TEF Canada or the DELF, and a judge s
 - **Notebook pages as the objects.** The hero sentence, the test results, each app screen group, the "Built with Firebase" list and the footer sit on white ruled pages with the red margin. App screens are laid on a page, with the ink drop standing beside them.
 - **Type.** Gabarito (SIL Open Font License, the same file the app bundles, converted to WOFF2) for headings, quoted French, figures and buttons. Running text uses the platform's text face, the same exception the app records for its explanations.
 - **The ink drop.** `site/tools/draw-mascot.mjs` redraws the mascot as SVG from the app's own drawing code, at full size: `writing`, `idle`, `thinking`, `spotted`, `highlighting`, `happy`, `asleep`, `failed`. It leads the first screen at full size, and each section uses the mood that matches it: spotted next to a marked mistake, the highlighter next to the dictionary's correction, happy beside 0 wrong facts, thinking beside the cloud jobs.
-- **Real screens.** Every phone shows a real app capture from `docs/design/screens/`, `docs/screens/` or the trust-card captures, with the app's dark capture in dark mode where one exists.
+- **Real screens.** Every phone shows a real app capture from `docs/design/screens/`, `docs/screens/` or the trust-card captures, with the app's dark capture in dark mode where one exists. Each feature shows one phone plus a close-up of its key panel (`assets/screens/crop-*.webp`), cut from the full-resolution capture so its text stays readable on a phone.
+- **Section shapes.** The four app features use three shapes: copy beside a phone with the close-up laid over its edge (Write, and mirrored for My mistakes), a heading row over one wide page (Speak), and a full-width centred page (Listen).
 
 ## Motion
 
@@ -37,9 +38,9 @@ Plain words, no coined labels, no semicolons or middle dots in visible text, no 
 
 ## Placeholders for the owner
 
-- The TestFlight link: every "Get it on TestFlight" button points to `#get` and carries `data-placeholder="testflight"`. The "Try Carnet" block shows `[TestFlight link — coming]`.
-- The GitHub link: `data-placeholder="github"`, shown as `[GitHub link — repository still private]`. The test-result links already point at the repository's `eval/results/` folders and work once it is public.
-- The maker's note: `[PLACEHOLDER — operator's own words]` in the "Why Carnet" block.
+- The TestFlight link: every "Get it on TestFlight" button points to `#get`, carries `data-placeholder="testflight"` and shows a quiet "Link coming" tag. Set the real URL and remove the tag.
+- The GitHub link: the "Source code on GitHub" button and the footer links carry `data-placeholder="github"`. The test-result buttons already point at the repository's `eval/results/` folders and work once it is public.
+- The maker's note: the "From the maker" card holds `[PLACEHOLDER — the maker's own words]`.
 
 ## Preview and deploy
 
