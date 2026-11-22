@@ -570,6 +570,16 @@ struct KeyboardDictationHint: View {
 /// What code measured in the learner's questions. No model is involved in any of these numbers.
 struct SpokenFeedback: View {
   let check: SpokenCheck
+  @Environment(\.dynamicTypeSize) private var typeSize
+
+  /// One short question in each form, the same question each time.
+  static func example(_ form: QuestionForm) -> String {
+    switch form {
+    case .estCeQue: "Est-ce que vous ouvrez ?"
+    case .inversion: "Ouvrez-vous ?"
+    case .intonation: "Vous ouvrez ?"
+    }
+  }
 
   private var r: QuestionReport { check.report }
 
@@ -588,8 +598,12 @@ struct SpokenFeedback: View {
 
       NotebookPage(margin: false) {
         VStack(alignment: .leading, spacing: 16) {
-          // The three forms side by side, like a teacher's tally.
-          HStack(alignment: .top, spacing: 0) {
+          // The three forms side by side, like a teacher's tally, each with a short example so the
+          // name of the form needs no grammar lesson. They stack at the accessibility text sizes.
+          let tally = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: 8))
+          tally {
             ForEach(QuestionForm.allCases, id: \.self) { form in
               VStack(alignment: .leading, spacing: 2) {
                 Text("\(r.count(form))")
@@ -597,7 +611,12 @@ struct SpokenFeedback: View {
                   .foregroundStyle(Theme.ink)
                 Text(form.label)
                   .font(.footnote.weight(.semibold))
+                  .foregroundStyle(Theme.ink)
+                Text(Self.example(form))
+                  .font(.caption)
                   .foregroundStyle(Theme.muted)
+                  .fixedSize(horizontal: false, vertical: true)
+                  .environment(\.locale, Locale(identifier: "fr-CA"))
               }
               .frame(maxWidth: .infinity, alignment: .leading)
               .accessibilityElement(children: .combine)
