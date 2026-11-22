@@ -59,6 +59,12 @@ struct MistakesView: View {
       // `-openPlan YES` opens the plan, for screenshots. The real path is the "Plan my week" link above.
       .navigationDestination(isPresented: $openPlan) { WeeklyPlanView() }
       .task {
+        // `-seedUnfinished` adds one challenge whose review couldn't finish, for screenshots of that section.
+        if ProcessInfo.processInfo.arguments.contains("-seedUnfinished"), queue.unfinished.isEmpty {
+          let call = ReviewCall(sentence: "J'ai acheté une nouvelle téléphone hier.", corrected: "J'ai acheté un nouveau téléphone hier.", wrong: "une nouvelle téléphone", right: "un nouveau téléphone")
+          let now = Date()
+          ledger.put(StoredChallenge(id: "seed-unfinished-0", call: call, mistakeId: "", status: .failed, outcome: nil, settled: "", model: "", createdAt: now, updatedAt: now))
+        }
         if UserDefaults.standard.bool(forKey: "openPlan") {
           try? await Task.sleep(for: .seconds(1))
           openPlan = true
