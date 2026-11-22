@@ -1,5 +1,6 @@
 #if DEBUG
   import Foundation
+  import UIKit
 
   /// Looks for a daily-life sentence that shows "Your words were right" live: each correct sentence goes
   /// through the everyday check (on-device, no tools) twice, and the export records the model's raw answer
@@ -9,8 +10,32 @@
     static var isRequested: Bool { ProcessInfo.processInfo.arguments.contains("-tryItHunt") }
 
     /// `-tryItHunt 2` runs the second round (nouns the model called feminine in the first), once each:
-    /// greedy decoding gave the same answer twice for all 25 sentences of round 1.
-    static var round: Int { UserDefaults.standard.integer(forKey: "tryItHunt") == 2 ? 2 : 1 }
+    /// greedy decoding gave the same answer twice for all 25 sentences of round 1. `-tryItHunt 3` reads
+    /// its sentences from `Documents/try-it-hunt-sentences.json` (a JSON array of strings, copied onto a
+    /// device with `devicectl device copy to`), so a device hunt needs no rebuild per list.
+    static var round: Int {
+      switch UserDefaults.standard.integer(forKey: "tryItHunt") {
+      case 2: 2
+      case 3: 3
+      default: 1
+      }
+    }
+
+    /// Runs per sentence: round 1 asks twice, the others once, unless `-tryItHuntRuns N` says otherwise.
+    static var runs: Int {
+      let n = UserDefaults.standard.integer(forKey: "tryItHuntRuns")
+      if n >= 1 { return min(n, 5) }
+      return round == 1 ? 2 : 1
+    }
+
+    static var fileSentences: [String] {
+      let url = URL.documentsDirectory.appending(path: "try-it-hunt-sentences.json")
+      guard let data = try? Data(contentsOf: url), let list = try? JSONDecoder().decode([String].self, from: data) else {
+        print("[try-it-hunt] Documents/try-it-hunt-sentences.json is missing or not a JSON array of strings")
+        return []
+      }
+      return list
+    }
 
     static let round2 = [
       "J'ai oublié mon parapluie au bureau.",
@@ -73,22 +98,64 @@
       let modelVersion: String
       let ms: Int
       let error: String?
+      /// The cards the screen shows: "wrong -> right [fact (status)]".
+      var cardDetail: [String] = []
+      /// Each turned-down change: the learner's words, the model's rejected change, the dictionary's fact
+      /// and what the model said instead.
+      var upheldDetail: [UpheldDetail] = []
+      /// Facts the dictionary corrected or dropped anywhere in the answer, shown or not.
+      var factsCorrected = 0
+      var factsDropped = 0
+    }
+
+    struct UpheldDetail: Encodable {
+      let words: String
+      let rejected: String
+      let dictionary: String
+      let modelSaid: String?
+    }
+
+    private static func label(_ s: CheckPresentation.FactLine.Status) -> String {
+      switch s {
+      case .checked: "checked"
+      case let .corrected(said): "corrected, model said \(said)"
+      case .removed: "removed"
+      case .unchecked: "unchecked"
+      case .fromDictionary: "from dictionary"
+      }
     }
 
     @MainActor
     static func run() async {
+      // The on-device model only answers while the app is in front, so keep the screen on.
+      UIApplication.shared.isIdleTimerDisabled = true
+      defer { UIApplication.shared.isIdleTimerDisabled = false }
       var rows: [Row] = []
-      for sentence in round == 2 ? round2 : sentences {
-        for n in 1 ... (round == 2 ? 1 : 2) {
+      let list = switch round {
+      case 2: round2
+      case 3: fileSentences
+      default: sentences
+      }
+      for sentence in list {
+        for n in 1 ... runs {
           do {
             let outcome = try await SentenceChecker(route: .onDeviceOnly, tools: .default).check(sentence)
             let p = CheckPresentation(input: sentence, checked: outcome.checked, report: outcome.report)
-            rows.append(Row(
+            var row = Row(
               sentence: sentence, run: n, corrected: outcome.result.corrected,
               mistakes: outcome.result.mistakes.map { "\($0.span) -> \($0.correction) [\($0.facts.map { "\($0.kind) \($0.word) \($0.value)" }.joined(separator: "; "))]" },
               cards: p.cards.count, upheld: p.upheld.map(\.sentence), modelVersion: outcome.modelVersion,
               ms: Int(outcome.latency.components.seconds * 1000 + outcome.latency.components.attoseconds / 1_000_000_000_000_000), error: nil
-            ))
+            )
+            row.cardDetail = p.cards.map { c in "\(c.wrong) -> \(c.right) [\(c.facts.map { "\($0.text) (\(label($0.status)))" }.joined(separator: "; "))]" }
+            row.upheldDetail = p.upheld.map { u in
+              var said: String?
+              if case let .corrected(s) = u.fact.status { said = s }
+              return UpheldDetail(words: u.words, rejected: u.rejected, dictionary: u.fact.text, modelSaid: said)
+            }
+            row.factsCorrected = outcome.report.corrected
+            row.factsDropped = outcome.report.dropped
+            rows.append(row)
           } catch {
             rows.append(Row(sentence: sentence, run: n, corrected: "", mistakes: [], cards: 0, upheld: [], modelVersion: "", ms: 0, error: String(describing: error)))
           }

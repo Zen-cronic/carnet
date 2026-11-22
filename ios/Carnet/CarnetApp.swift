@@ -67,5 +67,15 @@ struct MainTabs: View {
     .environment(firstRun)
     .fullScreenCover(item: $firstRun.screen) { FirstRunCover(firstRun: firstRun, screen: $0) }
     .task { firstRun.launch() }
+    #if DEBUG
+      // `-screenShot name` saves the screen (covers and sheets included) to Documents/name.png after
+      // `-screenShotDelay` seconds (4 by default), for device runs where no capture tool reaches the screen.
+      .task {
+        guard let name = UserDefaults.standard.string(forKey: "screenShot") else { return }
+        let delay = UserDefaults.standard.double(forKey: "screenShotDelay")
+        try? await Task.sleep(for: .seconds(delay > 0 ? delay : 4))
+        WhyDebug.capture(name)
+      }
+    #endif
   }
 }
