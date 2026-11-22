@@ -74,7 +74,7 @@ struct TryItCard: View {
     NotebookPage(margin: false) {
       VStack(alignment: .leading, spacing: 10) {
         Text("New to French? Try it in 60 seconds")
-          .font(Theme.display(22, weight: 850, relativeTo: .title3))
+          .displayFont(22, weight: 850, relativeTo: .title3)
           .foregroundStyle(Theme.ink)
           .fixedSize(horizontal: false, vertical: true)
         Text("Five one-tap steps, each French sentence with its English meaning. Every step says what ran on this iPhone and what ran in the cloud.")

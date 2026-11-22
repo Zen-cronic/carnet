@@ -32,7 +32,7 @@ struct TryItView: View {
               .foregroundStyle(Theme.muted)
               .textCase(.uppercase)
             Text(step.title)
-              .font(Theme.display(30))
+              .displayFont(30)
               .foregroundStyle(Theme.ink)
               .fixedSize(horizontal: false, vertical: true)
               .accessibilityAddTraits(.isHeader)
@@ -95,7 +95,7 @@ struct TryItView: View {
   private var topBar: some View {
     HStack {
       Text("Try Carnet")
-        .font(Theme.display(22, relativeTo: .headline))
+        .displayFont(22, relativeTo: .headline)
         .foregroundStyle(Theme.ink)
       Spacer()
       Button("Close", action: onClose)
@@ -260,6 +260,7 @@ struct TryItView: View {
   private var route: SentenceChecker.Route { onDeviceReady ? .onDeviceOnly : .cloudFirst }
 
   private func check(_ step: TryItStep) async {
+    let route = self.route
     do {
       let outcome = try await SentenceChecker(route: route, tools: .default).checkSignedIn(step.french)
       let answer = CheckedAnswer(input: step.french, outcome: outcome)
@@ -274,7 +275,7 @@ struct TryItView: View {
       }
       states[step] = .checked(answer, recorded: recorded)
     } catch {
-      states[step] = .failed(CheckView.plainError(error))
+      states[step] = .failed(CheckView.plainError(error, route: route))
     }
   }
 
@@ -282,6 +283,7 @@ struct TryItView: View {
     let input = TryItStep.speak.french
     guard let scenario = SpeakScenario.all.first(where: { $0.id == TryItContent.speakScenarioID }) else { return }
     let report = QuestionMeasurer.measure(input)
+    let route = self.route
     do {
       var checker = SentenceChecker(route: route, tools: .default)
       checker.traceFeature = .speak
@@ -289,7 +291,7 @@ struct TryItView: View {
       Self.log(.speak, outcome)
       states[.speak] = .spoken(SpokenCheck(answer: CheckedAnswer(input: input, outcome: outcome), report: report, pace: nil, scenario: scenario, source: .keyboard))
     } catch {
-      states[.speak] = .failed(CheckView.plainError(error))
+      states[.speak] = .failed(CheckView.plainError(error, route: route))
     }
   }
 
@@ -378,7 +380,7 @@ struct FrenchCard: View {
             .textCase(.uppercase)
         }
         Text(french)
-          .font(Theme.display(22, weight: 700, relativeTo: .title3))
+          .displayFont(22, weight: 700, relativeTo: .title3)
           .foregroundStyle(Theme.ink)
           .fixedSize(horizontal: false, vertical: true)
           .environment(\.locale, Locale(identifier: "fr-CA"))

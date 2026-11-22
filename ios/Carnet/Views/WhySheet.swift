@@ -140,7 +140,7 @@ final class WhyModel {
       let p = WhyPresentation(sentence: sentence, corrected: context.corrected, wrong: wrong, right: right, checked: outcome.checked, report: outcome.report)
       phase = .done(outcome, p)
     case let .failure(error):
-      phase = .failed(CheckView.plainError(error).replacingOccurrences(of: "during the check", with: "while explaining"))
+      phase = .failed(CheckView.plainError(error, route: .onDeviceOnly).replacingOccurrences(of: "during the check", with: "while explaining"))
     }
   }
 }

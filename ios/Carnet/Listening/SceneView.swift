@@ -43,7 +43,7 @@ struct SceneView: View {
             let right = scene.questions.indices.filter { picks[$0] == scene.questions[$0].answer }.count
             HStack(alignment: .bottom) {
               Text("\(right) of \(scene.questions.count) right")
-                .font(Theme.display(30, relativeTo: .title))
+                .displayFont(30, relativeTo: .title)
                 .foregroundStyle(Theme.ink)
                 .accessibilityIdentifier("sceneScore")
                 .padding(.bottom, 10)
@@ -119,7 +119,7 @@ struct SceneView: View {
 
   private func sectionTitle(_ text: String) -> some View {
     Text(text)
-      .font(Theme.display(20, weight: 800, relativeTo: .title3))
+      .displayFont(20, weight: 800, relativeTo: .title3)
       .foregroundStyle(Theme.ink)
       .accessibilityAddTraits(.isHeader)
       .padding(.top, 6)

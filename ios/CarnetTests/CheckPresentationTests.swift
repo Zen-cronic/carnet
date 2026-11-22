@@ -1,3 +1,5 @@
+import Foundation
+import SwiftUI
 import Testing
 @testable import Carnet
 
@@ -548,4 +550,86 @@ struct CheckPresentationTests {
     #expect(Tokenizer.tokens("J’ai vu l'arbre.").map(\.key) == ["j'", "ai", "vu", "l'", "arbre"])
     #expect(WordDiff.hunks(["a", "b", "c"], ["a", "x", "y", "c"]) == [WordDiff.Hunk(old: 1 ..< 2, new: 1 ..< 3)])
   }
+
+  // Error copy names the real cause
+
+  /// Stand-in for the SDK's error when Apple's model can't start (its Context initializer is internal).
+  private enum OnDeviceError: Error {
+    case assetsUnavailable(String)
+    case decodingFailure(String)
+  }
+
+  /// On the cloud-first route Apple's model only runs after the cloud call failed. On an iPhone without
+  /// Apple Intelligence its "unavailable" error is what comes back, but the cause is the cloud call.
+  @Test func aFailedCloudCheckDoesNotBlameApplesModel() {
+    let standIn = OnDeviceError.assetsUnavailable("The Foundation Models `SystemLanguageModel` is unavailable: appleIntelligenceNotEnabled")
+    let cloud = CheckView.plainError(standIn, route: .cloudFirst)
+    #expect(!cloud.contains("Apple"), "\(cloud)")
+    #expect(cloud.contains("cloud check didn't go through"))
+    #expect(cloud.contains("internet connection"))
+    // On the on-device route the same error is about Apple's model.
+    #expect(CheckView.plainError(standIn, route: .onDeviceOnly) == "Apple's on-device model is not ready on this iPhone yet.")
+  }
+
+  @Test func cloudErrorsSayWhatWentWrongInTheCloud() {
+    // A busy Gemini server answers 503 UNAVAILABLE: busy, not "Apple's model is not ready".
+    let busy = CheckView.plainError(backendError(503, "The model is overloaded."), route: .cloudFirst)
+    #expect(busy == "The cloud model was busy. Try again in a minute.")
+    #expect(CheckView.plainError(URLError(.notConnectedToInternet), route: .cloudFirst) == "The cloud check needs an internet connection.")
+    // The wait for the anonymous sign-in had no signal.
+    #expect(CheckView.plainError(CloudSignInError.offline, route: .cloudFirst) == "The cloud check needs an internet connection.")
+    #expect(CheckView.plainError(backendError(429, "Quota exceeded."), route: .cloudFirst) == "The cloud model couldn't take the check right now. Try again later.")
+    for e: any Error in [backendError(503), URLError(.notConnectedToInternet), CloudSignInError.timedOut, backendError(403)] {
+      #expect(!CheckView.plainError(e, route: .cloudFirst).contains("Apple"))
+    }
+  }
+
+  @Test func onDeviceErrorsKeepTheirOwnWords() {
+    #expect(CheckView.plainError(OnDeviceError.decodingFailure("partial"), route: .onDeviceOnly).hasPrefix("The model's answer came back incomplete"))
+    // Apple's model standing in on the cloud-first route still speaks for its own answer.
+    #expect(CheckView.plainError(OnDeviceError.decodingFailure("partial"), route: .cloudFirst).hasPrefix("The model's answer came back incomplete"))
+    #expect(CheckView.plainError(URLError(.notConnectedToInternet), route: .onDeviceOnly) == "Something went wrong during the check. Try again.")
+  }
+
+  // The "Ready offline" chip
+
+  /// Apple Intelligence turned off in Settings while Carnet is open: on return the chip reads again,
+  /// and polling starts again until the model is back.
+  @Test func theOfflineChipLooksAgainOnReturningToTheApp() {
+    let off = "unavailable (appleIntelligenceNotEnabled)"
+    #expect(OfflineReadyChip.availability(after: .active, current: "available") { off } == off)
+    #expect(OfflineReadyChip.availability(after: .background, current: "available") { off } == "available")
+    #expect(OfflineReadyChip.availability(after: .inactive, current: "available") { off } == "available")
+    #expect(OfflineReadyChip.polls(off))
+    #expect(!OfflineReadyChip.polls("available"))
+  }
+
+  // Gabarito follows Dynamic Type
+
+  @Test func gabaritoIsScaledForTheViewsTextSize() {
+    let large = Theme.displayPointSize(23, relativeTo: .title2, typeSize: .large)
+    let xxxl = Theme.displayPointSize(23, relativeTo: .title2, typeSize: .xxxLarge)
+    let ax5 = Theme.displayPointSize(23, relativeTo: .title2, typeSize: .accessibility5)
+    #expect(abs(large - 23) < 0.5)
+    #expect(xxxl > large)
+    #expect(ax5 > xxxl)
+  }
+
+  /// A Gabarito font made in a view's body is fixed once made, so a text-size change made while the screen
+  /// is open never reached it. Every view sets it with `.displayFont`, which reads the Dynamic Type size,
+  /// and code that builds an AttributedString passes the size itself.
+  @Test func everyGabaritoFontReadsTheTextSize() throws {
+    let app = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Carnet")
+    let walker = try #require(FileManager.default.enumerator(at: app, includingPropertiesForKeys: nil))
+    var files = 0
+    for case let url as URL in walker where url.pathExtension == "swift" && url.lastPathComponent != "Theme.swift" {
+      files += 1
+      let text = try String(contentsOf: url, encoding: .utf8)
+      for (n, line) in text.split(separator: "\n", omittingEmptySubsequences: false).enumerated() where line.contains("Theme.display(") {
+        #expect(line.contains("typeSize: typeSize"), "\(url.lastPathComponent):\(n + 1) makes a Gabarito font that won't follow the text size")
+      }
+    }
+    #expect(files > 20)
+  }
 }
+

@@ -136,7 +136,7 @@ struct CheckView: View {
   private var header: some View {
     VStack(alignment: .leading, spacing: 6) {
       Text("Check your French")
-        .font(Theme.display(34))
+        .displayFont(34)
         .foregroundStyle(Theme.ink)
         .fixedSize(horizontal: false, vertical: true)
       HStack(alignment: .bottom, spacing: 12) {
@@ -246,7 +246,7 @@ struct CheckView: View {
       let outcome = try await SentenceChecker(route: route, tools: .default).checkSignedIn(input)
       show(CheckedAnswer(input: input, outcome: outcome))
     } catch {
-      phase = .failed(Self.plainError(error))
+      phase = .failed(Self.plainError(error, route: route))
     }
   }
 
@@ -258,16 +258,33 @@ struct CheckView: View {
     phase = .done(answer)
   }
 
-  /// One plain sentence for the learner; the full error stays in the console.
-  static func plainError(_ error: any Error) -> String {
+  /// One plain sentence for the learner that names the real cause; the full error stays in the console.
+  ///
+  /// `route` is the route the check took. On the cloud-first route Apple's model only stands in after the
+  /// cloud call failed, so its "not available" error there means the cloud didn't answer and this iPhone
+  /// can't check offline, not that the on-device model is the problem. A cloud error that says
+  /// "UNAVAILABLE" (a busy server) is read as a cloud error, never as Apple's model.
+  static func plainError(_ error: any Error, route: SentenceChecker.Route) -> String {
     let text = String(describing: error)
     print("Check failed: \(text)")
+    // What Apple's on-device model says about its own answer.
     if text.contains("exceededContextWindowSize") { return "The text is too long for the on-device model. Check one or two sentences at a time." }
     if text.contains("guardrailViolation") { return "The on-device model declined to read this text. Try rewording it." }
     if text.contains("decodingFailure") { return "The model's answer came back incomplete, twice. Try again, or shorten the text." }
-    if text.contains("assetsUnavailable") || text.contains("unavailable") { return "Apple's on-device model is not ready on this iPhone yet." }
-    if text.localizedCaseInsensitiveContains("network") || text.contains("NSURLErrorDomain") { return "The cloud check needs an internet connection." }
-    return "Something went wrong during the check. Try again."
+    if route == .onDeviceOnly {
+      if text.contains("assetsUnavailable") || text.contains("unavailable") { return "Apple's on-device model is not ready on this iPhone yet." }
+      return "Something went wrong during the check. Try again."
+    }
+    // The cloud asked first and failed, then Apple's model couldn't stand in.
+    if text.contains("assetsUnavailable") {
+      return "The cloud check didn't go through, and this iPhone can't check offline. Check the internet connection and try again."
+    }
+    switch CloudFailure.classify(error) {
+    case .offline: return "The cloud check needs an internet connection."
+    case .transient: return "The cloud model was busy. Try again in a minute."
+    case .modelUnavailable: return "The cloud model couldn't take the check right now. Try again later."
+    case .fatal: return "Something went wrong during the check. Try again."
+    }
   }
 
   private func debugAutoplay() async {
@@ -278,7 +295,7 @@ struct CheckView: View {
       if let i = args.firstIndex(of: "-demoText"), i + 1 < args.count { text = args[i + 1] }
       // Renders the failure state without breaking the model, for screenshots of that state.
       if args.contains("-simulateCheckFailure") {
-        phase = .failed(Self.plainError(SimulatedFailure.decodingFailure))
+        phase = .failed(Self.plainError(SimulatedFailure.decodingFailure, route: .onDeviceOnly))
         return
       }
       // Renders a dictionary correction without waiting for the model to misstate a fact: a fixed
@@ -388,7 +405,7 @@ struct CarnetHeader: View {
 
   private var wordmark: some View {
     Text("Carnet")
-      .font(Theme.display(22, relativeTo: .headline))
+      .displayFont(22, relativeTo: .headline)
       .foregroundStyle(Theme.ink)
       .accessibilityAddTraits(.isHeader)
     #if DEBUG
@@ -415,6 +432,7 @@ struct CarnetHeader: View {
 struct OfflineReadyChip: View {
   @Binding var availability: String
   var forceUnavailable = false
+  @Environment(\.scenePhase) private var scenePhase
 
   var body: some View {
     let ready = availability == "available" && !forceUnavailable
@@ -423,13 +441,27 @@ struct OfflineReadyChip: View {
       .foregroundStyle(ready ? Theme.ink : Theme.muted)
       .fixedSize()
       .accessibilityIdentifier("offlineReadyChip")
-      .task {
+      // Restarts whenever readiness flips, so polling resumes if the model stops being available.
+      .task(id: Self.polls(availability)) {
         // The model can finish downloading while the screen is open; check again every few seconds until ready.
-        while !Task.isCancelled, availability != "available" {
+        while !Task.isCancelled, Self.polls(availability) {
           try? await Task.sleep(for: .seconds(3))
           availability = SentenceChecker.onDeviceAvailability
         }
       }
+      // Apple Intelligence is turned off in Settings, outside the app: look again on coming back.
+      .onChange(of: scenePhase) { _, phase in
+        let now = Self.availability(after: phase, current: availability) { SentenceChecker.onDeviceAvailability }
+        if now != availability { availability = now }
+      }
+  }
+
+  /// Whether to keep asking every few seconds: until the model is ready.
+  static func polls(_ availability: String) -> Bool { availability != "available" }
+
+  /// The availability to show after the app's scene phase changes: read again on return to the foreground.
+  static func availability(after phase: ScenePhase, current: String, read: () -> String) -> String {
+    phase == .active ? read() : current
   }
 }
 

@@ -527,4 +527,21 @@ struct CallReviewTests {
     }
     #expect(ReviewCopy.took(milliseconds: 2345) == "Took 2.3 s")
   }
+
+  /// A merge once left `ChallengeModel`'s first doc sentence twice on one line, with a second `///` in the middle.
+  @Test func noDocCommentIsRepeatedOnOneLine() throws {
+    let app = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Carnet")
+    let walker = try #require(FileManager.default.enumerator(at: app, includingPropertiesForKeys: nil))
+    var files = 0
+    for case let url as URL in walker where url.pathExtension == "swift" {
+      files += 1
+      let text = try String(contentsOf: url, encoding: .utf8)
+      for (n, line) in text.split(separator: "\n", omittingEmptySubsequences: false).enumerated() {
+        let doc = line.trimmingCharacters(in: .whitespaces)
+        guard doc.hasPrefix("///") else { continue }
+        #expect(!doc.dropFirst(3).contains("///"), "\(url.lastPathComponent):\(n + 1) has two doc comments on one line")
+      }
+    }
+    #expect(files > 20)
+  }
 }

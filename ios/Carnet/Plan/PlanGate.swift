@@ -291,15 +291,21 @@ enum PlanGate {
     "enfant", "enfants", "bébé", "grand-mère", "grand-père", "grands-parents", "parents", "oncle", "tante", "cousin",
     "cousine", "neveu", "nièce", "famille", "mort", "morte", "morts", "mourir", "meurt", "décès", "décédé", "décédée",
     "funérailles", "enterrement", "cimetière", "malade", "maladie", "hôpital",
-    "mother", "father", "mom", "dad", "brother", "sister", "son", "daughter", "husband", "wife", "child", "children",
+    "mother", "father", "mom", "dad", "brother", "sister", "daughter", "husband", "wife", "child", "children",
     "kid", "kids", "baby", "grandmother", "grandfather", "grandparents", "uncle", "aunt", "nephew",
     "niece", "family", "death", "dead", "die", "died", "dying", "funeral", "illness", "sick", "hospital",
   ]
 
+  /// English "son" and "sons" are also French words (the possessive "son livre", "les sons" = sounds), so
+  /// they count only after an English word that marks the family noun ("your son", "her sons").
+  private static let englishSon: Set<String> = ["son", "sons"]
+  private static let beforeEnglishSon: Set<String> = ["my", "your", "his", "her", "our", "their", "the"]
+
   /// Family members, illness or death: never in a practice sentence or a task.
   static func bannedTopic(_ text: String) -> Bool {
     let words = Lexicon.normalize(text).split(whereSeparator: { !$0.isLetter && $0 != "-" }).map(String.init)
-    return words.contains(where: banned.contains)
+    if words.contains(where: banned.contains) { return true }
+    return words.indices.dropFirst().contains { englishSon.contains(words[$0]) && beforeEnglishSon.contains(words[$0 - 1]) }
   }
 
   // Listening and the TCF task

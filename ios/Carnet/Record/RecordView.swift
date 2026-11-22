@@ -104,7 +104,7 @@ struct RecordView: View {
   private var challengeBlock: some View {
     VStack(alignment: .leading, spacing: 8) {
       Text("Challenges")
-        .font(Theme.display(20, weight: 800, relativeTo: .title3))
+        .displayFont(20, weight: 800, relativeTo: .title3)
         .foregroundStyle(Theme.ink)
         .accessibilityAddTraits(.isHeader)
         .padding(.top, 6)
@@ -261,14 +261,14 @@ private struct BigNumber: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 4) {
       Text("\(value)")
-        .font(Theme.display(112, relativeTo: .largeTitle))
+        .displayFont(112, relativeTo: .largeTitle)
         .foregroundStyle(Theme.ink)
         .minimumScaleFactor(0.5)
         .lineLimit(1)
         .padding(.top, -14)
         .padding(.bottom, -14)
       Text(label)
-        .font(Theme.display(26, weight: 850, relativeTo: .title2))
+        .displayFont(26, weight: 850, relativeTo: .title2)
         .foregroundStyle(Theme.ink)
         .fixedSize(horizontal: false, vertical: true)
       Text(note)
@@ -303,7 +303,7 @@ private struct StatRow: View {
       }
       .frame(maxWidth: .infinity, alignment: .leading)
       Text(value)
-        .font(Theme.display(22, weight: 850, relativeTo: .title3))
+        .displayFont(22, weight: 850, relativeTo: .title3)
         .foregroundStyle(Theme.ink)
         .multilineTextAlignment(.trailing)
     }
@@ -322,7 +322,7 @@ private struct OverruleList: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 8) {
       Text(title)
-        .font(Theme.display(20, weight: 800, relativeTo: .title3))
+        .displayFont(20, weight: 800, relativeTo: .title3)
         .foregroundStyle(Theme.ink)
         .accessibilityAddTraits(.isHeader)
         .padding(.top, 6)
@@ -395,7 +395,7 @@ private struct TestCard: View {
       VStack(alignment: .leading, spacing: 10) {
         HStack(alignment: .firstTextBaseline) {
           Text(title)
-            .font(Theme.display(20, weight: 800, relativeTo: .title3))
+            .displayFont(20, weight: 800, relativeTo: .title3)
             .foregroundStyle(Theme.ink)
             .accessibilityAddTraits(.isHeader)
           Spacer(minLength: 8)
@@ -440,7 +440,7 @@ struct RecordLink: View {
       HStack(alignment: .center, spacing: 12) {
         VStack(alignment: .leading, spacing: 3) {
           Text("Dictionary record")
-            .font(Theme.display(18, weight: 850, relativeTo: .headline))
+            .displayFont(18, weight: 850, relativeTo: .headline)
             .foregroundStyle(Theme.ink)
           Text(summary)
             .font(.footnote)

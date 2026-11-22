@@ -51,7 +51,7 @@ struct WeeklyPlanView: View {
   private var intro: some View {
     VStack(alignment: .leading, spacing: 14) {
       Text("Plan my week")
-        .font(Theme.display(32))
+        .displayFont(32)
         .foregroundStyle(Theme.ink)
         .accessibilityAddTraits(.isHeader)
         .padding(.top, 6)
@@ -147,7 +147,7 @@ struct PlanningPanel: View {
       }
       .padding(.top, 24)
       Text(PlanCopy.planning(model))
-        .font(Theme.display(28))
+        .displayFont(28)
         .foregroundStyle(Theme.ink)
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityIdentifier("planningTitle")
@@ -194,7 +194,7 @@ struct PlanResult: View {
       HStack(alignment: .bottom, spacing: 12) {
         VStack(alignment: .leading, spacing: 4) {
           Text("Your week")
-            .font(Theme.display(32))
+            .displayFont(32)
             .foregroundStyle(Theme.ink)
             .accessibilityAddTraits(.isHeader)
           GoalLine()
@@ -249,7 +249,7 @@ struct FocusPage: View {
         HStack(alignment: .top, spacing: 12) {
           VStack(alignment: .leading, spacing: 4) {
             Text("\(number). \(focus.title)")
-              .font(Theme.display(20, weight: 800, relativeTo: .title3))
+              .displayFont(20, weight: 800, relativeTo: .title3)
               .foregroundStyle(Theme.ink)
               .fixedSize(horizontal: false, vertical: true)
               .accessibilityAddTraits(.isHeader)
@@ -261,7 +261,7 @@ struct FocusPage: View {
           .frame(maxWidth: .infinity, alignment: .leading)
           VStack(spacing: 0) {
             Text("\(focus.count)")
-              .font(Theme.display(26, relativeTo: .title2))
+              .displayFont(26, relativeTo: .title2)
               .foregroundStyle(Theme.ink)
             Text(focus.count == 1 ? "time" : "times")
               .font(.caption2.weight(.semibold))
@@ -304,7 +304,7 @@ struct FocusPage: View {
         .fixedSize(horizontal: false, vertical: true)
       ForEach(Array(focus.practice.enumerated()), id: \.offset) { _, sentence in
         Text(sentence)
-          .font(Theme.display(17, weight: 600, relativeTo: .body))
+          .displayFont(17, weight: 600, relativeTo: .body)
           .foregroundStyle(Theme.ink)
           .fixedSize(horizontal: false, vertical: true)
           .padding(.vertical, 2)
@@ -361,7 +361,7 @@ struct TaskPage: View {
     NotebookPage(margin: false) {
       VStack(alignment: .leading, spacing: 8) {
         Text(PlanCopy.tcfHeading)
-          .font(Theme.display(20, weight: 800, relativeTo: .title3))
+          .displayFont(20, weight: 800, relativeTo: .title3)
           .foregroundStyle(Theme.ink)
           .accessibilityAddTraits(.isHeader)
         Text(task.section)

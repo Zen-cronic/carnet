@@ -450,4 +450,18 @@ struct LineExplainPresentationTests {
     let p = present(LineExplanation(meaning: "m", points: [], facts: []), gloss: "  ")
     #expect(p.gloss == nil)
   }
+
+  /// A failed explanation reads like the other screens: plain words, never the raw error.
+  @Test func aFailedExplanationIsShownInPlainWords() {
+    enum Stand: Error { case decodingFailure(String), guardrailViolation(String), weird(code: Int) }
+    let raw = Stand.weird(code: 42)
+    let generic = LineExplainSheet.plainError(raw)
+    #expect(!generic.contains("weird") && !generic.contains("42"), "\(generic)")
+    #expect(generic == "Something went wrong while explaining this line. Close this and try again. The transcript and the English meanings still work.")
+    let partial = LineExplainSheet.plainError(Stand.decodingFailure("{\"meaning\": \"I"))
+    #expect(partial.hasPrefix("The on-device model's explanation came back incomplete."))
+    #expect(!partial.contains("{") && !partial.contains("twice"))
+    #expect(LineExplainSheet.plainError(Stand.guardrailViolation("x")).hasPrefix("Apple's on-device model declined to explain this line."))
+    for text in [generic, partial] { #expect(!text.contains("·") && !text.contains(":")) }
+  }
 }

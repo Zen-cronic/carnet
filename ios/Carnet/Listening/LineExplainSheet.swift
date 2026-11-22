@@ -16,7 +16,7 @@ struct LineExplainSheet: View {
       ScrollView {
         VStack(alignment: .leading, spacing: 14) {
           Text(line)
-            .font(Theme.display(22, weight: 700, relativeTo: .title3))
+            .displayFont(22, weight: 700, relativeTo: .title3)
             .foregroundStyle(Theme.ink)
             .fixedSize(horizontal: false, vertical: true)
           if let outcome {
@@ -68,9 +68,28 @@ struct LineExplainSheet: View {
         ListeningLibrary.log("explain shown: facts \(p.facts.map(\.text)) gloss \(p.gloss ?? "none") modelTextUnchecked \(p.modelTextIsUnchecked) hidden \(p.hidden) meaning \(o.explanation.meaning) points \(o.explanation.points.map { "\($0.phrase): \($0.note)" })")
       #endif
     } catch {
-      errorText = "Couldn't explain this line: \(error)"
+      errorText = Self.plainError(error)
       noteLine(nil)
     }
+  }
+
+  /// Plain words for a failed explanation, as on the other screens; the full error stays in the console.
+  /// The explanation runs once, on Apple's on-device model, and the learner can't edit the heard line,
+  /// so the advice differs from the check's.
+  static func plainError(_ error: any Error) -> String {
+    let text = String(describing: error)
+    print("Explain failed: \(text)")
+    let what: String
+    if text.contains("guardrailViolation") {
+      what = "Apple's on-device model declined to explain this line."
+    } else if text.contains("decodingFailure") || text.contains("exceededContextWindowSize") {
+      what = "The on-device model's explanation came back incomplete. Close this and try again."
+    } else if text.contains("assetsUnavailable") || text.contains("unavailable") {
+      what = "Apple's on-device model is not ready on this iPhone yet."
+    } else {
+      what = "Something went wrong while explaining this line. Close this and try again."
+    }
+    return what + " The transcript and the English meanings still work."
   }
 
   /// Asking about a line means it was missed: it goes into the notebook, filed under the rule of the first
