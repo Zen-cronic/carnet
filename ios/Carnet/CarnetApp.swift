@@ -57,6 +57,7 @@ struct CarnetApp: App {
 /// Write (check a sentence), Speak (ask the questions, TCF task 2) and Listen (this week's pack).
 struct MainTabs: View {
   @State private var tab = UserDefaults.standard.string(forKey: "startTab") ?? "check"
+  @State private var firstRun = FirstRun()
 
   var body: some View {
     TabView(selection: $tab) {
@@ -66,6 +67,10 @@ struct MainTabs: View {
     }
     // The selected tab takes the red pen, the app's one loud colour.
     .tint(Theme.pen)
+    // Onboarding once, and "Try it" from the Write tab or the last welcome screen.
+    .environment(firstRun)
+    .fullScreenCover(item: $firstRun.screen) { FirstRunCover(firstRun: firstRun, screen: $0) }
+    .task { firstRun.launch() }
   }
 }
 
