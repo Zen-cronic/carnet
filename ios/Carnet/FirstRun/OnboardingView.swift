@@ -15,6 +15,7 @@ struct OnboardingView: View {
   @State private var level: TargetLevel?
   @State private var availability = SentenceChecker.onDeviceAvailability
   @State private var showStored = false
+  @Environment(\.dynamicTypeSize) private var typeSize
 
   private var effectiveAvailability: String {
     #if DEBUG
@@ -156,8 +157,10 @@ struct OnboardingView: View {
           .fixedSize(horizontal: false, vertical: true)
           .accessibilityIdentifier("deviceHeadline")
         Spacer(minLength: 0)
-        Mascot(mood: device.onDevice ? .idle : .asleep)
-          .frame(width: 84)
+        if !typeSize.isAccessibilitySize {
+          Mascot(mood: device.onDevice ? .idle : .asleep)
+            .frame(width: 84)
+        }
       }
       Text(device.detail)
         .font(.body)
@@ -219,6 +222,7 @@ private struct PageTitle: View {
   let title: String
   let line: String
   let mood: Mascot.Mood?
+  @Environment(\.dynamicTypeSize) private var typeSize
 
   var body: some View {
     HStack(alignment: .bottom, spacing: 12) {
@@ -234,7 +238,8 @@ private struct PageTitle: View {
           .fixedSize(horizontal: false, vertical: true)
       }
       Spacer(minLength: 0)
-      if let mood {
+      // At the accessibility text sizes the title gets the full width; the mascot is decoration.
+      if let mood, !typeSize.isAccessibilitySize {
         Mascot(mood: mood).frame(width: 84)
       }
     }
