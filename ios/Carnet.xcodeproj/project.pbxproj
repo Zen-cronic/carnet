@@ -60,6 +60,7 @@
 		66001EE39157B75247271088 /* LineExplainSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = C554AD1E12F3F65A3ED057DA /* LineExplainSheet.swift */; };
 		6667CC97D9DCB902BC86019A /* Gabarito-OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 92978A656977E840F3BBFA9E /* Gabarito-OFL.txt */; };
 		6896DBB2A114496AC470E56D /* WhyPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26AC1ADAF2B880FB32205EEC /* WhyPresentation.swift */; };
+		69AD78F7F005E2848F73953E /* InfoPlistTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C943A0148A4A48FFE347A6ED /* InfoPlistTests.swift */; };
 		69CD55795ABA7FDD9138565E /* past-mistakes-seed.json in Resources */ = {isa = PBXBuildFile; fileRef = 8E3D591759933ED202A9B121 /* past-mistakes-seed.json */; };
 		6A21D8243D991981CA5AE73E /* KillTestRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 165D96FF595C3704539A9EE6 /* KillTestRunner.swift */; };
 		6D8CCBC981363B7512F2E988 /* PlanRun.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82E606FCBFD0A0EF02DF31AF /* PlanRun.swift */; };
@@ -223,6 +224,7 @@
 		BD6399D8979A6ACE3B737F51 /* CarnetTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CarnetTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C554AD1E12F3F65A3ED057DA /* LineExplainSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LineExplainSheet.swift; sourceTree = "<group>"; };
 		C7D14F28EA3022D822B1F804 /* PackStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackStore.swift; sourceTree = "<group>"; };
+		C943A0148A4A48FFE347A6ED /* InfoPlistTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoPlistTests.swift; sourceTree = "<group>"; };
 		CF41331F8832E1F9F98C721D /* CloudModelConfigTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudModelConfigTests.swift; sourceTree = "<group>"; };
 		D1464E710277FD95512955A1 /* sentences.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = sentences.json; sourceTree = "<group>"; };
 		D614D09406AA64B4B679E003 /* FirebaseSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseSetup.swift; sourceTree = "<group>"; };
@@ -528,6 +530,7 @@
 				CF41331F8832E1F9F98C721D /* CloudModelConfigTests.swift */,
 				28B9EEEC5E8263CA2221BA97 /* FirebaseSetupTests.swift */,
 				33072BA7471AD4B262594D93 /* FirstRunTests.swift */,
+				C943A0148A4A48FFE347A6ED /* InfoPlistTests.swift */,
 				991F4841173B3B16A5D89084 /* LedgerAccountTests.swift */,
 				7BFB8AEBCC4AAAFAFA4AC466 /* LedgerTests.swift */,
 				E0D2EF58C35657FF5723EBC3 /* LexiconTests.swift */,
@@ -830,6 +833,7 @@
 				E543B9F1E0CA3A7AA788A68E /* CloudModelConfigTests.swift in Sources */,
 				6D9B9967B6F4153A178FAC86 /* FirebaseSetupTests.swift in Sources */,
 				7469AF216DC80DC6A8C4FB5B /* FirstRunTests.swift in Sources */,
+				69AD78F7F005E2848F73953E /* InfoPlistTests.swift in Sources */,
 				3DF20D490B6F0D50457E3331 /* LedgerAccountTests.swift in Sources */,
 				5BE72361FA4BC8FCF2DA0B37 /* LedgerTests.swift in Sources */,
 				84CB707662467ED1467CB8C1 /* LexiconTests.swift in Sources */,
@@ -865,6 +869,7 @@
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Carnet/Info.plist;
+				INFOPLIST_PREPROCESS = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1005,6 +1010,8 @@
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Carnet/Info.plist;
+				INFOPLIST_PREPROCESS = YES;
+				INFOPLIST_PREPROCESSOR_DEFINITIONS = "CARNET_FILE_SHARING=1";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
