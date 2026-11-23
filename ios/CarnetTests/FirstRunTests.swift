@@ -62,6 +62,18 @@ import Testing
     #expect(defaults.integer(forKey: OnboardingState.speakScenarioKey) == 3)
   }
 
+  @Test func aLevelPickedWithoutAnExamIsKept() {
+    #expect(LearnerGoal.picked(exam: nil, level: nil) == nil)
+    #expect(LearnerGoal.picked(exam: .delf, level: nil) == LearnerGoal(exam: .delf, level: nil))
+    let levelOnly = LearnerGoal.picked(exam: nil, level: .b2)
+    #expect(levelOnly == LearnerGoal(exam: .none, level: .b2))
+    #expect(levelOnly?.headerLine == "Aiming at B2")
+    let defaults = freshDefaults()
+    OnboardingState(defaults: defaults).finish(goal: levelOnly)
+    #expect(OnboardingState(defaults: defaults).goal == LearnerGoal(exam: .none, level: .b2))
+    #expect(SpeakScenario.all[defaults.integer(forKey: OnboardingState.speakScenarioKey)].id == TargetLevel.b2.firstScenarioID)
+  }
+
   @Test func headerLines() {
     #expect(LearnerGoal(exam: .none, level: nil).headerLine == nil)
     #expect(LearnerGoal(exam: .none, level: .c1).headerLine == "Aiming at C1")
@@ -159,6 +171,14 @@ import Testing
     let suite = "goal-prompt-\(UUID().uuidString)"
     let defaults = UserDefaults(suiteName: suite)!
     defer { defaults.removePersistentDomain(forName: suite) }
+    // The app's own defaults are written below too: put back what the Simulator or iPhone had before.
+    let keys = [OnboardingState.doneKey, OnboardingState.examKey, OnboardingState.levelKey, OnboardingState.speakScenarioKey]
+    let saved = keys.map { UserDefaults.standard.object(forKey: $0) }
+    defer {
+      for (key, value) in zip(keys, saved) {
+        if let value { UserDefaults.standard.set(value, forKey: key) } else { UserDefaults.standard.removeObject(forKey: key) }
+      }
+    }
     let before = [SentenceChecker.Tools.default, .dictionary, .pastMistakes].map { SentenceChecker(route: .onDeviceOnly, tools: $0).instructions }
     #expect(before[0] == Self.measuredInstructions)
     for exam in Exam.allCases {
@@ -173,10 +193,6 @@ import Testing
         }
       }
     }
-    UserDefaults.standard.removeObject(forKey: OnboardingState.doneKey)
-    UserDefaults.standard.removeObject(forKey: OnboardingState.examKey)
-    UserDefaults.standard.removeObject(forKey: OnboardingState.levelKey)
-    UserDefaults.standard.removeObject(forKey: OnboardingState.speakScenarioKey)
   }
 
   @Test func noModelCallingCodeReadsTheGoal() throws {

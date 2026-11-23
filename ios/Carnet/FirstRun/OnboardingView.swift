@@ -27,7 +27,7 @@ struct OnboardingView: View {
   }
 
   private var device: DeviceLine.Copy { DeviceLine.copy(for: effectiveAvailability) }
-  private var goal: LearnerGoal? { exam.map { LearnerGoal(exam: $0, level: level) } }
+  private var goal: LearnerGoal? { LearnerGoal.picked(exam: exam, level: level) }
 
   var body: some View {
     GeometryReader { viewport in

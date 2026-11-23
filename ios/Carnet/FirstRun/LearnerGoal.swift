@@ -64,6 +64,13 @@ struct LearnerGoal: Equatable, Sendable {
   var exam: Exam
   var level: TargetLevel?
 
+  /// The goal from the onboarding picks, nil when nothing was picked. A level picked without an exam is
+  /// kept under "No exam yet" ("Aiming at B2"), not dropped.
+  static func picked(exam: Exam?, level: TargetLevel?) -> LearnerGoal? {
+    if exam == nil, level == nil { return nil }
+    return LearnerGoal(exam: exam ?? .none, level: level)
+  }
+
   /// "For TCF Canada, aiming at B2", for headers. Nil when there is nothing to say.
   var headerLine: String? {
     switch (exam, level) {
