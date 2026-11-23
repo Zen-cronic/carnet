@@ -13,6 +13,8 @@ struct SceneView: View {
   @State private var showTranscript = false
   @State private var explaining: ExplainRequest?
   @State private var detent: PresentationDetent = .large
+  /// False inside "Try it": a missed question or an explained line isn't noted.
+  @Environment(\.notesToNotebook) private var notesToNotebook
 
   var body: some View {
     ScrollViewReader { scroller in
@@ -97,7 +99,7 @@ struct SceneView: View {
       .navigationTitle(scene.title)
       .navigationBarTitleDisplayMode(.inline)
       .sheet(item: $explaining) { request in
-        LineExplainSheet(line: request.line, gloss: request.gloss, scene: scene)
+        LineExplainSheet(line: request.line, gloss: request.gloss, scene: scene, notesToNotebook: notesToNotebook)
           .presentationDetents([.medium, .large], selection: $detent)
       }
       .onAppear {
@@ -132,7 +134,7 @@ struct SceneView: View {
     guard picks[question] == nil else { return }
     picks[question] = choice
     let q = scene.questions[question]
-    guard choice != q.answer, q.choices.indices.contains(choice), q.choices.indices.contains(q.answer) else { return }
+    guard notesToNotebook, choice != q.answer, q.choices.indices.contains(choice), q.choices.indices.contains(q.answer) else { return }
     MistakeLedger.shared.note(LedgerMapping.missedQuestion(prompt: q.prompt, picked: q.choices[choice], answer: q.choices[q.answer]))
   }
 

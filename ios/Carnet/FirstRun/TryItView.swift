@@ -79,6 +79,8 @@ struct TryItView: View {
       }
     }
     .tint(Theme.ink)
+    // The tour's challenges, listening answers and explained lines stay out of the notebook and the record.
+    .environment(\.notesToNotebook, false)
     .task {
       library.load()
       #if DEBUG
@@ -184,7 +186,7 @@ struct TryItView: View {
           title: "Prepared example, not a live check",
           detail: TryItWhere.challengePrepared
         )
-        ResultView(answer: answer, mood: Self.mood(answer))
+        ResultView(answer: answer, mood: Self.mood(answer), prepared: true)
       }
     case .listen:
       VStack(alignment: .leading, spacing: 10) {
@@ -228,7 +230,7 @@ struct TryItView: View {
           detail: TryItWhere.wordsPrepared
         )
         .padding(.top, 8)
-        ResultView(answer: recorded, mood: Self.mood(recorded))
+        ResultView(answer: recorded, mood: Self.mood(recorded), prepared: true)
       }
     }
   }
@@ -330,6 +332,12 @@ struct TryItView: View {
       }
     }
   #endif
+}
+
+extension EnvironmentValues {
+  /// False inside "Try it": a challenge there runs on a queue of its own, and the scene's missed questions
+  /// and explained lines are not noted, so the tour adds nothing to the notebook or the dictionary record.
+  @Entry var notesToNotebook = true
 }
 
 /// Where a Try-it step is.

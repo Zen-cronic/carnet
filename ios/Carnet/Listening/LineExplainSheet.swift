@@ -7,6 +7,8 @@ struct LineExplainSheet: View {
   let line: String
   let gloss: String?
   let scene: ListeningScene
+  /// False inside "Try it": the explained line isn't noted.
+  var notesToNotebook = true
 
   @State private var outcome: LineExplainer.Outcome?
   @State private var errorText: String?
@@ -95,6 +97,7 @@ struct LineExplainSheet: View {
   /// Asking about a line means it was missed: it goes into the notebook, filed under the rule of the first
   /// fact the dictionary stands behind.
   private func noteLine(_ o: LineExplainer.Outcome?) {
+    guard notesToNotebook else { return }
     let draft: MistakeDraft
     if let o {
       let shown = LineExplainPresentation(line: o.line, gloss: gloss, explanation: o.explanation, report: o.report).facts

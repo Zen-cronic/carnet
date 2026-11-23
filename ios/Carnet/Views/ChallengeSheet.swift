@@ -126,7 +126,7 @@ final class SignalRetry {
 final class ChallengeModel {
   private(set) var phase: ReviewPhase = .idle
   var reviewer = CallReviewer()
-  let queue: ChallengeQueue
+  @ObservationIgnored private(set) var queue: ChallengeQueue
   /// The challenge's document id in the notebook.
   let id = UUID().uuidString
   /// The notebook entry of the challenged card, so an overturned call updates it.
@@ -135,6 +135,16 @@ final class ChallengeModel {
   init(queue: ChallengeQueue = .shared) {
     self.queue = queue
   }
+
+  /// "Try it": before the first challenge, swaps the notebook's queue for one over an empty notebook of
+  /// its own, so the tour's challenge is never saved, counted on the record or applied to a real entry.
+  func keepOutOfNotebook() {
+    guard case .idle = phase, !keptOut else { return }
+    keptOut = true
+    queue = ChallengeQueue(ledger: MistakeLedger())
+  }
+
+  @ObservationIgnored private var keptOut = false
 
   func challenge(_ call: ReviewCall, mistakeId: String = "") {
     if !mistakeId.isEmpty { self.mistakeId = mistakeId }
@@ -197,11 +207,12 @@ struct ChallengeButton: View {
   @State private var showing = false
   @State private var detent: PresentationDetent = .medium
   @Environment(\.dynamicTypeSize) private var typeSize
+  @Environment(\.notesToNotebook) private var notesToNotebook
 
   var body: some View {
     if let context, ChallengeFeature.enabled {
       Button {
-        if case .idle = model.phase { model.challenge(ReviewCall(card: card, context: context), mistakeId: mistakeId(context)) }
+        if case .idle = model.phase { start(context) }
         // Full height at the accessibility text sizes, where half a screen holds only the change.
         if typeSize.isAccessibilitySize { detent = .large }
         showing = true
@@ -219,6 +230,12 @@ struct ChallengeButton: View {
       .task { await debugAuto(context) }
       #endif
     }
+  }
+
+  /// Sends the challenge; inside "Try it" it runs on a queue of its own (`notesToNotebook`).
+  private func start(_ context: WhyContext) {
+    if !notesToNotebook { model.keepOutOfNotebook() }
+    model.challenge(ReviewCall(card: card, context: context), mistakeId: mistakeId(context))
   }
 
   /// The notebook entry this card was noted under.
@@ -256,7 +273,7 @@ struct ChallengeButton: View {
       guard let flag = UserDefaults.standard.string(forKey: "autoChallenge"), Int(flag) == card.id else { return }
       UIApplication.shared.isIdleTimerDisabled = true
       try? await Task.sleep(for: .seconds(1))
-      if case .idle = model.phase { model.challenge(ReviewCall(card: card, context: context), mistakeId: mistakeId(context)) }
+      if case .idle = model.phase { start(context) }
       // `-challengeShot` opens the sheet full height, so the whole review is in the picture.
       if UserDefaults.standard.string(forKey: "challengeShot") != nil { detent = .large }
       // `-challengeSheet NO` leaves the sheet closed, for a shot of the card's stamp.

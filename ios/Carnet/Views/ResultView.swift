@@ -7,6 +7,8 @@ struct ResultView: View {
   var mood: Mascot.Mood = .spotted
   /// "You wrote this last week too", by card id.
   var seenNotes: [Int: String] = [:]
+  /// A prepared answer ("Try it"): no model wrote it just now, so the source line doesn't name one.
+  var prepared = false
   @State private var showDetails = false
   @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -30,7 +32,7 @@ struct ResultView: View {
         }
       }
       .padding(.top, 14)
-      SourceLine(answer: answer)
+      SourceLine(answer: answer, prepared: prepared)
         .padding(.top, -6)
       NotebookPage {
         VStack(alignment: .leading, spacing: 14) {
@@ -121,12 +123,15 @@ struct ResultView: View {
 /// dictionary checked them. Each fact on a card then says what the dictionary found.
 struct SourceLine: View {
   let answer: CheckedAnswer
+  var prepared = false
 
-  private var text: String { Self.text(for: answer) }
+  private var text: String { Self.text(for: answer, prepared: prepared) }
 
   /// "Fixed on this iPhone by Apple Foundation Models, checked against a French dictionary", or in the
   /// cloud "Fixed in the cloud by gemini-3.5-flash-lite, …": every answer names the model that produced it.
-  static func text(for answer: CheckedAnswer) -> String {
+  /// A prepared answer names no model: only the dictionary check on it ran.
+  static func text(for answer: CheckedAnswer, prepared: Bool = false) -> String {
+    if prepared { return "A prepared answer, checked against a French dictionary on this iPhone" }
     let p = answer.presentation
     let place = answer.ranOnDevice ? "on this iPhone by Apple Foundation Models" : "in the cloud by \(answer.cloudModel)"
     if p.isClean { return p.upheld.isEmpty ? "Checked \(place)" : "Checked \(place), then against a French dictionary" }
@@ -139,7 +144,7 @@ struct SourceLine: View {
       Text(text)
         .fixedSize(horizontal: false, vertical: true)
     } icon: {
-      Image(systemName: answer.ranOnDevice ? "iphone" : "cloud")
+      Image(systemName: prepared ? "doc.text" : answer.ranOnDevice ? "iphone" : "cloud")
     }
     // Where the answer came from is metadata under the headline: footnote size, secondary grey.
     .font(.footnote.weight(.semibold))

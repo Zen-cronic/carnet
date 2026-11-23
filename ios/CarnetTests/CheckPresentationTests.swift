@@ -919,6 +919,8 @@ struct CheckPresentationTests {
     }
     #expect(SourceLine.text(for: answer("gemini-3.5-flash-lite-001")) == "Fixed in the cloud by gemini-3.5-flash-lite, checked against a French dictionary")
     #expect(SourceLine.text(for: answer(SentenceChecker.onDeviceModelVersion)) == "Fixed on this iPhone by Apple Foundation Models, checked against a French dictionary")
+    // A prepared answer ("Try it") names no model: no model wrote it on this iPhone just now.
+    #expect(SourceLine.text(for: answer(SentenceChecker.onDeviceModelVersion), prepared: true) == "A prepared answer, checked against a French dictionary on this iPhone")
   }
 
   @Test func aModifierNounNeverHandsTheArticleToTheVerbAfterIt() {

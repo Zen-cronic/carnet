@@ -533,6 +533,30 @@ struct LedgerTests {
     #expect(store.challenges[model.id]?.status == .decided)
   }
 
+  @Test func aTryItChallengeIsKeptOutOfTheNotebook() async {
+    // "Try it" swaps in a queue over an empty notebook of its own before the challenge is sent, so the
+    // tour's prepared example never shows up in the notebook, "My mistakes" or the dictionary record.
+    let store = LocalLedgerStore()
+    let ledger = MistakeLedger(store: store)
+    let queue = ChallengeQueue(ledger: ledger)
+    queue.isOnline = { false }
+    queue.whenOnline = { _ in }
+    let model = ChallengeModel(queue: queue)
+    model.keepOutOfNotebook()
+    #expect(model.queue !== queue)
+    model.queue.isOnline = { false }
+    model.queue.whenOnline = { _ in }
+    model.challenge(call)
+    await eventually { if case .waitingForSignal = model.phase { true } else { false } }
+    #expect(model.queue.ledger.challenges[model.id]?.status == .queued)
+    #expect(ledger.challenges.isEmpty)
+    #expect(store.challenges.isEmpty)
+    // Once a challenge is under way its queue stays the same.
+    let own = model.queue
+    model.keepOutOfNotebook()
+    #expect(model.queue === own)
+  }
+
   @Test func aChallengeReviewedTwiceTakesBackItsSightingOnce() async {
     // The card's review couldn't finish; the learner sent it again from "My mistakes", then from the card.
     let store = LocalLedgerStore()
