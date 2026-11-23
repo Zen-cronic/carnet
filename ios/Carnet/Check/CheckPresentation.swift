@@ -126,9 +126,11 @@ struct CheckPresentation: Equatable {
     let inputTokens = Tokenizer.tokens(input)
     // First, the changes the dictionary showed to be wrong go back to the learner's words.
     let turnedDown = Self.turnedDown(input: input, inputTokens: inputTokens, checked: checked, report: report, lexicon: lexicon)
+    // A phrase the model only moved goes back to where the learner put it.
+    let ordered = Self.keepingWordOrder(input: input, inputTokens: inputTokens, corrected: turnedDown.corrected, lexicon: lexicon)
     // The learner's words go back where the model wrote a word the dictionary doesn't know, changed
     // the meaning, or broke an agreement that was right.
-    let known = Self.keepingKnownWords(input: input, inputTokens: inputTokens, corrected: turnedDown.corrected, lexicon: lexicon)
+    let known = Self.keepingKnownWords(input: input, inputTokens: inputTokens, corrected: ordered, lexicon: lexicon)
     var repaired = Self.keepingLearnersMeaning(input: input, inputTokens: inputTokens, corrected: known, lexicon: lexicon)
     var built = Self.build(input: input, inputTokens: inputTokens, repaired: repaired, checked: checked, report: report, excluded: turnedDown.mistakes, lexicon: lexicon)
     // An article change backed only by a gender fact about another noun is no fix: "sur le mur" → "sur
@@ -314,18 +316,11 @@ struct CheckPresentation: Equatable {
     var edits: [(range: Range<String.Index>, with: String)] = []
     for h in hunks {
       let text = Tokenizer.text(of: Array(inputTokens[h.old]), in: input)
-      if let first = h.new.first.map({ correctedTokens[$0] }), let last = h.new.last.map({ correctedTokens[$0] }) {
-        if !text.isEmpty {
-          edits.append((first.range.lowerBound ..< last.range.upperBound, text))
-          continue
-        }
+      if let first = h.new.first, let last = h.new.last, !text.isEmpty {
+        edits.append((correctedTokens[first].range.lowerBound ..< correctedTokens[last].range.upperBound, text))
+      } else if !h.new.isEmpty {
         // Added words go with the space before them (after them at the start of the sentence).
-        var lower = first.range.lowerBound, upper = last.range.upperBound
-        while lower > corrected.startIndex, corrected[corrected.index(before: lower)] == " " { lower = corrected.index(before: lower) }
-        if lower == corrected.startIndex {
-          while upper < corrected.endIndex, corrected[upper] == " " { upper = corrected.index(after: upper) }
-        }
-        edits.append((lower ..< upper, ""))
+        edits.append((removal(of: h.new, in: correctedTokens, text: corrected), ""))
       } else if !text.isEmpty {
         // Deleted words go back in front of the word that followed them.
         let elided = text.hasSuffix("'") || text.hasSuffix("’")
@@ -436,6 +431,94 @@ struct CheckPresentation: Equatable {
     return starts.first(where: touches) ?? change.lowerBound
   }
 
+  /// The corrected sentence with the learner's word order back wherever the model only moved a phrase
+  /// ("resté à Montréal avec ma famille" → "resté avec ma famille à Montréal"). A move is a change of
+  /// style or emphasis, not a grammar fix, so both ends of it go back: the words return to their place
+  /// and the copy the model wrote elsewhere goes, so restoring them never writes the phrase twice. Any
+  /// other words the model wrote at either end stay, for the rules below to judge. A
+  /// move is a stretch the model took out in one place and wrote in another, word for word, holding at
+  /// least one word that is not a small grammar word; one side of it is the whole moved stretch. Small
+  /// words moved alone are left to the rules below.
+  static func keepingWordOrder(input: String, inputTokens: [Tokenizer.Token], corrected: String, lexicon: Lexicon) -> String {
+    let correctedTokens = Tokenizer.tokens(corrected)
+    let hunks = WordDiff.hunks(inputTokens.map(\.key), correctedTokens.map(\.key))
+    var edits: [(range: Range<String.Index>, with: String)] = []
+    var touched = Set<Int>()
+    for a in hunks.indices where !hunks[a].old.isEmpty && !touched.contains(a) {
+      let taken = inputTokens[hunks[a].old].map(\.key)
+      for b in hunks.indices where b != a && !hunks[b].new.isEmpty && !touched.contains(b) {
+        let put = correctedTokens[hunks[b].new].map(\.key)
+        let run = longestCommonRun(taken, put)
+        guard !run.isEmpty, run == taken || run == put,
+              run.contains(where: { !RewriteGuard.isGrammarWord($0, lexicon: lexicon) }),
+              let from = firstIndex(of: run, in: taken), let to = firstIndex(of: run, in: put) else { continue }
+        // The copy the model wrote goes; the rest of that change stays.
+        let copy = hunks[b].new.lowerBound + to ..< hunks[b].new.lowerBound + to + run.count
+        edits.append((removal(of: copy, in: correctedTokens, text: corrected), ""))
+        // The learner's words return where they were, beside what the model wrote in their stretch.
+        let h = hunks[a]
+        let words = Tokenizer.text(of: Array(inputTokens[h.old.lowerBound + from ..< h.old.lowerBound + from + run.count]), in: input)
+        if let first = h.new.first, let last = h.new.last {
+          if from == 0 {
+            let at = correctedTokens[first].range.lowerBound
+            edits.append((at ..< at, words + " "))
+          } else if from + run.count == taken.count {
+            let at = correctedTokens[last].range.upperBound
+            edits.append((at ..< at, " " + words))
+          } else {
+            edits.append((correctedTokens[first].range.lowerBound ..< correctedTokens[last].range.upperBound, Tokenizer.text(of: Array(inputTokens[h.old]), in: input)))
+          }
+        } else if h.new.lowerBound < correctedTokens.count {
+          let at = correctedTokens[h.new.lowerBound].range.lowerBound
+          edits.append((at ..< at, words + " "))
+        } else if let previous = correctedTokens.last {
+          let at = previous.range.upperBound
+          edits.append((at ..< at, " " + words))
+        }
+        touched.formUnion([a, b])
+        break
+      }
+    }
+    return replacing(edits, in: corrected)
+  }
+
+  /// Where a run of tokens starts in a list of words.
+  static func firstIndex(of run: [String], in words: [String]) -> Int? {
+    guard !run.isEmpty, words.count >= run.count else { return nil }
+    return (0 ... words.count - run.count).first { Array(words[$0 ..< $0 + run.count]) == run }
+  }
+
+  /// The text range that removes a run of tokens with the space before it (after it at the start).
+  static func removal(of run: Range<Int>, in tokens: [Tokenizer.Token], text: String) -> Range<String.Index> {
+    var lower = tokens[run.lowerBound].range.lowerBound, upper = tokens[run.upperBound - 1].range.upperBound
+    while lower > text.startIndex, text[text.index(before: lower)] == " " { lower = text.index(before: lower) }
+    if lower == text.startIndex {
+      while upper < text.endIndex, text[upper] == " " { upper = text.index(after: upper) }
+    }
+    return lower ..< upper
+  }
+
+  /// The longest stretch of words found, in order and unbroken, in both lists.
+  static func longestCommonRun(_ a: [String], _ b: [String]) -> [String] {
+    var best = (end: 0, length: 0)
+    var row = Array(repeating: 0, count: b.count + 1)
+    for i in a.indices {
+      var next = Array(repeating: 0, count: b.count + 1)
+      for j in b.indices where a[i] == b[j] {
+        next[j + 1] = row[j] + 1
+        if next[j + 1] > best.length { best = (i + 1, next[j + 1]) }
+      }
+      row = next
+    }
+    return Array(a[(best.end - best.length) ..< best.end])
+  }
+
+  /// How many times a stretch of words appears in a list of words.
+  static func occurrences(of run: [String], in words: [String]) -> Int {
+    guard !run.isEmpty, words.count >= run.count else { return 0 }
+    return (0 ... words.count - run.count).filter { Array(words[$0 ..< $0 + run.count]) == run }.count
+  }
+
   /// The corrected sentence with the learner's words put back wherever the model wrote a word the
   /// dictionary doesn't know over one it does, or changed only an accent to a form it doesn't know.
   static func keepingKnownWords(input: String, inputTokens: [Tokenizer.Token], corrected: String, lexicon: Lexicon) -> String {
@@ -515,7 +598,10 @@ struct CheckPresentation: Equatable {
       if let first = right.first, let last = right.last {
         edits.append((first.range.lowerBound ..< last.range.upperBound, text))
       } else if !text.isEmpty {
-        // Words the model deleted go back in front of the word that followed them.
+        // Words the model deleted go back in front of the word that followed them, unless the model
+        // wrote them elsewhere: putting them back would then write the phrase more often than the learner did.
+        let words = inputTokens[hunk.old].map(\.key)
+        if occurrences(of: words, in: correctedTokens.map(\.key)) + 1 > occurrences(of: words, in: inputTokens.map(\.key)) { continue }
         let elided = text.hasSuffix("'") || text.hasSuffix("’")
         if hunk.new.lowerBound < correctedTokens.count {
           let at = correctedTokens[hunk.new.lowerBound].range.lowerBound

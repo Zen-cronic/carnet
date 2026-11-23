@@ -678,6 +678,23 @@ struct CheckPresentationTests {
     #expect(r.cards.first?.facts == [.init(text: "sac is masculine", status: .checked)])
   }
 
+  /// The same model moved "à Montréal" to the end of a correct sentence. The screen used to put the
+  /// learner's "à Montréal" back and keep the model's copy too, so it read "à Montréal" twice.
+  @Test func aMovedPhraseGoesBackToItsPlaceAndIsNeverWrittenTwice() throws {
+    let input = "L'été dernier, je suis resté à Montréal avec ma famille."
+    let p = try replay(input, #"{"corrected":"L'été dernier, je suis resté avec ma famille à Montréal.","mistakes":[ {"span": "à Montréal", "type": "agreement", "facts": [ {"kind": "agreement", "word": "famille", "value": "féminin", "tense": "", "person": 0}, {"kind": "agreement", "word": "resté", "value": "féminin", "tense": "", "person": 3} ], "correction": "à Montréal", "explanation": "The preposition \"à\" needs to agree in gender with the noun it modifies, which is \"famille\" (feminine). Also, the past participle \"resté\" needs to agree with the subject \"je\"."}, {"span": "à Montréal", "type": "agreement", "facts": [ {"kind": "agreement", "word": "famille", "value": "féminin", "tense": "", "person": 0}, {"kind": "agreement", "word": "resté", "value": "féminin", "tense": "", "person": 3} ], "correction": "à Montréal", "explanation": "The preposition \"à\" needs to agree in gender with the noun it modifies, which is \"famille\" (feminine). Also, the past participle \"resté\" needs to agree with the subject \"je\"."}]}"#)
+    #expect(p.isClean, "\(p.cards.map { "\($0.wrong) -> \($0.right)" })")
+    #expect(p.corrected == input)
+
+    // A move inside a sentence with a real fix: the fix stays, the phrase stays where the learner put it.
+    let q = present("Hier, j'ai mangé un pizza avec mes amis au restaurant.", corrected: "Hier, j'ai mangé au restaurant une pizza avec mes amis.")
+    #expect(q.corrected == "Hier, j'ai mangé une pizza avec mes amis au restaurant.")
+    #expect(q.cards.map(\.right) == ["une"])
+    // The diff can read a pronoun moved past its verb as the verb moved: still never written twice.
+    #expect(present("Je le vais voir demain.", corrected: "Je vais le voir demain.").corrected == "Je le vais voir demain.")
+    #expect(CheckPresentation.longestCommonRun(["à", "montréal"], ["avec", "à", "montréal"]) == ["à", "montréal"])
+  }
+
   @Test func rewriteGuardRules() {
     let lexicon = Lexicon.shared
     #expect(RewriteGuard.isClipped("ciné", "cinéma", lexicon: lexicon))
