@@ -1,4 +1,4 @@
-// Plays each mark (red-pen strike, highlighter, bars, mascot hop) once when it comes into view.
+// Plays each mark (blue ink strike, highlighter, bars, mascot hop) once when it comes into view.
 // Without this script, or with Reduce Motion on, everything is shown in its finished state.
 (function () {
   var items = document.querySelectorAll('[data-reveal]');

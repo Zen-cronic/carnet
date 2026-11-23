@@ -6,13 +6,13 @@
   <title>Carnet: French practice, checked against a dictionary</title>
   <meta name="description" content="French practice for TCF Canada, TEF Canada and the DELF. Carnet checks your sentences on your iPhone, offline, and checks every gender and verb rule it shows you against a French dictionary.">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#EDEDED" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1E1E1E" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#EFEFEF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="Carnet: French practice, checked against a dictionary">
-  <meta property="og:description" content="Write in French on your iPhone. Carnet marks each mistake in red pen and checks every gender and verb rule against a French dictionary, even offline.">
+  <meta property="og:description" content="Write in French on your iPhone. Carnet marks each mistake in blue ink and checks every gender and verb rule against a French dictionary, even offline.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/mascot/idle.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/Gabarito-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/SchibstedGrotesk-Variable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -74,8 +74,11 @@
         <div class="trust-side">
           <img class="mascot hop" data-reveal src="assets/mascot/highlighting.svg" alt="" width="150" height="166">
           <figure class="phone">
-            <img src="assets/screens/trust-light.webp" width="600" height="1304" loading="lazy"
-              alt="Carnet result titled Nothing to fix for the sentence Après le cours, je range la salle. A note explains the dictionary turned down the model's change, so the sentence stays as written. A card, Your words were right, shows la salle next to a struck-through le salle and salle is feminine on a yellow highlight.">
+            <picture>
+              <source srcset="assets/screens/trust-dark.webp" media="(prefers-color-scheme: dark)">
+              <img src="assets/screens/trust-light.webp" width="600" height="1304" loading="lazy"
+                alt="Carnet result titled Nothing to fix for the sentence Après le cours, je range la salle. A note explains the dictionary turned down the model's change, so the sentence stays as written. A card, Your words were right, shows la salle next to a struck-through le salle and salle is feminine on a lime highlight.">
+            </picture>
           </figure>
         </div>
       </div>
@@ -120,7 +123,7 @@
           </div>
         </div>
         <div class="dictionary card">
-          <h3>The cloud reviews the call. <span class="red">The dictionary decides.</span></h3>
+          <h3>The cloud reviews the call. The dictionary decides.</h3>
           <p>Every gender, verb and agreement fact from either side is looked up in a French dictionary that lives on the phone. A review can overturn a correction only with a fact the dictionary confirms. <span class="muted">Without Apple Intelligence on the iPhone, the everyday check runs on Gemini instead, and the screen says so.</span></p>
         </div>
       </div>
@@ -181,20 +184,20 @@
       <article class="feature callout">
         <div class="wrap feature-grid">
           <div class="copy">
-            <h3>Write a sentence. See it marked in red pen.</h3>
-            <p>Type or dictate French. Each mistake is struck through in red with the fix beside it, and each card says the rule in a few words. Tap Why? for the reason, or Challenge if you think Carnet got it wrong.</p>
+            <h3>Write a sentence. See it marked in blue ink.</h3>
+            <p>Type or dictate French. Each mistake is struck through in blue ink with the fix beside it, and each card says the rule in a few words. Tap Why? for the reason, or Challenge if you think Carnet got it wrong.</p>
           </div>
           <div class="visual">
             <figure class="zoom">
                   <picture>
                     <source srcset="assets/screens/crop-fix-dark.webp" media="(prefers-color-scheme: dark)">
-                    <img src="assets/screens/crop-fix-light.webp" width="900" height="795" loading="lazy" alt="Close-up of a checked sentence: the wrong word is struck through in red with the fix beside it, and the card below states the rule and says it matches the French dictionary.">
+                    <img src="assets/screens/crop-fix-light.webp" width="900" height="746" loading="lazy" alt="Close-up of a checked sentence, Je pense que tu as pris la bus ce matin: la is struck through in blue with le beside it, and the card below says bus is masculine, looked up in the French dictionary.">
                   </picture>
                 </figure>
             <figure class="phone">
               <picture>
                 <source srcset="assets/screens/challenge-dark.webp" media="(prefers-color-scheme: dark)">
-                <img src="assets/screens/challenge-light.webp" width="600" height="1304" loading="lazy" alt="The Challenge sheet. Call overturned: your words were right and the correction is withdrawn, because téléphone is masculine, which matches the French dictionary.">
+                <img src="assets/screens/challenge-light.webp" width="600" height="1304" loading="lazy" alt="The Challenge sheet for a correction from our test set that changed à l'heure to à une heure. Correction overturned: your words were right and the correction is withdrawn. Reviewed in the cloud by gemini-3.5-flash-lite, checked against a French dictionary.">
               </picture>
             </figure>
           </div>
@@ -212,13 +215,13 @@
             <figure class="zoom">
                   <picture>
                     <source srcset="assets/screens/crop-speak-dark.webp" media="(prefers-color-scheme: dark)">
-                    <img src="assets/screens/crop-speak-light.webp" width="900" height="810" loading="lazy" alt="Close-up of Speak results: 2 questions with est-ce que, 2 with inversion, 1 with intonation. One question doesn't use vous with the café manager. Pace 122 words a minute, longest pause 2.4 seconds after travail.">
+                    <img src="assets/screens/crop-speak-light.webp" width="900" height="886" loading="lazy" alt="Close-up of Speak results: 5 questions asked, 2 with est-ce que, 2 with inversion, 1 with intonation, counted on this iPhone by code. Under tu or vous: 1 question doesn't use vous with the café manager.">
                   </picture>
                 </figure>
             <figure class="phone">
               <picture>
                 <source srcset="assets/screens/speak-dark.webp" media="(prefers-color-scheme: dark)">
-                <img src="assets/screens/speak-light.webp" width="600" height="1304" loading="lazy" alt="The learner's five questions, each labelled with its question form, with tu crossed out in red where vous was needed.">
+                <img src="assets/screens/speak-light.webp" width="600" height="1304" loading="lazy" alt="The learner's five questions, each labelled with its question form, with tu crossed out in blue where vous was needed.">
               </picture>
             </figure>
           </div>
@@ -235,7 +238,7 @@
             </div>
             <div class="band-row">
               <div class="phone-wrap">
-              <img class="band-mascot" src="assets/mascot/happy.svg" alt="" width="150" height="166" loading="lazy">
+              <img class="band-mascot" src="assets/mascot/listen.svg" alt="" width="150" height="166" loading="lazy">
               <figure class="phone">
                 <picture>
                   <source srcset="assets/screens/listen-dark.webp" media="(prefers-color-scheme: dark)">
@@ -247,7 +250,7 @@
                 <figure class="zoom">
                   <picture>
                     <source srcset="assets/screens/crop-explain-dark.webp" media="(prefers-color-scheme: dark)">
-                    <img src="assets/screens/crop-explain-light.webp" width="900" height="509" loading="lazy" alt="Close-up of Explain this line for prévue vers quatorze heures trente, explained on this iPhone. heures is feminine, which matches the French dictionary. Meaning, from the lesson: expected around 2:30 p.m.">
+                    <img src="assets/screens/crop-explain-light.webp" width="900" height="646" loading="lazy" alt="Close-up of Explain this line for le service est présentement interrompu, explained on this iPhone by Apple Foundation Models. service is masculine, which matches the French dictionary. Meaning, from the lesson: service is currently suspended.">
                   </picture>
                 </figure>
                 <p class="note">Tap Explain this line on any line you missed. The grammar facts are checked against the dictionary, offline.</p>
@@ -268,13 +271,13 @@
             <figure class="zoom">
                   <picture>
                     <source srcset="assets/screens/crop-mistakes-dark.webp" media="(prefers-color-scheme: dark)">
-                    <img src="assets/screens/crop-mistakes-light.webp" width="900" height="888" loading="lazy" alt="Close-up of My mistakes under Noun gender: une ordinateur corrected to un ordinateur, 3 times. la bus corrected to le bus, 2 times. un chaise corrected to une chaise, 1 time. Each with the rule and the learner's sentence.">
+                    <img src="assets/screens/crop-mistakes-light.webp" width="900" height="854" loading="lazy" alt="Close-up of My mistakes under Noun gender: le réunion corrected to la réunion, 3 times. une ordinateur corrected to un ordinateur, 3 times. une café corrected to un café, 2 times. Each with the rule and the learner's sentence.">
                   </picture>
                 </figure>
             <figure class="phone">
               <picture>
                 <source srcset="assets/screens/plan-dark.webp" media="(prefers-color-scheme: dark)">
-                <img src="assets/screens/plan-light.webp" width="600" height="1304" loading="lazy" alt="Your week, planned in the cloud after reading 25 mistakes from 30 days. The first focus is feminine nouns, réunion, seen 3 times, with practice sentences.">
+                <img src="assets/screens/plan-light.webp" width="600" height="1304" loading="lazy" alt="Plan my week: Gemini in the cloud reads the last 30 days of your notebook and picks 3 to 5 things to practise, with sentences to say and a listening scene.">
               </picture>
             </figure>
           </div>
