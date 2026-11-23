@@ -65,3 +65,7 @@ The 75 correct everyday sentences of the iPhone hunt (`../2026-11-22-iphone/hunt
 
 - An iPhone run of this build is in the section below when it was made; the Simulator and the iPhone have given byte-identical answers in every earlier run (`../2026-11-22-iphone/`, `../2026-11-18-past-mistakes/`).
 - *d16* ("Le réunion commence à dix heures.", Le → La) shows a confirmed but irrelevant fact, "commencer takes avoir in the passé composé", next to the gender fix. It is true, so it isn't a wrong fact, but it doesn't explain the change.
+
+## iPhone 17 Pro rerun
+
+Debug build of 94a5030 (same app code as the branch head), launched with `-autorunKillTest` at 13:41 EST. Tools off, shown view: **19/25 caught, 0 wrong facts shown, 0 false alarms, median 3.3 s** (19/20 answered; s18 is the known decoding failure). Score: `iphone-killtest-2026-11-22T18-44-12Z.score.txt`.
