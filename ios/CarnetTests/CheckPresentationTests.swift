@@ -635,6 +635,49 @@ struct CheckPresentationTests {
     #expect(compared == 39)
   }
 
+  /// A model answer as recorded (the JSON the model wrote), through the dictionary check and the screen.
+  private func replay(_ input: String, _ raw: String) throws -> CheckPresentation {
+    let json = try #require(try JSONSerialization.jsonObject(with: Data(raw.utf8)) as? [String: Any])
+    let mistakes = (json["mistakes"] as? [[String: Any]] ?? json["errors"] as? [[String: Any]] ?? []).map { e in
+      Mistake(
+        span: e["span"] as? String ?? "", type: e["type"] as? String ?? "",
+        facts: (e["facts"] as? [[String: Any]] ?? []).map {
+          GrammarFact(kind: $0["kind"] as? String ?? "", word: $0["word"] as? String ?? "", value: $0["value"] as? String ?? "", tense: $0["tense"] as? String ?? "", person: $0["person"] as? Int ?? 0)
+        },
+        correction: e["correction"] as? String ?? "", explanation: e["explanation"] as? String ?? ""
+      )
+    }
+    let (checked, report) = AnswerChecker.check(CheckResult(corrected: json["corrected"] as? String ?? "", mistakes: mistakes))
+    return CheckPresentation(input: input, checked: checked, report: report)
+  }
+
+  /// A browser's built-in model on 2026-11-22: it deleted the "le" of "sur le mur" and listed the change
+  /// as "le → la" because "photo is feminine". The fact is true but about another noun; "mur" is masculine.
+  @Test func aGenderFactBacksOnlyTheArticleOfItsOwnNoun() throws {
+    let input = "La photo de classe est sur le mur."
+    let p = try replay(input, #"{"corrected":"La photo de classe est sur mur.", "mistakes":[ {"span": "le", "type": "gender", "facts": [{"kind": "gender", "word": "photo", "value": "féminin", "tense": "", "person": 0}], "correction": "la", "explanation": "The noun 'photo' is feminine, so it needs the feminine definite article 'la'."}]}"#)
+    #expect(p.isClean, "\(p.cards.map { "\($0.wrong) -> \($0.right) \($0.facts.map(\.text))" })")
+    #expect(p.corrected == input)
+    #expect(p.upheld.isEmpty)
+
+    let lexicon = Lexicon.shared
+    #expect(CheckPresentation.governedNoun(right: [], following: ["mur"], lexicon: lexicon) == "mur")
+    #expect(CheckPresentation.governedNoun(right: ["de", "mon"], following: ["bureau"], lexicon: lexicon) == "bureau")
+
+    // A fact about another noun never rides on a change the dictionary can explain: the card keeps the
+    // change, with the dictionary's fact about the noun the article goes with.
+    let q = present("Je mets la sac sur le lit.", corrected: "Je mets le sac sur le lit.", [
+      Mistake(span: "la", type: "gender", facts: [fact("gender", "lit", "masculin")], correction: "le", explanation: ""),
+    ])
+    #expect(q.cards.map(\.right) == ["le"])
+    #expect(q.cards.first?.facts == [.init(text: "sac is masculine", status: .fromDictionary)])
+    // The fact about the noun itself still backs it.
+    let r = present("Je mets la sac sur le lit.", corrected: "Je mets le sac sur le lit.", [
+      Mistake(span: "la sac", type: "gender", facts: [fact("gender", "sac", "masculin")], correction: "le sac", explanation: ""),
+    ])
+    #expect(r.cards.first?.facts == [.init(text: "sac is masculine", status: .checked)])
+  }
+
   @Test func rewriteGuardRules() {
     let lexicon = Lexicon.shared
     #expect(RewriteGuard.isClipped("ciné", "cinéma", lexicon: lexicon))

@@ -102,10 +102,24 @@ struct CheckPresentation: Equatable {
     let span: String
     let correction: String
     let explanation: String
-    let facts: [FactLine]
+    let facts: [ListedFact]
     let range: Range<String.Index>?
     /// The correction appears in the corrected sentence, so the card can quote it as written.
     let consistent: Bool
+  }
+
+  /// A fact line with the noun it names when it is a gender claim ("photo is feminine" names photo).
+  private struct ListedFact {
+    let line: FactLine
+    let noun: String?
+  }
+
+  /// The cards and marks for one corrected sentence, and the changes no fact on them stands behind.
+  private struct Built {
+    var cards: [(position: String.Index, card: Card)] = []
+    var marks: [(range: Range<String.Index>, right: String)] = []
+    /// Article changes whose only facts named another noun: they go back to the learner's words.
+    var unbacked: [WordDiff.Hunk] = []
   }
 
   init(input: String, checked: CheckResult, report: CheckReport, lexicon: Lexicon = .shared) {
@@ -115,86 +129,16 @@ struct CheckPresentation: Equatable {
     // The learner's words go back where the model wrote a word the dictionary doesn't know, changed
     // the meaning, or broke an agreement that was right.
     let known = Self.keepingKnownWords(input: input, inputTokens: inputTokens, corrected: turnedDown.corrected, lexicon: lexicon)
-    let repaired = Self.keepingLearnersMeaning(input: input, inputTokens: inputTokens, corrected: known, lexicon: lexicon)
-    let correctedTokens = Tokenizer.tokens(repaired)
-    let hunks = WordDiff.hunks(inputTokens.map(\.key), correctedTokens.map(\.key))
-
-    // The listed mistakes the screen can show.
-    var listed: [Listed] = []
-    for (i, mistake) in checked.mistakes.enumerated() where !turnedDown.mistakes.contains(i) {
-      // A correction that repeats the original words is not a mistake.
-      guard Tokenizer.tokens(mistake.span).map(\.key) != Tokenizer.tokens(mistake.correction).map(\.key) else { continue }
-      let range = Tokenizer.find(mistake.span, in: input)
-      // A correction the learner already wrote in that place ("appelé" → "avons appelé" after "nous avons") is not a change.
-      if let range, let already = Tokenizer.find(mistake.correction, in: input), already.overlaps(range) { continue }
-      let correctionWords = Set(Tokenizer.tokens(mistake.correction).map(\.key))
-      let spanWords = Set(Tokenizer.tokens(mistake.span).map(\.key))
-      var facts = checked.mistakes[i].facts.enumerated().compactMap { j, fact -> FactLine? in
-        // A verb form that is the learner's own wrong word ("tombé" for "tombé → tombée") reads as a contradiction.
-        let k = Lexicon.normalize(fact.kind)
-        if k == "form" || k == "agreement", let last = Tokenizer.tokens(fact.value).last?.key,
-           spanWords.contains(last), !correctionWords.contains(last) { return nil }
-        return Self.factLine(fact, record: report.status(mistake: i, fact: j))
-      }
-      for record in report.records where record.mistake == i && record.source == .explanation && record.status == .corrected {
-        let line = FactLine(text: Self.claim(kind: record.kind, word: record.word, value: record.dictionary ?? record.stated), status: .corrected(modelSaid: Self.valueWord(kind: record.kind, value: record.stated)))
-        if !facts.contains(where: { $0.text == line.text }) { facts.append(line) }
-      }
-      // Only facts the dictionary confirmed or corrected are shown. Unchecked and removed claims stay in the report.
-      facts = facts.filter { $0.status == .checked || $0.status.isCorrection }
-      let consistent = Tokenizer.find(mistake.correction, in: repaired) != nil
-      listed.append(Listed(span: mistake.span, correction: mistake.correction, explanation: mistake.explanation, facts: facts, range: range, consistent: consistent))
+    var repaired = Self.keepingLearnersMeaning(input: input, inputTokens: inputTokens, corrected: known, lexicon: lexicon)
+    var built = Self.build(input: input, inputTokens: inputTokens, repaired: repaired, checked: checked, report: report, excluded: turnedDown.mistakes, lexicon: lexicon)
+    // An article change backed only by a gender fact about another noun is no fix: "sur le mur" → "sur
+    // mur" with "photo is feminine" puts "le" back.
+    if !built.unbacked.isEmpty {
+      repaired = Self.restoring(built.unbacked, input: input, inputTokens: inputTokens, corrected: repaired)
+      built = Self.build(input: input, inputTokens: inputTokens, repaired: repaired, checked: checked, report: report, excluded: turnedDown.mistakes, lexicon: lexicon)
     }
-
-    // Each change in the corrected sentence is one card. Listed mistakes that touch it give it
-    // their explanation and facts; a change no mistake touches gets what the dictionary can say.
-    var cards: [(position: String.Index, card: Card)] = []
-    var marks: [(range: Range<String.Index>, right: String)] = []
-    var used = Set<Int>()
-    for hunk in hunks {
-      let wrongTokens = Array(inputTokens[hunk.old])
-      let rightTokens = Array(correctedTokens[hunk.new])
-      let wrong = Tokenizer.text(of: wrongTokens, in: input)
-      let right = Tokenizer.text(of: rightTokens, in: repaired)
-      let range: Range<String.Index>
-      if let first = wrongTokens.first, let last = wrongTokens.last {
-        range = first.range.lowerBound ..< last.range.upperBound
-      } else {
-        let at = hunk.old.lowerBound < inputTokens.count ? inputTokens[hunk.old.lowerBound].range.lowerBound : input.endIndex
-        range = at ..< at
-      }
-      let touching = listed.indices.filter { k in
-        guard !used.contains(k), let r = listed[k].range else { return false }
-        return r.overlaps(range) || (range.isEmpty && (r.contains(range.lowerBound) || r.upperBound == range.lowerBound))
-      }
-      if touching.isEmpty {
-        let context = Array(correctedTokens[hunk.new.upperBound...].prefix(3)).map(\.key)
-        let fact = DiffExplainer.explain(wrong: wrongTokens.map(\.key), right: rightTokens.map(\.key), following: context, lexicon: lexicon)
-        marks.append((range, right))
-        cards.append((range.lowerBound, Card(id: 0, wrong: wrong, right: right, explanation: nil, facts: fact.map { [FactLine(text: $0, status: .fromDictionary)] } ?? [], source: .diff, at: hunk.old.lowerBound)))
-        continue
-      }
-      used.formUnion(touching)
-      let mistakes = touching.map { listed[$0] }
-      var facts: [FactLine] = []
-      for f in mistakes.flatMap(\.facts) where !facts.contains(where: { $0.text.lowercased() == f.text.lowercased() }) { facts.append(f) }
-      // Quote the shortest listed mistake that matches the corrected sentence; otherwise the change itself.
-      if facts.isEmpty {
-        // The model gave no fact the dictionary could confirm; say what the dictionary knows about this change.
-        let context = Array(correctedTokens[hunk.new.upperBound...].prefix(3)).map(\.key)
-        if let fact = DiffExplainer.explain(wrong: wrongTokens.map(\.key), right: rightTokens.map(\.key), following: context, lexicon: lexicon) {
-          facts.append(FactLine(text: fact, status: .fromDictionary))
-        }
-      }
-      let quote = mistakes.filter(\.consistent).min { $0.span.count < $1.span.count }
-      let explanation = mistakes.map(\.explanation).first { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
-      marks.append((range, right))
-      let at = quote.map { Self.start(of: $0.span, in: inputTokens, near: hunk.old) } ?? hunk.old.lowerBound
-      cards.append((range.lowerBound, Card(id: 0, wrong: quote?.span ?? wrong, right: quote?.correction ?? right, explanation: explanation, facts: facts, source: .model, at: at)))
-    }
-
-    // A listed mistake that touches no change is one the model's own corrected sentence did not make
-    // (or a span that isn't in the text). Showing it would contradict the corrected sentence, so it is left out.
+    let cards = built.cards
+    let marks = built.marks
 
     // The learner's words the dictionary kept are highlighted where no change is marked.
     let kept = turnedDown.items.compactMap(\.range).filter { k in !marks.contains { $0.range.overlaps(k) } }
@@ -239,6 +183,164 @@ struct CheckPresentation: Equatable {
     } else {
       chip = .unchecked
     }
+  }
+
+  /// The listed mistakes the screen can show, with the facts the dictionary confirmed or corrected.
+  private static func listedMistakes(input: String, repaired: String, checked: CheckResult, report: CheckReport, excluded: Set<Int>, lexicon: Lexicon) -> [Listed] {
+    var listed: [Listed] = []
+    for (i, mistake) in checked.mistakes.enumerated() where !excluded.contains(i) {
+      // A correction that repeats the original words is not a mistake.
+      guard Tokenizer.tokens(mistake.span).map(\.key) != Tokenizer.tokens(mistake.correction).map(\.key) else { continue }
+      let range = Tokenizer.find(mistake.span, in: input)
+      // A correction the learner already wrote in that place ("appelé" → "avons appelé" after "nous avons") is not a change.
+      if let range, let already = Tokenizer.find(mistake.correction, in: input), already.overlaps(range) { continue }
+      let correctionWords = Set(Tokenizer.tokens(mistake.correction).map(\.key))
+      let spanWords = Set(Tokenizer.tokens(mistake.span).map(\.key))
+      var facts = checked.mistakes[i].facts.enumerated().compactMap { j, fact -> ListedFact? in
+        // A verb form that is the learner's own wrong word ("tombé" for "tombé → tombée") reads as a contradiction.
+        let k = Lexicon.normalize(fact.kind)
+        if k == "form" || k == "agreement", let last = Tokenizer.tokens(fact.value).last?.key,
+           spanWords.contains(last), !correctionWords.contains(last) { return nil }
+        let line = Self.factLine(fact, record: report.status(mistake: i, fact: j))
+        return ListedFact(line: line, noun: genderNoun(kind: fact.kind, word: fact.word, value: fact.value, lexicon: lexicon))
+      }
+      for record in report.records where record.mistake == i && record.source == .explanation && record.status == .corrected {
+        let value = record.dictionary ?? record.stated
+        let line = FactLine(text: Self.claim(kind: record.kind, word: record.word, value: value), status: .corrected(modelSaid: Self.valueWord(kind: record.kind, value: record.stated)))
+        if !facts.contains(where: { $0.line.text == line.text }) {
+          facts.append(ListedFact(line: line, noun: genderNoun(kind: record.kind, word: record.word, value: value, lexicon: lexicon)))
+        }
+      }
+      // Only facts the dictionary confirmed or corrected are shown. Unchecked and removed claims stay in the report.
+      facts = facts.filter { $0.line.status == .checked || $0.line.status.isCorrection }
+      let consistent = Tokenizer.find(mistake.correction, in: repaired) != nil
+      listed.append(Listed(span: mistake.span, correction: mistake.correction, explanation: mistake.explanation, facts: facts, range: range, consistent: consistent))
+    }
+    return listed
+  }
+
+  /// The noun a gender claim is about ("photo is feminine" → photo), as the dictionary's singular; nil
+  /// for a claim that is not about a gender.
+  static func genderNoun(kind: String, word: String, value: String, lexicon: Lexicon) -> String? {
+    guard Lexicon.normalize(kind) == "gender" || FactVerifier.statedGender(value) != nil else { return nil }
+    return lexicon.lookupNoun(word)?.lemma ?? Lexicon.normalize(word)
+  }
+
+  /// Words that take the gender of the noun after them: articles, possessives and demonstratives.
+  static let gendered: Set<String> = DiffExplainer.masculine.union(DiffExplainer.feminine)
+
+  /// The noun a change's article goes with: the first noun after the last gendered word the change
+  /// writes, or after the change when it writes none (the article was deleted). Nil when nothing settles it.
+  static func governedNoun(right: [String], following: [String], lexicon: Lexicon) -> String? {
+    let after = right.lastIndex(where: { gendered.contains($0) }).map { Array(right[($0 + 1)...]) } ?? []
+    return DiffExplainer.firstNoun(in: after + following, lexicon: lexicon)?.lemma
+  }
+
+  /// One card per change in the corrected sentence. Listed mistakes that touch it give it their
+  /// explanation and facts; a change no mistake touches gets what the dictionary can say.
+  private static func build(input: String, inputTokens: [Tokenizer.Token], repaired: String, checked: CheckResult, report: CheckReport, excluded: Set<Int>, lexicon: Lexicon) -> Built {
+    let listed = listedMistakes(input: input, repaired: repaired, checked: checked, report: report, excluded: excluded, lexicon: lexicon)
+    let correctedTokens = Tokenizer.tokens(repaired)
+    let hunks = WordDiff.hunks(inputTokens.map(\.key), correctedTokens.map(\.key))
+    var built = Built()
+    var used = Set<Int>()
+    for hunk in hunks {
+      let wrongTokens = Array(inputTokens[hunk.old])
+      let rightTokens = Array(correctedTokens[hunk.new])
+      let wrong = Tokenizer.text(of: wrongTokens, in: input)
+      let right = Tokenizer.text(of: rightTokens, in: repaired)
+      let range: Range<String.Index>
+      if let first = wrongTokens.first, let last = wrongTokens.last {
+        range = first.range.lowerBound ..< last.range.upperBound
+      } else {
+        let at = hunk.old.lowerBound < inputTokens.count ? inputTokens[hunk.old.lowerBound].range.lowerBound : input.endIndex
+        range = at ..< at
+      }
+      let touching = listed.indices.filter { k in
+        guard !used.contains(k), let r = listed[k].range else { return false }
+        return r.overlaps(range) || (range.isEmpty && (r.contains(range.lowerBound) || r.upperBound == range.lowerBound))
+      }
+      let wrongKeys = wrongTokens.map(\.key), rightKeys = rightTokens.map(\.key)
+      let context = Array(correctedTokens[hunk.new.upperBound...].prefix(3)).map(\.key)
+      if touching.isEmpty {
+        let fact = DiffExplainer.explain(wrong: wrongKeys, right: rightKeys, following: context, lexicon: lexicon)
+        built.marks.append((range, right))
+        built.cards.append((range.lowerBound, Card(id: 0, wrong: wrong, right: right, explanation: nil, facts: fact.map { [FactLine(text: $0, status: .fromDictionary)] } ?? [], source: .diff, at: hunk.old.lowerBound)))
+        continue
+      }
+      used.formUnion(touching)
+      let mistakes = touching.map { listed[$0] }
+      var listedFacts = mistakes.flatMap(\.facts)
+      // A gender fact backs an article change only when it names the noun that article goes with: "photo
+      // is feminine" says nothing about "le" in "sur le mur".
+      var namedAnotherNoun = false
+      if !Set(wrongKeys + rightKeys).isDisjoint(with: gendered) {
+        let governed = governedNoun(right: rightKeys, following: context, lexicon: lexicon)
+        let before = listedFacts.count
+        listedFacts.removeAll { $0.noun != nil && $0.noun != governed }
+        namedAnotherNoun = listedFacts.count < before
+      }
+      var facts: [FactLine] = []
+      for f in listedFacts.map(\.line) where !facts.contains(where: { $0.text.lowercased() == f.text.lowercased() }) { facts.append(f) }
+      if facts.isEmpty {
+        // The model gave no fact the dictionary could confirm; say what the dictionary knows about this change.
+        if let fact = DiffExplainer.explain(wrong: wrongKeys, right: rightKeys, following: context, lexicon: lexicon) {
+          facts.append(FactLine(text: fact, status: .fromDictionary))
+        }
+      }
+      // With no fact left, a change of small words alone ("le" → nothing) stood only on a fact about
+      // another noun, so it is no fix: the learner's words go back.
+      if namedAnotherNoun, facts.isEmpty, (wrongKeys + rightKeys).allSatisfy({ Lexicon.isClosedClass($0) }) {
+        built.unbacked.append(hunk)
+        continue
+      }
+      // Quote the shortest listed mistake that matches the corrected sentence; otherwise the change itself.
+      let quote = mistakes.filter(\.consistent).min { $0.span.count < $1.span.count }
+      let explanation = mistakes.map(\.explanation).first { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
+      built.marks.append((range, right))
+      let at = quote.map { Self.start(of: $0.span, in: inputTokens, near: hunk.old) } ?? hunk.old.lowerBound
+      built.cards.append((range.lowerBound, Card(id: 0, wrong: quote?.span ?? wrong, right: quote?.correction ?? right, explanation: explanation, facts: facts, source: .model, at: at)))
+    }
+
+    // A listed mistake that touches no change is one the model's own corrected sentence did not make
+    // (or a span that isn't in the text). Showing it would contradict the corrected sentence, so it is left out.
+    return built
+  }
+
+  /// `corrected` with the learner's own words back in place of each of `hunks` (changes between the
+  /// learner's tokens and `corrected`'s): replaced words go back, added words go, deleted words return.
+  static func restoring(_ hunks: [WordDiff.Hunk], input: String, inputTokens: [Tokenizer.Token], corrected: String) -> String {
+    let correctedTokens = Tokenizer.tokens(corrected)
+    var edits: [(range: Range<String.Index>, with: String)] = []
+    for h in hunks {
+      let text = Tokenizer.text(of: Array(inputTokens[h.old]), in: input)
+      if let first = h.new.first.map({ correctedTokens[$0] }), let last = h.new.last.map({ correctedTokens[$0] }) {
+        if !text.isEmpty {
+          edits.append((first.range.lowerBound ..< last.range.upperBound, text))
+          continue
+        }
+        // Added words go with the space before them (after them at the start of the sentence).
+        var lower = first.range.lowerBound, upper = last.range.upperBound
+        while lower > corrected.startIndex, corrected[corrected.index(before: lower)] == " " { lower = corrected.index(before: lower) }
+        if lower == corrected.startIndex {
+          while upper < corrected.endIndex, corrected[upper] == " " { upper = corrected.index(after: upper) }
+        }
+        edits.append((lower ..< upper, ""))
+      } else if !text.isEmpty {
+        // Deleted words go back in front of the word that followed them.
+        let elided = text.hasSuffix("'") || text.hasSuffix("’")
+        if h.new.lowerBound < correctedTokens.count {
+          let at = correctedTokens[h.new.lowerBound].range.lowerBound
+          edits.append((at ..< at, elided ? text : text + " "))
+        } else if let previous = correctedTokens.last {
+          let at = previous.range.upperBound
+          edits.append((at ..< at, " " + text))
+        } else {
+          return input
+        }
+      }
+    }
+    return replacing(edits, in: corrected)
   }
 
   /// A change the dictionary turned down, found in the model's corrected sentence.
