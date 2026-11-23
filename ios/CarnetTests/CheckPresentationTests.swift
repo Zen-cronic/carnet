@@ -635,6 +635,41 @@ struct CheckPresentationTests {
     #expect(compared == 39)
   }
 
+  /// The latest iPhone kill test (2026-11-23, the build with today's check rules, the run the README quotes:
+  /// 19/25 caught, 0 wrong facts shown, 0 false alarms with tools off) gives the very same screen on the
+  /// current rules, sentence by sentence, so the measured numbers still hold.
+  @Test func theLatestIPhoneKillTestScreenIsUnchanged() throws {
+    let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+    let url = root.appendingPathComponent("eval/results/2026-11-22-guards-cx1/iphone-killtest-2026-11-23T03-20-27Z.json")
+    let export = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+    let sentences = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: root.appendingPathComponent("eval/killtest/sentences.json"))) as? [String: Any])
+    let texts = Dictionary(uniqueKeysWithValues: try #require(sentences["sentences"] as? [[String: Any]]).map { ($0["id"] as! String, $0["text"] as! String) })
+    var compared = 0
+    for run in try #require(export["runs"] as? [[String: Any]]) {
+      for item in try #require(run["items"] as? [[String: Any]]) {
+        guard let output = item["output"] as? [String: Any], let shown = item["shown"] as? [String: Any] else { continue }
+        let id = item["id"] as! String
+        let raw = CheckResult(corrected: output["corrected"] as? String ?? "", mistakes: recordedMistakes(output))
+        let (checked, report) = AnswerChecker.check(raw)
+        let p = CheckPresentation(input: try #require(texts[id]), checked: checked, report: report)
+        let cards = (shown["errors"] as? [[String: Any]] ?? []).map { "\($0["span"] ?? "") -> \($0["correction"] ?? "")" }
+        #expect(p.corrected == shown["corrected"] as? String, "\(run["mode"] ?? "") \(id)")
+        #expect(p.cards.map { "\($0.wrong) -> \($0.right)" } == cards, "\(run["mode"] ?? "") \(id)")
+        compared += 1
+      }
+    }
+    #expect(compared == 39)
+  }
+
+  private func recordedMistakes(_ out: [String: Any]) -> [Mistake] {
+    (out["errors"] as? [[String: Any]] ?? []).map { e in
+      let facts = (e["facts"] as? [[String: Any]] ?? []).map {
+        GrammarFact(kind: $0["kind"] as? String ?? "", word: $0["word"] as? String ?? "", value: $0["value"] as? String ?? "", tense: $0["tense"] as? String ?? "", person: $0["person"] as? Int ?? 0)
+      }
+      return Mistake(span: e["span"] as? String ?? "", type: e["type"] as? String ?? "", facts: facts, correction: e["correction"] as? String ?? "", explanation: e["explanation"] as? String ?? "")
+    }
+  }
+
   /// A model answer as recorded (the JSON the model wrote), through the dictionary check and the screen.
   private func replay(_ input: String, _ raw: String) throws -> CheckPresentation {
     let json = try #require(try JSONSerialization.jsonObject(with: Data(raw.utf8)) as? [String: Any])
