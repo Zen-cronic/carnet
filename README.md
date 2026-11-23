@@ -1,6 +1,6 @@
 # Carnet
 
-**0 wrong grammar facts shown on 20 test sentences, where Apple's on-device model on its own stated 3. 19 of 25 planted errors caught, 3.3 s median per sentence, on an iPhone 17 Pro with no network call** ([pre-registered accuracy test](#proof-table), `eval/results/2026-11-18-past-mistakes/`).
+**0 wrong grammar facts shown on 20 test sentences, where Apple's on-device model on its own stated 3. 19 of 25 planted errors caught, 3.3 s median per sentence, on an iPhone 17 Pro with no network call** ([pre-registered accuracy test](#proof-table); the current build on 2026-11-22, `eval/results/2026-11-22-guards-cx1/`).
 
 French writing practice that never shows you a gender or verb rule the dictionary contradicts, even offline.
 
