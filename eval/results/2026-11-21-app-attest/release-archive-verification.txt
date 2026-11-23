@@ -1,0 +1,44 @@
+# Release archive (xcodebuild archive, Release, automatic signing, team LVG4WJ7M59)
+
+$ codesign -d --entitlements - --xml Carnet.app | plutil -p -
+{
+  "application-identifier" => "LVG4WJ7M59.com.kaungzinhein.carnet"
+  "com.apple.developer.devicecheck.appattest-environment" => "production"
+  "com.apple.developer.team-identifier" => "LVG4WJ7M59"
+  "get-task-allow" => true
+}
+
+$ codesign --verify --deep --strict Carnet.app
+valid
+
+$ plutil -p Carnet.app/Info.plist | grep -c -E 'UIFileSharingEnabled|LSSupportsOpeningDocumentsInPlace'
+0
+
+$ embedded.mobileprovision: Entitlements:com.apple.developer.devicecheck.appattest-environment
+Array {
+    development
+    production
+}
+
+# The same archive exported for App Store Connect (xcodebuild -exportArchive, method app-store-connect, destination export; not uploaded)
+
+$ codesign -d --entitlements - --xml Payload/Carnet.app | plutil -p -
+{
+  "application-identifier" => "LVG4WJ7M59.com.kaungzinhein.carnet"
+  "beta-reports-active" => true
+  "com.apple.developer.devicecheck.appattest-environment" => "production"
+  "com.apple.developer.team-identifier" => "LVG4WJ7M59"
+  "get-task-allow" => false
+}
+
+$ certificate type (DistributionSummary.plist)
+Cloud Managed Apple Distribution
+
+$ provisioning profile
+iOS Team Store Provisioning Profile: com.kaungzinhein.carnet
+
+$ plutil -p Payload/Carnet.app/Info.plist | grep -c -E 'UIFileSharingEnabled|LSSupportsOpeningDocumentsInPlace'
+0
+
+$ strings Payload/Carnet.app/Carnet | grep -c -E 'autorunKillTest|firebaseConfig|generatePacks|cloudPing|appCheckLimitedUse'
+0

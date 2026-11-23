@@ -18,6 +18,7 @@ struct CheckView: View {
   @State private var showMistakes = false
   /// The "seen before" line for each card of the current result, from the notebook as it was before it.
   @State private var seenNotes: [Int: String] = [:]
+  @Environment(\.dynamicTypeSize) private var typeSize
 
   static let example = "Je pense que tu as pris la bus ce matin."
 
@@ -65,6 +66,9 @@ struct CheckView: View {
             // Without the on-device model, the cloud button stays in reach; the mascot sleeps below it.
             if !onDeviceReady {
               UnavailablePanel(reason: availability)
+            }
+            if phase == .editing, text.isEmpty {
+              FirstRunLinks()
             }
             if showsWaitingScene {
               MascotScene(kind: .waiting)
@@ -132,7 +136,7 @@ struct CheckView: View {
   private var header: some View {
     VStack(alignment: .leading, spacing: 6) {
       Text("Check your French")
-        .font(Theme.display(34))
+        .displayFont(34)
         .foregroundStyle(Theme.ink)
         .fixedSize(horizontal: false, vertical: true)
       HStack(alignment: .bottom, spacing: 12) {
@@ -144,7 +148,10 @@ struct CheckView: View {
         Spacer(minLength: 0)
         // When the mascot has the stage below (empty or asleep), it isn't repeated up here,
         // but its slot stays, so the line above keeps the same width in every state.
-        if onDeviceReady, !showsWaitingScene {
+        if typeSize.isAccessibilitySize {
+          // At the largest text sizes the line gets the full width; the mascot is decoration.
+          EmptyView()
+        } else if onDeviceReady, !showsWaitingScene {
           Mascot(mood: mood)
             .frame(width: 84)
             .padding(.top, -40)
@@ -236,10 +243,10 @@ struct CheckView: View {
     editorFocused = false
     phase = .checking
     do {
-      let outcome = try await SentenceChecker(route: route, tools: .default).check(input)
+      let outcome = try await SentenceChecker(route: route, tools: .default).checkSignedIn(input)
       show(CheckedAnswer(input: input, outcome: outcome))
     } catch {
-      phase = .failed(Self.plainError(error))
+      phase = .failed(Self.plainError(error, route: route))
     }
   }
 
@@ -251,16 +258,33 @@ struct CheckView: View {
     phase = .done(answer)
   }
 
-  /// One plain sentence for the learner; the full error stays in the console.
-  static func plainError(_ error: any Error) -> String {
+  /// One plain sentence for the learner that names the real cause; the full error stays in the console.
+  ///
+  /// `route` is the route the check took. On the cloud-first route Apple's model only stands in after the
+  /// cloud call failed, so its "not available" error there means the cloud didn't answer and this iPhone
+  /// can't check offline, not that the on-device model is the problem. A cloud error that says
+  /// "UNAVAILABLE" (a busy server) is read as a cloud error, never as Apple's model.
+  static func plainError(_ error: any Error, route: SentenceChecker.Route) -> String {
     let text = String(describing: error)
     print("Check failed: \(text)")
+    // What Apple's on-device model says about its own answer.
     if text.contains("exceededContextWindowSize") { return "The text is too long for the on-device model. Check one or two sentences at a time." }
     if text.contains("guardrailViolation") { return "The on-device model declined to read this text. Try rewording it." }
     if text.contains("decodingFailure") { return "The model's answer came back incomplete, twice. Try again, or shorten the text." }
-    if text.contains("assetsUnavailable") || text.contains("unavailable") { return "Apple's on-device model is not ready on this iPhone yet." }
-    if text.localizedCaseInsensitiveContains("network") || text.contains("NSURLErrorDomain") { return "The cloud check needs an internet connection." }
-    return "Something went wrong during the check. Try again."
+    if route == .onDeviceOnly {
+      if text.contains("assetsUnavailable") || text.contains("unavailable") { return "Apple's on-device model is not ready on this iPhone yet." }
+      return "Something went wrong during the check. Try again."
+    }
+    // The cloud asked first and failed, then Apple's model couldn't stand in.
+    if text.contains("assetsUnavailable") {
+      return "The cloud check didn't go through, and this iPhone can't check offline. Check the internet connection and try again."
+    }
+    switch CloudFailure.classify(error) {
+    case .offline: return "The cloud check needs an internet connection."
+    case .transient: return "The cloud model was busy. Try again in a minute."
+    case .modelUnavailable: return "The cloud model couldn't take the check right now. Try again later."
+    case .fatal: return "Something went wrong during the check. Try again."
+    }
   }
 
   private func debugAutoplay() async {
@@ -271,7 +295,7 @@ struct CheckView: View {
       if let i = args.firstIndex(of: "-demoText"), i + 1 < args.count { text = args[i + 1] }
       // Renders the failure state without breaking the model, for screenshots of that state.
       if args.contains("-simulateCheckFailure") {
-        phase = .failed(Self.plainError(SimulatedFailure.decodingFailure))
+        phase = .failed(Self.plainError(SimulatedFailure.decodingFailure, route: .onDeviceOnly))
         return
       }
       // Renders a dictionary correction without waiting for the model to misstate a fact: a fixed
@@ -353,41 +377,59 @@ struct CheckedAnswer: Equatable {
 struct CarnetHeader: View {
   @Binding var availability: String
   var forceUnavailable = false
-  /// The Write tab's link to "My mistakes"; nil on tabs without it.
+  /// The link to "My mistakes", the same on every tab.
   var onMistakes: (() -> Void)? = nil
   /// Debug builds only: a long press on the wordmark opens the measurement screen.
   var onDebugLongPress: () -> Void = {}
 
+  @Environment(\.dynamicTypeSize) private var typeSize
+
   var body: some View {
-    HStack(spacing: 10) {
-      Text("Carnet")
-        .font(Theme.display(22, relativeTo: .headline))
-        .foregroundStyle(Theme.ink)
-        .accessibilityAddTraits(.isHeader)
-      #if DEBUG
-        .onLongPressGesture(minimumDuration: 0.8) { onDebugLongPress() }
-        .accessibilityAction(named: "Measure (debug build)") { onDebugLongPress() }
-        .accessibilityIdentifier("killTestLink")
-      #endif
-      Spacer(minLength: 0)
-      if let onMistakes {
-        Button(action: onMistakes) {
-          Label("My mistakes", systemImage: "book.closed")
-            .font(.caption.weight(.bold))
-            .foregroundStyle(Theme.ink)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 6)
-            .overlay(Capsule().strokeBorder(Theme.ink.opacity(0.45), lineWidth: 1))
-            .contentShape(Capsule())
-            .fixedSize()
-        }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("myMistakesButton")
+    // From XXXL up the wordmark takes its own row and the actions sit under it, so nothing is cut off
+    // and the wordmark never wraps. The header is pinned, so it stops growing at the first accessibility size.
+    let stacked = Self.stacks(at: typeSize)
+    VStack(alignment: .leading, spacing: 2) {
+      HStack(spacing: 10) {
+        wordmark
+        Spacer(minLength: 0)
+        if !stacked { actions }
       }
-      OfflineReadyChip(availability: $availability, forceUnavailable: forceUnavailable)
+      if stacked {
+        HStack(spacing: 12) { actions }
+      }
     }
     .frame(minHeight: 36)
     .padding(.top, 6)
+    .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+  }
+
+  /// Whether the actions go on a row under the wordmark: at XXXL and up, where one row runs out of width.
+  nonisolated static func stacks(at size: DynamicTypeSize) -> Bool { size >= .xxxLarge }
+
+  private var wordmark: some View {
+    Text("Carnet")
+      .displayFont(22, relativeTo: .headline)
+      .foregroundStyle(Theme.ink)
+      .lineLimit(1)
+      .fixedSize()
+      .accessibilityAddTraits(.isHeader)
+    #if DEBUG
+      .onLongPressGesture(minimumDuration: 0.8) { onDebugLongPress() }
+      .accessibilityAction(named: "Measure (debug build)") { onDebugLongPress() }
+      .accessibilityIdentifier("killTestLink")
+    #endif
+  }
+
+  @ViewBuilder private var actions: some View {
+    if let onMistakes {
+      Button(action: onMistakes) {
+        Label("My mistakes", systemImage: "book.closed")
+          .fixedSize()
+      }
+      .buttonStyle(ChipButtonStyle(font: .footnote.weight(.bold)))
+      .accessibilityIdentifier("myMistakesButton")
+    }
+    OfflineReadyChip(availability: $availability, forceUnavailable: forceUnavailable)
   }
 }
 
@@ -395,6 +437,7 @@ struct CarnetHeader: View {
 struct OfflineReadyChip: View {
   @Binding var availability: String
   var forceUnavailable = false
+  @Environment(\.scenePhase) private var scenePhase
 
   var body: some View {
     let ready = availability == "available" && !forceUnavailable
@@ -403,13 +446,27 @@ struct OfflineReadyChip: View {
       .foregroundStyle(ready ? Theme.ink : Theme.muted)
       .fixedSize()
       .accessibilityIdentifier("offlineReadyChip")
-      .task {
+      // Restarts whenever readiness flips, so polling resumes if the model stops being available.
+      .task(id: Self.polls(availability)) {
         // The model can finish downloading while the screen is open; check again every few seconds until ready.
-        while !Task.isCancelled, availability != "available" {
+        while !Task.isCancelled, Self.polls(availability) {
           try? await Task.sleep(for: .seconds(3))
           availability = SentenceChecker.onDeviceAvailability
         }
       }
+      // Apple Intelligence is turned off in Settings, outside the app: look again on coming back.
+      .onChange(of: scenePhase) { _, phase in
+        let now = Self.availability(after: phase, current: availability) { SentenceChecker.onDeviceAvailability }
+        if now != availability { availability = now }
+      }
+  }
+
+  /// Whether to keep asking every few seconds: until the model is ready.
+  static func polls(_ availability: String) -> Bool { availability != "available" }
+
+  /// The availability to show after the app's scene phase changes: read again on return to the foreground.
+  static func availability(after phase: ScenePhase, current: String, read: () -> String) -> String {
+    phase == .active ? read() : current
   }
 }
 
@@ -477,7 +534,7 @@ struct FilledPillStyle: ButtonStyle {
   func makeBody(configuration: Configuration) -> some View {
     configuration.label
       .foregroundStyle(isEnabled || busy ? Theme.onAction : Theme.muted)
-      // Waiting for text: neutral grey, so red stays for the action and the corrections.
+      // Waiting for text: neutral grey, so the filled pill means an action that can run.
       .background(isEnabled || busy ? Theme.action.opacity(configuration.isPressed ? 0.8 : 1) : Theme.disabled, in: Capsule())
   }
 }
@@ -489,6 +546,7 @@ struct OutlinePillStyle: ButtonStyle {
       .foregroundStyle(Theme.ink)
       .frame(maxWidth: .infinity, minHeight: 44)
       .background(Theme.page.opacity(configuration.isPressed ? 0.6 : 1), in: Capsule())
-      .overlay(Capsule().strokeBorder(Theme.ink.opacity(0.45), lineWidth: 1))
+      // Ink at 60%, so the outline keeps 3 to 1 against the desk (45% measured 2.8 to 1).
+      .overlay(Capsule().strokeBorder(Theme.ink.opacity(0.6), lineWidth: 1))
   }
 }

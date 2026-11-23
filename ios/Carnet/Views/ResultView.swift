@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One checked answer: where it ran, the dictionary's verdict, your sentence marked in red pen,
+/// One checked answer: where it ran, the dictionary's verdict, your sentence marked in blue ink,
 /// and a card per change with the grammar facts behind it.
 struct ResultView: View {
   let answer: CheckedAnswer
@@ -8,28 +8,30 @@ struct ResultView: View {
   /// "You wrote this last week too", by card id.
   var seenNotes: [Int: String] = [:]
   @State private var showDetails = false
+  @Environment(\.dynamicTypeSize) private var typeSize
 
   private var p: CheckPresentation { answer.presentation }
 
   var body: some View {
     VStack(alignment: .leading, spacing: 14) {
-      Text(p.isClean ? (p.upheld.isEmpty ? "Nothing flagged" : "Nothing to fix") : (p.cards.count == 1 ? "1 thing to fix" : "\(p.cards.count) things to fix"))
-        .font(Theme.display(34))
-        .foregroundStyle(Theme.ink)
-        .fixedSize(horizontal: false, vertical: true)
-        .accessibilityAddTraits(.isHeader)
-        .padding(.top, 14)
+      // The headline and the mascot share a row; the source line runs the full width under them.
       HStack(alignment: .bottom, spacing: 12) {
-        SourceLine(answer: answer)
-          .padding(.bottom, 8)
+        Text(p.isClean ? (p.upheld.isEmpty ? "Nothing flagged" : "Nothing to fix") : (p.cards.count == 1 ? "1 thing to fix" : "\(p.cards.count) things to fix"))
+          .displayFont(34)
+          .foregroundStyle(Theme.ink)
+          .fixedSize(horizontal: false, vertical: true)
+          .accessibilityAddTraits(.isHeader)
+          .padding(.bottom, 4)
         Spacer(minLength: 0)
-        if !p.isClean || !p.upheld.isEmpty {
+        if !p.isClean || !p.upheld.isEmpty, !typeSize.isAccessibilitySize {
           Mascot(mood: mood)
-            .frame(width: 84)
-            .padding(.top, -40)
-            .padding(.bottom, -6)
+            .frame(width: 76)
+            .padding(.top, -12)
         }
       }
+      .padding(.top, 14)
+      SourceLine(answer: answer)
+        .padding(.top, -6)
       NotebookPage {
         VStack(alignment: .leading, spacing: 14) {
           MarkedSentence(runs: p.runs)
@@ -46,9 +48,8 @@ struct ResultView: View {
             // The clean sentence, in every result, so the learner can copy it whole.
             VStack(alignment: .leading, spacing: 4) {
               Text("Corrected")
-                .font(.caption.weight(.bold))
-                .foregroundStyle(Theme.muted)
-                .textCase(.uppercase)
+                .displayFont(15, weight: 800, relativeTo: .subheadline)
+                .foregroundStyle(Theme.ink)
               Text(p.corrected)
                 .font(.body.weight(.medium))
                 .foregroundStyle(Theme.ink)
@@ -140,21 +141,25 @@ struct SourceLine: View {
     } icon: {
       Image(systemName: answer.ranOnDevice ? "iphone" : "cloud")
     }
-    .font(.subheadline.weight(.semibold))
-    .foregroundStyle(Theme.ink)
+    // Where the answer came from is metadata under the headline: footnote size, secondary grey.
+    .font(.footnote.weight(.semibold))
+    .foregroundStyle(Theme.muted)
     .accessibilityElement(children: .combine)
     .accessibilityIdentifier("modelBadge")
   }
 }
 
-/// The learner's words in blue ink; each change struck through in red with the fix written beside it.
+/// The learner's words in ink on a ruled page; each change struck through in blue with the fix written beside it.
 struct MarkedSentence: View {
   let runs: [CheckPresentation.Run]
+  @Environment(\.dynamicTypeSize) private var typeSize
 
   var body: some View {
     Text(attributed)
-      .font(Theme.display(23, weight: 560, relativeTo: .title2))
+      .displayFont(23, weight: 560, relativeTo: .title2)
       .lineSpacing(1)
+      .frame(maxWidth: .infinity, alignment: .leading)
+      .baselineRuling(23, weight: 560, relativeTo: .title2, lineSpacing: 1)
       .fixedSize(horizontal: false, vertical: true)
       .accessibilityLabel(spoken)
   }
@@ -183,7 +188,7 @@ struct MarkedSentence: View {
         }
         var r = AttributedString(right)
         r.foregroundColor = Theme.pen
-        r.font = Theme.display(23, weight: 800, relativeTo: .title2)
+        r.font = Theme.display(23, weight: 800, relativeTo: .title2, typeSize: typeSize)
         out += r
       }
     }
@@ -198,6 +203,44 @@ struct MarkedSentence: View {
       case let .change(wrong, right): wrong.isEmpty ? " add \(right) " : " \(wrong), corrected to \(right) "
       }
     }.joined()
+  }
+}
+
+/// One change as a single line of text that wraps like a sentence: the struck words, then the fix.
+/// Used wherever a change is quoted (cards, Why?, Challenge, My mistakes, the plan), so it reads the
+/// same everywhere and never splits into two narrow columns at large text sizes.
+struct ChangeText: View {
+  let wrong: String
+  let right: String
+  var size: CGFloat = 17
+  var relativeTo: Font.TextStyle = .body
+  /// The learner's words stand (a review or the dictionary put them back): ink, not struck.
+  var wrongKept = false
+  /// The fix was taken back: muted and struck in ink, not blue.
+  var rightWithdrawn = false
+  @Environment(\.dynamicTypeSize) private var typeSize
+
+  var body: some View {
+    Text(attributed)
+      .fixedSize(horizontal: false, vertical: true)
+  }
+
+  private var attributed: AttributedString {
+    var out = AttributedString()
+    if !wrong.isEmpty {
+      var w = AttributedString(wrong)
+      w.font = Theme.display(size, weight: wrongKept ? 850 : 600, relativeTo: relativeTo, typeSize: typeSize)
+      w.foregroundColor = wrongKept ? Theme.ink : Theme.muted
+      if !wrongKept { w.strikethroughStyle = Text.LineStyle(pattern: .solid, color: Theme.pen) }
+      out += w
+      out += AttributedString("  ")
+    }
+    var r = AttributedString(right.isEmpty ? "remove" : right)
+    r.font = Theme.display(size, weight: rightWithdrawn ? 600 : 850, relativeTo: relativeTo, typeSize: typeSize)
+    r.foregroundColor = rightWithdrawn ? Theme.muted : Theme.pen
+    if rightWithdrawn { r.strikethroughStyle = Text.LineStyle(pattern: .solid, color: Theme.ink) }
+    out += r
+    return out
   }
 }
 
@@ -224,22 +267,13 @@ struct MistakeCard: View {
   var showsChange = true
   /// From the notebook, when the same word and rule came up before: "You wrote this last week too".
   var seenNote: String? = nil
+  @Environment(\.dynamicTypeSize) private var typeSize
 
   var body: some View {
     NotebookPage(margin: false) {
       VStack(alignment: .leading, spacing: 10) {
         if showsChange {
-          HStack(alignment: .firstTextBaseline, spacing: 8) {
-            if !card.wrong.isEmpty {
-              Text(card.wrong)
-                .font(Theme.display(17, weight: 600, relativeTo: .body))
-                .foregroundStyle(Theme.muted)
-                .strikethrough(true, color: Theme.pen)
-            }
-            Text(card.right.isEmpty ? "remove" : card.right)
-              .font(Theme.display(17, weight: 850, relativeTo: .body))
-              .foregroundStyle(Theme.pen)
-          }
+          ChangeText(wrong: card.wrong, right: card.right)
           .accessibilityElement(children: .ignore)
           .accessibilityLabel(card.wrong.isEmpty ? "Add \(card.right)" : "\(card.wrong), corrected to \(card.right)")
         }
@@ -271,12 +305,15 @@ struct MistakeCard: View {
         if let seenNote {
           SeenBeforeLine(text: seenNote)
         }
-        HStack(spacing: 8) {
+        // Side by side, or one under the other at the accessibility text sizes.
+        let buttons = typeSize.isAccessibilitySize
+          ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+          : AnyLayout(HStackLayout(spacing: 8))
+        buttons {
           WhyButton(card: card)
           // Sends this one correction to a cloud model for review; its answer passes the dictionary too.
           ChallengeButton(card: card)
         }
-        .padding(.top, 2)
       }
     }
     .accessibilityIdentifier("mistakeCard")
@@ -298,22 +335,14 @@ struct UpheldCard: View {
     NotebookPage(margin: false) {
       VStack(alignment: .leading, spacing: 10) {
         Text("Your words were right")
-          .font(Theme.display(20, weight: 850, relativeTo: .title3))
+          .displayFont(20, weight: 850, relativeTo: .title3)
           .foregroundStyle(Theme.ink)
           .fixedSize(horizontal: false, vertical: true)
         // The learner's words in ink; the model's change struck through.
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
-          Text(item.words)
-            .font(Theme.display(17, weight: 850, relativeTo: .body))
-            .foregroundStyle(Theme.ink)
-          Text(item.rejected)
-            .font(Theme.display(17, weight: 600, relativeTo: .body))
-            .foregroundStyle(Theme.muted)
-            .strikethrough(true, color: Theme.ink)
-        }
+        ChangeText(wrong: item.words, right: item.rejected, wrongKept: true, rightWithdrawn: true)
         VStack(alignment: .leading, spacing: 4) {
           Text(item.fact.text)
-            .font(Theme.display(22, weight: 800, relativeTo: .title3))
+            .displayFont(22, weight: 800, relativeTo: .title3)
             .foregroundStyle(Theme.onHighlighter)
             .padding(.horizontal, 4)
             .background(Theme.highlighter, in: RoundedRectangle(cornerRadius: 3))
@@ -328,7 +357,7 @@ struct UpheldCard: View {
                 .fontWeight(.bold)
             }
             .labelStyle(TightLabelStyle())
-            .font(.caption)
+            .font(.footnote)
             .foregroundStyle(Theme.ink)
           }
         }
@@ -367,11 +396,12 @@ struct FactRow: View {
   let fact: CheckPresentation.FactLine
   /// On a result card the fact is the reason for the change, so it is the largest text on the card.
   var prominent = false
+  @Environment(\.dynamicTypeSize) private var typeSize
 
   var body: some View {
     VStack(alignment: .leading, spacing: 4) {
       Text(fact.text)
-        .font(prominent ? Theme.display(22, weight: 800, relativeTo: .title3) : .headline)
+        .font(prominent ? Theme.display(22, weight: 800, relativeTo: .title3, typeSize: typeSize) : .headline)
         .foregroundStyle(fact.status.isCorrection ? Theme.onHighlighter : Theme.ink)
         .padding(.horizontal, fact.status.isCorrection ? 4 : 0)
         .background(fact.status.isCorrection ? Theme.highlighter : .clear, in: RoundedRectangle(cornerRadius: 3))
@@ -387,7 +417,8 @@ struct FactRow: View {
           .foregroundStyle(iconColor)
       }
       .labelStyle(TightLabelStyle())
-      .font(.caption)
+      // The dictionary's verdict is the proof on the card, so it is footnote size, not caption.
+      .font(.footnote)
       .foregroundStyle(fact.status.isCorrection ? Theme.ink : Theme.muted)
     }
     .accessibilityElement(children: .combine)

@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+const src = process.argv[2], out = process.argv[3];
+const { mascotB } = await import(src + '/mascots.mjs');
+const { directions } = await import(src + '/directions.mjs');
+const t = directions.B.light;
+const html = `<html><body style="margin:0;width:1024px;height:1024px;background:${t.marker};display:flex;align-items:center;justify-content:center"><div style="width:760px;height:868px;margin-top:30px">${mascotB('happy', t, false).replace(/<path d="M(\S+) (\S+) Q(\S+) (\S+) (\S+) (\S+)" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round"\/>/g, (m, x1, y1, cx, cy, x2, y2) => `<path d="M${x1} ${+y1 + 2} Q${cx} ${+y1 - 6} ${x2} ${+y2 + 2}" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/>`)}</div></body></html>`;
+fs.writeFileSync(out + '.html', html);
+const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1024, height: 1024 } });
+await p.goto('file://' + out + '.html'); await p.screenshot({ path: out, type: 'jpeg', quality: 100 }); await b.close();

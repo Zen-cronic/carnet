@@ -119,7 +119,7 @@ final class SignalRetry {
   }
 }
 
-/// One card's challenge: the state machine plus the cloud call it starts./// One card's challenge: the state machine plus the cloud call it starts. Each challenge is kept in the
+/// One card's challenge: the state machine plus the cloud call it starts. Each challenge is kept in the
 /// notebook (`ChallengeQueue`), so one queued with no signal survives closing the app.
 @MainActor
 @Observable
@@ -196,22 +196,19 @@ struct ChallengeButton: View {
   @State private var model = ChallengeModel()
   @State private var showing = false
   @State private var detent: PresentationDetent = .medium
+  @Environment(\.dynamicTypeSize) private var typeSize
 
   var body: some View {
     if let context, ChallengeFeature.enabled {
       Button {
         if case .idle = model.phase { model.challenge(ReviewCall(card: card, context: context), mistakeId: mistakeId(context)) }
+        // Full height at the accessibility text sizes, where half a screen holds only the change.
+        if typeSize.isAccessibilitySize { detent = .large }
         showing = true
       } label: {
         Label(label, systemImage: icon)
-          .font(.subheadline.weight(.semibold))
-          .foregroundStyle(Theme.ink)
-          .padding(.horizontal, 12)
-          .padding(.vertical, 6)
-          .overlay(Capsule().strokeBorder(Theme.ink.opacity(0.6), lineWidth: 1))
-          .contentShape(Capsule())
       }
-      .buttonStyle(.plain)
+      .buttonStyle(ChipButtonStyle())
       .accessibilityLabel(accessibilityText)
       .accessibilityIdentifier("challengeButton")
       .sheet(isPresented: $showing) {
@@ -369,7 +366,7 @@ struct ChallengeSheet: View {
   }
 }
 
-/// A change in red pen under a small heading. When the review overturns it, the call's fix is struck in
+/// A change in blue ink under a small heading. When the review overturns it, the call's fix is struck in
 /// ink, and the learner's words lose their strike when the review puts them back.
 private struct CallLine: View {
   let heading: String
@@ -384,18 +381,7 @@ private struct CallLine: View {
         .font(.caption.weight(.bold))
         .foregroundStyle(Theme.muted)
         .textCase(.uppercase)
-      HStack(alignment: .firstTextBaseline, spacing: 10) {
-        if !wrong.isEmpty {
-          Text(wrong)
-            .font(Theme.display(24, weight: restored ? 850 : 600, relativeTo: .title3))
-            .foregroundStyle(restored ? Theme.ink : Theme.muted)
-            .strikethrough(!restored, color: Theme.pen)
-        }
-        Text(right.isEmpty ? "remove" : right)
-          .font(Theme.display(24, weight: overturned ? 600 : 850, relativeTo: .title3))
-          .foregroundStyle(overturned ? Theme.muted : Theme.pen)
-          .strikethrough(overturned, color: Theme.ink)
-      }
+      ChangeText(wrong: wrong, right: right, size: 24, relativeTo: .title3, wrongKept: restored, rightWithdrawn: overturned)
     }
     .accessibilityElement(children: .ignore)
     .accessibilityLabel("\(heading): \(wrong.isEmpty ? "add \(right)" : "\(wrong), corrected to \(right)")\(overturned ? ", overturned" : "")")
@@ -419,8 +405,10 @@ struct ReviewVerdictView: View {
               } icon: {
                 Image(systemName: ReviewCopy.icon(d.outcome)).fontWeight(.heavy)
               }
-              .font(Theme.display(30, relativeTo: .title))
-              .foregroundStyle(d.outcome == .overturned ? Theme.pen : Theme.ink)
+              // 26 pt keeps "Correction overturned" and its icon on one line on a 6.3 inch iPhone.
+              .displayFont(26, relativeTo: .title2)
+              // Ink for every outcome: blue marks only what was wrong, and an overturned correction is the learner's win.
+              .foregroundStyle(Theme.ink)
               .accessibilityIdentifier("challengeOutcome")
               Text(ReviewCopy.body(d))
                 .font(.callout)
@@ -434,7 +422,7 @@ struct ReviewVerdictView: View {
                 .foregroundStyle(Theme.muted)
                 .textCase(.uppercase)
               Text(d.settled.isEmpty ? "remove" : d.settled)
-                .font(Theme.display(24, weight: 850, relativeTo: .title3))
+                .displayFont(24, weight: 850, relativeTo: .title3)
                 .foregroundStyle(Theme.ink)
                 .accessibilityIdentifier("challengeSettled")
             }
@@ -467,13 +455,13 @@ struct ReviewVerdictView: View {
       }
 
       Label {
-        Text(ReviewCopy.source(model: result.model, asked: CallReviewer.ladder.primary))
+        Text(ReviewCopy.source(model: result.model, attempts: result.attempts))
           .fixedSize(horizontal: false, vertical: true)
       } icon: {
         Image(systemName: "cloud")
       }
-      .font(.subheadline.weight(.semibold))
-      .foregroundStyle(Theme.ink)
+      .font(.footnote.weight(.semibold))
+      .foregroundStyle(Theme.muted)
       .accessibilityIdentifier("challengeBadge")
 
       Text(ReviewCopy.took(milliseconds: result.milliseconds) + ".")

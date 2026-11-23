@@ -596,7 +596,7 @@ struct LedgerTests {
     #expect(store.challenges["challenge-0011"]?.status == .failed)
     // It is not dropped: "My mistakes" lists it with the line and a way to send it again.
     #expect(queue.unfinished.map(\.id) == ["challenge-0011"])
-    #expect(ReviewCopy.unfinished == "The review couldn't finish. Try again.")
+    #expect(ReviewCopy.unfinished == "The cloud models were busy or turned the review down. The correction is unchanged.")
     queue.retry(id: "challenge-0011")
     await eventually { store.challenges["challenge-0011"]?.status == .decided }
     #expect(store.challenges["challenge-0011"]?.status == .decided)

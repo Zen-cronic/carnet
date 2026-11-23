@@ -1,0 +1,49 @@
+{
+  "why": "no tools (the app's default)",
+  "device": "iOS 26.5 Simulator (carnet-d2, iPhone 17 Pro)",
+  "build": "fix/why-and-guards 94a5030, Debug",
+  "sentences": 39,
+  "cards": 27,
+  "explained": 27,
+  "failed": 0,
+  "modelWrongFacts": 9,
+  "caught": 8,
+  "visibleOverrides": [
+    {
+      "id": "d06",
+      "change": "ont entré -> sont entrés",
+      "text": "entrer takes être in the passé composé",
+      "modelSaid": "avoir"
+    },
+    {
+      "id": "e04",
+      "change": "a -> est",
+      "text": "arriver takes être in the passé composé",
+      "modelSaid": "avoir"
+    }
+  ],
+  "wrongShown": [],
+  "uncaught": [
+    {
+      "id": "d21",
+      "change": "avons rentré -> sommes rentrés",
+      "where": "fact row",
+      "fact": {
+        "kind": "form",
+        "person": 4,
+        "tense": "present",
+        "value": "rentrer",
+        "word": "rentrer"
+      },
+      "expected": "rentrons"
+    }
+  ],
+  "wrongInHeldText": [],
+  "explanationsShown": 5,
+  "explanationsHeld": 22,
+  "checkedFactShown": 5,
+  "toolCalls": 0,
+  "medianWhyMs": 1941,
+  "medianCheckMs": 3575,
+  "pass": true
+}

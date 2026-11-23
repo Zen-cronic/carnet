@@ -64,9 +64,17 @@ final class ListeningLibrary {
       build = .idle
       Self.log("pack \(pack.id) notes \(pack.checks.notes) written by \(pack.writer.model) attempts \(pack.writer.attempts.map { "\($0.model)=\($0.outcome) \($0.milliseconds)ms" }) voice \(pack.voice.languageCode) calls \(pack.voice.calls) failures \(pack.voice.failures) \(pack.voice.totalMilliseconds)ms")
     } catch {
-      build = .failed(String(describing: error))
+      build = .failed(Self.plainFailure(error))
       Self.log("pack failed: \(error) underlying: \((error as? LadderError)?.underlying ?? "")")
     }
+  }
+
+  /// One plain sentence under "Couldn't make the pack". Model names and HTTP codes stay in the log.
+  static func plainFailure(_ error: any Error) -> String {
+    if let ladder = error as? LadderError {
+      return ladder.failure == .offline ? ladder.description : "The cloud models were busy or couldn't finish it. Try again in a minute."
+    }
+    return "Something went wrong while making the pack. Try again."
   }
 
   func delete(_ pack: ListeningPack) {

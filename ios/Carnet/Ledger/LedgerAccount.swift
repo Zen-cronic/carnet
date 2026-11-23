@@ -91,6 +91,10 @@ final class LedgerAccount {
   private(set) var recoveries = 0
   private var signingIn = false
   private var confirming = false
+  /// Cloud AI calls waiting for the sign-in in flight (`awaitSignedIn`).
+  private var signInWaiters: [UUID: CheckedContinuation<SignInEnd, Never>] = [:]
+  /// The clock `awaitSignedIn` times out on. Replaced by a manual one in tests.
+  var waitClock: any ClockSleeping = ContinuousClockSleeper()
 
   init(auth: any AnonymousAuthenticating, ledger: MistakeLedger) {
     self.auth = auth
@@ -148,14 +152,25 @@ final class LedgerAccount {
   }
 
   func signIn() async {
-    guard !signingIn else { return }
+    await startSignIn()?.value
+  }
+
+  /// Starts an anonymous sign-in unless one is already running, and returns it. The flag is set before
+  /// anything suspends, so two callers on the main actor can never start two sign-ins (two accounts).
+  private func startSignIn() -> Task<Void, Never>? {
+    guard !signingIn else { return nil }
     signingIn = true
     ledger.account = .signingIn
+    return Task { @MainActor in await self.runSignIn() }
+  }
+
+  private func runSignIn() async {
     do {
       let uid = try await auth.signInAnonymously()
       signingIn = false
       signInRetry.succeeded()
       attachCloud(uid)
+      endSignInWaits(.signedIn)
     } catch {
       signingIn = false
       let text = String(describing: error)
@@ -166,6 +181,104 @@ final class LedgerAccount {
       // Sign-in turned off for the project: asking again on a timer won't change that, so only a path
       // change tries again. Otherwise the backoff timer runs too, as the path may never change.
       if disabled { signInRetry.whenPathComesUp(again) } else { signInRetry.afterFailure(again) }
+      endSignInWaits(disabled ? .disabled : AccountGone.isNetwork(error) ? .offline : .failed)
+    }
+  }
+
+  // Waiting for the account before a cloud AI call
+
+  /// How long a cloud AI call waits for the anonymous sign-in. A sign-in normally takes about a second;
+  /// one that can't finish in this time won't get a model answer either.
+  static let cloudSignInTimeout: Duration = .seconds(10)
+
+  /// How a sign-in attempt ended, for the calls waiting on it.
+  enum SignInEnd: Equatable, Sendable {
+    case signedIn
+    /// No signal (Firebase Auth's network error).
+    case offline
+    /// Anonymous sign-in is turned off for the project.
+    case disabled
+    /// Any other refusal.
+    case failed
+    /// Still running when the wait ran out.
+    case timedOut
+  }
+
+  /// What a cloud call goes ahead with.
+  enum CloudAccount: Equatable, Sendable {
+    /// Signed in: Firebase AI Logic attaches the account's ID token to the request.
+    case signedIn
+    /// Sign-in can't work right now for a reason waiting won't fix (turned off for the project, or
+    /// refused). The call goes ahead without a token, as it did before this wait existed.
+    case withoutAccount(SignInEnd)
+  }
+
+  /// Waits until this install has its anonymous account, so a cloud AI call carries a Firebase Auth ID
+  /// token (Firebase AI Logic reads the signed-in user and adds the token to every request itself).
+  ///
+  /// - Signed in: returns at once.
+  /// - A sign-in is running (first launch, or a new account after Firebase's 30-day clean-up): waits for
+  ///   that one; no second sign-in starts.
+  /// - None is running and the last one failed for lack of signal: starts one now.
+  /// - Anonymous sign-in turned off in the console: doesn't ask again (only a network change does, as
+  ///   before) and the call goes ahead without a token.
+  ///
+  /// Throws `CloudSignInError` when there is no signal or the sign-in doesn't finish within `timeout`;
+  /// `CloudFailure.classify` reads it as `.offline`, so each job takes its existing offline path (the
+  /// challenge waits in the queue, the plan says "No signal", packs keep what's on the phone).
+  /// On-device calls never come here.
+  @discardableResult
+  func awaitSignedIn(timeout: Duration = LedgerAccount.cloudSignInTimeout) async throws -> CloudAccount {
+    if auth.currentUID != nil { return .signedIn }
+    if !signingIn {
+      if ledger.account == .signInDisabled { return .withoutAccount(.disabled) }
+      _ = startSignIn()
+    }
+    print("[ledger] a cloud AI call is waiting for the anonymous sign-in")
+    let start = ContinuousClock.now
+    let end = await waitForSignIn(timeout: timeout)
+    print("[ledger] sign-in wait ended: \(end) after \(start.millisecondsSince) ms")
+    switch end {
+    case .signedIn: return .signedIn
+    case .offline: throw CloudSignInError.offline
+    case .timedOut: throw CloudSignInError.timedOut
+    case .disabled, .failed: return .withoutAccount(end)
+    }
+  }
+
+  /// Calls waiting right now (for tests).
+  var signInWaitCount: Int { signInWaiters.count }
+
+  private func waitForSignIn(timeout: Duration) async -> SignInEnd {
+    let id = UUID()
+    let clock = waitClock
+    // Nothing else on the main actor runs before the continuation is stored, so neither the timer nor the
+    // sign-in can end the wait before it starts.
+    let timer = Task { @MainActor [weak self] in
+      do { try await clock.sleep(for: timeout) } catch { return }
+      self?.signInWaiters.removeValue(forKey: id)?.resume(returning: .timedOut)
+    }
+    defer { timer.cancel() }
+    return await withCheckedContinuation { signInWaiters[id] = $0 }
+  }
+
+  private func endSignInWaits(_ end: SignInEnd) {
+    let waiting = signInWaiters
+    signInWaiters = [:]
+    for continuation in waiting.values { continuation.resume(returning: end) }
+  }
+}
+
+/// A cloud AI call that couldn't start because the anonymous account isn't there yet and signing in
+/// can't reach Firebase. Read as `.offline` by `CloudFailure.classify`.
+enum CloudSignInError: Error, Equatable, CustomStringConvertible {
+  case offline
+  case timedOut
+
+  var description: String {
+    switch self {
+    case .offline: "Signing in needs the internet."
+    case .timedOut: "Signing in didn't finish in time."
     }
   }
 }
@@ -176,7 +289,13 @@ final class FirebaseAnonymousAuth: AnonymousAuthenticating {
   var currentUID: String? { Auth.auth().currentUser?.uid }
 
   func signInAnonymously() async throws -> String {
-    try await withCheckedThrowingContinuation { (c: CheckedContinuation<String, any Error>) in
+    #if DEBUG
+      // `-signInDelay 4` holds the first sign-in back, so a smoke test can start a cloud call while it runs.
+      if let seconds = Double(UserDefaults.standard.string(forKey: "signInDelay") ?? ""), seconds > 0 {
+        try? await Task.sleep(for: .seconds(seconds))
+      }
+    #endif
+    return try await withCheckedThrowingContinuation { (c: CheckedContinuation<String, any Error>) in
       Auth.auth().signInAnonymously { result, error in
         if let uid = result?.user.uid {
           c.resume(returning: uid)

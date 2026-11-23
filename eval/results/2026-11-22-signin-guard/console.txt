@@ -1,0 +1,2 @@
+[ledger] a cloud AI call is waiting for the anonymous sign-in
+[ledger] sign-in wait ended: signedIn after 3989 ms

@@ -1,9 +1,9 @@
 import SwiftUI
 
-/// The ink drop ("goutte d'encre"): a drop of black fountain-pen ink holding the teacher's red pen.
+/// The ink drop ("goutte d'encre"): a drop of blue fountain-pen ink holding a fountain pen.
 /// The tip always keeps its curl, so the outline stays one character. The pose carries each state:
 /// the curl becomes a question and dots rise while the model runs, the tip stands tall at a mistake,
-/// it holds up the yellow highlighter when the dictionary corrects the model, slumps asleep when the
+/// it holds up the lime highlighter when the dictionary corrects the model, slumps asleep when the
 /// on-device model is off, and spills its ink when a check fails.
 enum InkDropArt {
   private typealias P = MascotPiece
@@ -44,15 +44,15 @@ enum InkDropArt {
     // A failed check spills ink at its feet, level with the ground.
     if mood == .failed {
       for rect in [CGRect(x: 14, y: 102, width: 70, height: 9), CGRect(x: 4, y: 104, width: 7, height: 5), CGRect(x: 87, y: 101, width: 6, height: 5)] {
-        pieces.append(P(path: Path(ellipseIn: rect), fill: P.ink))
+        pieces.append(P(path: Path(ellipseIn: rect), fill: P.pen, under: 4, darkFill: P.penDark))
       }
     }
     if mood == .writing, compact {
       pieces += P.page(CGRect(x: 66, y: 92, width: 30, height: 18))
     }
 
-    // The silhouette: drop, curl, arms and feet, all in ink.
-    pieces.append(P(path: leaned(dropPath(s)), fill: P.ink))
+    // The silhouette: a blue drop with an ink outline, then the curl, arms and feet in ink.
+    pieces.append(P(path: leaned(dropPath(s)), fill: P.pen, under: 8, darkFill: P.penDark))
     pieces.append(P(path: leaned(curlPath(s).strokedPath(StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round))), fill: P.ink))
     let (holding, other) = hands(mood)
     switch mood {
@@ -103,6 +103,20 @@ enum InkDropArt {
     return pieces
   }
 
+  /// Headphones for the idle drop: a band over the top of the drop and a cup on each side.
+  static var headphones: [MascotPiece] {
+    var band = Path()
+    band.move(to: CGPoint(x: 17, y: 70))
+    band.addQuadCurve(to: CGPoint(x: 83, y: 70), control: CGPoint(x: 50, y: 6))
+    return [
+      MascotPiece(path: band.strokedPath(StrokeStyle(lineWidth: 5, lineCap: .round)), fill: MascotPiece.ink),
+      MascotPiece(path: Path(roundedRect: CGRect(x: 9, y: 64, width: 13, height: 24), cornerRadius: 5), fill: MascotPiece.ink),
+      MascotPiece(path: Path(roundedRect: CGRect(x: 78, y: 64, width: 13, height: 24), cornerRadius: 5), fill: MascotPiece.ink),
+      MascotPiece(path: Path(roundedRect: CGRect(x: 18, y: 68, width: 4, height: 16), cornerRadius: 2), fill: MascotPiece.nibSteel, silhouette: false),
+      MascotPiece(path: Path(roundedRect: CGRect(x: 78, y: 68, width: 4, height: 16), cornerRadius: 2), fill: MascotPiece.nibSteel, silhouette: false),
+    ]
+  }
+
   private static func hands(_ mood: MascotMood) -> (holding: CGPoint, other: CGPoint) {
     let raised = mood == .happy || mood == .highlighting
     let holding: CGPoint = switch mood {
@@ -138,7 +152,7 @@ enum InkDropArt {
     return p
   }
 
-  /// White eyes and mouth on the ink.
+  /// White eyes and mouth on the blue ink.
   private static func face(_ mood: MascotMood, shape s: Shape, time: Double, compact: Bool) -> [(path: Path, fill: Color)] {
     let w = MascotPiece.white, ink = MascotPiece.ink
     let eyeY = s.center.y - 4

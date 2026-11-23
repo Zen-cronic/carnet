@@ -28,6 +28,10 @@ enum CloudFailure: Equatable, Sendable {
       return classify(underlying)
     }
     if error is SceneDraft.DecodeError { return .modelUnavailable("bad json") }
+    // The call waited for the anonymous sign-in and there was no signal to finish it.
+    if error is CloudSignInError { return .offline }
+    // The SDK refreshes the account's ID token before each request; offline, that refresh fails first.
+    if AccountGone.isNetwork(error) { return .offline }
     if let url = error as? URLError {
       switch url.code {
       case .timedOut: return .transient("timeout")
@@ -94,7 +98,7 @@ struct LadderError: Error, CustomStringConvertible {
   /// screen that shows it says which job failed ("Couldn't make the pack").
   var description: String {
     switch failure {
-    case .offline: "You're offline. This needs the internet; saved packs, checks and notes still work offline."
+    case .offline: "You're offline. This needs the internet. Saved packs, checks and notes still work offline."
     default: "No cloud model could finish this (\(attempts.map { "\($0.model): \($0.outcome)" }.joined(separator: "; ")))."
     }
   }

@@ -1,0 +1,114 @@
+{
+  "why": "dictionary tools on (-whyTools on, Debug only)",
+  "device": "iOS 26.5 Simulator (carnet-d2, iPhone 17 Pro)",
+  "build": "fix/why-and-guards 94a5030, Debug",
+  "sentences": 39,
+  "cards": 27,
+  "explained": 27,
+  "failed": 0,
+  "modelWrongFacts": 13,
+  "caught": 6,
+  "visibleOverrides": [],
+  "wrongShown": [],
+  "uncaught": [
+    {
+      "id": "d03",
+      "change": "a -> est",
+      "where": "fact row",
+      "fact": {
+        "kind": "form",
+        "person": 1,
+        "tense": "present",
+        "value": "partir",
+        "word": "partir"
+      },
+      "expected": "pars"
+    },
+    {
+      "id": "d10",
+      "change": "allé -> allés",
+      "where": "fact row",
+      "fact": {
+        "kind": "form",
+        "person": 4,
+        "tense": "present",
+        "value": "aller",
+        "word": "aller"
+      },
+      "expected": "allons"
+    },
+    {
+      "id": "d14",
+      "change": "une -> un",
+      "where": "fact row",
+      "fact": {
+        "kind": "form",
+        "person": 1,
+        "tense": "présent",
+        "value": "acheter",
+        "word": "acheter"
+      },
+      "expected": "achète"
+    },
+    {
+      "id": "d16",
+      "change": "Le -> La",
+      "where": "fact row",
+      "fact": {
+        "kind": "form",
+        "person": 1,
+        "tense": "présent",
+        "value": "commencer",
+        "word": "commencer"
+      },
+      "expected": "commence"
+    },
+    {
+      "id": "d18",
+      "change": "un -> une",
+      "where": "fact row",
+      "fact": {
+        "kind": "form",
+        "person": 1,
+        "tense": "présent",
+        "value": "chercher",
+        "word": "chercher"
+      },
+      "expected": "cherche"
+    },
+    {
+      "id": "d20",
+      "change": "fermé -> fermée",
+      "where": "fact row",
+      "fact": {
+        "kind": "form",
+        "person": 1,
+        "tense": "present",
+        "value": "fermer",
+        "word": "fermer"
+      },
+      "expected": "ferme"
+    },
+    {
+      "id": "d22",
+      "change": "arrivé -> arrivée",
+      "where": "fact row",
+      "fact": {
+        "kind": "form",
+        "person": 1,
+        "tense": "present",
+        "value": "arriver",
+        "word": "arriver"
+      },
+      "expected": "arrive"
+    }
+  ],
+  "wrongInHeldText": [],
+  "explanationsShown": 5,
+  "explanationsHeld": 22,
+  "checkedFactShown": 5,
+  "toolCalls": 64,
+  "medianWhyMs": 6556,
+  "medianCheckMs": 3597,
+  "pass": true
+}

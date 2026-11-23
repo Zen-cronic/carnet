@@ -28,7 +28,8 @@ struct CloudModelConfigTests {
     #expect(d[CloudModelConfig.reviewModelKey] == "gemini-4-hydrogen")
     #expect(d[CloudModelConfig.thinkingLevelKey] == CloudModelConfig.defaultThinkingLevel.rawValue)
     #expect(d[CloudModelConfig.tracesEnabledKey] == "true")
-    #expect(d.count == 7)
+    #expect(d[AppCheckConfig.limitedUseKey] == "false")
+    #expect(d.count == 8)
   }
 
   @Test func theTemplateInTheRepoMatchesTheInAppDefaults() throws {

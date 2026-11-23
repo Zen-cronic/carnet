@@ -38,7 +38,7 @@ struct MascotScene: View {
   }
 }
 
-/// A blank notebook page with its red margin, for the mascot to write on.
+/// A blank notebook page with its blue margin, for the mascot to write on.
 struct BlankSheet: View {
   var body: some View {
     ZStack(alignment: .topLeading) {

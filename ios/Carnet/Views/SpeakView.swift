@@ -49,6 +49,7 @@ struct SpeakView: View {
   @State private var seenNotes: [Int: String] = [:]
   @State private var showMistakes = false
   @FocusState private var editorFocused: Bool
+  @Environment(\.dynamicTypeSize) private var typeSize
 
   private var scenario: SpeakScenario { SpeakScenario.all[scenarioIndex % SpeakScenario.all.count] }
   private var trimmed: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -151,7 +152,7 @@ struct SpeakView: View {
   private var header: some View {
     VStack(alignment: .leading, spacing: 6) {
       Text("Ask the questions")
-        .font(Theme.display(34))
+        .displayFont(34)
         .foregroundStyle(Theme.ink)
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityAddTraits(.isHeader)
@@ -162,10 +163,12 @@ struct SpeakView: View {
           .fixedSize(horizontal: false, vertical: true)
           .padding(.bottom, 6)
         Spacer(minLength: 0)
-        Mascot(mood: mood)
-          .frame(width: 84)
-          .padding(.top, -40)
-          .padding(.bottom, -2)
+        if !typeSize.isAccessibilitySize {
+          Mascot(mood: mood)
+            .frame(width: 84)
+            .padding(.top, -40)
+            .padding(.bottom, -2)
+        }
       }
     }
     .padding(.top, 14)
@@ -356,17 +359,18 @@ struct SpeakView: View {
     phase = .checking
     let report = QuestionMeasurer.measure(input)
     let pace = source == .keyboard ? nil : SpeakingPace(recordings: recordings)
+    let route: SentenceChecker.Route = onDeviceReady ? .onDeviceOnly : .cloudFirst
     do {
-      var checker = SentenceChecker(route: onDeviceReady ? .onDeviceOnly : .cloudFirst, tools: .default)
+      var checker = SentenceChecker(route: route, tools: .default)
       checker.traceFeature = .speak
-      let outcome = try await checker.check(input)
+      let outcome = try await checker.checkSignedIn(input)
       let answer = CheckedAnswer(input: input, outcome: outcome)
       // The one notebook call: each correction card goes into "My mistakes", as on the Write tab.
       seenNotes = MistakeLedger.shared.noteCheck(answer.presentation, sentence: input)
       ProofRecord.shared.noteCheck(answer)
       phase = .done(SpokenCheck(answer: answer, report: report, pace: pace, scenario: scenario, source: source))
     } catch {
-      phase = .failed(CheckView.plainError(error))
+      phase = .failed(CheckView.plainError(error, route: route))
     }
   }
 
@@ -431,20 +435,14 @@ struct ScenarioCard: View {
           Spacer(minLength: 0)
           if canChange {
             Button(action: next) {
-              Label("Another", systemImage: "arrow.trianglehead.2.clockwise")
-                .font(.caption.weight(.bold))
-                .foregroundStyle(Theme.ink)
-                .padding(.horizontal, 10)
-                .padding(.vertical, 6)
-                .overlay(Capsule().strokeBorder(Theme.ink.opacity(0.45), lineWidth: 1))
-                .contentShape(Capsule())
+              Label("Another role-play", systemImage: "arrow.trianglehead.2.clockwise")
             }
-            .buttonStyle(.plain)
+            .buttonStyle(ChipButtonStyle(font: .footnote.weight(.bold)))
             .accessibilityIdentifier("anotherScenarioButton")
           }
         }
         Text(scenario.title)
-          .font(Theme.display(22, weight: 800, relativeTo: .title3))
+          .displayFont(22, weight: 800, relativeTo: .title3)
           .foregroundStyle(Theme.ink)
           .fixedSize(horizontal: false, vertical: true)
           .accessibilityIdentifier("scenarioTitle")
@@ -580,38 +578,58 @@ struct KeyboardDictationHint: View {
 struct SpokenFeedback: View {
   let check: SpokenCheck
 
+  /// One short question in each form, the same question each time.
+  static func example(_ form: QuestionForm) -> String {
+    switch form {
+    case .estCeQue: "Est-ce que vous ouvrez ?"
+    case .inversion: "Ouvrez-vous ?"
+    case .intonation: "Vous ouvrez ?"
+    }
+  }
+
   private var r: QuestionReport { check.report }
 
   var body: some View {
     VStack(alignment: .leading, spacing: 14) {
       Text(r.questions.count == 1 ? "1 question asked" : "\(r.questions.count) questions asked")
-        .font(Theme.display(34))
+        .displayFont(34)
         .foregroundStyle(Theme.ink)
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityAddTraits(.isHeader)
         .accessibilityIdentifier("questionCount")
       Label("Counted on this iPhone by code, not by the model", systemImage: "number")
         .labelStyle(TightLabelStyle())
-        .font(.subheadline.weight(.semibold))
-        .foregroundStyle(Theme.ink)
+        .font(.footnote.weight(.semibold))
+        .foregroundStyle(Theme.muted)
 
       NotebookPage(margin: false) {
         VStack(alignment: .leading, spacing: 16) {
-          // The three forms side by side, like a teacher's tally.
-          HStack(alignment: .top, spacing: 0) {
-            ForEach(QuestionForm.allCases, id: \.self) { form in
-              VStack(alignment: .leading, spacing: 2) {
+          // One ruled row per question form, the count on the right like a teacher's tally, each with a
+          // short example so the name of the form needs no grammar lesson.
+          VStack(alignment: .leading, spacing: 0) {
+            ForEach(Array(QuestionForm.allCases.enumerated()), id: \.element) { n, form in
+              HStack(alignment: .firstTextBaseline, spacing: 12) {
+                VStack(alignment: .leading, spacing: 2) {
+                  Text(form.label)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Theme.ink)
+                  Text(Self.example(form))
+                    .font(.footnote)
+                    .foregroundStyle(Theme.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .environment(\.locale, Locale(identifier: "fr-CA"))
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
                 Text("\(r.count(form))")
-                  .font(Theme.display(30, weight: 850, relativeTo: .title))
+                  .displayFont(26, weight: 850, relativeTo: .title2)
                   .foregroundStyle(Theme.ink)
-                Text(form.label)
-                  .font(.footnote.weight(.semibold))
-                  .foregroundStyle(Theme.muted)
               }
-              .frame(maxWidth: .infinity, alignment: .leading)
+              .padding(.vertical, 9)
+              .overlay(alignment: .top) { if n > 0 { Rectangle().fill(Theme.ruling).frame(height: 1) } }
               .accessibilityElement(children: .combine)
             }
           }
+          .padding(.vertical, -6)
           .accessibilityIdentifier("formTally")
 
           Divider().overlay(Theme.ruling)
@@ -720,7 +738,7 @@ struct MeasureLine: View {
             .foregroundStyle(mark == .tick ? Theme.ink : Theme.pen)
         }
         Text(value)
-          .font(Theme.display(20, weight: 800, relativeTo: .title3))
+          .displayFont(20, weight: 800, relativeTo: .title3)
           .foregroundStyle(Theme.ink)
           .fixedSize(horizontal: false, vertical: true)
       }
@@ -735,7 +753,7 @@ struct MeasureLine: View {
   }
 }
 
-/// One question as heard, with its form and register; a register that doesn't fit is struck in red.
+/// One question as heard, with its form and register; a register that doesn't fit is struck in blue.
 struct QuestionRow: View {
   let number: Int
   let question: MeasuredQuestion
@@ -744,7 +762,7 @@ struct QuestionRow: View {
   var body: some View {
     HStack(alignment: .firstTextBaseline, spacing: 10) {
       Text("\(number)")
-        .font(Theme.display(17, weight: 850, relativeTo: .body))
+        .displayFont(17, weight: 850, relativeTo: .body)
         .foregroundStyle(Theme.muted)
         .frame(width: 18, alignment: .trailing)
       VStack(alignment: .leading, spacing: 3) {

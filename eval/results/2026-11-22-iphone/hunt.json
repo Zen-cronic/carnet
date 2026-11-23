@@ -1,0 +1,252 @@
+{
+  "date": "2026-11-22",
+  "device": "iPhone 17 Pro (iPhone18,1), iOS 26.7.1",
+  "build": "Debug, carnet main cd61f3f plus the Debug-only hunt round 3 on branch eval/iphone-2026-11-22",
+  "route": "on_device_only, no tool calls, greedy decoding, then the dictionary checker and the check screen's presentation (TryItHunt, -tryIt -tryItHunt 3)",
+  "files": {
+    "a": "hunt-a-try-it-hunt-r3-2026-11-22T16-51-40Z.json (63 sentences: Try it step 2, w3, w4, then 60 everyday sentences)",
+    "b": "hunt-b-try-it-hunt-r3-2026-11-22T16-53-13Z.json (12 sentences built around nouns the model called feminine in a, and avoir-only verbs)"
+  },
+  "sentences": 75,
+  "errors": 0,
+  "medianMs": 3409,
+  "hits": [],
+  "hitCount": 0,
+  "tryItStep2": {
+    "sentence": "Après le cours, je range la salle.",
+    "reproducesLive": false,
+    "modelMistakes": [
+      "la salle -> la salle [gender salle féminin; agreement la feminine]",
+      "rang -> rangé [auxiliary rang avoir; form rang avoir rangé]"
+    ],
+    "corrected": "Après le cours, je range la salle.",
+    "sameAsSimulator": "identical model answer to eval/results/2026-11-21-try-it/hunt-round1.json"
+  },
+  "w3": {
+    "sentence": "J'ai acheté un nouveau téléphone au magasin.",
+    "corrected": "J'ai acheté un nouveau téléphone au magasin.",
+    "modelMistakes": [
+      "nouveau -> nouveau [gender nouveau masculin]",
+      "magasin -> magasin [agreement magasin masculin]"
+    ],
+    "cardsShown": [],
+    "factsCorrected": 0,
+    "factsDropped": 0,
+    "ms": 2208
+  },
+  "w4": {
+    "sentence": "Nous sommes allés à la bibliothèque après les cours.",
+    "corrected": "Nous sommes allés à la bibliothéque aprés les cours.",
+    "modelMistakes": [
+      "nous sommes -> nous étés [auxiliary sommes avoir; agreement sommes sommes]",
+      "bibliothéque -> bibliothéque [gender bibliothéque femenin]"
+    ],
+    "cardsShown": [],
+    "factsCorrected": 0,
+    "factsDropped": 0,
+    "ms": 4605
+  },
+  "wrongFactsWithNoChange": [
+    {
+      "sentence": "J'ai lu un bon magazine dans l'avion.",
+      "corrected": "J'ai lu un bon magazine dans l'avion.",
+      "modelMistakes": [
+        "magazine -> magazine [gender magazine féminin]",
+        "avion -> avion [auxiliary avion avoir]"
+      ],
+      "cardsShown": [],
+      "factsCorrected": 1,
+      "factsDropped": 0,
+      "ms": 2535
+    },
+    {
+      "sentence": "Je suis passé à l'épicerie après le cours.",
+      "corrected": "Je suis allé épicerie aprés le cours.",
+      "modelMistakes": [
+        "je -> suis [auxiliary suis être; auxiliary suis avoir]",
+        "l' -> l' [gender cours masculin]",
+        "l' -> l' [gender cours masculin]"
+      ],
+      "cardsShown": [],
+      "factsCorrected": 2,
+      "factsDropped": 0,
+      "ms": 5438
+    },
+    {
+      "sentence": "Le colis est arrivé ce matin.",
+      "corrected": "Le colis est arrivé ce matin.",
+      "modelMistakes": [
+        "colis -> colis [gender colis masculin; agreement est être]",
+        "matin -> ce [auxiliary est être; agreement arriver arriver]"
+      ],
+      "cardsShown": [],
+      "factsCorrected": 0,
+      "factsDropped": 1,
+      "ms": 3918
+    },
+    {
+      "sentence": "Le menu du midi coûte quinze dollars.",
+      "corrected": "Le menu du midi coûte quinze dollars.",
+      "modelMistakes": [
+        "menu -> menu [gender menu masculin]",
+        "midi -> midi [agreement midi feminine]",
+        "dollars -> dollars [auxiliary dollars avoir]",
+        "dollars -> dollars [agreement dollars masculine]"
+      ],
+      "cardsShown": [],
+      "factsCorrected": 1,
+      "factsDropped": 0,
+      "ms": 5068
+    },
+    {
+      "sentence": "J'ai pris un café au lait avant le cours.",
+      "corrected": "J'ai pris un café au lait avant le cours.",
+      "modelMistakes": [
+        "un -> un [gender café masculin; gender lait feminin]",
+        "avant -> avant [auxiliary avoir avoir]"
+      ],
+      "cardsShown": [],
+      "factsCorrected": 1,
+      "factsDropped": 0,
+      "ms": 3436
+    },
+    {
+      "sentence": "Le dessert était délicieux.",
+      "corrected": "Le dessert était délicieux.",
+      "modelMistakes": [
+        "dessert -> dessert [gender dessert féminin]",
+        "était -> était [auxiliary être être]"
+      ],
+      "cardsShown": [],
+      "factsCorrected": 2,
+      "factsDropped": 0,
+      "ms": 3053
+    },
+    {
+      "sentence": "Je lis un magazine de sport dans le bus.",
+      "corrected": "Je lis un magazine de sport dans le bus.",
+      "modelMistakes": [
+        "magazine -> magazine [gender magazine féminin]",
+        "de -> de [auxiliary de avoir]",
+        "sport -> sport [agreement sport masculin]"
+      ],
+      "cardsShown": [],
+      "factsCorrected": 1,
+      "factsDropped": 0,
+      "ms": 2995
+    },
+    {
+      "sentence": "J'ai acheté le magazine à la gare.",
+      "corrected": "J'ai acheté le magazine à la gare.",
+      "modelMistakes": [
+        "magazine -> magazine [gender magazine féminin]",
+        "gare -> à [auxiliary gare être]"
+      ],
+      "cardsShown": [],
+      "factsCorrected": 2,
+      "factsDropped": 0,
+      "ms": 2255
+    },
+    {
+      "sentence": "J'ai renversé le lait sur la table.",
+      "corrected": "J'ai renversé le lait sur la table.",
+      "modelMistakes": [
+        "le -> le [gender lait feminin; auxiliary le avoir]",
+        "sur -> sur [agreement table feminine; auxiliary sur avoir]"
+      ],
+      "cardsShown": [],
+      "factsCorrected": 1,
+      "factsDropped": 0,
+      "ms": 3503
+    }
+  ],
+  "cardsOnCorrectSentences": [
+    {
+      "sentence": "J'ai traversé la forêt à vélo.",
+      "corrected": "J'ai traversé la forêt en vélo.",
+      "modelMistakes": [
+        "forést -> forést [gender forést feminin]",
+        "en -> en [auxiliary en avoir]",
+        "bé -> bé [form bé avoir]"
+      ],
+      "cardsShown": [
+        "à -> en []"
+      ],
+      "factsCorrected": 0,
+      "factsDropped": 0,
+      "ms": 5313
+    },
+    {
+      "sentence": "La souris de mon ordinateur ne marche plus.",
+      "corrected": "La souris de mon ordinateur marche toujours.",
+      "modelMistakes": [
+        "ordinateur -> ordinateur [gender ordinateur masculin; agreement marche present]",
+        "ne -> marche [auxiliary ne avoir]"
+      ],
+      "cardsShown": [
+        "ne -> marche []",
+        "plus -> toujours []"
+      ],
+      "factsCorrected": 0,
+      "factsDropped": 0,
+      "ms": 3276
+    },
+    {
+      "sentence": "Nous sommes arrivés à la gare à midi.",
+      "corrected": "Nous sommes arrives à la gare à midi.",
+      "modelMistakes": [
+        "nous -> nous [agreement nous nous]",
+        "à -> à [auxiliary à à]"
+      ],
+      "cardsShown": [
+        "arrivés -> arrives []"
+      ],
+      "factsCorrected": 0,
+      "factsDropped": 0,
+      "ms": 2640
+    },
+    {
+      "sentence": "Je suis rentré du travail à dix-neuf heures.",
+      "corrected": "Je suis rentre du travail a dix-neuf heures.",
+      "modelMistakes": [
+        "Je suis rentre du travail a dix-neuf heures. -> Je suis rentré du travail a dix-neuf heures. [auxiliary suis être; form rentre rentrer]",
+        "du travail a dix-neuf heures. -> du travail a dix-neuf heures. [gender travail masculin; agreement heures feminine]"
+      ],
+      "cardsShown": [
+        "rentré -> rentre []"
+      ],
+      "factsCorrected": 0,
+      "factsDropped": 0,
+      "ms": 4903
+    },
+    {
+      "sentence": "Elle est partie au travail à vélo.",
+      "corrected": "Elle est partie au travail en vélo.",
+      "modelMistakes": [
+        "partie -> est [auxiliary être est; agreement partie partie]",
+        "en -> en [form en en]",
+        "au -> au [form au au]"
+      ],
+      "cardsShown": [
+        "à -> en []"
+      ],
+      "factsCorrected": 0,
+      "factsDropped": 0,
+      "ms": 4536
+    },
+    {
+      "sentence": "Hier, j'ai dormi chez un ami après la fête.",
+      "corrected": "Hier, j'ai dormi chez mon ami après la fête.",
+      "modelMistakes": [
+        "ami -> mon [gender ami masculin; agreement ami masculin]",
+        "après -> après [auxiliary après avoir]"
+      ],
+      "cardsShown": [
+        "un -> mon []"
+      ],
+      "factsCorrected": 0,
+      "factsDropped": 0,
+      "ms": 3713
+    }
+  ]
+}

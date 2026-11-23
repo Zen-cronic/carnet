@@ -43,6 +43,7 @@ struct WhyButton: View {
   @Environment(\.whyContext) private var context
   @State private var model = WhyModel()
   @State private var showing = false
+  @Environment(\.dynamicTypeSize) private var typeSize
 
   var body: some View {
     if let context {
@@ -50,19 +51,14 @@ struct WhyButton: View {
         showing = true
       } label: {
         Label("Why?", systemImage: "questionmark.bubble")
-          .font(.subheadline.weight(.semibold))
-          .foregroundStyle(Theme.ink)
-          .padding(.horizontal, 12)
-          .padding(.vertical, 6)
-          .overlay(Capsule().strokeBorder(Theme.ink.opacity(0.6), lineWidth: 1))
-          .contentShape(Capsule())
       }
-      .buttonStyle(.plain)
+      .buttonStyle(ChipButtonStyle())
       .accessibilityLabel("Why is \(card.wrong.isEmpty ? "adding \(card.right)" : "\(card.wrong) corrected to \(card.right)")?")
       .accessibilityIdentifier("whyButton")
       .sheet(isPresented: $showing) {
         WhySheet(card: card, context: context, model: model)
-          .presentationDetents([.medium, .large])
+          // Full height at the accessibility text sizes, where half a screen holds only the change.
+          .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.medium, .large])
       }
       #if DEBUG
       .task { await debugAuto(context) }
@@ -129,7 +125,8 @@ final class WhyModel {
     let (sentence, corrected, wrong, right) = (context.sentence, context.corrected, card.wrong, card.right)
     var explainer = WhyExplainer()
     #if DEBUG
-      if UserDefaults.standard.string(forKey: "whyTools") == "off" { explainer.useTools = false }
+      // `-whyTools on` hands the model the dictionary tools, for comparisons; the app runs without them.
+      if UserDefaults.standard.string(forKey: "whyTools") == "on" { explainer.useTools = true }
     #endif
     let chosen = explainer
     let result: Result<WhyExplainer.Outcome, any Error> = await WhyQueue.run {
@@ -144,7 +141,7 @@ final class WhyModel {
       let p = WhyPresentation(sentence: sentence, corrected: context.corrected, wrong: wrong, right: right, checked: outcome.checked, report: outcome.report)
       phase = .done(outcome, p)
     case let .failure(error):
-      phase = .failed(CheckView.plainError(error).replacingOccurrences(of: "during the check", with: "while explaining"))
+      phase = .failed(CheckView.plainError(error, route: .onDeviceOnly).replacingOccurrences(of: "during the check", with: "while explaining"))
     }
   }
 }
@@ -183,17 +180,7 @@ struct WhySheet: View {
   }
 
   private var change: some View {
-    HStack(alignment: .firstTextBaseline, spacing: 10) {
-      if !card.wrong.isEmpty {
-        Text(card.wrong)
-          .font(Theme.display(24, weight: 600, relativeTo: .title3))
-          .foregroundStyle(Theme.muted)
-          .strikethrough(true, color: Theme.pen)
-      }
-      Text(card.right.isEmpty ? "remove" : card.right)
-        .font(Theme.display(24, weight: 850, relativeTo: .title3))
-        .foregroundStyle(Theme.pen)
-    }
+    ChangeText(wrong: card.wrong, right: card.right, size: 24, relativeTo: .title3)
     .accessibilityElement(children: .ignore)
     .accessibilityLabel(card.wrong.isEmpty ? "Add \(card.right)" : "\(card.wrong), corrected to \(card.right)")
   }
@@ -249,8 +236,8 @@ struct WhyAnswer: View {
       } icon: {
         Image(systemName: outcome.ranOnDevice ? "iphone" : "cloud")
       }
-      .font(.subheadline.weight(.semibold))
-      .foregroundStyle(Theme.ink)
+      .font(.footnote.weight(.semibold))
+      .foregroundStyle(Theme.muted)
       .accessibilityIdentifier("whyBadge")
 
       NotebookPage(margin: false) {
@@ -369,6 +356,10 @@ struct WhyAnswer: View {
       let shown: [FactLine]?
       let overruled: Bool?
       let hidden: Int?
+      /// The model's explanation is shown as the answer (not behind a disclosure).
+      var explanationShown: Bool? = nil
+      /// Whether the model was handed the dictionary tools.
+      var tools: Bool? = nil
     }
 
     static func checked(_ answer: CheckedAnswer) {
@@ -395,7 +386,8 @@ struct WhyAnswer: View {
           raw: ExportMistake(Mistake(span: c.wrong, type: "other", facts: o.raw.facts, correction: c.right, explanation: o.raw.explanation)),
           checkedExplanation: o.checked.explanation, records: o.report.records, toolCalls: o.toolCalls,
           shown: p.facts.map { FactLine(text: $0.text, status: status($0.status), modelSaid: modelSaid($0.status)) },
-          overruled: p.overruled, hidden: p.hidden
+          overruled: p.overruled, hidden: p.hidden, explanationShown: p.showsExplanation,
+          tools: UserDefaults.standard.string(forKey: "whyTools") == "on"
         )
       case let .failed(text):
         line = ResultLine(sentence: context.sentence, card: card(c), outcome: "failed", error: text, modelVersion: nil, latencyMs: nil, retried: nil, raw: nil, checkedExplanation: nil, records: nil, toolCalls: nil, shown: nil, overruled: nil, hidden: nil)

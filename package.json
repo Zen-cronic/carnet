@@ -17,7 +17,8 @@
     "test:rules": "firebase emulators:exec --only firestore --project demo-carnet \"node --test firestore/test/*.test.ts\"",
     "rules:deploy": "firebase deploy --only firestore:rules --project build-hybrid-ai-2026",
     "eval:score-plan": "node eval/scripts/score-plan.ts",
-    "eval:score-thinking": "node eval/scripts/score-thinking.ts"
+    "eval:score-thinking": "node eval/scripts/score-thinking.ts",
+    "eval:score-why": "node eval/scripts/score-why.ts"
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "6.0.0",

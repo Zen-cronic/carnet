@@ -56,7 +56,7 @@ struct LineExplainer {
   /// - Parameter gloss: the pack's English meaning for a key line, if there is one; it anchors the
   ///   on-device model so a small model does not invent a different meaning.
   func explain(line: String, gloss: String? = nil, scene: ListeningScene) async throws -> Outcome {
-    let ai = FirebaseAI.firebaseAI(backend: .googleAI())
+    let ai = AppCheckConfig.ai()
     // On-device only: this runs where there is no signal, and it costs nothing.
     let session = ai.generativeModelSession(model: .systemModel(), instructions: Self.instructions)
     let options = FoundationModels.GenerationOptions(sampling: .greedy, maximumResponseTokens: Self.maxResponseTokens)

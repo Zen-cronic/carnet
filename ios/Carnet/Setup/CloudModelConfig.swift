@@ -44,6 +44,8 @@ enum CloudModelConfig {
       reviewModelKey: defaultReviewModel as NSObject,
       thinkingLevelKey: defaultThinkingLevel.rawValue as NSObject,
       tracesEnabledKey: "true" as NSObject,
+      // App Check limited-use tokens (`AppCheckConfig`), off until the TestFlight smoke passes with it on.
+      AppCheckConfig.limitedUseKey: (AppCheckConfig.defaultLimitedUse ? "true" : "false") as NSObject,
     ]
   }
 
@@ -63,7 +65,8 @@ enum CloudModelConfig {
   /// One line for the log: every value the app is using now.
   static var summary: String {
     "planner \(plannerModel), scenes \(sceneModel), check \(checkCloudModel), review \(reviewOrder.rawValue)/\(reviewModel), "
-      + "hydrogen thinking \(hydrogenThinking.label), traces \(tracesEnabled ? "on" : "off")"
+      + "hydrogen thinking \(hydrogenThinking.label), traces \(tracesEnabled ? "on" : "off"), "
+      + "limited-use App Check tokens \(AppCheckConfig.limitedUse ? "on" : "off")"
   }
 
   /// The published string for `key`, or nil in unit tests (which never touch Firebase).
@@ -82,8 +85,14 @@ enum CloudModelConfig {
   static var checkCloudModel: String { validated(remote(checkCloudModelKey), default: defaultCheckCloudModel) }
   /// The review's order. `CallReviewer.configuredOrder` can read this in place of its constant.
   static var reviewOrder: CallReviewer.Order { reviewOrder(remote(reviewOrderKey)) }
-  /// The review's newest model.
-  static var reviewModel: String { validated(remote(reviewModelKey), default: defaultReviewModel) }
+  /// The review's newest model. Debug builds can name one with `-reviewModel gemini-3.5-flash-lite`, which
+  /// keeps a smoke test off gemini-4-hydrogen's small daily quota (the plan then asks the fast model only).
+  static var reviewModel: String {
+    #if DEBUG
+      if let forced = UserDefaults.standard.string(forKey: "reviewModel") { return validated(forced, default: defaultReviewModel) }
+    #endif
+    return validated(remote(reviewModelKey), default: defaultReviewModel)
+  }
   /// The review plan for the configured order (the same `CallReviewer.Plan` the reviewer runs).
   static var reviewPlan: CallReviewer.Plan { CallReviewer.Plan(reviewOrder) }
   /// `gemini-4-hydrogen`'s thinking level. Debug builds can name one with `-hydrogenThinking LOW`.

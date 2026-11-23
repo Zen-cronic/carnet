@@ -31,11 +31,13 @@ struct RecordView: View {
         }
       #endif
     }
-    .contentMargins(.bottom, Theme.tabBarClearance, for: .scrollContent)
+    .contentMargins(.bottom, Theme.pageEndClearance, for: .scrollContent)
     .background(Theme.desk.ignoresSafeArea())
     .navigationTitle("Dictionary record")
     .navigationBarTitleDisplayMode(.inline)
     .toolbar(.visible, for: .navigationBar)
+    // A drill-down from the header: the floating tab bar steps aside so it never covers the last lines.
+    .toolbar(.hidden, for: .tabBar)
     .accessibilityIdentifier("recordView")
     .onAppear { record.refreshOwner() }
   }
@@ -51,7 +53,8 @@ struct RecordView: View {
       BigNumber(
         value: counts.overruled,
         label: counts.overruled == 1 ? "time the dictionary overruled the model" : "times the dictionary overruled the model",
-        note: liveNote
+        note: liveNote,
+        marked: true
       )
       NotebookPage(margin: false) {
         VStack(alignment: .leading, spacing: 0) {
@@ -102,7 +105,7 @@ struct RecordView: View {
   private var challengeBlock: some View {
     VStack(alignment: .leading, spacing: 8) {
       Text("Challenges")
-        .font(Theme.display(20, weight: 800, relativeTo: .title3))
+        .displayFont(20, weight: 800, relativeTo: .title3)
         .foregroundStyle(Theme.ink)
         .accessibilityAddTraits(.isHeader)
         .padding(.top, 6)
@@ -241,10 +244,9 @@ private struct SectionLabel: View {
   let text: String
 
   var body: some View {
-    Text(text.uppercased())
-      .font(.caption.weight(.heavy))
-      .tracking(1.2)
-      .foregroundStyle(Theme.muted)
+    Text(text)
+      .displayFont(17, weight: 800, relativeTo: .headline)
+      .foregroundStyle(Theme.ink)
       .accessibilityAddTraits(.isHeader)
       .padding(.top, 6)
   }
@@ -255,18 +257,35 @@ private struct BigNumber: View {
   let value: Int
   let label: String
   let note: String
+  /// The dictionary's overrules sit on the highlighter, like every fact the dictionary corrected.
+  var marked = false
+  @Environment(\.dynamicTypeSize) private var typeSize
 
   var body: some View {
     VStack(alignment: .leading, spacing: 4) {
+      HStack(alignment: .bottom, spacing: 10) {
       Text("\(value)")
-        .font(Theme.display(112, relativeTo: .largeTitle))
-        .foregroundStyle(Theme.ink)
+        .displayFont(112, relativeTo: .largeTitle)
+        .foregroundStyle(marked ? Theme.onHighlighter : Theme.ink)
         .minimumScaleFactor(0.5)
         .lineLimit(1)
-        .padding(.top, -14)
-        .padding(.bottom, -14)
+        .padding(.horizontal, marked ? 14 : 0)
+        .padding(.top, marked ? -6 : -14)
+        .padding(.bottom, marked ? -6 : -14)
+        .background(marked ? Theme.highlighter : .clear, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
+        .padding(.vertical, marked ? 6 : 0)
+        // Beside the count: the bottle of ink and the drop holding up the highlighter.
+        if marked, !typeSize.isAccessibilitySize {
+          Spacer(minLength: 0)
+          Prop(kind: .inkBottle)
+            .frame(width: 40)
+            .padding(.bottom, 6)
+          Mascot(mood: .highlighting)
+            .frame(width: 70)
+        }
+      }
       Text(label)
-        .font(Theme.display(26, weight: 850, relativeTo: .title2))
+        .displayFont(26, weight: 850, relativeTo: .title2)
         .foregroundStyle(Theme.ink)
         .fixedSize(horizontal: false, vertical: true)
       Text(note)
@@ -295,13 +314,14 @@ private struct StatRow: View {
           .fixedSize(horizontal: false, vertical: true)
         if let detail {
           Text(detail)
-            .font(.caption)
+            .font(.footnote)
             .foregroundStyle(Theme.muted)
+            .fixedSize(horizontal: false, vertical: true)
         }
       }
       .frame(maxWidth: .infinity, alignment: .leading)
       Text(value)
-        .font(Theme.display(22, weight: 850, relativeTo: .title3))
+        .displayFont(22, weight: 850, relativeTo: .title3)
         .foregroundStyle(Theme.ink)
         .multilineTextAlignment(.trailing)
     }
@@ -320,7 +340,7 @@ private struct OverruleList: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 8) {
       Text(title)
-        .font(Theme.display(20, weight: 800, relativeTo: .title3))
+        .displayFont(20, weight: 800, relativeTo: .title3)
         .foregroundStyle(Theme.ink)
         .accessibilityAddTraits(.isHeader)
         .padding(.top, 6)
@@ -393,7 +413,7 @@ private struct TestCard: View {
       VStack(alignment: .leading, spacing: 10) {
         HStack(alignment: .firstTextBaseline) {
           Text(title)
-            .font(Theme.display(20, weight: 800, relativeTo: .title3))
+            .displayFont(20, weight: 800, relativeTo: .title3)
             .foregroundStyle(Theme.ink)
             .accessibilityAddTraits(.isHeader)
           Spacer(minLength: 8)
@@ -432,13 +452,14 @@ private struct TestCard: View {
 struct RecordLink: View {
   @State private var record = ProofRecord.shared
   @State private var open = false
+  @Environment(\.dynamicTypeSize) private var typeSize
 
   var body: some View {
     Button { open = true } label: {
       HStack(alignment: .center, spacing: 12) {
         VStack(alignment: .leading, spacing: 3) {
           Text("Dictionary record")
-            .font(Theme.display(18, weight: 850, relativeTo: .headline))
+            .displayFont(18, weight: 850, relativeTo: .headline)
             .foregroundStyle(Theme.ink)
           Text(summary)
             .font(.footnote)
@@ -454,6 +475,14 @@ struct RecordLink: View {
       .padding(.horizontal, 18)
       .padding(.vertical, 14)
       .background(Theme.page, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+      // A paperclip holding the top of the page.
+      .overlay(alignment: .topTrailing) {
+        if !typeSize.isAccessibilitySize {
+          Prop(kind: .paperclip)
+            .frame(width: 16)
+            .offset(x: -44, y: -14)
+        }
+      }
       .contentShape(Rectangle())
     }
     .buttonStyle(.plain)

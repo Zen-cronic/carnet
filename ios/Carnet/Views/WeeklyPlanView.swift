@@ -24,11 +24,13 @@ struct WeeklyPlanView: View {
       .padding(.top, 8)
       .animation(.easeOut(duration: 0.2), value: model.phase)
     }
-    .contentMargins(.bottom, Theme.tabBarClearance, for: .scrollContent)
+    .contentMargins(.bottom, Theme.pageEndClearance, for: .scrollContent)
     .background(Theme.desk.ignoresSafeArea())
     .navigationTitle(PlanCopy.title)
     .navigationBarTitleDisplayMode(.inline)
     .toolbar(.visible, for: .navigationBar)
+    // A drill-down from the header: the floating tab bar steps aside so it never covers the last lines.
+    .toolbar(.hidden, for: .tabBar)
     .navigationDestination(for: ListenRoute.self) { route in
       PlanListenDestination(route: route)
     }
@@ -49,7 +51,7 @@ struct WeeklyPlanView: View {
   private var intro: some View {
     VStack(alignment: .leading, spacing: 14) {
       Text("Plan my week")
-        .font(Theme.display(32))
+        .displayFont(32)
         .foregroundStyle(Theme.ink)
         .accessibilityAddTraits(.isHeader)
         .padding(.top, 6)
@@ -145,7 +147,7 @@ struct PlanningPanel: View {
       }
       .padding(.top, 24)
       Text(PlanCopy.planning(model))
-        .font(Theme.display(28))
+        .displayFont(28)
         .foregroundStyle(Theme.ink)
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityIdentifier("planningTitle")
@@ -192,9 +194,10 @@ struct PlanResult: View {
       HStack(alignment: .bottom, spacing: 12) {
         VStack(alignment: .leading, spacing: 4) {
           Text("Your week")
-            .font(Theme.display(32))
+            .displayFont(32)
             .foregroundStyle(Theme.ink)
             .accessibilityAddTraits(.isHeader)
+          GoalLine()
           Text(PlanCopy.planned(plan))
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(Theme.muted)
@@ -209,8 +212,8 @@ struct PlanResult: View {
         Image(systemName: "cloud")
       }
       .labelStyle(TightLabelStyle())
-      .font(.subheadline.weight(.semibold))
-      .foregroundStyle(Theme.ink)
+      .font(.footnote.weight(.semibold))
+      .foregroundStyle(Theme.muted)
       .accessibilityIdentifier("planSource")
       ForEach(PlanCopy.checks(plan.checks), id: \.self) { line in
         Label {
@@ -234,7 +237,7 @@ struct PlanResult: View {
   }
 }
 
-/// One focus: the learner's own slip in red pen, the notebook's count, the checked facts, the reason,
+/// One focus: the learner's own slip in blue ink, the notebook's count, the checked facts, the reason,
 /// exercises and a listening scene.
 struct FocusPage: View {
   let number: Int
@@ -246,7 +249,7 @@ struct FocusPage: View {
         HStack(alignment: .top, spacing: 12) {
           VStack(alignment: .leading, spacing: 4) {
             Text("\(number). \(focus.title)")
-              .font(Theme.display(20, weight: 800, relativeTo: .title3))
+              .displayFont(20, weight: 800, relativeTo: .title3)
               .foregroundStyle(Theme.ink)
               .fixedSize(horizontal: false, vertical: true)
               .accessibilityAddTraits(.isHeader)
@@ -258,7 +261,7 @@ struct FocusPage: View {
           .frame(maxWidth: .infinity, alignment: .leading)
           VStack(spacing: 0) {
             Text("\(focus.count)")
-              .font(Theme.display(26, relativeTo: .title2))
+              .displayFont(26, relativeTo: .title2)
               .foregroundStyle(Theme.ink)
             Text(focus.count == 1 ? "time" : "times")
               .font(.caption2.weight(.semibold))
@@ -268,17 +271,7 @@ struct FocusPage: View {
           .accessibilityElement(children: .combine)
         }
         if !focus.wrong.isEmpty || !focus.right.isEmpty {
-          HStack(alignment: .firstTextBaseline, spacing: 8) {
-            if !focus.wrong.isEmpty {
-              Text(focus.wrong)
-                .font(Theme.display(18, weight: 600, relativeTo: .body))
-                .foregroundStyle(Theme.muted)
-                .strikethrough(true, color: Theme.pen)
-            }
-            Text(focus.right.isEmpty ? "remove" : focus.right)
-              .font(Theme.display(18, weight: 850, relativeTo: .body))
-              .foregroundStyle(Theme.pen)
-          }
+          ChangeText(wrong: focus.wrong, right: focus.right, size: 18)
           .accessibilityElement(children: .ignore)
           .accessibilityLabel(focus.wrong.isEmpty ? "Add \(focus.right)" : "You wrote \(focus.wrong); it is \(focus.right)")
         }
@@ -311,7 +304,7 @@ struct FocusPage: View {
         .fixedSize(horizontal: false, vertical: true)
       ForEach(Array(focus.practice.enumerated()), id: \.offset) { _, sentence in
         Text(sentence)
-          .font(Theme.display(17, weight: 600, relativeTo: .body))
+          .displayFont(17, weight: 600, relativeTo: .body)
           .foregroundStyle(Theme.ink)
           .fixedSize(horizontal: false, vertical: true)
           .padding(.vertical, 2)
@@ -368,7 +361,7 @@ struct TaskPage: View {
     NotebookPage(margin: false) {
       VStack(alignment: .leading, spacing: 8) {
         Text(PlanCopy.tcfHeading)
-          .font(Theme.display(20, weight: 800, relativeTo: .title3))
+          .displayFont(20, weight: 800, relativeTo: .title3)
           .foregroundStyle(Theme.ink)
           .accessibilityAddTraits(.isHeader)
         Text(task.section)

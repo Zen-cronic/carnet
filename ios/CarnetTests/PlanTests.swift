@@ -225,6 +225,19 @@ struct PlanTests {
     #expect(!PlanGate.bannedTopic("Je prends le bus avec mes collègues."))
   }
 
+  /// "son" is also the French possessive: it must not drop a practice sentence.
+  @Test func theFrenchPossessiveSonIsNotAFamilyWord() {
+    #expect(!PlanGate.bannedTopic("Il range son livre."))
+    #expect(!PlanGate.bannedTopic("Elle aime son travail."))
+    #expect(!PlanGate.bannedTopic("Il prend son vélo pour aller au bureau."))
+    #expect(!PlanGate.bannedTopic("Les sons de la ville sont forts le matin."))
+    // English son stays out of the plan.
+    #expect(PlanGate.bannedTopic("Write to your son about the weekend."))
+    #expect(PlanGate.bannedTopic("Ask her sons where the station is."))
+    #expect(PlanGate.bannedTopic("Your son's school opens at eight."))
+    #expect(PlanGate.bannedTopic("Elle attend son fils à la gare."))
+  }
+
   // Listening and the TCF task
 
   @Test func theListeningLinkMustBeOnThePhone() {

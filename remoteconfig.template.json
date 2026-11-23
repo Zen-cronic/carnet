@@ -34,6 +34,11 @@
       "defaultValue": { "value": "true" },
       "description": "Performance Monitoring traces around every AI call (feature, where it ran, model). false turns them off; nothing else changes.",
       "valueType": "STRING"
+    },
+    "appcheck_limited_use": {
+      "defaultValue": { "value": "false" },
+      "description": "true = every AI request carries a fresh limited-use App Check token (needed for Firebase AI Logic replay protection). Turn on only after the TestFlight build passes a smoke test with it; false returns to cached session tokens.",
+      "valueType": "STRING"
     }
   }
 }

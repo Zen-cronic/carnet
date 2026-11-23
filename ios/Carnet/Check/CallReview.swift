@@ -343,7 +343,7 @@ enum ReviewCopy {
   static let reviewingButton = "Reviewing"
   static let waitingButton = "Waiting for signal"
   static let sheetTitle = "Challenge"
-  static let callHeading = "The call on this iPhone"
+  static let callHeading = "The correction on this iPhone"
   static let reviewHeading = "The review"
   static let reviewing = "Reviewing this correction in the cloud…"
   static let waitingTitle = "Waiting for signal"
@@ -352,13 +352,13 @@ enum ReviewCopy {
   static let retry = "Try again"
   /// A challenge whose review failed after its card was gone, in "My mistakes".
   static let unfinishedTitle = "Reviews that couldn't finish"
-  static let unfinished = "The review couldn't finish. Try again."
+  static let unfinished = "The cloud models were busy or turned the review down. The correction is unchanged."
   static let refereeProse = "What the referee wrote (not checked)"
 
   static func title(_ outcome: ReviewDecision.Outcome) -> String {
     switch outcome {
-    case .stands: "Call stands"
-    case .overturned: "Call overturned"
+    case .stands: "Correction upheld"
+    case .overturned: "Correction overturned"
     case .inconclusive: "Inconclusive"
     }
   }
@@ -397,15 +397,20 @@ enum ReviewCopy {
   }
 
   /// "Reviewed in the cloud by gemini-3.5-flash-lite, checked against a French dictionary". Always names the
-  /// model that answered; `asked` is the model the order asks first.
-  static func source(model: String, asked: String) -> String {
-    let note: String = if model == asked {
-      ""
-    } else if CallReviewer.Order.allCases.contains(where: { CallReviewer.Plan($0).ladder.primary == asked && CallReviewer.Plan($0).escalation == model }) {
-      // The fast model was asked first and could not settle it, so the newest model was asked again.
-      " after \(asked) couldn't settle it"
-    } else {
-      " (\(asked) was busy)"
+  /// model that answered. When another model was asked first, the note says what happened to it, read from
+  /// this review's own attempts (not today's settings): it answered but couldn't settle the call, it was busy,
+  /// or it gave no usable answer.
+  static func source(model: String, attempts: [ModelAttempt]) -> String {
+    var note = ""
+    if let first = attempts.first, first.model != model {
+      let outcome = first.outcome
+      if outcome == "ok" {
+        note = " after \(first.model) couldn't settle it"
+      } else if outcome == "timeout" || outcome == "http 429" || outcome.hasPrefix("http 5") {
+        note = " (\(first.model) was busy)"
+      } else {
+        note = " (\(first.model) gave no usable answer)"
+      }
     }
     return "Reviewed in the cloud by \(model)\(note), checked against a French dictionary"
   }

@@ -62,6 +62,8 @@
 
     var project: String?
     var startedAt: Date
+    /// Whether the calls carried limited-use App Check tokens (`AppCheckConfig.limitedUse`).
+    var limitedUseAppCheckTokens: Bool?
     var ping: Ping?
     var packs: [Entry] = []
   }
@@ -71,7 +73,9 @@
   final class PackRunner {
     private(set) var lines: [String] = []
     private(set) var finished = false
-    private var report = PackRunReport(project: FirebaseSetup.currentProjectID, startedAt: Date())
+    private var report = PackRunReport(
+      project: FirebaseSetup.currentProjectID, startedAt: Date(), limitedUseAppCheckTokens: AppCheckConfig.limitedUse
+    )
     private let file: URL
 
     init() {
@@ -82,7 +86,7 @@
 
     func run() async {
       let d = UserDefaults.standard
-      say("Project \(report.project ?? "none")")
+      say("Project \(report.project ?? "none"), limited-use App Check tokens \(AppCheckConfig.limitedUse ? "on" : "off")")
       let pingOK = await ping()
       let count = d.integer(forKey: "generatePacks")
       if count > 0, pingOK {
@@ -99,7 +103,13 @@
     }
 
     private func ping() async -> Bool {
-      let model = FirebaseAI.firebaseAI(backend: .googleAI()).generativeModel(
+      guard let ai = try? await AppCheckConfig.cloudAI() else {
+        report.ping = .init(model: PackRun.pingModel, outcome: "offline", milliseconds: 0, servedVersion: nil, detail: "not signed in")
+        save()
+        say("Ping \(PackRun.pingModel): not signed in")
+        return false
+      }
+      let model = ai.generativeModel(
         modelName: PackRun.pingModel,
         generationConfig: GenerationConfig(maxOutputTokens: 16),
         requestOptions: RequestOptions(timeout: 30)

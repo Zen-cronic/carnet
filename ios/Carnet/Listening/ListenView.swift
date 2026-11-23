@@ -5,6 +5,8 @@ struct ListenView: View {
   @State private var library = ListeningLibrary()
   @State private var path: [ListenRoute] = []
   @State private var availability = SentenceChecker.onDeviceAvailability
+  @Environment(\.dynamicTypeSize) private var typeSize
+  @State private var showMistakes = false
 
   var body: some View {
     NavigationStack(path: $path) {
@@ -26,7 +28,7 @@ struct ListenView: View {
                 Mascot(mood: .idle)
                   .frame(width: 110)
                 Text("No listening pack yet")
-                  .font(Theme.display(24, relativeTo: .title2))
+                  .displayFont(24, relativeTo: .title2)
                   .foregroundStyle(Theme.ink)
                 Text("Make this week's pack while you're online. It plays with no signal afterwards.")
                   .font(.subheadline)
@@ -38,9 +40,16 @@ struct ListenView: View {
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("emptyPacks")
           } else {
-            ForEach(library.packs) { pack in
-              NavigationLink(value: ListenRoute.pack(pack.id)) { PackRow(pack: pack) }
-                .buttonStyle(.plain)
+            // One page with a ruled line between packs, like the scene list inside a pack.
+            NotebookPage(margin: false) {
+              VStack(alignment: .leading, spacing: 0) {
+                ForEach(Array(library.packs.enumerated()), id: \.element.id) { n, pack in
+                  NavigationLink(value: ListenRoute.pack(pack.id)) { PackRow(pack: pack) }
+                    .buttonStyle(.plain)
+                    .overlay(alignment: .top) { if n > 0 { Rectangle().fill(Theme.ruling).frame(height: 1) } }
+                }
+              }
+              .padding(.vertical, -6)
             }
           }
           MakePackSection(library: library)
@@ -49,8 +58,8 @@ struct ListenView: View {
         .padding(.horizontal, 16)
       }
       .safeAreaInset(edge: .top, spacing: 0) {
-        // The same header as the Write tab: the wordmark and whether checks work offline.
-        CarnetHeader(availability: $availability)
+        // The same header as the Write and Speak tabs: the wordmark, My mistakes and whether checks work offline.
+        CarnetHeader(availability: $availability, onMistakes: { showMistakes = true })
           .padding(.horizontal, 16)
           .padding(.bottom, 8)
           .background(Theme.desk)
@@ -60,6 +69,7 @@ struct ListenView: View {
       .background(Theme.desk.ignoresSafeArea())
       .toolbar(.hidden, for: .navigationBar)
       .navigationTitle("Listen")
+      .navigationDestination(isPresented: $showMistakes) { MistakesView() }
       .navigationDestination(for: ListenRoute.self) { route in
         switch route {
         case let .pack(id):
@@ -84,7 +94,7 @@ struct ListenView: View {
   private var header: some View {
     VStack(alignment: .leading, spacing: 6) {
       Text("Listen to French")
-        .font(Theme.display(34))
+        .displayFont(34)
         .foregroundStyle(Theme.ink)
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityAddTraits(.isHeader)
@@ -95,8 +105,8 @@ struct ListenView: View {
           .fixedSize(horizontal: false, vertical: true)
           .padding(.bottom, 6)
         Spacer(minLength: 0)
-        if !library.packs.isEmpty {
-          Mascot(mood: .idle)
+        if !library.packs.isEmpty, !typeSize.isAccessibilitySize {
+          Mascot(mood: .idle, headphones: true)
             .frame(width: 84)
             .padding(.top, -40)
             .padding(.bottom, -2)
@@ -130,30 +140,30 @@ enum ListenRoute: Hashable {
 struct PackRow: View {
   let pack: ListeningPack
   var body: some View {
-    NotebookPage(margin: false) {
-      HStack(spacing: 12) {
-        VStack(alignment: .leading, spacing: 4) {
-          Text(pack.displayTitle)
-            .font(Theme.display(24, weight: 850, relativeTo: .title2))
-            .foregroundStyle(Theme.ink)
-          if let week = pack.weekSubtitle {
-            Text(week)
-              .font(.subheadline.weight(.semibold))
-              .foregroundStyle(Theme.muted)
-          }
-          Text(pack.summary)
-            .font(.subheadline)
-            .foregroundStyle(Theme.ink)
-          Label("Made in the cloud, plays offline", systemImage: "icloud.and.arrow.down")
-            .font(.caption)
+    HStack(spacing: 12) {
+      VStack(alignment: .leading, spacing: 4) {
+        // The card-title level, below the page title, so a list of packs doesn't read as a stack of headlines.
+        Text(pack.displayTitle)
+          .displayFont(20, weight: 800, relativeTo: .title3)
+          .foregroundStyle(Theme.ink)
+          .multilineTextAlignment(.leading)
+        if let week = pack.weekSubtitle {
+          Text(week)
+            .font(.subheadline.weight(.semibold))
             .foregroundStyle(Theme.muted)
         }
-        Spacer(minLength: 0)
-        Image(systemName: "chevron.right")
-          .font(.subheadline.weight(.semibold))
-          .foregroundStyle(Theme.muted)
+        // Where packs come from is said once, in the tab's intro and on the pack page, not on every row.
+        Text(pack.summary)
+          .font(.subheadline)
+          .foregroundStyle(Theme.ink)
       }
+      Spacer(minLength: 0)
+      Image(systemName: "chevron.right")
+        .font(.subheadline.weight(.semibold))
+        .foregroundStyle(Theme.muted)
     }
+    .padding(.vertical, 14)
+    .contentShape(Rectangle())
     .accessibilityElement(children: .combine)
   }
 }

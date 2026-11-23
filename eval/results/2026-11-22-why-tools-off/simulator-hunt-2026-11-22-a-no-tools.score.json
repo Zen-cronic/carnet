@@ -1,0 +1,35 @@
+{
+  "why": "no tools (the app's default)",
+  "device": "iOS 26.5 Simulator (carnet-d2, iPhone 17 Pro)",
+  "build": "fix/why-and-guards 94a5030, Debug",
+  "sentences": 20,
+  "cards": 17,
+  "explained": 17,
+  "failed": 0,
+  "modelWrongFacts": 5,
+  "caught": 5,
+  "visibleOverrides": [
+    {
+      "id": "h01",
+      "change": "a -> est",
+      "text": "arriver takes être in the passé composé",
+      "modelSaid": "avoir"
+    },
+    {
+      "id": "h06",
+      "change": "a resté -> est restée",
+      "text": "rester takes être in the passé composé",
+      "modelSaid": "avoir"
+    }
+  ],
+  "wrongShown": [],
+  "uncaught": [],
+  "wrongInHeldText": [],
+  "explanationsShown": 3,
+  "explanationsHeld": 14,
+  "checkedFactShown": 4,
+  "toolCalls": 0,
+  "medianWhyMs": 1862,
+  "medianCheckMs": 3761,
+  "pass": true
+}

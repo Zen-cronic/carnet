@@ -8,6 +8,8 @@ Carnet is for learners preparing for the French exams used in Canada and France:
 
 Carnet checks your French on the phone with Apple's on-device model through Firebase AI Logic. Every grammar fact the model states (noun gender, conjugation, être or avoir) is checked in code against a bundled dictionary before you see it. Long jobs, like reading a month of your mistakes and planning next week, go to Gemini in the cloud through Firebase AI Logic.
 
+![How Carnet checks your French: Apple Foundation Models checks the sentence on the iPhone, a French dictionary in the app confirms, corrects or removes every grammar fact before the screen shows it, and the Challenge review, the weekly plan and the listening packs run in the cloud through Firebase AI Logic](docs/architecture.png)
+
 > Status: early build. Sections marked "pending" are filled in as each part lands.
 
 ## How the work is split: inference mode per feature
@@ -18,7 +20,7 @@ Each feature has a chosen Firebase AI Logic inference mode. Your own writing sta
 |---|---|---|---|---|
 | Check one sentence | **ONLY_ON_DEVICE** when Apple Intelligence is on: the app runs Apple's on-device model alone (`.systemModel()`), with no tool calls, then the dictionary checker | Apple Foundation Models | Small and frequent; works offline, costs nothing, and the learner's writing never leaves the phone | `ios/Carnet/AI/SentenceChecker.swift`, route chosen in `ios/Carnet/Views/CheckView.swift` |
 | Check one sentence, on an iPhone without Apple Intelligence | **PREFER_IN_CLOUD**: a `HybridModel` asks Gemini first and Apple's model second | `gemini-3.5-flash-lite` (Remote Config `check_cloud_model`) | Apple's model isn't there, so the cloud does the check; the screen says so | same files, route `cloudFirst` |
-| "Why?" on one change | **ONLY_ON_DEVICE**; the model may call three dictionary tools (noun gender, conjugation, agreement) before it answers, then the dictionary checker rules on what it wrote | Apple Foundation Models | Works offline; the slower tool-calling path is used only when you ask why | `ios/Carnet/Check/WhyExplainer.swift`, `ios/Carnet/AI/LexiconTools.swift` |
+| "Why?" on one change | **ONLY_ON_DEVICE**, with no tool calls, then the dictionary checker rules on every fact the explanation states; a wrong gender or auxiliary is shown corrected on the highlighter | Apple Foundation Models | Works offline and answers in about 2 s. Measured: with the dictionary tools it was 3 times slower and the dictionary never got to correct the model on screen | `ios/Carnet/Check/WhyExplainer.swift` |
 | Hear a spoken TCF task-2 question | On the device, outside Firebase AI Logic: Apple's `SpeechTranscriber` (`fr-CA`) | Apple speech model | Picked by a pre-registered measurement; the voice is never recorded to a file or sent anywhere | `ios/Carnet/Speaking/SpeechEngine.swift` |
 | Count questions, question forms, tu or vous, pace and pauses | No model: code | none | Numbers a learner can trust should not come from a model | `ios/Carnet/Speaking/QuestionMeasures.swift` |
 | Check the grammar of what you said | The same as "Check one sentence" (ONLY_ON_DEVICE, or PREFER_IN_CLOUD without Apple Intelligence), then the dictionary checker | Apple Foundation Models | Your spoken words stay on the phone like your writing | `ios/Carnet/Views/SpeakView.swift`, `ios/Carnet/AI/SentenceChecker.swift` |
@@ -43,8 +45,8 @@ Every answer says in plain words where it ran and which model produced it ("Fixe
 | gemini-tts | Firebase AI Logic, `gemini-3.8-flash-tts` (`fr-CA`) | Voices the scenes in Canadian French; they play offline | `ios/Carnet/Listening/PackCloud.swift`, `ios/Carnet/Listening/PackBuilder.swift` | Listen tab |
 | cloud-firestore | Cloud Firestore, offline persistence and security rules | Your mistake notebook, queued challenges and plans, on the phone and synced | `ios/Carnet/Ledger/FirestoreLedgerStore.swift`, `firestore/firestore.rules` | My mistakes with the signal off; `npm run test:rules` (27 tests) |
 | firebase-authentication | Firebase Authentication, anonymous | A private notebook with no sign-up | `ios/Carnet/Ledger/LedgerAccount.swift` | "What's stored" below |
-| firebase-app-check | Firebase App Check (debug provider in Debug builds, App Attest in Release) | Only the Carnet app can call the models; Firebase AI Logic enforces it | `ios/Carnet/CarnetApp.swift` | Firebase console, App Check |
-| firebase-remote-config | Firebase Remote Config | The cloud models for the weekly plan, the listening scenes and the check's cloud fallback, and `gemini-4-hydrogen`'s thinking level, can change without an app update | `ios/Carnet/Setup/CloudModelConfig.swift`, `remoteconfig.template.json` | Firebase console, Remote Config |
+| firebase-app-check | Firebase App Check (debug provider in Debug builds, App Attest in Release, production environment) | Only the Carnet app can call the models; Firebase AI Logic enforces it | `ios/Carnet/Setup/AppCheckConfig.swift`, `ios/Carnet/Carnet-Release.entitlements` | Firebase console, App Check |
+| firebase-remote-config | Firebase Remote Config | The cloud models for the weekly plan, the listening scenes and the check's cloud fallback, `gemini-4-hydrogen`'s thinking level and the limited-use App Check token switch can change without an app update | `ios/Carnet/Setup/CloudModelConfig.swift`, `remoteconfig.template.json` | Firebase console, Remote Config |
 | firebase-performance-monitoring | Firebase Performance Monitoring custom trace `hybrid_inference` on every AI call, tagged `feature`, `inference_source` (on_device, in_cloud, failed), `model`, `route`, `fallback` | Shows on-device and cloud latency per feature side by side; Firebase AI monitoring sees only the cloud calls | `ios/Carnet/Setup/AITrace.swift` | Firebase console, Performance, Custom traces |
 
 Not used, on purpose: Analytics and Crashlytics (nothing a learner sees would change), Cloud Storage and Hosting (no files to store, no web app). Cloud Functions and every model that needs the Blaze plan are out: the project runs on the free Spark plan with billing off.
@@ -128,7 +130,7 @@ The order above was chosen by a pre-registered test of three orders on the same 
 | `lexicon/` | Build scripts, tests and the generated offline French dictionary |
 | `eval/` | The test sentences, gold labels and the scorer behind the headline number |
 | `firestore/` | Security rules for the mistake notebook and their emulator tests |
-| `docs/` | Architecture notes and screens |
+| `docs/` | The architecture diagram (source `docs/architecture/architecture.html`, rendered by `docs/architecture/render.mjs`), the design direction and screens |
 
 ## Proof table
 
@@ -138,11 +140,12 @@ The pre-registered accuracy test: 20 learner-style sentences with 25 planted err
 |---|---|---|
 | Wrong grammar facts stated | 3 | **0** |
 | Planted errors caught (of 25) | 19 | **19** |
-| False alarms on the 3 correct sentences | 1 | 1 on the iPhone; **0** on the current build (Simulator) |
+| False alarms on the 3 correct sentences | 1 | 1 on the iPhone on 11-18; **0** since (iPhone 2026-11-22, and the current build on the Simulator) |
 | Median time per sentence, iPhone 17 Pro | 3.3 s | **3.3 s** (the checker takes under a millisecond) |
 
 - iPhone 17 Pro (iOS 26.7.1), on-device route only, 2026-11-18: `eval/results/2026-11-18-past-mistakes/` (run A, `iphone-killtest-2026-11-19T03-58-33Z.json`) and `eval/results/iphone17pro-2026-11-18-checked/`.
-- The current build gives the same answers on the Simulator: 19 of 25 caught, 0 wrong facts and 0 false alarms shown, 3.5 s median (`eval/results/2026-11-21-thinking-level/simulator-killtest.score.txt`). Display rules added since then keep that one false alarm off the screen.
+- The same build on the iPhone on 2026-11-22 gave byte-identical answers: 19 of 25 caught, 0 wrong facts and 0 false alarms shown, 3.2 s median (`eval/results/2026-11-22-iphone/`). Display rules added after 11-18 keep that one false alarm off the screen.
+- The current build gives the same model answers on the Simulator: 19 of 25 caught, 0 wrong facts and 0 false alarms shown, 3.4 s median (`eval/results/2026-11-22-why-tools-off/killtest-2026-11-22T18-35-10Z.score.txt`). Its newest screen rules change one card: on s15 the screen no longer copies the model's *regardé* → *regarde* after *avons*, and shows only *une* → *un*. On 75 correct everyday sentences they removed all 7 cards the iPhone had shown (`eval/results/2026-11-22-why-tools-off/`).
 - The 3 wrong facts the model stated on its own: *devoirs* and *parents* called feminine, and an agreement fact that gave the infinitive *trouver*. The checker corrected or removed each one.
 - What the checker can't do: it rules on facts, not on which words the model changes, so it does not raise the catch count: the 6 planted errors the model misses stay missed.
 
@@ -150,7 +153,22 @@ The pre-registered accuracy test: 20 learner-style sentences with 25 planted err
 
 - With the dictionary checker on, letting the on-device model call the dictionary tools caught no more errors (19 of 25 either way, 0 wrong facts either way) and was slower: 6.6 s against 3.4 s median on an iPhone 17 Pro, with 3 false alarms against 1.
 - A tool that gives the model the learner's own past mistakes made it worse: in a pre-registered test it caught 12 of 25 against 19, with 9 false alarms against 1 (same answers on the Simulator and the iPhone; 4.4 s against 3.3 s median on the phone), because the model copied past mistakes into its answer for the new sentence (`eval/results/2026-11-18-past-mistakes/`).
-- So the everyday check runs with no tool calls, followed by the dictionary checker. The dictionary tools stay in the code for a slower "show me why" path.
+- So the everyday check runs with no tool calls, followed by the dictionary checker.
+
+### "Why?" without tools: measured, then switched
+
+"Why?" first let the on-device model call the dictionary tools before it explained a change. A pre-registered test (`eval/prereg/why-tools-off-2026-11-22.md`, `eval/results/2026-11-22-why-tools-off/`) compared that with the plain model on 44 cards from 59 everyday sentences, same build, iOS Simulator:
+
+| Measure | Plain model, then the dictionary checker (the app now) | Dictionary tools, then the checker |
+|---|---|---|
+| Wrong grammar facts shown | **0** | 0 |
+| Wrong facts the model stated / caught by the dictionary | 14 / 13 | 21 / 11 |
+| Cards where the dictionary visibly overruled the model | **4** | 0 |
+| Median "Why?" time | **1.9 s** | 5.9–6.6 s |
+
+- With the tools, the model stated no wrong gender or auxiliary at all in these runs; its wrong facts were verb forms filed under the wrong tense or given as the infinitive, which the sheet doesn't show, so most explanations were held back with nothing checked. Without them it sometimes says an être verb takes avoir, and the sheet shows the dictionary's fact on the highlighter: "arriver takes être in the passé composé. Corrected by dictionary. The model said avoir." (*Le bus a arrivé à la gare à huit heures.*)
+- The 13 of 14 caught: the one the dictionary didn't rule on was a verb form it couldn't place, and the sheet doesn't show a form the change doesn't write. No wrong fact reached the screen in either setting.
+- The iPhone 17 Pro run of 2026-11-19 gave the same two overrides on the shared sentences (1.8 s median without tools, 3.5 s with). The dictionary tools stay in the code behind a Debug flag (`-whyTools on`) for this comparison.
 
 ## Run it
 
@@ -181,10 +199,11 @@ Mapped to Firebase AI Logic's security checklist and production checklist. Only 
 
 | Checklist item | Status in Carnet |
 |---|---|
-| App Check on every Firebase AI Logic request | **Done in Debug builds** (debug provider, registered token; AI Logic enforcement on). Release builds use App Attest; the TestFlight build's attestation is still to be verified, so it isn't claimed yet |
-| Limited-use App Check tokens (replay protection) | Not yet |
+| App Check on every Firebase AI Logic request | **Done in Debug builds** (debug provider, registered token; AI Logic enforcement on). Release builds use App Attest with the `production` environment entitlement (the only one App Check accepts), and App Attest is registered for the iOS app in Firebase. The signed Release build carries the entitlement (`eval/results/2026-11-21-app-attest/`). A TestFlight build hasn't called the models yet, so App Attest in Release isn't claimed as working |
+| Limited-use App Check tokens (replay protection) | **Built, off by default.** Every AI request can carry a fresh limited-use token, switched by Remote Config `appcheck_limited_use` (published `false`). A Debug build's cloud call passed with it on (`eval/results/2026-11-21-app-attest/`). Replay protection is not enforced in the console |
 | API key restricted to the app | Not yet |
-| Require signed-in users for AI requests (authenticated-users mode) | Not yet. Every install has an anonymous Firebase account, but AI requests don't require it today |
+| Sign-in guard before cloud AI calls | **Built.** Every cloud AI call (Challenge review, weekly plan, listening scenes, speech, and the check's cloud route on iPhones without Apple Intelligence) waits for the install's anonymous Firebase account before it starts, joining the sign-in already running rather than starting a second one (`ios/Carnet/Setup/CloudSignIn.swift`, `LedgerAccount.awaitSignedIn`). Firebase AI Logic then adds the account's ID token to the request itself. On-device calls never wait. With no signal the wait ends within 10 s as "offline", so a challenge stays queued, the plan says "No signal" and packs keep what's on the phone. Unit-tested with a fake Firebase Auth, plus a source test that every cloud call goes through it |
+| Require signed-in users for AI requests (authenticated-users mode) | Not yet. It's a console switch, and it only makes sense once every installed build has the sign-in guard |
 | Firestore locked down | **Done**: rules allow only the signed-in owner to read or write their own notebook, check every field's type, size and allowed values, and deny everything else (27 emulator tests, `npm run test:rules`). Firestore App Check enforcement is not on yet |
 | Model names changeable without a new build | **Done** for the weekly plan, the listening scenes, the check's cloud fallback and the Challenge review (its model, order and thinking level): Remote Config (`ios/Carnet/Setup/CloudModelConfig.swift`) |
 | Monitoring | **Done in code**: a Performance Monitoring trace on every AI call, on-device and cloud (`ios/Carnet/Setup/AITrace.swift`). Firebase AI monitoring (console) for the cloud half is not turned on yet |
@@ -216,6 +235,7 @@ Carnet pins firebase-ios-sdk 12.19.3 because it is the last release where Fireba
 - The notebook belongs to an anonymous account per install. There is no sign-in to carry it to a new phone, and deleting the app loses it.
 - Firebase's 30-day clean-up deletes the anonymous account, not its Firestore documents. Once the account is gone they can't be read (the rules allow only the owner), but they stay in the database until a clean-up job removes them. Spark has no Cloud Functions, so that job isn't there yet.
 - In the weekly plan, the practice sentences are written by the model. They are exercises, not facts: code leaves out a sentence that pairs a noun with an article of the other gender, uses the focus verb with the other auxiliary, or mentions family, illness or death, but it does not check every word of a sentence.
+- The on-device model sometimes "fixes" words that were right. The check screen puts your own words back, in code, where a change is no grammar fix: a word the dictionary doesn't know written over one it does, a change of meaning (words dropped or swapped, a negation taken out as in *ne marche plus* → *marche toujours*, an adverb swapped for its opposite, *un ami* → *mon ami*), an accent dropped from a correct past participle (*je suis rentré* → *rentre*), *à vélo* or *à pied* turned into *en*, and an agreement moved away from a form that already agreed (`RewriteGuard` in `ios/Carnet/Check/CheckPresentation.swift`, each rule with tests). Changes outside these rules still reach the screen: another preposition or determiner swapped with no grammar reason is shown as a fix.
 - The rule on a notebook entry is decided in code from the change and the dictionary. A change the dictionary can't explain is filed under "Other fixes" by its words, so two different wordings of the same slip can be two entries.
 
 Other sections pending.

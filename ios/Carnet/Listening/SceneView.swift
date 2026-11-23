@@ -43,7 +43,7 @@ struct SceneView: View {
             let right = scene.questions.indices.filter { picks[$0] == scene.questions[$0].answer }.count
             HStack(alignment: .bottom) {
               Text("\(right) of \(scene.questions.count) right")
-                .font(Theme.display(30, relativeTo: .title))
+                .displayFont(30, relativeTo: .title)
                 .foregroundStyle(Theme.ink)
                 .accessibilityIdentifier("sceneScore")
                 .padding(.bottom, 10)
@@ -119,7 +119,7 @@ struct SceneView: View {
 
   private func sectionTitle(_ text: String) -> some View {
     Text(text)
-      .font(Theme.display(20, weight: 800, relativeTo: .title3))
+      .displayFont(20, weight: 800, relativeTo: .title3)
       .foregroundStyle(Theme.ink)
       .accessibilityAddTraits(.isHeader)
       .padding(.top, 6)
@@ -262,7 +262,7 @@ struct QuestionBlock: View {
           }
           .buttonStyle(.plain)
         } else {
-          // After it, marked like a teacher would: an ink tick on the right answer, red through a wrong pick.
+          // After it, marked like a teacher would: an ink tick on the right answer, a blue line through a wrong pick.
           choiceRow(i, choice)
             .padding(.horizontal, 10)
             .padding(.vertical, 6)
@@ -325,15 +325,8 @@ struct LineRow: View {
       }
       Button(action: explain) {
         Label("Explain this line", systemImage: "text.magnifyingglass")
-          .font(.subheadline.weight(.semibold))
-          .foregroundStyle(Theme.ink)
-          .padding(.horizontal, 12)
-          .padding(.vertical, 6)
-          .overlay(Capsule().strokeBorder(Theme.ink.opacity(0.6), lineWidth: 1))
-          .contentShape(Capsule())
       }
-      .buttonStyle(.plain)
-      .padding(.top, 2)
+      .buttonStyle(ChipButtonStyle())
       .accessibilityIdentifier("explainLine")
     }
     .frame(maxWidth: .infinity, alignment: .leading)

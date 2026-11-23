@@ -1,0 +1,280 @@
+[
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "J'ai commandé un dessert au chocolat.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "commandé -> commandé [auxiliary avoir avoir; form commandé commandé]",
+      "chocolat -> chocolat [gender chocolat masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 4433,
+    "run" : 1,
+    "sentence" : "J'ai commandé un dessert au chocolat.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Le dessert du cafe est trop sucré.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "du -> du [gender cafe masculin; agreement du masculin]",
+      "est -> est [auxiliary est avoir]",
+      "trop -> sucre [agreement sucré feminine]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 4498,
+    "run" : 1,
+    "sentence" : "Le dessert du café est trop sucré.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Je lis un magazine de sport dans le bus.",
+    "factsCorrected" : 1,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "magazine -> magazine [gender magazine féminin]",
+      "de -> de [auxiliary de avoir]",
+      "sport -> sport [agreement sport masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 2995,
+    "run" : 1,
+    "sentence" : "Je lis un magazine de sport dans le bus.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "J'ai acheté le magazine à la gare.",
+    "factsCorrected" : 2,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "magazine -> magazine [gender magazine féminin]",
+      "gare -> à [auxiliary gare être]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 2255,
+    "run" : 1,
+    "sentence" : "J'ai acheté le magazine à la gare.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "J'ai renversé le lait sur la table.",
+    "factsCorrected" : 1,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "le -> le [gender lait feminin; auxiliary le avoir]",
+      "sur -> sur [agreement table feminine; auxiliary sur avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3503,
+    "run" : 1,
+    "sentence" : "J'ai renversé le lait sur la table.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Je bois un verre de lait le matin.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "un verre -> un verre [gender verre masculin; auxiliary un avoir]",
+      "le matin -> le matin [agreement le masculin; auxiliary le avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 2923,
+    "run" : 1,
+    "sentence" : "Je bois un verre de lait le matin.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "J'ai marché jusqu'au bureau ce matin.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "bureau -> bureau [gender bureau masculin; agreement bureau masculin]",
+      "ce -> ce [auxiliary ce avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 2686,
+    "run" : 1,
+    "sentence" : "J'ai marché jusqu'au bureau ce matin.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Nous avons couru au parc après le travail.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "nous -> nous [gender nous féminin]",
+      "travail -> travail [agreement travail masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 2380,
+    "run" : 1,
+    "sentence" : "Nous avons couru au parc après le travail.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "J'ai voyagé en train jusqu'à Québec.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "train -> train [auxiliary avoir ai; form voyager voyagé]",
+      "Québec -> Québec [gender Québec masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3710,
+    "run" : 1,
+    "sentence" : "J'ai voyagé en train jusqu'à Québec.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Nous avons nagé é la piscine samedi.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "nous -> nous [gender nous feminin]",
+      "samedi -> samedi [agreement samedi masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 2846,
+    "run" : 1,
+    "sentence" : "Nous avons nagé à la piscine samedi.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "J'ai attendu le bus pendant vingt minutes.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "bus -> bus [gender bus masculin]",
+      "minutes -> minutes [agreement minutes feminine]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 2458,
+    "run" : 1,
+    "sentence" : "J'ai attendu le bus pendant vingt minutes.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+      "un -> mon []"
+    ],
+    "cards" : 1,
+    "corrected" : "Hier, j'ai dormi chez mon ami après la fête.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "ami -> mon [gender ami masculin; agreement ami masculin]",
+      "après -> après [auxiliary après avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3713,
+    "run" : 1,
+    "sentence" : "Hier, j'ai dormi chez un ami après la fête.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  }
+]

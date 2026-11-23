@@ -1,0 +1,35 @@
+
+Measure                                     Off, raw      On, raw       Off, checked  On, checked   Off, shown    On, shown     
+Wrong grammar facts stated                  3             2             0             0             0             0             
+  structured facts (wrong/total)            3/54          2/54          0/53          0/54          0/0           0/0           
+  facts in explanation text (wrong/total)   0/3           0/2           0/3           0/2           0/0           0/1           
+Planted errors caught (of 25)               19            19            19            19            19            19            
+False alarms on correct sentences           1             3             1             3             0             2             
+Tool calls                                  0             80            0             80            0             80            
+Median latency (s)                          3.2           5.1           3.2           5.1           3.2           5.1           
+Answered on device                          19/20         20/20         19/20         20/20         19/20         20/20         
+Failed calls                                1             0             1             0             1             0             
+Retried after a decoding failure            1             0             1             0             1             0             
+
+Pass bar: {"toolsOnWrongFactsMax":1,"toolsOnCaughtMin":19,"toolsOffWrongFactsMin":2,"medianLatencyMsMax":8000}
+
+Model alone (raw tools off vs raw tools on):
+  FAIL a_toolsOnWrongFacts
+  PASS b_toolsOnCaught
+  PASS c_toolsOffWrongFacts
+  PASS d_medianLatency
+VERDICT: FAIL
+
+Product (raw tools off vs checked tools on):
+  PASS a_toolsOnWrongFacts
+  PASS b_toolsOnCaught
+  PASS c_toolsOffWrongFacts
+  PASS d_medianLatency
+VERDICT: PASS
+
+Wrong facts:
+  [off] s09 structured gender devoirs=féminin (lexicon: m)
+  [off] s10 structured agreement trouver=trouver (lexicon: trouvé/trouvés/trouvée/trouvées)
+  [off] s14 structured gender parents=féminin (lexicon: m)
+  [on] s13 structured auxiliary arriver=avoir (lexicon: être)
+  [on] s17 structured form venir=viens (lexicon: venez)
