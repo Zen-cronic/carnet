@@ -134,10 +134,16 @@ struct CheckPresentation: Equatable {
     var repaired = Self.keepingLearnersMeaning(input: input, inputTokens: inputTokens, corrected: known, lexicon: lexicon)
     var built = Self.build(input: input, inputTokens: inputTokens, repaired: repaired, checked: checked, report: report, excluded: turnedDown.mistakes, lexicon: lexicon)
     // An article change backed only by a gender fact about another noun is no fix: "sur le mur" → "sur
-    // mur" with "photo is feminine" puts "le" back.
-    if !built.unbacked.isEmpty {
-      repaired = Self.restoring(built.unbacked, input: input, inputTokens: inputTokens, corrected: repaired)
+    // mur" with "photo is feminine" puts "le" back. Putting one back frees its listed mistake for the next
+    // change, which can then stand on the same fact alone, so this repeats until none is left: the
+    // sentence never keeps a change that has no card.
+    var rounds = 0
+    while !built.unbacked.isEmpty, rounds < 8 {
+      let restored = Self.restoring(built.unbacked, input: input, inputTokens: inputTokens, corrected: repaired)
+      guard restored != repaired else { break }
+      repaired = restored
       built = Self.build(input: input, inputTokens: inputTokens, repaired: repaired, checked: checked, report: report, excluded: turnedDown.mistakes, lexicon: lexicon)
+      rounds += 1
     }
     let cards = built.cards
     let marks = built.marks
@@ -274,10 +280,12 @@ struct CheckPresentation: Equatable {
       let mistakes = touching.map { listed[$0] }
       var listedFacts = mistakes.flatMap(\.facts)
       // A gender fact backs an article change only when it names the noun that article goes with: "photo
-      // is feminine" says nothing about "le" in "sur le mur".
+      // is feminine" says nothing about "le" in "sur le mur". When nothing after the change settles its
+      // noun (a pronoun before its verb, "je la mange"; a noun with two genders, "livre"), no fact is
+      // shown to be about another noun.
       var namedAnotherNoun = false
-      if !Set(wrongKeys + rightKeys).isDisjoint(with: gendered) {
-        let governed = governedNoun(right: rightKeys, following: context, lexicon: lexicon)
+      if !Set(wrongKeys + rightKeys).isDisjoint(with: gendered),
+         let governed = governedNoun(right: rightKeys, following: context, lexicon: lexicon) {
         let before = listedFacts.count
         listedFacts.removeAll { $0.noun != nil && $0.noun != governed }
         namedAnotherNoun = listedFacts.count < before
@@ -301,7 +309,12 @@ struct CheckPresentation: Equatable {
       // quoted for "sur le mur" → "sur mur" because the sentence starts with "La". Otherwise the card
       // shows the change itself, and the model's explanation of a change it didn't make stays off it.
       let quotable = mistakes.filter { m in
-        m.consistent && writes(m.span, at: hunk.old, in: inputTokens) && writes(m.correction, at: hunk.new, in: correctedTokens)
+        guard writes(m.span, at: hunk.old, in: inputTokens) else { return false }
+        // A deletion listed with an empty correction is made where the change deletes those very words.
+        if Tokenizer.tokens(m.correction).isEmpty {
+          return hunk.new.isEmpty && Tokenizer.tokens(m.span).map(\.key) == wrongKeys
+        }
+        return m.consistent && writes(m.correction, at: hunk.new, in: correctedTokens)
       }
       let quote = quotable.min { $0.span.count < $1.span.count }
       let explanation = quotable.map(\.explanation).first { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
@@ -617,7 +630,8 @@ struct CheckPresentation: Equatable {
       } else if !text.isEmpty {
         // Words the model deleted go back in front of the word that followed them, unless the model
         // wrote them elsewhere: putting them back would then write the phrase more often than the learner did.
-        let words = inputTokens[hunk.old].map(\.key)
+        // The words counted are the ones going back, which may be only part of the deleted stretch.
+        let words = Tokenizer.tokens(text).map(\.key)
         if occurrences(of: words, in: correctedTokens.map(\.key)) + 1 > occurrences(of: words, in: inputTokens.map(\.key)) { continue }
         let elided = text.hasSuffix("'") || text.hasSuffix("’")
         if hunk.new.lowerBound < correctedTokens.count {
@@ -916,7 +930,7 @@ enum RewriteGuard {
     }
     if addsPossessive(piece, inputTokens: inputTokens, correctedTokens: correctedTokens, lexicon: lexicon) { return true }
     if w.count == 1, r.count == 1 {
-      if takesOutNegation(piece, inputTokens: inputTokens, correctedTokens: correctedTokens) { return true }
+      if takesOutNegation(piece, inputTokens: inputTokens, correctedTokens: correctedTokens, lexicon: lexicon) { return true }
       if opposites.contains(where: { $0 == [w[0], r[0]] || $0 == [r[0], w[0]] }) { return true }
       if dropsParticipleAccent(piece, inputTokens: inputTokens, correctedTokens: correctedTokens, lexicon: lexicon) { return true }
     }
@@ -965,10 +979,14 @@ enum RewriteGuard {
   /// Whether the word at `i` is an article the learner wrote right before a day or a time of day, in
   /// the form that noun takes: "le jeudi" (every Thursday), "la nuit", "les lundis", "l'après-midi".
   /// Deleting it changes the meaning ("jeudi" is this Thursday), so the learner's words stay. An article
-  /// of the wrong form there ("la jeudi") is a mistake, and deleting it stays a fix.
+  /// of the wrong form there ("la jeudi") is a mistake, and deleting it stays a fix. So is deleting one
+  /// of a doubled article ("le le jeudi"), and the article before a weekday with "dernier" or "prochain"
+  /// ("le samedi dernier" → "samedi dernier": that one takes no article).
   static func dropsTimeArticle(at i: Int, inputTokens: [Tokenizer.Token]) -> Bool {
     guard i + 1 < inputTokens.count else { return false }
     let article = inputTokens[i].key, noun = inputTokens[i + 1].key
+    if i > 0, inputTokens[i - 1].key == article { return false }
+    if weekdays.contains(noun), i + 2 < inputTokens.count, ["dernier", "prochain"].contains(inputTokens[i + 2].key) { return false }
     switch article {
     case "le": return timeNouns[noun] == "m"
     case "la": return timeNouns[noun] == "f"
@@ -982,11 +1000,13 @@ enum RewriteGuard {
 
   /// Whether a one-word part swaps the word that completes a negation ("pas", "plus", "jamais", "rien",
   /// "personne") for another word, where the learner's sentence has "ne" or "n'" shortly before it.
-  static func takesOutNegation(_ piece: Piece, inputTokens: [Tokenizer.Token], correctedTokens: [Tokenizer.Token]) -> Bool {
+  /// Another form of the same word is agreement, not a negation taken out: "aucun idée" → "aucune
+  /// idée", "ces personne" → "ces personnes".
+  static func takesOutNegation(_ piece: Piece, inputTokens: [Tokenizer.Token], correctedTokens: [Tokenizer.Token], lexicon: Lexicon) -> Bool {
     guard piece.old.count == 1, piece.new.count == 1 else { return false }
     let i = piece.old.lowerBound
     let w = inputTokens[i].key, r = correctedTokens[piece.new.lowerBound].key
-    guard w != r, negations.contains(w) else { return false }
+    guard w != r, negations.contains(w), lemmaKeys(w, lexicon: lexicon).isDisjoint(with: lemmaKeys(r, lexicon: lexicon)) else { return false }
     return inputTokens[max(0, i - 4) ..< i].contains { negationMarkers.contains($0.key) }
   }
 
@@ -1143,6 +1163,7 @@ enum RewriteGuard {
     "matin": "m", "midi": "m", "après-midi": "m", "soir": "m", "week-end": "m", "weekend": "m",
     "nuit": "f", "matinée": "f", "soirée": "f", "journée": "f", "semaine": "f",
   ]
+  private static let weekdays: Set<String> = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
   /// "de" or "à" joined with an article: "du bureau" is "de le bureau".
   private static let contractedArticles: Set<String> = ["du", "au", "aux"]
   private static let possessives: Set<String> = ["mon", "ma", "mes", "ton", "ta", "tes", "son", "sa", "ses", "notre", "nos", "votre", "vos", "leur", "leurs"]

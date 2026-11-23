@@ -818,6 +818,64 @@ struct CheckPresentationTests {
     #expect(hunted == 75)
   }
 
+  /// Another form of the word that completes a negation is agreement, not a negation taken out:
+  /// "aucun idée" → "aucune idée", "ces personne" → "ces personnes".
+  @Test func aNegationWordInAnotherFormStaysAFix() {
+    #expect(present("Je n'ai aucun idée.", corrected: "Je n'ai aucune idée.").corrected == "Je n'ai aucune idée.")
+    #expect(present("Il ne connaît pas ces personne.", corrected: "Il ne connaît pas ces personnes.").corrected == "Il ne connaît pas ces personnes.")
+    // A different word there still takes the negation out.
+    #expect(present("Je ne trouve pas mes clés.", corrected: "Je ne trouve plus mes clés.").isClean)
+  }
+
+  /// When nothing after the changed word settles its noun (a pronoun before a verb, a noun with two
+  /// genders), a gender fact about a noun is not shown to be about another one, so the change stays.
+  @Test func aGenderFactStaysWhenNoNounSettlesTheArticle() {
+    let pronoun = present("La pizza est bonne, je le mange.", corrected: "La pizza est bonne, je la mange.", [
+      Mistake(span: "le", type: "gender", facts: [fact("gender", "pizza", "féminin")], correction: "la", explanation: ""),
+    ])
+    #expect(pronoun.cards.map(\.right) == ["la"])
+    #expect(pronoun.cards.first?.facts.map(\.text) == ["pizza is feminine"])
+    let homograph = present("J'ai lu la livre.", corrected: "J'ai lu le livre.", [
+      Mistake(span: "la livre", type: "gender", facts: [fact("gender", "livre", "masculin")], correction: "le livre", explanation: ""),
+    ])
+    #expect(homograph.cards.map(\.right) == ["le livre"])
+  }
+
+  /// Every article change that stood only on a fact about another noun goes back, however many there
+  /// are under one listed mistake: the sentence never keeps a change it doesn't mark.
+  @Test func everyUnbackedArticleChangeGoesBack() {
+    let input = "La photo est sur le mur et la table."
+    let p = present(input, corrected: "La photo est sur mur et table.", [
+      Mistake(span: "le mur et la table", type: "gender", facts: [fact("gender", "photo", "féminin")], correction: "mur et table", explanation: ""),
+    ])
+    #expect(p.corrected == input)
+    #expect(p.isClean)
+  }
+
+  /// A doubled article before a day is a slip, and removing one is a fix.
+  @Test func aDoubledArticleBeforeADayCanGo() {
+    let p = present("On se voit le le jeudi.", corrected: "On se voit le jeudi.")
+    #expect(p.corrected == "On se voit le jeudi.")
+    #expect(p.cards.count == 1)
+  }
+
+  /// "Samedi dernier" and "lundi prochain" take no article: deleting one there is a fix.
+  @Test func anArticleBeforeLastOrNextWeekdayCanGo() {
+    #expect(present("Le samedi dernier, je suis allé au cinéma.", corrected: "Samedi dernier, je suis allé au cinéma.").cards.count == 1)
+    #expect(present("Je pars le lundi prochain.", corrected: "Je pars lundi prochain.").corrected == "Je pars lundi prochain.")
+    // With a time of day the article stays: "la nuit dernière", "le week-end prochain".
+    #expect(present("J'ai mal dormi la nuit dernière.", corrected: "J'ai mal dormi nuit dernière.").isClean)
+  }
+
+  /// A deletion listed with an empty correction keeps the model's explanation on its card.
+  @Test func aDeletionListedWithAnEmptyCorrectionKeepsItsExplanation() {
+    let p = present("Il est le professeur de maths.", corrected: "Il est professeur de maths.", [
+      Mistake(span: "le", type: "other", facts: [], correction: "", explanation: "No article before a job after être."),
+    ])
+    #expect(p.cards.map(\.wrong) == ["le"])
+    #expect(p.cards.first?.explanation == "No article before a job after être.")
+  }
+
   @Test func rewriteGuardRules() {
     let lexicon = Lexicon.shared
     #expect(RewriteGuard.isClipped("ciné", "cinéma", lexicon: lexicon))
