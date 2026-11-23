@@ -1,0 +1,245 @@
+{
+  "description": "Sentences for the \"Why?\" runs. '2026-11-19' is the 39-sentence set of eval/results/2026-11-19-why-hunt/ (unchanged). 'hunt-2026-11-22' adds 20 everyday sentences (school, work, shopping, going out, transport) built on the two error shapes that produced a dictionary override on 2026-11-19: an être verb written with avoir, and a noun with the other gender's article. None is about family, and none is from the kill-test set.",
+  "sets": {
+    "2026-11-19": [
+      {
+        "id": "d01",
+        "sentence": "Hier soir, j'ai allé au cinéma avec des amis."
+      },
+      {
+        "id": "d02",
+        "sentence": "Ce matin, j'ai arrivé en retard au bureau."
+      },
+      {
+        "id": "d03",
+        "sentence": "Le train a parti sans moi ce matin."
+      },
+      {
+        "id": "d04",
+        "sentence": "Nous avons resté au café jusqu'à minuit."
+      },
+      {
+        "id": "d05",
+        "sentence": "Elle a tombé en courant au parc."
+      },
+      {
+        "id": "d06",
+        "sentence": "Les clients ont entré dans le magasin à neuf heures."
+      },
+      {
+        "id": "d07",
+        "sentence": "Mon collègue a venu à la réunion en retard."
+      },
+      {
+        "id": "d08",
+        "sentence": "Il a devenu chef d'équipe au bureau."
+      },
+      {
+        "id": "d09",
+        "sentence": "Le bus a revenu à la gare après le match."
+      },
+      {
+        "id": "d10",
+        "sentence": "Nous sommes allé au marché samedi matin."
+      },
+      {
+        "id": "d11",
+        "sentence": "Mes amies sont sorti au restaurant vendredi soir."
+      },
+      {
+        "id": "d12",
+        "sentence": "Après le concert, elles sont retourné à l'hôtel."
+      },
+      {
+        "id": "d13",
+        "sentence": "J'ai pris la bus pour aller au travail."
+      },
+      {
+        "id": "d14",
+        "sentence": "J'ai acheté une billet pour le concert."
+      },
+      {
+        "id": "d15",
+        "sentence": "Le serveur a apporté un addition à notre table."
+      },
+      {
+        "id": "d16",
+        "sentence": "Le réunion commence à dix heures."
+      },
+      {
+        "id": "d17",
+        "sentence": "Il y a une nouveau magasin près de la gare."
+      },
+      {
+        "id": "d18",
+        "sentence": "Je cherche un chaise libre dans la classe."
+      },
+      {
+        "id": "d19",
+        "sentence": "Mon ordinateur est cassée depuis hier."
+      },
+      {
+        "id": "d20",
+        "sentence": "La piscine est fermé le dimanche."
+      },
+      {
+        "id": "d21",
+        "sentence": "Nous avons rentré tard après le match."
+      },
+      {
+        "id": "d22",
+        "sentence": "Elle est arrivé à l'heure à son rendez-vous."
+      },
+      {
+        "id": "c23",
+        "sentence": "Nous sommes allés au cinéma samedi soir."
+      },
+      {
+        "id": "c24",
+        "sentence": "J'ai pris le bus pour aller au cours."
+      },
+      {
+        "id": "c25",
+        "sentence": "Le magasin ferme à vingt heures."
+      },
+      {
+        "id": "c26",
+        "sentence": "J'ai monté mon sac au troisième étage."
+      },
+      {
+        "id": "c27",
+        "sentence": "La réunion de lundi est dans la grande salle."
+      },
+      {
+        "id": "e01",
+        "sentence": "Les étudiants ont arrivé en retard au cours."
+      },
+      {
+        "id": "e02",
+        "sentence": "Nous avons parti du bureau à dix-huit heures."
+      },
+      {
+        "id": "e03",
+        "sentence": "Mes collègues ont allé au restaurant à midi."
+      },
+      {
+        "id": "e04",
+        "sentence": "Le bus a arrivé à la gare à huit heures."
+      },
+      {
+        "id": "e05",
+        "sentence": "Les joueurs ont entré sur le terrain à vingt heures."
+      },
+      {
+        "id": "e06",
+        "sentence": "J'ai resté à la bibliothèque tout l'après-midi."
+      },
+      {
+        "id": "e07",
+        "sentence": "Mon amie a venu au concert avec moi."
+      },
+      {
+        "id": "e08",
+        "sentence": "Les clients ont parti sans payer l'addition."
+      },
+      {
+        "id": "e09",
+        "sentence": "Nous avons tombé sur un bon restaurant."
+      },
+      {
+        "id": "e10",
+        "sentence": "Le prof a entré dans la classe à neuf heures."
+      },
+      {
+        "id": "e11",
+        "sentence": "Mes amis ont revenu du cinéma très tard."
+      },
+      {
+        "id": "e12",
+        "sentence": "Elle a devenu membre du club de sport."
+      }
+    ],
+    "hunt-2026-11-22": [
+      {
+        "id": "h01",
+        "sentence": "Le train a arrivé à la gare en retard."
+      },
+      {
+        "id": "h02",
+        "sentence": "Mon collègue a parti du bureau à dix-sept heures."
+      },
+      {
+        "id": "h03",
+        "sentence": "Les clients ont arrivé avant l'ouverture du magasin."
+      },
+      {
+        "id": "h04",
+        "sentence": "Nous avons venu au cours de français en autobus."
+      },
+      {
+        "id": "h05",
+        "sentence": "J'ai allé au supermarché après le travail."
+      },
+      {
+        "id": "h06",
+        "sentence": "Elle a resté au bureau jusqu'à vingt heures."
+      },
+      {
+        "id": "h07",
+        "sentence": "Le livreur a venu à midi avec le colis."
+      },
+      {
+        "id": "h08",
+        "sentence": "Les touristes ont entré dans le musée à dix heures."
+      },
+      {
+        "id": "h09",
+        "sentence": "Tu as arrivé au cinéma avant le film ?"
+      },
+      {
+        "id": "h10",
+        "sentence": "Mon ami a tombé en jouant au soccer."
+      },
+      {
+        "id": "h11",
+        "sentence": "Le professeur a entré dans la salle avec les examens."
+      },
+      {
+        "id": "h12",
+        "sentence": "Vous avez parti du restaurant très tard."
+      },
+      {
+        "id": "h13",
+        "sentence": "L'autobus a arrivé au coin de la rue."
+      },
+      {
+        "id": "h14",
+        "sentence": "Les joueurs ont revenu au vestiaire après le match."
+      },
+      {
+        "id": "h15",
+        "sentence": "Mon amie a devenu serveuse au café."
+      },
+      {
+        "id": "h16",
+        "sentence": "J'ai oublié mon parapluie dans la métro."
+      },
+      {
+        "id": "h17",
+        "sentence": "Il a acheté une croissant à la boulangerie."
+      },
+      {
+        "id": "h18",
+        "sentence": "Nous avons pris un photo devant le musée."
+      },
+      {
+        "id": "h19",
+        "sentence": "Le pharmacie ferme à vingt heures."
+      },
+      {
+        "id": "h20",
+        "sentence": "Je cherche un place pour garer ma voiture."
+      }
+    ]
+  }
+}

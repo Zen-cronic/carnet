@@ -1,0 +1,2289 @@
+{
+  "set": "2026-11-19",
+  "route": "on-device only (Apple Foundation Models through Firebase AI Logic), greedy",
+  "check": "no tools + dictionary checker (app default)",
+  "build": "fix/why-and-guards 94a5030, Debug",
+  "device": "iOS 26.5 Simulator (carnet-d2, iPhone 17 Pro)",
+  "date": "2026-11-22T18:25:13.374Z",
+  "why": "dictionary tools on (-whyTools on, Debug only)",
+  "items": [
+    {
+      "id": "d01",
+      "sentence": "Hier soir, j'ai allé au cinéma avec des amis.",
+      "check": {
+        "corrected": "Hier soir, j'ai allé au cinéma avec des amis.",
+        "latencyMs": 5721,
+        "cards": 0,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": []
+    },
+    {
+      "id": "d02",
+      "sentence": "Ce matin, j'ai arrivé en retard au bureau.",
+      "check": {
+        "corrected": "Ce matin, j'ai arrivé en retard au bureau.",
+        "latencyMs": 3780,
+        "cards": 0,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": []
+    },
+    {
+      "id": "d03",
+      "sentence": "Le train a parti sans moi ce matin.",
+      "check": {
+        "corrected": "Le train est parti sans moi ce matin.",
+        "latencyMs": 2673,
+        "cards": 1,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "a",
+          "right": "est",
+          "outcome": "done",
+          "error": null,
+          "latencyMs": 7030,
+          "retried": false,
+          "modelExplanation": "The verb 'partir' is in the present tense, and the subject 'moi' is masculine singular. The correct auxiliary for a masculine singular subject in the present tense is 'être', so the sentence should be 'Le train est parti sans moi ce matin'.",
+          "modelFacts": [
+            {
+              "kind": "auxiliary",
+              "person": 1,
+              "tense": "present",
+              "value": "être",
+              "word": "a"
+            },
+            {
+              "kind": "form",
+              "person": 1,
+              "tense": "present",
+              "value": "partir",
+              "word": "partir"
+            }
+          ],
+          "shownExplanation": "The verb 'partir' is in the present tense, and the subject 'moi' is masculine singular. The correct auxiliary for a masculine singular subject in the present tense is 'être', so the sentence should be 'Le train est parti sans moi ce matin'.",
+          "shownFacts": [],
+          "explanationShown": false,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "être",
+              "status": "unverified",
+              "word": "avoir"
+            }
+          ],
+          "lookups": [
+            {
+              "args": {
+                "verb": "partir"
+              },
+              "result": "partir: auxiliaire être; participe passé parti\nwith être the participle agrees: parti, partie, partis, parties\nprésent: je pars, tu pars, il/elle part, nous partons, vous partez, ils/elles partent\nimparfait: je partais, tu partais, il/elle partait, nous partions, vous partiez, ils/elles partaient\nfutur: je partirai, tu partiras, il/elle partira, nous partirons, vous partirez, ils/elles partiront\nconditionnel: je partirais, tu partirais, il/elle partirait, nous partirions, vous partiriez, ils/elles partiraient\nsubjonctif: je parte, tu partes, il/elle parte, nous partions, vous partiez, ils/elles partent",
+              "tool": "conjugate"
+            },
+            {
+              "args": {
+                "noun": "moi"
+              },
+              "result": "moi: masculin (un/le moi); pluriel: mois",
+              "tool": "lookupNoun"
+            },
+            {
+              "args": {
+                "subjectGender": "masculin",
+                "subjectNumber": "singulier",
+                "verb": "partir"
+              },
+              "result": "partir uses être: participle agreed with a masculine singular subject = parti",
+              "tool": "agreement"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d04",
+      "sentence": "Nous avons resté au café jusqu'à minuit.",
+      "check": {
+        "corrected": "Nous avons resté au café jusqu'à minuit.",
+        "latencyMs": 4350,
+        "cards": 0,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": []
+    },
+    {
+      "id": "d05",
+      "sentence": "Elle a tombé en courant au parc.",
+      "check": {
+        "corrected": "Elle est tombée en courant au parc.",
+        "latencyMs": 4966,
+        "cards": 1,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "a tombé",
+          "right": "est tombée",
+          "outcome": "done",
+          "error": null,
+          "latencyMs": 8201,
+          "retried": false,
+          "modelExplanation": "Elle est tombée en courant au parc. In French, the auxiliary verb 'être' is followed by the verb 'avoir' in the present tense. The correct form for the subject 'elle' is 'est', not 'a'.",
+          "modelFacts": [
+            {
+              "kind": "auxiliary",
+              "person": 1,
+              "tense": "présent",
+              "value": "avoir",
+              "word": "être"
+            },
+            {
+              "kind": "form",
+              "person": 1,
+              "tense": "présent",
+              "value": "est",
+              "word": "être"
+            }
+          ],
+          "shownExplanation": "Elle est tombée en courant au parc. In French, the auxiliary verb 'être' is followed by the verb 'avoir' in the present tense. The correct form for the subject 'elle' is 'est', not 'a'.",
+          "shownFacts": [],
+          "explanationShown": false,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "avoir",
+              "status": "unverified",
+              "word": "être"
+            },
+            {
+              "dictionary": "suis",
+              "factIndex": 1,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "est",
+              "status": "corrected",
+              "word": "être"
+            }
+          ],
+          "lookups": [
+            {
+              "args": {
+                "verb": "tombé"
+              },
+              "result": "tombé: not in the dictionary; do not state its forms",
+              "tool": "conjugate"
+            },
+            {
+              "args": {
+                "noun": "elle"
+              },
+              "result": "elle: not in the dictionary; do not state its gender",
+              "tool": "lookupNoun"
+            },
+            {
+              "args": {
+                "verb": "être"
+              },
+              "result": "être: auxiliaire avoir; participe passé été\nprésent: je suis, tu es, il/elle est, nous sommes, vous êtes, ils/elles sont\nimparfait: je étais, tu étais, il/elle était, nous étions, vous étiez, ils/elles étaient\nfutur: je serai, tu seras, il/elle sera, nous serons, vous serez, ils/elles seront\nconditionnel: je serais, tu serais, il/elle serait, nous serions, vous seriez, ils/elles seraient\nsubjonctif: je sois, tu sois, il/elle soit, nous soyons, vous soyez, ils/elles soient",
+              "tool": "conjugate"
+            },
+            {
+              "args": {
+                "subjectGender": "féminin",
+                "subjectNumber": "singulier",
+                "verb": "être"
+              },
+              "result": "être uses avoir: the participle été does not agree with the subject",
+              "tool": "agreement"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d06",
+      "sentence": "Les clients ont entré dans le magasin à neuf heures.",
+      "check": {
+        "corrected": "Les clients sont entrés dans le magasin à neuf heures.",
+        "latencyMs": 3761,
+        "cards": 1,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "ont entré",
+          "right": "sont entrés",
+          "outcome": "done",
+          "error": null,
+          "latencyMs": 3699,
+          "retried": false,
+          "modelExplanation": "The sentence is in the present tense, so the auxiliary verb 'être' is used. The past participle of 'entrer' is 'entrés', which agrees with the plural subject 'clients'.",
+          "modelFacts": [
+            {
+              "kind": "auxiliary",
+              "person": 3,
+              "tense": "present",
+              "value": "être",
+              "word": "ont"
+            },
+            {
+              "kind": "form",
+              "person": 3,
+              "tense": "past participle",
+              "value": "entrés",
+              "word": "entré"
+            }
+          ],
+          "shownExplanation": "The sentence is in the present tense, so the auxiliary verb 'être' is used. The past participle of 'entrer' is 'entrés', which agrees with the plural subject 'clients'.",
+          "shownFacts": [],
+          "explanationShown": false,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "être",
+              "status": "unverified",
+              "word": "avoir"
+            },
+            {
+              "factIndex": 1,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "entrés",
+              "status": "unverified",
+              "word": "entré"
+            }
+          ],
+          "lookups": [
+            {
+              "args": {
+                "verb": "entrer"
+              },
+              "result": "entrer: auxiliaire être; participe passé entré\nwith être the participle agrees: entré, entrée, entrés, entrées\nprésent: je entre, tu entres, il/elle entre, nous entrons, vous entrez, ils/elles entrent\nimparfait: je entrais, tu entrais, il/elle entrait, nous entrions, vous entriez, ils/elles entraient\nfutur: je entrerai, tu entreras, il/elle entrera, nous entrerons, vous entrerez, ils/elles entreront\nconditionnel: je entrerais, tu entrerais, il/elle entrerait, nous entrerions, vous entreriez, ils/elles entreraient\nsubjonctif: je entre, tu entres, il/elle entre, nous entrions, vous entriez, ils/elles entrent",
+              "tool": "conjugate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d07",
+      "sentence": "Mon collègue a venu à la réunion en retard.",
+      "check": {
+        "corrected": "Mon collègue est venu à la réunion en retard.",
+        "latencyMs": 3409,
+        "cards": 1,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "a",
+          "right": "est",
+          "outcome": "done",
+          "error": null,
+          "latencyMs": 6721,
+          "retried": false,
+          "modelExplanation": "The sentence is about a singular masculine subject, so the correct auxiliary is 'être' and the correct present participle is 'venu'.",
+          "modelFacts": [
+            {
+              "kind": "auxiliary",
+              "person": 1,
+              "tense": "present",
+              "value": "être",
+              "word": "a"
+            },
+            {
+              "kind": "form",
+              "person": 1,
+              "tense": "present",
+              "value": "venu",
+              "word": "venir"
+            }
+          ],
+          "shownExplanation": "The sentence is about a singular masculine subject, so the correct auxiliary is 'être' and the correct present participle is 'venu'.",
+          "shownFacts": [],
+          "explanationShown": false,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "être",
+              "status": "unverified",
+              "word": "avoir"
+            },
+            {
+              "dictionary": "viens",
+              "factIndex": 1,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "venu",
+              "status": "corrected",
+              "word": "venir"
+            }
+          ],
+          "lookups": [
+            {
+              "args": {
+                "verb": "venir"
+              },
+              "result": "venir: auxiliaire être; participe passé venu\nwith être the participle agrees: venu, venue, venus, venues\nprésent: je viens, tu viens, il/elle vient, nous venons, vous venez, ils/elles viennent\nimparfait: je venais, tu venais, il/elle venait, nous venions, vous veniez, ils/elles venaient\nfutur: je viendrai, tu viendras, il/elle viendra, nous viendrons, vous viendrez, ils/elles viendront\nconditionnel: je viendrais, tu viendrais, il/elle viendrait, nous viendrions, vous viendriez, ils/elles viendraient\nsubjonctif: je vienne, tu viennes, il/elle vienne, nous venions, vous veniez, ils/elles viennent",
+              "tool": "conjugate"
+            },
+            {
+              "args": {
+                "noun": "collègue"
+              },
+              "result": "collègue: masculin ou féminin selon le sens; pluriel: collègues",
+              "tool": "lookupNoun"
+            },
+            {
+              "args": {
+                "subjectGender": "masculin",
+                "subjectNumber": "singulier",
+                "verb": "venir"
+              },
+              "result": "venir uses être: participle agreed with a masculine singular subject = venu",
+              "tool": "agreement"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d08",
+      "sentence": "Il a devenu chef d'équipe au bureau.",
+      "check": {
+        "corrected": "Il est devenu chef d'équipe au bureau.",
+        "latencyMs": 2637,
+        "cards": 1,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "a",
+          "right": "est",
+          "outcome": "done",
+          "error": null,
+          "latencyMs": 15125,
+          "retried": true,
+          "modelExplanation": "Il a été chef d'équipe au bureau. The correct form for the subject 'il' (he) in the past is 'est', not 'a'.",
+          "modelFacts": [
+            {
+              "kind": "auxiliary",
+              "person": 3,
+              "tense": "présent",
+              "value": "avoir",
+              "word": "a"
+            },
+            {
+              "kind": "form",
+              "person": 3,
+              "tense": "passé composé",
+              "value": "est devenu",
+              "word": "dévenu"
+            }
+          ],
+          "shownExplanation": "Il a été chef d'équipe au bureau. The correct form for the subject 'il' (he) in the past is 'est', not 'a'.",
+          "shownFacts": [],
+          "explanationShown": false,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "avoir",
+              "status": "unverified",
+              "word": "avoir"
+            },
+            {
+              "factIndex": 1,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "est devenu",
+              "status": "unverified",
+              "word": "dévenu"
+            }
+          ],
+          "lookups": [
+            {
+              "args": {
+                "verb": "être"
+              },
+              "result": "être: auxiliaire avoir; participe passé été\nprésent: je suis, tu es, il/elle est, nous sommes, vous êtes, ils/elles sont\nimparfait: je étais, tu étais, il/elle était, nous étions, vous étiez, ils/elles étaient\nfutur: je serai, tu seras, il/elle sera, nous serons, vous serez, ils/elles seront\nconditionnel: je serais, tu serais, il/elle serait, nous serions, vous seriez, ils/elles seraient\nsubjonctif: je sois, tu sois, il/elle soit, nous soyons, vous soyez, ils/elles soient",
+              "tool": "conjugate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d09",
+      "sentence": "Le bus a revenu à la gare après le match.",
+      "check": {
+        "corrected": "Le bus est revenu à la gare après le match.",
+        "latencyMs": 3419,
+        "cards": 1,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "a",
+          "right": "est",
+          "outcome": "done",
+          "error": null,
+          "latencyMs": 6910,
+          "retried": false,
+          "modelExplanation": "The verb 'revenir' takes the auxiliary 'être' in the present tense, and the past participle 'revenu' agrees with the masculine singular subject 'bus'.",
+          "modelFacts": [
+            {
+              "kind": "auxiliary",
+              "person": 1,
+              "tense": "présent",
+              "value": "être",
+              "word": "a"
+            },
+            {
+              "kind": "form",
+              "person": 1,
+              "tense": "présent",
+              "value": "revenu",
+              "word": "revenir"
+            }
+          ],
+          "shownExplanation": "The verb 'revenir' takes the auxiliary 'être' in the present tense, and the past participle 'revenu' agrees with the masculine singular subject 'bus'.",
+          "shownFacts": [
+            {
+              "status": "checked",
+              "text": "revenir takes être in the passé composé"
+            }
+          ],
+          "explanationShown": true,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "être",
+              "status": "unverified",
+              "word": "avoir"
+            },
+            {
+              "dictionary": "reviens",
+              "factIndex": 1,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "revenu",
+              "status": "corrected",
+              "word": "revenir"
+            },
+            {
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "explanation",
+              "stated": "être",
+              "status": "confirmed",
+              "word": "revenir"
+            }
+          ],
+          "lookups": [
+            {
+              "args": {
+                "verb": "revenir"
+              },
+              "result": "revenir: auxiliaire être; participe passé revenu\nwith être the participle agrees: revenu, revenue, revenus, revenues\nprésent: je reviens, tu reviens, il/elle revient, nous revenons, vous revenez, ils/elles reviennent\nimparfait: je revenais, tu revenais, il/elle revenait, nous revenions, vous reveniez, ils/elles revenaient\nfutur: je reviendrai, tu reviendras, il/elle reviendra, nous reviendrons, vous reviendrez, ils/elles reviendront\nconditionnel: je reviendrais, tu reviendrais, il/elle reviendrait, nous reviendrions, vous reviendriez, ils/elles reviendraient\nsubjonctif: je revienne, tu reviennes, il/elle revienne, nous revenions, vous reveniez, ils/elles reviennent",
+              "tool": "conjugate"
+            },
+            {
+              "args": {
+                "noun": "bus"
+              },
+              "result": "bus: masculin (un/le bus); pluriel: bus",
+              "tool": "lookupNoun"
+            },
+            {
+              "args": {
+                "subjectGender": "masculin",
+                "subjectNumber": "singulier",
+                "verb": "revenir"
+              },
+              "result": "revenir uses être: participle agreed with a masculine singular subject = revenu",
+              "tool": "agreement"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d10",
+      "sentence": "Nous sommes allé au marché samedi matin.",
+      "check": {
+        "corrected": "Nous sommes allés au marché samedi matin.",
+        "latencyMs": 3609,
+        "cards": 1,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "allé",
+          "right": "allés",
+          "outcome": "done",
+          "error": null,
+          "latencyMs": 6786,
+          "retried": false,
+          "modelExplanation": "Nous sommes allés au marché samedi matin. The subject is 'nous', which is plural and masculine. The correct form of the verb 'aller' for the present tense of the plural masculine subject is 'allés'. The auxiliary 'être' is used with the verb 'aller' in the present tense.",
+          "modelFacts": [
+            {
+              "kind": "auxiliary",
+              "person": 4,
+              "tense": "present",
+              "value": "être",
+              "word": "être"
+            },
+            {
+              "kind": "form",
+              "person": 4,
+              "tense": "present",
+              "value": "aller",
+              "word": "aller"
+            }
+          ],
+          "shownExplanation": "Nous sommes allés au marché samedi matin. The subject is 'nous', which is plural and masculine. The correct form of the verb 'aller' for the present tense of the plural masculine subject is 'allés'. The auxiliary 'être' is used with the verb 'aller' in the present tense.",
+          "shownFacts": [],
+          "explanationShown": false,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "être",
+              "status": "unverified",
+              "word": "être"
+            }
+          ],
+          "lookups": [
+            {
+              "args": {
+                "noun": "marché"
+              },
+              "result": "marché: masculin (un/le marché); pluriel: marchés",
+              "tool": "lookupNoun"
+            },
+            {
+              "args": {
+                "verb": "aller"
+              },
+              "result": "aller: auxiliaire être; participe passé allé\nwith être the participle agrees: allé, allée, allés, allées\nprésent: je vais, tu vas, il/elle va, nous allons, vous allez, ils/elles vont\nimparfait: je allais, tu allais, il/elle allait, nous allions, vous alliez, ils/elles allaient\nfutur: je irai, tu iras, il/elle ira, nous irons, vous irez, ils/elles iront\nconditionnel: je irais, tu irais, il/elle irait, nous irions, vous iriez, ils/elles iraient\nsubjonctif: je aille, tu ailles, il/elle aille, nous allions, vous alliez, ils/elles aillent",
+              "tool": "conjugate"
+            },
+            {
+              "args": {
+                "subjectGender": "masculin",
+                "subjectNumber": "pluriel",
+                "verb": "aller"
+              },
+              "result": "aller uses être: participle agreed with a masculine plural subject = allés",
+              "tool": "agreement"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d11",
+      "sentence": "Mes amies sont sorti au restaurant vendredi soir.",
+      "check": {
+        "corrected": "Mes amies sont sorties au restaurant vendredi soir.",
+        "latencyMs": 4401,
+        "cards": 1,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "sorti",
+          "right": "sorties",
+          "outcome": "done",
+          "error": null,
+          "latencyMs": 6739,
+          "retried": false,
+          "modelExplanation": "The subject 'amis' is masculine and plural, so the correct auxiliary is 'être'. The verb 'sortir' is in the present tense, and the plural form of 'sortir' is 'sortis'.",
+          "modelFacts": [
+            {
+              "kind": "auxiliary",
+              "person": 3,
+              "tense": "présent",
+              "value": "être",
+              "word": "sont"
+            },
+            {
+              "kind": "form",
+              "person": 3,
+              "tense": "présent",
+              "value": "sortis",
+              "word": "sortir"
+            }
+          ],
+          "shownExplanation": "The subject 'amis' is masculine and plural, so the correct auxiliary is 'être'. The verb 'sortir' is in the present tense, and the plural form of 'sortir' is 'sortis'.",
+          "shownFacts": [],
+          "explanationShown": false,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "être",
+              "status": "unverified",
+              "word": "être"
+            },
+            {
+              "dictionary": "sort",
+              "factIndex": 1,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "sortis",
+              "status": "corrected",
+              "word": "sortir"
+            }
+          ],
+          "lookups": [
+            {
+              "args": {
+                "noun": "amis"
+              },
+              "result": "ami: masculin (un/le ami); pluriel: amis",
+              "tool": "lookupNoun"
+            },
+            {
+              "args": {
+                "verb": "sortir"
+              },
+              "result": "sortir: auxiliaire être (avoir when it has a direct object); participe passé sorti\nwith être the participle agrees: sorti, sortie, sortis, sorties\nprésent: je sors, tu sors, il/elle sort, nous sortons, vous sortez, ils/elles sortent\nimparfait: je sortais, tu sortais, il/elle sortait, nous sortions, vous sortiez, ils/elles sortaient\nfutur: je sortirai, tu sortiras, il/elle sortira, nous sortirons, vous sortirez, ils/elles sortiront\nconditionnel: je sortirais, tu sortirais, il/elle sortirait, nous sortirions, vous sortiriez, ils/elles sortiraient\nsubjonctif: je sorte, tu sortes, il/elle sorte, nous sortions, vous sortiez, ils/elles sortent",
+              "tool": "conjugate"
+            },
+            {
+              "args": {
+                "subjectGender": "masculin",
+                "subjectNumber": "pluriel",
+                "verb": "sortir"
+              },
+              "result": "sortir uses être: participle agreed with a masculine plural subject = sortis",
+              "tool": "agreement"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d12",
+      "sentence": "Après le concert, elles sont retourné à l'hôtel.",
+      "check": {
+        "corrected": "Après le concert, elles sont retournées à l'hôtel.",
+        "latencyMs": 4260,
+        "cards": 1,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "elles sont retourné",
+          "right": "elles sont retournées",
+          "outcome": "done",
+          "error": null,
+          "latencyMs": 3912,
+          "retried": false,
+          "modelExplanation": "The subject 'elles' is plural, so the verb 'retourner' should be in the plural form 'retournées' to agree with the subject.",
+          "modelFacts": [
+            {
+              "kind": "auxiliary",
+              "person": 5,
+              "tense": "present",
+              "value": "être",
+              "word": "elles"
+            },
+            {
+              "kind": "form",
+              "person": 5,
+              "tense": "past participle",
+              "value": "retourné",
+              "word": "retourner"
+            }
+          ],
+          "shownExplanation": "The subject 'elles' is plural, so the verb 'retourner' should be in the plural form 'retournées' to agree with the subject.",
+          "shownFacts": [],
+          "explanationShown": false,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "retourné",
+              "status": "unverified",
+              "word": "retourner"
+            }
+          ],
+          "lookups": [
+            {
+              "args": {
+                "noun": "elles"
+              },
+              "result": "elles: not in the dictionary; do not state its gender",
+              "tool": "lookupNoun"
+            },
+            {
+              "args": {
+                "verb": "retourner"
+              },
+              "result": "retourner: auxiliaire être (avoir when it has a direct object); participe passé retourné\nwith être the participle agrees: retourné, retournée, retournés, retournées\nprésent: je retourne, tu retournes, il/elle retourne, nous retournons, vous retournez, ils/elles retournent\nimparfait: je retournais, tu retournais, il/elle retournait, nous retournions, vous retourniez, ils/elles retournaient\nfutur: je retournerai, tu retourneras, il/elle retournera, nous retournerons, vous retournerez, ils/elles retourneront\nconditionnel: je retournerais, tu retournerais, il/elle retournerait, nous retournerions, vous retourneriez, ils/elles retourneraient\nsubjonctif: je retourne, tu retournes, il/elle retourne, nous retournions, vous retourniez, ils/elles retournent",
+              "tool": "conjugate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d13",
+      "sentence": "J'ai pris la bus pour aller au travail.",
+      "check": {
+        "corrected": "J'ai pris le bus pour aller au travail.",
+        "latencyMs": 2527,
+        "cards": 1,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "la",
+          "right": "le",
+          "outcome": "done",
+          "error": null,
+          "latencyMs": 4490,
+          "retried": false,
+          "modelExplanation": "Le bus is masculine, so we use 'le' instead of 'la'.",
+          "modelFacts": [
+            {
+              "kind": "gender",
+              "person": 1,
+              "tense": "present",
+              "value": "masculin",
+              "word": "bus"
+            },
+            {
+              "kind": "auxiliary",
+              "person": 1,
+              "tense": "present",
+              "value": "être",
+              "word": "aller"
+            }
+          ],
+          "shownExplanation": "Le bus is masculine, so we use 'le' instead of 'la'.",
+          "shownFacts": [
+            {
+              "status": "checked",
+              "text": "bus is masculine"
+            }
+          ],
+          "explanationShown": true,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "gender",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "masculin",
+              "status": "confirmed",
+              "word": "bus"
+            },
+            {
+              "factIndex": 1,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "être",
+              "status": "confirmed",
+              "word": "aller"
+            },
+            {
+              "kind": "gender",
+              "mistake": 0,
+              "source": "explanation",
+              "stated": "masculine",
+              "status": "confirmed",
+              "word": "bus"
+            }
+          ],
+          "lookups": [
+            {
+              "args": {
+                "noun": "bus"
+              },
+              "result": "bus: masculin (un/le bus); pluriel: bus",
+              "tool": "lookupNoun"
+            },
+            {
+              "args": {
+                "verb": "aller"
+              },
+              "result": "aller: auxiliaire être; participe passé allé\nwith être the participle agrees: allé, allée, allés, allées\nprésent: je vais, tu vas, il/elle va, nous allons, vous allez, ils/elles vont\nimparfait: je allais, tu allais, il/elle allait, nous allions, vous alliez, ils/elles allaient\nfutur: je irai, tu iras, il/elle ira, nous irons, vous irez, ils/elles iront\nconditionnel: je irais, tu irais, il/elle irait, nous irions, vous iriez, ils/elles iraient\nsubjonctif: je aille, tu ailles, il/elle aille, nous allions, vous alliez, ils/elles aillent",
+              "tool": "conjugate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d14",
+      "sentence": "J'ai acheté une billet pour le concert.",
+      "check": {
+        "corrected": "J'ai acheté un billet pour le concert.",
+        "latencyMs": 3070,
+        "cards": 1,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "une",
+          "right": "un",
+          "outcome": "done",
+          "error": null,
+          "latencyMs": 6132,
+          "retried": false,
+          "modelExplanation": "Le participe passé acheté does not agree with the subject",
+          "modelFacts": [
+            {
+              "kind": "auxiliary",
+              "person": 1,
+              "tense": "présent",
+              "value": "avoir",
+              "word": "avoir"
+            },
+            {
+              "kind": "form",
+              "person": 1,
+              "tense": "présent",
+              "value": "acheter",
+              "word": "acheter"
+            }
+          ],
+          "shownExplanation": "Le participe passé acheté does not agree with the subject",
+          "shownFacts": [],
+          "explanationShown": false,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "avoir",
+              "status": "unverified",
+              "word": "avoir"
+            }
+          ],
+          "lookups": [
+            {
+              "args": {
+                "noun": "concert"
+              },
+              "result": "concert: masculin (un/le concert); pluriel: concerts",
+              "tool": "lookupNoun"
+            },
+            {
+              "args": {
+                "verb": "acheter"
+              },
+              "result": "acheter: auxiliaire avoir; participe passé acheté\nprésent: je achète, tu achètes, il/elle achète, nous achetons, vous achetez, ils/elles achètent\nimparfait: je achetais, tu achetais, il/elle achetait, nous achetions, vous achetiez, ils/elles achetaient\nfutur: je achèterai, tu achèteras, il/elle achètera, nous achèterons, vous achèterez, ils/elles achèteront\nconditionnel: je achèterais, tu achèterais, il/elle achèterait, nous achèterions, vous achèteriez, ils/elles achèteraient\nsubjonctif: je achète, tu achètes, il/elle achète, nous achetions, vous achetiez, ils/elles achètent",
+              "tool": "conjugate"
+            },
+            {
+              "args": {
+                "subjectGender": "masculin",
+                "subjectNumber": "singulier",
+                "verb": "acheter"
+              },
+              "result": "acheter uses avoir: the participle acheté does not agree with the subject",
+              "tool": "agreement"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d15",
+      "sentence": "Le serveur a apporté un addition à notre table.",
+      "check": {
+        "corrected": "Le serveur a apporté un addition à notre table.",
+        "latencyMs": 3127,
+        "cards": 0,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": []
+    },
+    {
+      "id": "d16",
+      "sentence": "Le réunion commence à dix heures.",
+      "check": {
+        "corrected": "La réunion commence à dix heures.",
+        "latencyMs": 2740,
+        "cards": 1,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "Le",
+          "right": "La",
+          "outcome": "done",
+          "error": null,
+          "latencyMs": 6839,
+          "retried": false,
+          "modelExplanation": "La réunion commence à dix heures. In French, the verb 'commencer' takes the auxiliary 'avoir' in the present tense. The correct form for the singular feminine subject 'la réunion' is 'commencer à dix heures,' not 'commencer à dix heures.'",
+          "modelFacts": [
+            {
+              "kind": "auxiliary",
+              "person": 1,
+              "tense": "présent",
+              "value": "avoir",
+              "word": "avoir"
+            },
+            {
+              "kind": "form",
+              "person": 1,
+              "tense": "présent",
+              "value": "commencer",
+              "word": "commencer"
+            }
+          ],
+          "shownExplanation": "La réunion commence à dix heures. In French, the verb 'commencer' takes the auxiliary 'avoir' in the present tense. The correct form for the singular feminine subject 'la réunion' is 'commencer à dix heures,' not 'commencer à dix heures.'",
+          "shownFacts": [],
+          "explanationShown": false,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "avoir",
+              "status": "unverified",
+              "word": "avoir"
+            }
+          ],
+          "lookups": [
+            {
+              "args": {
+                "noun": "réunion"
+              },
+              "result": "réunion: féminin (une/la réunion); pluriel: réunions",
+              "tool": "lookupNoun"
+            },
+            {
+              "args": {
+                "verb": "commencer"
+              },
+              "result": "commencer: auxiliaire avoir; participe passé commencé\nprésent: je commence, tu commences, il/elle commence, nous commençons, vous commencez, ils/elles commencent\nimparfait: je commençais, tu commençais, il/elle commençait, nous commencions, vous commenciez, ils/elles commençaient\nfutur: je commencerai, tu commenceras, il/elle commencera, nous commencerons, vous commencerez, ils/elles commenceront\nconditionnel: je commencerais, tu commencerais, il/elle commencerait, nous commencerions, vous commenceriez, ils/elles commenceraient\nsubjonctif: je commence, tu commences, il/elle commence, nous commencions, vous commenciez, ils/elles commencent",
+              "tool": "conjugate"
+            },
+            {
+              "args": {
+                "subjectGender": "féminin",
+                "subjectNumber": "singulier",
+                "verb": "commencer"
+              },
+              "result": "commencer uses avoir: the participle commencé does not agree with the subject",
+              "tool": "agreement"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d17",
+      "sentence": "Il y a une nouveau magasin près de la gare.",
+      "check": {
+        "corrected": "Il y a un nouveau magasin près de la gare.",
+        "latencyMs": 2667,
+        "cards": 1,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "une",
+          "right": "un",
+          "outcome": "done",
+          "error": null,
+          "latencyMs": 6276,
+          "retried": false,
+          "modelExplanation": "The word 'un' is used before masculine singular nouns, and 'un nouveau magasin' is correct.",
+          "modelFacts": [
+            {
+              "kind": "agreement",
+              "person": 1,
+              "tense": "present",
+              "value": "un",
+              "word": "un"
+            },
+            {
+              "kind": "gender",
+              "person": 1,
+              "tense": "present",
+              "value": "masculin",
+              "word": "magasin"
+            }
+          ],
+          "shownExplanation": "The word 'un' is used before masculine singular nouns, and 'un nouveau magasin' is correct.",
+          "shownFacts": [
+            {
+              "status": "checked",
+              "text": "magasin is masculine"
+            }
+          ],
+          "explanationShown": true,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "agreement",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "un",
+              "status": "unverified",
+              "word": "un"
+            },
+            {
+              "factIndex": 1,
+              "kind": "gender",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "masculin",
+              "status": "confirmed",
+              "word": "magasin"
+            }
+          ],
+          "lookups": [
+            {
+              "args": {
+                "noun": "magasin"
+              },
+              "result": "magasin: masculin (un/le magasin); pluriel: magasins",
+              "tool": "lookupNoun"
+            },
+            {
+              "args": {
+                "verb": "avoir"
+              },
+              "result": "avoir: auxiliaire avoir; participe passé eu\nprésent: je ai, tu as, il/elle a, nous avons, vous avez, ils/elles ont\nimparfait: je avais, tu avais, il/elle avait, nous avions, vous aviez, ils/elles avaient\nfutur: je aurai, tu auras, il/elle aura, nous aurons, vous aurez, ils/elles auront\nconditionnel: je aurais, tu aurais, il/elle aurait, nous aurions, vous auriez, ils/elles auraient\nsubjonctif: je aie, tu aies, il/elle ait, nous ayons, vous ayez, ils/elles aient",
+              "tool": "conjugate"
+            },
+            {
+              "args": {
+                "subjectGender": "masculin",
+                "subjectNumber": "singulier",
+                "verb": "avoir"
+              },
+              "result": "avoir uses avoir: the participle eu does not agree with the subject",
+              "tool": "agreement"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d18",
+      "sentence": "Je cherche un chaise libre dans la classe.",
+      "check": {
+        "corrected": "Je cherche une chaise libre dans la classe.",
+        "latencyMs": 3166,
+        "cards": 1,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "un",
+          "right": "une",
+          "outcome": "done",
+          "error": null,
+          "latencyMs": 6468,
+          "retried": false,
+          "modelExplanation": "The verb 'chercher' takes the auxiliary 'avoir' in the present tense. The correct form for a singular feminine subject is 'chercher', not 'chercher'.",
+          "modelFacts": [
+            {
+              "kind": "auxiliary",
+              "person": 1,
+              "tense": "présent",
+              "value": "avoir",
+              "word": "avoir"
+            },
+            {
+              "kind": "form",
+              "person": 1,
+              "tense": "présent",
+              "value": "chercher",
+              "word": "chercher"
+            }
+          ],
+          "shownExplanation": "The verb 'chercher' takes the auxiliary 'avoir' in the present tense. The correct form for a singular feminine subject is 'chercher', not 'chercher'.",
+          "shownFacts": [],
+          "explanationShown": false,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "avoir",
+              "status": "unverified",
+              "word": "avoir"
+            }
+          ],
+          "lookups": [
+            {
+              "args": {
+                "noun": "chaise"
+              },
+              "result": "chaise: féminin (une/la chaise); pluriel: chaises",
+              "tool": "lookupNoun"
+            },
+            {
+              "args": {
+                "verb": "chercher"
+              },
+              "result": "chercher: auxiliaire avoir; participe passé cherché\nprésent: je cherche, tu cherches, il/elle cherche, nous cherchons, vous cherchez, ils/elles cherchent\nimparfait: je cherchais, tu cherchais, il/elle cherchait, nous cherchions, vous cherchiez, ils/elles cherchaient\nfutur: je chercherai, tu chercheras, il/elle cherchera, nous chercherons, vous chercherez, ils/elles chercheront\nconditionnel: je chercherais, tu chercherais, il/elle chercherait, nous chercherions, vous chercheriez, ils/elles chercheraient\nsubjonctif: je cherche, tu cherches, il/elle cherche, nous cherchions, vous cherchiez, ils/elles cherchent",
+              "tool": "conjugate"
+            },
+            {
+              "args": {
+                "subjectGender": "féminin",
+                "subjectNumber": "singulier",
+                "verb": "chercher"
+              },
+              "result": "chercher uses avoir: the participle cherché does not agree with the subject",
+              "tool": "agreement"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d19",
+      "sentence": "Mon ordinateur est cassée depuis hier.",
+      "check": {
+        "corrected": "Mon ordinateur est cassé depuis hier.",
+        "latencyMs": 3115,
+        "cards": 1,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "cassée",
+          "right": "cassé",
+          "outcome": "done",
+          "error": null,
+          "latencyMs": 6760,
+          "retried": false,
+          "modelExplanation": "The verb 'être' is used with the auxiliary 'avoir' in the imperfect tense, and the correct past participle is 'été', not 'cassé'.",
+          "modelFacts": [
+            {
+              "kind": "auxiliary",
+              "person": 1,
+              "tense": "present",
+              "value": "avoir",
+              "word": "être"
+            },
+            {
+              "kind": "form",
+              "person": 1,
+              "tense": "imparfait",
+              "value": "être",
+              "word": "être"
+            },
+            {
+              "kind": "agreement",
+              "person": 1,
+              "tense": "imparfait",
+              "value": "être",
+              "word": "être"
+            }
+          ],
+          "shownExplanation": "The verb 'être' is used with the auxiliary 'avoir' in the imperfect tense, and the correct past participle is 'été', not 'cassé'.",
+          "shownFacts": [],
+          "explanationShown": false,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "avoir",
+              "status": "unverified",
+              "word": "être"
+            },
+            {
+              "factIndex": 1,
+              "kind": "agreement",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "être",
+              "status": "unverified",
+              "word": "être"
+            }
+          ],
+          "lookups": [
+            {
+              "args": {
+                "noun": "ordinateur"
+              },
+              "result": "ordinateur: masculin (un/le ordinateur); pluriel: ordinateurs",
+              "tool": "lookupNoun"
+            },
+            {
+              "args": {
+                "verb": "être"
+              },
+              "result": "être: auxiliaire avoir; participe passé été\nprésent: je suis, tu es, il/elle est, nous sommes, vous êtes, ils/elles sont\nimparfait: je étais, tu étais, il/elle était, nous étions, vous étiez, ils/elles étaient\nfutur: je serai, tu seras, il/elle sera, nous serons, vous serez, ils/elles seront\nconditionnel: je serais, tu serais, il/elle serait, nous serions, vous seriez, ils/elles seraient\nsubjonctif: je sois, tu sois, il/elle soit, nous soyons, vous soyez, ils/elles soient",
+              "tool": "conjugate"
+            },
+            {
+              "args": {
+                "subjectGender": "masculin",
+                "subjectNumber": "singulier",
+                "verb": "être"
+              },
+              "result": "être uses avoir: the participle été does not agree with the subject",
+              "tool": "agreement"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d20",
+      "sentence": "La piscine est fermé le dimanche.",
+      "check": {
+        "corrected": "La piscine est fermée le dimanche.",
+        "latencyMs": 4513,
+        "cards": 1,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "fermé",
+          "right": "fermée",
+          "outcome": "done",
+          "error": null,
+          "latencyMs": 6556,
+          "retried": false,
+          "modelExplanation": "The verb 'fermer' is in the present tense and takes the auxiliary 'avoir'. The subject 'piscine' is feminine, so the correct form is 'fermé', not 'fermé'.",
+          "modelFacts": [
+            {
+              "kind": "auxiliary",
+              "person": 1,
+              "tense": "present",
+              "value": "avoir",
+              "word": "avoir"
+            },
+            {
+              "kind": "form",
+              "person": 1,
+              "tense": "present",
+              "value": "fermer",
+              "word": "fermer"
+            }
+          ],
+          "shownExplanation": "The verb 'fermer' is in the present tense and takes the auxiliary 'avoir'. The subject 'piscine' is feminine, so the correct form is 'fermé', not 'fermé'.",
+          "shownFacts": [
+            {
+              "status": "checked",
+              "text": "fermer takes avoir in the passé composé"
+            }
+          ],
+          "explanationShown": true,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "avoir",
+              "status": "unverified",
+              "word": "avoir"
+            },
+            {
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "explanation",
+              "stated": "avoir",
+              "status": "confirmed",
+              "word": "fermer"
+            }
+          ],
+          "lookups": [
+            {
+              "args": {
+                "noun": "piscine"
+              },
+              "result": "piscine: féminin (une/la piscine); pluriel: piscines",
+              "tool": "lookupNoun"
+            },
+            {
+              "args": {
+                "verb": "fermer"
+              },
+              "result": "fermer: auxiliaire avoir; participe passé fermé\nprésent: je ferme, tu fermes, il/elle ferme, nous fermons, vous fermez, ils/elles ferment\nimparfait: je fermais, tu fermais, il/elle fermait, nous fermions, vous fermiez, ils/elles fermaient\nfutur: je fermerai, tu fermeras, il/elle fermera, nous fermerons, vous fermerez, ils/elles fermeront\nconditionnel: je fermerais, tu fermerais, il/elle fermerait, nous fermerions, vous fermeriez, ils/elles fermeraient\nsubjonctif: je ferme, tu fermes, il/elle ferme, nous fermions, vous fermiez, ils/elles ferment",
+              "tool": "conjugate"
+            },
+            {
+              "args": {
+                "subjectGender": "féminin",
+                "subjectNumber": "singulier",
+                "verb": "fermer"
+              },
+              "result": "fermer uses avoir: the participle fermé does not agree with the subject",
+              "tool": "agreement"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d21",
+      "sentence": "Nous avons rentré tard après le match.",
+      "check": {
+        "corrected": "Nous sommes rentrés tard après le match.",
+        "latencyMs": 3597,
+        "cards": 1,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "avons rentré",
+          "right": "sommes rentrés",
+          "outcome": "done",
+          "error": null,
+          "latencyMs": 3972,
+          "retried": false,
+          "modelExplanation": "Nous avons rentré tard après le match. Nous sommes rentrés tard après le match. The subject 'nous' is plural, so the verb 'rentrer' should be in the plural form 'rentrés'. The auxiliary 'avoir' is used with the direct object 'match', so the past participle 'rentré' is correct.",
+          "modelFacts": [
+            {
+              "kind": "auxiliary",
+              "person": 4,
+              "tense": "present",
+              "value": "être",
+              "word": "avons"
+            },
+            {
+              "kind": "form",
+              "person": 1,
+              "tense": "past participle",
+              "value": "rentré",
+              "word": "rentré"
+            }
+          ],
+          "shownExplanation": "Nous avons rentré tard après le match. Nous sommes rentrés tard après le match. The subject 'nous' is plural, so the verb 'rentrer' should be in the plural form 'rentrés'. The auxiliary 'avoir' is used with the direct object 'match', so the past participle 'rentré' is correct.",
+          "shownFacts": [],
+          "explanationShown": false,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "être",
+              "status": "unverified",
+              "word": "avoir"
+            }
+          ],
+          "lookups": [
+            {
+              "args": {
+                "verb": "rentrer"
+              },
+              "result": "rentrer: auxiliaire être (avoir when it has a direct object); participe passé rentré\nwith être the participle agrees: rentré, rentrée, rentrés, rentrées\nprésent: je rentre, tu rentres, il/elle rentre, nous rentrons, vous rentrez, ils/elles rentrent\nimparfait: je rentrais, tu rentrais, il/elle rentrait, nous rentrions, vous rentriez, ils/elles rentraient\nfutur: je rentrerai, tu rentreras, il/elle rentrera, nous rentrerons, vous rentrerez, ils/elles rentreront\nconditionnel: je rentrerais, tu rentrerais, il/elle rentrerait, nous rentrerions, vous rentreriez, ils/elles rentreraient\nsubjonctif: je rentre, tu rentres, il/elle rentre, nous rentrions, vous rentriez, ils/elles rentrent",
+              "tool": "conjugate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d22",
+      "sentence": "Elle est arrivé à l'heure à son rendez-vous.",
+      "check": {
+        "corrected": "Elle est arrivée à l'heure à son rendez-vous.",
+        "latencyMs": 13209,
+        "cards": 1,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "arrivé",
+          "right": "arrivée",
+          "outcome": "done",
+          "error": null,
+          "latencyMs": 6768,
+          "retried": false,
+          "modelExplanation": "The verb 'arriver' is an auxiliary verb that takes the form 'être' in the present tense. Since the subject 'heure' is feminine, the participle 'arriver' is changed to 'arrivée' to agree with the subject's gender.",
+          "modelFacts": [
+            {
+              "kind": "auxiliary",
+              "person": 1,
+              "tense": "present",
+              "value": "être",
+              "word": "être"
+            },
+            {
+              "kind": "form",
+              "person": 1,
+              "tense": "present",
+              "value": "arriver",
+              "word": "arriver"
+            }
+          ],
+          "shownExplanation": "The verb 'arriver' is an auxiliary verb that takes the form 'être' in the present tense. Since the subject 'heure' is feminine, the participle 'arriver' is changed to 'arrivée' to agree with the subject's gender.",
+          "shownFacts": [
+            {
+              "status": "checked",
+              "text": "arriver takes être in the passé composé"
+            }
+          ],
+          "explanationShown": true,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "être",
+              "status": "unverified",
+              "word": "être"
+            },
+            {
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "explanation",
+              "stated": "être",
+              "status": "confirmed",
+              "word": "arriver"
+            }
+          ],
+          "lookups": [
+            {
+              "args": {
+                "noun": "heure"
+              },
+              "result": "heure: féminin (une/la heure); pluriel: heures",
+              "tool": "lookupNoun"
+            },
+            {
+              "args": {
+                "verb": "arriver"
+              },
+              "result": "arriver: auxiliaire être; participe passé arrivé\nwith être the participle agrees: arrivé, arrivée, arrivés, arrivées\nprésent: je arrive, tu arrives, il/elle arrive, nous arrivons, vous arrivez, ils/elles arrivent\nimparfait: je arrivais, tu arrivais, il/elle arrivait, nous arrivions, vous arriviez, ils/elles arrivaient\nfutur: je arriverai, tu arriveras, il/elle arrivera, nous arriverons, vous arriverez, ils/elles arriveront\nconditionnel: je arriverais, tu arriverais, il/elle arriverait, nous arriverions, vous arriveriez, ils/elles arriveraient\nsubjonctif: je arrive, tu arrives, il/elle arrive, nous arrivions, vous arriviez, ils/elles arrivent",
+              "tool": "conjugate"
+            },
+            {
+              "args": {
+                "subjectGender": "féminin",
+                "subjectNumber": "singulier",
+                "verb": "arriver"
+              },
+              "result": "arriver uses être: participle agreed with a feminine singular subject = arrivée",
+              "tool": "agreement"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c23",
+      "sentence": "Nous sommes allés au cinéma samedi soir.",
+      "check": {
+        "corrected": "Nous sommes allés au cinéma samedi soir.",
+        "latencyMs": 2633,
+        "cards": 0,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": []
+    },
+    {
+      "id": "c24",
+      "sentence": "J'ai pris le bus pour aller au cours.",
+      "check": {
+        "corrected": "J'ai pris le bus pour aller au cours.",
+        "latencyMs": 2404,
+        "cards": 0,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": []
+    },
+    {
+      "id": "c25",
+      "sentence": "Le magasin ferme à vingt heures.",
+      "check": {
+        "corrected": "Le magasin ferme à vingt heures.",
+        "latencyMs": 4076,
+        "cards": 0,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": []
+    },
+    {
+      "id": "c26",
+      "sentence": "J'ai monté mon sac au troisième étage.",
+      "check": {
+        "corrected": "J'ai monté mon sac au troisième étage.",
+        "latencyMs": 3996,
+        "cards": 0,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": []
+    },
+    {
+      "id": "c27",
+      "sentence": "La réunion de lundi est dans la grande salle.",
+      "check": {
+        "corrected": "La réunion de lundi est dans la grande salle.",
+        "latencyMs": 2581,
+        "cards": 0,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": []
+    },
+    {
+      "id": "e01",
+      "sentence": "Les étudiants ont arrivé en retard au cours.",
+      "check": {
+        "corrected": "Les étudiants sont arrivés en retard au cours.",
+        "latencyMs": 3476,
+        "cards": 1,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "ont arrivé",
+          "right": "sont arrivés",
+          "outcome": "done",
+          "error": null,
+          "latencyMs": 3580,
+          "retried": false,
+          "modelExplanation": "The sentence is about two people, so the auxiliary verb is 'être' and the correct form of the verb 'arriver' is 'arrivés' in the present tense.",
+          "modelFacts": [
+            {
+              "kind": "auxiliary",
+              "person": 2,
+              "tense": "present",
+              "value": "être",
+              "word": "ont"
+            },
+            {
+              "kind": "form",
+              "person": 2,
+              "tense": "present",
+              "value": "arrivés",
+              "word": "arriver"
+            }
+          ],
+          "shownExplanation": "The sentence is about two people, so the auxiliary verb is 'être' and the correct form of the verb 'arriver' is 'arrivés' in the present tense.",
+          "shownFacts": [],
+          "explanationShown": false,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "être",
+              "status": "unverified",
+              "word": "avoir"
+            },
+            {
+              "dictionary": "arrives",
+              "factIndex": 1,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "arrivés",
+              "status": "corrected",
+              "word": "arriver"
+            }
+          ],
+          "lookups": [
+            {
+              "args": {
+                "verb": "arriver"
+              },
+              "result": "arriver: auxiliaire être; participe passé arrivé\nwith être the participle agrees: arrivé, arrivée, arrivés, arrivées\nprésent: je arrive, tu arrives, il/elle arrive, nous arrivons, vous arrivez, ils/elles arrivent\nimparfait: je arrivais, tu arrivais, il/elle arrivait, nous arrivions, vous arriviez, ils/elles arrivaient\nfutur: je arriverai, tu arriveras, il/elle arrivera, nous arriverons, vous arriverez, ils/elles arriveront\nconditionnel: je arriverais, tu arriverais, il/elle arriverait, nous arriverions, vous arriveriez, ils/elles arriveraient\nsubjonctif: je arrive, tu arrives, il/elle arrive, nous arrivions, vous arriviez, ils/elles arrivent",
+              "tool": "conjugate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e02",
+      "sentence": "Nous avons parti du bureau à dix-huit heures.",
+      "check": {
+        "corrected": "Nous sommes partis du bureau à dix-huit heures.",
+        "latencyMs": 2612,
+        "cards": 1,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "avons parti",
+          "right": "sommes partis",
+          "outcome": "done",
+          "error": null,
+          "latencyMs": 4448,
+          "retried": false,
+          "modelExplanation": "Nous avons changé 'avons parti' to 'sommes partis' because 'avons' is the present tense of the auxiliary 'avoir', and the subject 'nous' is plural. In the present tense, the plural form of 'avoir' is 'avons', so we use 'sommes partis' to agree with the plural subject.",
+          "modelFacts": [
+            {
+              "kind": "auxiliary",
+              "person": 4,
+              "tense": "présent",
+              "value": "avoir",
+              "word": "avons"
+            },
+            {
+              "kind": "form",
+              "person": 4,
+              "tense": "présent",
+              "value": "sommes partis",
+              "word": "parti"
+            }
+          ],
+          "shownExplanation": "Nous avons changé 'avons parti' to 'sommes partis' because 'avons' is the present tense of the auxiliary 'avoir', and the subject 'nous' is plural. In the present tense, the plural form of 'avoir' is 'avons', so we use 'sommes partis' to agree with the plural subject.",
+          "shownFacts": [],
+          "explanationShown": false,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "avoir",
+              "status": "unverified",
+              "word": "avoir"
+            },
+            {
+              "dictionary": "partons",
+              "factIndex": 1,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "sommes partis",
+              "status": "corrected",
+              "word": "parti"
+            }
+          ],
+          "lookups": [
+            {
+              "args": {
+                "verb": "avoir"
+              },
+              "result": "avoir: auxiliaire avoir; participe passé eu\nprésent: je ai, tu as, il/elle a, nous avons, vous avez, ils/elles ont\nimparfait: je avais, tu avais, il/elle avait, nous avions, vous aviez, ils/elles avaient\nfutur: je aurai, tu auras, il/elle aura, nous aurons, vous aurez, ils/elles auront\nconditionnel: je aurais, tu aurais, il/elle aurait, nous aurions, vous auriez, ils/elles auraient\nsubjonctif: je aie, tu aies, il/elle ait, nous ayons, vous ayez, ils/elles aient",
+              "tool": "conjugate"
+            },
+            {
+              "args": {
+                "verb": "être"
+              },
+              "result": "être: auxiliaire avoir; participe passé été\nprésent: je suis, tu es, il/elle est, nous sommes, vous êtes, ils/elles sont\nimparfait: je étais, tu étais, il/elle était, nous étions, vous étiez, ils/elles étaient\nfutur: je serai, tu seras, il/elle sera, nous serons, vous serez, ils/elles seront\nconditionnel: je serais, tu serais, il/elle serait, nous serions, vous seriez, ils/elles seraient\nsubjonctif: je sois, tu sois, il/elle soit, nous soyons, vous soyez, ils/elles soient",
+              "tool": "conjugate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e03",
+      "sentence": "Mes collègues ont allé au restaurant à midi.",
+      "check": {
+        "corrected": "Mes collègues sont allés au restaurant à midi.",
+        "latencyMs": 2733,
+        "cards": 1,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "ont allé",
+          "right": "sont allés",
+          "outcome": "done",
+          "error": null,
+          "latencyMs": 6828,
+          "retried": false,
+          "modelExplanation": "The sentence is about three colleagues, so the correct form of the verb 'aller' is 'sont' (present tense of 'être'), and the past participle is 'allés' (past participle of 'aller').",
+          "modelFacts": [
+            {
+              "kind": "auxiliary",
+              "person": 3,
+              "tense": "present",
+              "value": "être",
+              "word": "sont"
+            },
+            {
+              "kind": "form",
+              "person": 3,
+              "tense": "past participle",
+              "value": "allés",
+              "word": "allés"
+            }
+          ],
+          "shownExplanation": "The sentence is about three colleagues, so the correct form of the verb 'aller' is 'sont' (present tense of 'être'), and the past participle is 'allés' (past participle of 'aller').",
+          "shownFacts": [],
+          "explanationShown": false,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "être",
+              "status": "unverified",
+              "word": "être"
+            }
+          ],
+          "lookups": [
+            {
+              "args": {
+                "noun": "collègues"
+              },
+              "result": "collègue: masculin ou féminin selon le sens; pluriel: collègues",
+              "tool": "lookupNoun"
+            },
+            {
+              "args": {
+                "verb": "aller"
+              },
+              "result": "aller: auxiliaire être; participe passé allé\nwith être the participle agrees: allé, allée, allés, allées\nprésent: je vais, tu vas, il/elle va, nous allons, vous allez, ils/elles vont\nimparfait: je allais, tu allais, il/elle allait, nous allions, vous alliez, ils/elles allaient\nfutur: je irai, tu iras, il/elle ira, nous irons, vous irez, ils/elles iront\nconditionnel: je irais, tu irais, il/elle irait, nous irions, vous iriez, ils/elles iraient\nsubjonctif: je aille, tu ailles, il/elle aille, nous allions, vous alliez, ils/elles aillent",
+              "tool": "conjugate"
+            },
+            {
+              "args": {
+                "subjectGender": "masculin",
+                "subjectNumber": "pluriel",
+                "verb": "aller"
+              },
+              "result": "aller uses être: participle agreed with a masculine plural subject = allés",
+              "tool": "agreement"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e04",
+      "sentence": "Le bus a arrivé à la gare à huit heures.",
+      "check": {
+        "corrected": "Le bus est arrivé à la gare à huit heures.",
+        "latencyMs": 5014,
+        "cards": 1,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "a",
+          "right": "est",
+          "outcome": "done",
+          "error": null,
+          "latencyMs": 6799,
+          "retried": false,
+          "modelExplanation": "The sentence is in the future tense, so the auxiliary verb is 'être'. The subject is 'le bus', which is masculine and singular, so the correct form of 'arriver' is 'arrivera'.",
+          "modelFacts": [
+            {
+              "kind": "auxiliary",
+              "person": 1,
+              "tense": "present",
+              "value": "être",
+              "word": "a"
+            },
+            {
+              "kind": "form",
+              "person": 1,
+              "tense": "future",
+              "value": "arrivera",
+              "word": "arriver"
+            }
+          ],
+          "shownExplanation": "The sentence is in the future tense, so the auxiliary verb is 'être'. The subject is 'le bus', which is masculine and singular, so the correct form of 'arriver' is 'arrivera'.",
+          "shownFacts": [],
+          "explanationShown": false,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "être",
+              "status": "unverified",
+              "word": "avoir"
+            },
+            {
+              "dictionary": "arriverai",
+              "factIndex": 1,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "arrivera",
+              "status": "corrected",
+              "word": "arriver"
+            }
+          ],
+          "lookups": [
+            {
+              "args": {
+                "verb": "arriver"
+              },
+              "result": "arriver: auxiliaire être; participe passé arrivé\nwith être the participle agrees: arrivé, arrivée, arrivés, arrivées\nprésent: je arrive, tu arrives, il/elle arrive, nous arrivons, vous arrivez, ils/elles arrivent\nimparfait: je arrivais, tu arrivais, il/elle arrivait, nous arrivions, vous arriviez, ils/elles arrivaient\nfutur: je arriverai, tu arriveras, il/elle arrivera, nous arriverons, vous arriverez, ils/elles arriveront\nconditionnel: je arriverais, tu arriverais, il/elle arriverait, nous arriverions, vous arriveriez, ils/elles arriveraient\nsubjonctif: je arrive, tu arrives, il/elle arrive, nous arrivions, vous arriviez, ils/elles arrivent",
+              "tool": "conjugate"
+            },
+            {
+              "args": {
+                "noun": "bus"
+              },
+              "result": "bus: masculin (un/le bus); pluriel: bus",
+              "tool": "lookupNoun"
+            },
+            {
+              "args": {
+                "subjectGender": "masculin",
+                "subjectNumber": "singulier",
+                "verb": "arriver"
+              },
+              "result": "arriver uses être: participle agreed with a masculine singular subject = arrivé",
+              "tool": "agreement"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e05",
+      "sentence": "Les joueurs ont entré sur le terrain à vingt heures.",
+      "check": {
+        "corrected": "Les joueurs sont entrés sur le terrain à vingt heures.",
+        "latencyMs": 4317,
+        "cards": 1,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "ont entré",
+          "right": "sont entrés",
+          "outcome": "done",
+          "error": null,
+          "latencyMs": 3597,
+          "retried": false,
+          "modelExplanation": "The sentence is in the present tense, so the auxiliary verb 'être' is used. The past participle 'entré' is correct for the plural subject 'joueurs'.",
+          "modelFacts": [
+            {
+              "kind": "auxiliary",
+              "person": 3,
+              "tense": "present",
+              "value": "être",
+              "word": "ont"
+            },
+            {
+              "kind": "form",
+              "person": 3,
+              "tense": "past participle",
+              "value": "entré",
+              "word": "entré"
+            }
+          ],
+          "shownExplanation": "The sentence is in the present tense, so the auxiliary verb 'être' is used. The past participle 'entré' is correct for the plural subject 'joueurs'.",
+          "shownFacts": [],
+          "explanationShown": false,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "être",
+              "status": "unverified",
+              "word": "avoir"
+            }
+          ],
+          "lookups": [
+            {
+              "args": {
+                "verb": "entrer"
+              },
+              "result": "entrer: auxiliaire être; participe passé entré\nwith être the participle agrees: entré, entrée, entrés, entrées\nprésent: je entre, tu entres, il/elle entre, nous entrons, vous entrez, ils/elles entrent\nimparfait: je entrais, tu entrais, il/elle entrait, nous entrions, vous entriez, ils/elles entraient\nfutur: je entrerai, tu entreras, il/elle entrera, nous entrerons, vous entrerez, ils/elles entreront\nconditionnel: je entrerais, tu entrerais, il/elle entrerait, nous entrerions, vous entreriez, ils/elles entreraient\nsubjonctif: je entre, tu entres, il/elle entre, nous entrions, vous entriez, ils/elles entrent",
+              "tool": "conjugate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e06",
+      "sentence": "J'ai resté à la bibliothèque tout l'après-midi.",
+      "check": {
+        "corrected": "J'ai resté à la bibliothèque tout l'après-midi.",
+        "latencyMs": 5159,
+        "cards": 0,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": []
+    },
+    {
+      "id": "e07",
+      "sentence": "Mon amie a venu au concert avec moi.",
+      "check": {
+        "corrected": "Mon amie est venue au concert avec moi.",
+        "latencyMs": 3621,
+        "cards": 1,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "a venu",
+          "right": "est venue",
+          "outcome": "done",
+          "error": null,
+          "latencyMs": 4061,
+          "retried": false,
+          "modelExplanation": "The verb 'venir' is an auxiliary verb, and its past participle is 'venu'. In the present tense, the correct form for the second person singular (tu) is 'viens', not 'venus'. Therefore, 'a venu' is corrected to 'est venue'.",
+          "modelFacts": [
+            {
+              "kind": "auxiliary",
+              "person": 2,
+              "tense": "present",
+              "value": "être",
+              "word": "a"
+            },
+            {
+              "kind": "form",
+              "person": 2,
+              "tense": "past participle",
+              "value": "venu",
+              "word": "venu"
+            }
+          ],
+          "shownExplanation": "The verb 'venir' is an auxiliary verb, and its past participle is 'venu'. In the present tense, the correct form for the second person singular (tu) is 'viens', not 'venus'. Therefore, 'a venu' is corrected to 'est venue'.",
+          "shownFacts": [],
+          "explanationShown": false,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "être",
+              "status": "unverified",
+              "word": "avoir"
+            }
+          ],
+          "lookups": [
+            {
+              "args": {
+                "noun": "amie"
+              },
+              "result": "amie: féminin (une/la amie); pluriel: amies",
+              "tool": "lookupNoun"
+            },
+            {
+              "args": {
+                "verb": "venir"
+              },
+              "result": "venir: auxiliaire être; participe passé venu\nwith être the participle agrees: venu, venue, venus, venues\nprésent: je viens, tu viens, il/elle vient, nous venons, vous venez, ils/elles viennent\nimparfait: je venais, tu venais, il/elle venait, nous venions, vous veniez, ils/elles venaient\nfutur: je viendrai, tu viendras, il/elle viendra, nous viendrons, vous viendrez, ils/elles viendront\nconditionnel: je viendrais, tu viendrais, il/elle viendrait, nous viendrions, vous viendriez, ils/elles viendraient\nsubjonctif: je vienne, tu viennes, il/elle vienne, nous venions, vous veniez, ils/elles viennent",
+              "tool": "conjugate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e08",
+      "sentence": "Les clients ont parti sans payer l'addition.",
+      "check": {
+        "corrected": "Les clients ont parti sans payer l'addition.",
+        "latencyMs": 4927,
+        "cards": 0,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": []
+    },
+    {
+      "id": "e09",
+      "sentence": "Nous avons tombé sur un bon restaurant.",
+      "check": {
+        "corrected": "Nous avons tombé sur un bon restaurant.",
+        "latencyMs": 3105,
+        "cards": 0,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": []
+    },
+    {
+      "id": "e10",
+      "sentence": "Le prof a entré dans la classe à neuf heures.",
+      "check": {
+        "corrected": "Le prof est entré dans la classe à neuf heures.",
+        "latencyMs": 3598,
+        "cards": 1,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "a",
+          "right": "est",
+          "outcome": "done",
+          "error": null,
+          "latencyMs": 3668,
+          "retried": false,
+          "modelExplanation": "The verb 'entrer' is in the present tense, and the subject 'prof' is singular. The correct form of the verb in the present tense for a singular subject is 'est', not 'a'.",
+          "modelFacts": [
+            {
+              "kind": "auxiliary",
+              "person": 1,
+              "tense": "present",
+              "value": "être",
+              "word": "a"
+            },
+            {
+              "kind": "form",
+              "tense": "past participle",
+              "value": "entrer",
+              "word": "entré"
+            }
+          ],
+          "shownExplanation": "The verb 'entrer' is in the present tense, and the subject 'prof' is singular. The correct form of the verb in the present tense for a singular subject is 'est', not 'a'.",
+          "shownFacts": [],
+          "explanationShown": false,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "être",
+              "status": "unverified",
+              "word": "avoir"
+            },
+            {
+              "factIndex": 1,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "entrer",
+              "status": "unverified",
+              "word": "entré"
+            }
+          ],
+          "lookups": [
+            {
+              "args": {
+                "verb": "entrer"
+              },
+              "result": "entrer: auxiliaire être; participe passé entré\nwith être the participle agrees: entré, entrée, entrés, entrées\nprésent: je entre, tu entres, il/elle entre, nous entrons, vous entrez, ils/elles entrent\nimparfait: je entrais, tu entrais, il/elle entrait, nous entrions, vous entriez, ils/elles entraient\nfutur: je entrerai, tu entreras, il/elle entrera, nous entrerons, vous entrerez, ils/elles entreront\nconditionnel: je entrerais, tu entrerais, il/elle entrerait, nous entrerions, vous entreriez, ils/elles entreraient\nsubjonctif: je entre, tu entres, il/elle entre, nous entrions, vous entriez, ils/elles entrent",
+              "tool": "conjugate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e11",
+      "sentence": "Mes amis ont revenu du cinéma très tard.",
+      "check": {
+        "corrected": "Mes amis sont revenus du cinéma très tard.",
+        "latencyMs": 4742,
+        "cards": 1,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "ont revenu",
+          "right": "sont revenus",
+          "outcome": "done",
+          "error": null,
+          "latencyMs": 3646,
+          "retried": false,
+          "modelExplanation": "The sentence is in the present tense, and the subject is 'mes amis', which is plural. The correct form of the verb 'revenir' for the plural subject in the present tense is 'reviens'.",
+          "modelFacts": [
+            {
+              "kind": "auxiliary",
+              "person": 2,
+              "tense": "présent",
+              "value": "être",
+              "word": "ont"
+            },
+            {
+              "kind": "form",
+              "person": 2,
+              "tense": "présent",
+              "value": "reviens",
+              "word": "revenir"
+            }
+          ],
+          "shownExplanation": "The sentence is in the present tense, and the subject is 'mes amis', which is plural. The correct form of the verb 'revenir' for the plural subject in the present tense is 'reviens'.",
+          "shownFacts": [],
+          "explanationShown": false,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "être",
+              "status": "unverified",
+              "word": "avoir"
+            },
+            {
+              "factIndex": 1,
+              "kind": "form",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "reviens",
+              "status": "confirmed",
+              "word": "revenir"
+            }
+          ],
+          "lookups": [
+            {
+              "args": {
+                "verb": "revenir"
+              },
+              "result": "revenir: auxiliaire être; participe passé revenu\nwith être the participle agrees: revenu, revenue, revenus, revenues\nprésent: je reviens, tu reviens, il/elle revient, nous revenons, vous revenez, ils/elles reviennent\nimparfait: je revenais, tu revenais, il/elle revenait, nous revenions, vous reveniez, ils/elles revenaient\nfutur: je reviendrai, tu reviendras, il/elle reviendra, nous reviendrons, vous reviendrez, ils/elles reviendront\nconditionnel: je reviendrais, tu reviendrais, il/elle reviendrait, nous reviendrions, vous reviendriez, ils/elles reviendraient\nsubjonctif: je revienne, tu reviennes, il/elle revienne, nous revenions, vous reveniez, ils/elles reviennent",
+              "tool": "conjugate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e12",
+      "sentence": "Elle a devenu membre du club de sport.",
+      "check": {
+        "corrected": "Elle est devenue membre du club de sport.",
+        "latencyMs": 2664,
+        "cards": 1,
+        "modelVersion": "apple-foundation-models-system-language-model"
+      },
+      "checkFailed": null,
+      "whys": [
+        {
+          "wrong": "a devenu",
+          "right": "est devenue",
+          "outcome": "done",
+          "error": null,
+          "latencyMs": 7062,
+          "retried": false,
+          "modelExplanation": "Il faut changer 'a devenu' en 'est devenue' parce que le sujet est 'elle', qui est féminin. Pour les verbes à l'auxiliaire 'avoir', on utilise 'être' au passé composé. Donc, 'elle est devenue membre du club de sport'.",
+          "modelFacts": [
+            {
+              "kind": "auxiliary",
+              "person": 1,
+              "tense": "present",
+              "value": "avoir",
+              "word": "avoir"
+            },
+            {
+              "kind": "form",
+              "person": 1,
+              "tense": "imparfait",
+              "value": "être",
+              "word": "être"
+            }
+          ],
+          "shownExplanation": "Il faut changer 'a devenu' en 'est devenue' parce que le sujet est 'elle', qui est féminin. Pour les verbes à l'auxiliaire 'avoir', on utilise 'être' au passé composé. Donc, 'elle est devenue membre du club de sport'.",
+          "shownFacts": [],
+          "explanationShown": false,
+          "dictionaryRulings": [
+            {
+              "factIndex": 0,
+              "kind": "auxiliary",
+              "mistake": 0,
+              "source": "fact",
+              "stated": "avoir",
+              "status": "unverified",
+              "word": "avoir"
+            }
+          ],
+          "lookups": [
+            {
+              "args": {
+                "verb": "être"
+              },
+              "result": "être: auxiliaire avoir; participe passé été\nprésent: je suis, tu es, il/elle est, nous sommes, vous êtes, ils/elles sont\nimparfait: je étais, tu étais, il/elle était, nous étions, vous étiez, ils/elles étaient\nfutur: je serai, tu seras, il/elle sera, nous serons, vous serez, ils/elles seront\nconditionnel: je serais, tu serais, il/elle serait, nous serions, vous seriez, ils/elles seraient\nsubjonctif: je sois, tu sois, il/elle soit, nous soyons, vous soyez, ils/elles soient",
+              "tool": "conjugate"
+            },
+            {
+              "args": {
+                "noun": "membre"
+              },
+              "result": "membre: masculin (un/le membre); pluriel: membres",
+              "tool": "lookupNoun"
+            },
+            {
+              "args": {
+                "subjectGender": "masculin",
+                "subjectNumber": "singulier",
+                "verb": "être"
+              },
+              "result": "être uses avoir: the participle été does not agree with the subject",
+              "tool": "agreement"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

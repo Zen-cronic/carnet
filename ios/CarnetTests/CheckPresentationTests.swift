@@ -484,6 +484,157 @@ struct CheckPresentationTests {
     #expect(present("Ils ont lisé le journal.", corrected: "Ils ont lu le journal.").cards.map(\.right) == ["lu"])
   }
 
+  // False alarms seen on the iPhone (2026-11-22): changes the dictionary can't stand behind.
+
+  @Test func leavesOutAnAccentDroppedFromAParticipleAfterAnAuxiliary() {
+    // "tombe" and "marche" are words, but after "est" and "avons" the learner's participle was right.
+    for (input, corrected) in [
+      ("Il est tombé dans la rue.", "Il est tombe dans la rue."),
+      ("Nous avons marché au parc.", "Nous avons marche au parc."),
+      ("Ils sont passés au marché.", "Ils sont passes au marché."),
+      ("Je ne suis pas monté au grenier.", "Je ne suis pas monte au grenier."),
+    ] {
+      let p = present(input, corrected: corrected)
+      #expect(p.isClean, "\(input)")
+      #expect(p.corrected == input)
+    }
+  }
+
+  @Test func keepsARealAccentFixAfterAnAuxiliary() {
+    // The learner's word is no participle, so the accent is the fix.
+    #expect(present("Il a mange une pomme.", corrected: "Il a mangé une pomme.").cards.map(\.right) == ["mangé"])
+    #expect(present("Le train est arrive tard.", corrected: "Le train est arrivé tard.").cards.map(\.right) == ["arrivé"])
+    // Without avoir or être before it, the rule says nothing.
+    let lexicon = Lexicon.shared
+    let a = Tokenizer.tokens("Le vélo passé au garage"), b = Tokenizer.tokens("Le vélo passe au garage")
+    #expect(!RewriteGuard.dropsParticipleAccent(.init(old: 2 ..< 3, new: 2 ..< 3), inputTokens: a, correctedTokens: b, lexicon: lexicon))
+  }
+
+  @Test func leavesOutANegationTakenOut() {
+    for (input, corrected) in [
+      ("Ma montre ne marche plus.", "Ma montre marche toujours."),
+      ("Elle n'aime pas le froid.", "Elle aime le froid."),
+      ("Je ne trouve pas mes clés.", "Je ne trouve plus mes clés."),
+      ("Il ne boit jamais de café.", "Il boit souvent du café."),
+    ] {
+      let p = present(input, corrected: corrected)
+      #expect(p.isClean, "\(input)")
+      #expect(p.corrected == input)
+    }
+  }
+
+  @Test func leavesOutAnAdverbSwappedForItsOpposite() {
+    for (input, corrected) in [
+      ("Nous partons tôt le matin.", "Nous partons tard le matin."),
+      ("Il arrive toujours à l'heure.", "Il arrive jamais à l'heure."),
+      ("Elle mange beaucoup de légumes.", "Elle mange peu de légumes."),
+    ] {
+      let p = present(input, corrected: corrected)
+      #expect(p.isClean, "\(input)")
+    }
+  }
+
+  @Test func keepsANegationFix() {
+    // Adding the missing "ne" is written French, not a change of meaning.
+    #expect(present("Je sais pas.", corrected: "Je ne sais pas.").cards.count == 1)
+    #expect(present("Il mange pas de viande.", corrected: "Il ne mange pas de viande.").corrected == "Il ne mange pas de viande.")
+  }
+
+  @Test func leavesOutAPossessivePutForAnArticle() {
+    let input = "Elle prend un café avec une collègue."
+    let p = present(input, corrected: "Elle prend un café avec sa collègue.")
+    #expect(p.isClean)
+    #expect(p.corrected == input)
+    #expect(present("Il a lu le journal.", corrected: "Il a lu son journal.").isClean)
+  }
+
+  @Test func keepsAGenderFixWrittenWithAPossessive() {
+    let p = present("J'ai perdu un clé.", corrected: "J'ai perdu ma clé.")
+    #expect(p.cards.map(\.right) == ["ma"])
+    #expect(p.cards.first?.facts == [.init(text: "clé is feminine", status: .fromDictionary)])
+  }
+
+  @Test func leavesOutEnForTheStandardAWithAVehicleYouRide() {
+    for (input, corrected) in [
+      ("Il va au bureau à pied.", "Il va au bureau en pied."),
+      ("Elle rentre à moto.", "Elle rentre en moto."),
+    ] {
+      let p = present(input, corrected: corrected)
+      #expect(p.isClean, "\(input)")
+      #expect(p.corrected == input)
+    }
+  }
+
+  @Test func keepsPrepositionFixesTowardTheStandardForm() {
+    #expect(present("Je vais au parc en vélo.", corrected: "Je vais au parc à vélo.").cards.map(\.right) == ["à"])
+    #expect(present("Il part à voiture.", corrected: "Il part en voiture.").cards.map(\.right) == ["en"])
+  }
+
+  /// The six cards the iPhone showed on correct sentences on 2026-11-22
+  /// (`eval/results/2026-11-22-iphone/hunt.json`), rebuilt from the model's answers there.
+  @Test func theIPhoneFalseAlarmsAreLeftOut() {
+    func m(_ span: String, _ correction: String, _ facts: [(String, String, String)]) -> Mistake {
+      Mistake(span: span, type: "other", facts: facts.map { fact($0.0, $0.1, $0.2) }, correction: correction, explanation: "")
+    }
+    let cases: [(String, String, [Mistake])] = [
+      ("J'ai traversé la forêt à vélo.", "J'ai traversé la forêt en vélo.", [m("forést", "forést", [("gender", "forést", "feminin")]), m("en", "en", [("auxiliary", "en", "avoir")]), m("bé", "bé", [("form", "bé", "avoir")])]),
+      ("La souris de mon ordinateur ne marche plus.", "La souris de mon ordinateur marche toujours.", [m("ordinateur", "ordinateur", [("gender", "ordinateur", "masculin"), ("agreement", "marche", "present")]), m("ne", "marche", [("auxiliary", "ne", "avoir")])]),
+      ("Nous sommes arrivés à la gare à midi.", "Nous sommes arrives à la gare à midi.", [m("nous", "nous", [("agreement", "nous", "nous")]), m("à", "à", [("auxiliary", "à", "à")])]),
+      ("Je suis rentré du travail à dix-neuf heures.", "Je suis rentre du travail a dix-neuf heures.", [
+        m("Je suis rentre du travail a dix-neuf heures.", "Je suis rentré du travail a dix-neuf heures.", [("auxiliary", "suis", "être"), ("form", "rentre", "rentrer")]),
+        m("du travail a dix-neuf heures.", "du travail a dix-neuf heures.", [("gender", "travail", "masculin"), ("agreement", "heures", "feminine")]),
+      ]),
+      ("Elle est partie au travail à vélo.", "Elle est partie au travail en vélo.", [m("partie", "est", [("auxiliary", "être", "est"), ("agreement", "partie", "partie")]), m("en", "en", [("form", "en", "en")]), m("au", "au", [("form", "au", "au")])]),
+      ("Hier, j'ai dormi chez un ami après la fête.", "Hier, j'ai dormi chez mon ami après la fête.", [m("ami", "mon", [("gender", "ami", "masculin"), ("agreement", "ami", "masculin")]), m("après", "après", [("auxiliary", "après", "avoir")])]),
+    ]
+    for (input, corrected, mistakes) in cases {
+      let p = present(input, corrected: corrected, mistakes)
+      #expect(p.isClean, "\(input): \(p.cards.map { "\($0.wrong) -> \($0.right)" })")
+      #expect(p.corrected == input)
+      #expect(p.upheld.isEmpty)
+    }
+  }
+
+  /// The kill-test answers from the iPhone (2026-11-22) give the same screen on today's rules: the guards
+  /// above remove no planted-error fix and add no card. Raw model answers in, the export's shown view out.
+  /// One screen changes, on purpose: tools off, s15's "regardé une" → "regarde un" was half wrong (the
+  /// learner's participle after "avons" was right), so only "une" → "un" is shown now.
+  @Test func theKillTestScreenIsUnchangedByTheGuards() throws {
+    let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+    let url = root.appendingPathComponent("eval/results/2026-11-22-iphone/killtest-2026-11-22T16-46-57Z.json")
+    let export = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+    let sentences = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: root.appendingPathComponent("eval/killtest/sentences.json"))) as? [String: Any])
+    let texts = Dictionary(uniqueKeysWithValues: try #require(sentences["sentences"] as? [[String: Any]]).map { ($0["id"] as! String, $0["text"] as! String) })
+    func mistakes(_ out: [String: Any]) -> [Mistake] {
+      (out["errors"] as? [[String: Any]] ?? []).map { e in
+        let facts = (e["facts"] as? [[String: Any]] ?? []).map {
+          GrammarFact(kind: $0["kind"] as? String ?? "", word: $0["word"] as? String ?? "", value: $0["value"] as? String ?? "", tense: $0["tense"] as? String ?? "", person: $0["person"] as? Int ?? 0)
+        }
+        return Mistake(span: e["span"] as? String ?? "", type: e["type"] as? String ?? "", facts: facts, correction: e["correction"] as? String ?? "", explanation: e["explanation"] as? String ?? "")
+      }
+    }
+    var compared = 0
+    for run in try #require(export["runs"] as? [[String: Any]]) {
+      for item in try #require(run["items"] as? [[String: Any]]) {
+        guard let output = item["output"] as? [String: Any], let shown = item["shown"] as? [String: Any] else { continue }
+        let id = item["id"] as! String
+        let raw = CheckResult(corrected: output["corrected"] as? String ?? "", mistakes: mistakes(output))
+        let (checked, report) = AnswerChecker.check(raw)
+        let p = CheckPresentation(input: try #require(texts[id]), checked: checked, report: report)
+        var corrected = shown["corrected"] as? String
+        var cards = (shown["errors"] as? [[String: Any]] ?? []).map { "\($0["span"] ?? "") -> \($0["correction"] ?? "")" }
+        if run["mode"] as? String == "tools_off", id == "s15" {
+          #expect(cards == ["regardé une -> regarde un"])
+          (corrected, cards) = ("Hier soir, nous avons regardé un film à la maison.", ["une -> un"])
+        }
+        #expect(p.corrected == corrected, "\(run["mode"] ?? "") \(id)")
+        #expect(p.cards.map { "\($0.wrong) -> \($0.right)" } == cards, "\(run["mode"] ?? "") \(id)")
+        compared += 1
+      }
+    }
+    #expect(compared == 39)
+  }
+
   @Test func rewriteGuardRules() {
     let lexicon = Lexicon.shared
     #expect(RewriteGuard.isClipped("ciné", "cinéma", lexicon: lexicon))

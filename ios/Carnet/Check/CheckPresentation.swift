@@ -361,7 +361,8 @@ struct CheckPresentation: Equatable {
   }
 
   /// The corrected sentence with the learner's own words put back wherever a change is not a fix the
-  /// dictionary can stand behind: a change of meaning (`RewriteGuard.changesMeaning`), or an adjective
+  /// dictionary can stand behind: a change of meaning (`RewriteGuard.changesMeaning`), a standard
+  /// preposition swapped for a looser one (`RewriteGuard.replacesStandardPreposition`), or an adjective
   /// or participle moved away from the agreement the sentence fixes (`RewriteGuard.breaksAgreement`).
   /// A grammar fix in the same stretch as a change of meaning stays only when the dictionary explains
   /// it on its own: "le resto a devenu" → "le restaurant est devenu" keeps "est" (devenir takes être)
@@ -371,7 +372,10 @@ struct CheckPresentation: Equatable {
     var edits: [(range: Range<String.Index>, with: String)] = []
     for hunk in WordDiff.hunks(inputTokens.map(\.key), correctedTokens.map(\.key)) {
       let pieces = RewriteGuard.pieces(old: hunk.old, new: hunk.new, inputTokens: inputTokens, correctedTokens: correctedTokens, lexicon: lexicon)
-      let meaning = pieces.map { RewriteGuard.changesMeaning($0, inputTokens: inputTokens, correctedTokens: correctedTokens, lexicon: lexicon) }
+      let meaning = pieces.map {
+        RewriteGuard.changesMeaning($0, inputTokens: inputTokens, correctedTokens: correctedTokens, lexicon: lexicon)
+          || RewriteGuard.replacesStandardPreposition($0, inputTokens: inputTokens, correctedTokens: correctedTokens)
+      }
       let mixed = meaning.contains(true)
       let keep = pieces.indices.map { k -> Bool in
         let piece = pieces[k]
@@ -678,7 +682,15 @@ enum RewriteGuard {
   /// - a phrase replaced by a phrase built from other words ("à la cantine" → "chez nous").
   /// - one subject pronoun swapped for another person ("on" → "nous", "tu" → "vous");
   /// - a small word swapped for a form of avoir or être it sounds like ("à" → "a", "et" → "est") where
-  ///   the sentence gives no verb reading: no subject pronoun before it and no past participle after it.
+  ///   the sentence gives no verb reading: no subject pronoun before it and no past participle after it;
+  /// - a negation taken out: "ne" or "n'" deleted, or the word that completes it ("pas", "plus",
+  ///   "jamais", "rien", "personne") swapped for another word ("ne marche plus" → "marche toujours");
+  /// - an adverb or preposition swapped for its opposite ("toujours" → "jamais", "tôt" → "tard");
+  /// - a possessive put where the learner wrote an article, with no gender fix behind it ("un ami" →
+  ///   "mon ami" says whose friend it is);
+  /// - a past participle after avoir or être swapped for a form that differs only in its accents and is
+  ///   no participle ("je suis rentré" → "je suis rentre", "sommes arrivés" → "sommes arrives"): the
+  ///   learner's passé composé was right, and the change makes it another tense.
   /// Articles, prepositions, pronouns and the forms of avoir and être are otherwise grammar, so swapping
   /// them is a fix ("la" → "le", "a" → "est", "il à fini" → "il a fini"). So is another form of the same
   /// word ("allé" → "allée"), a word added where nothing was, and a respelling of a word the dictionary
@@ -692,8 +704,17 @@ enum RewriteGuard {
         let k = inputTokens[i].key
         // A word the learner typed twice in a row can go.
         let repeated = (i > 0 && inputTokens[i - 1].key == k) || (i + 1 < inputTokens.count && inputTokens[i + 1].key == k)
-        return !repeated && (!isGrammarWord(k, lexicon: lexicon) || negations.contains(k))
+        return !repeated && (!isGrammarWord(k, lexicon: lexicon) || negations.contains(k) || negationMarkers.contains(k))
       }
+    }
+    if w.count == 1, r.count == 1 {
+      if takesOutNegation(piece, inputTokens: inputTokens, correctedTokens: correctedTokens) { return true }
+      if opposites.contains(where: { $0 == [w[0], r[0]] || $0 == [r[0], w[0]] }) { return true }
+      if articles.contains(w[0]), possessives.contains(r[0]) {
+        let following = Array(correctedTokens[piece.new.upperBound...].prefix(3)).map(\.key)
+        if DiffExplainer.explain(wrong: w, right: r, following: following, lexicon: lexicon) == nil { return true }
+      }
+      if dropsParticipleAccent(piece, inputTokens: inputTokens, correctedTokens: correctedTokens, lexicon: lexicon) { return true }
     }
     let wl = w.map { lemmaKeys($0, lexicon: lexicon) }
     let rl = r.map { lemmaKeys($0, lexicon: lexicon) }
@@ -723,6 +744,45 @@ enum RewriteGuard {
       return !(fixesANonWord || unknown.contains { isRespelling($0, word) })
     }
     return drops || brings
+  }
+
+  /// Whether a one-word part swaps the word that completes a negation ("pas", "plus", "jamais", "rien",
+  /// "personne") for another word, where the learner's sentence has "ne" or "n'" shortly before it.
+  static func takesOutNegation(_ piece: Piece, inputTokens: [Tokenizer.Token], correctedTokens: [Tokenizer.Token]) -> Bool {
+    guard piece.old.count == 1, piece.new.count == 1 else { return false }
+    let i = piece.old.lowerBound
+    let w = inputTokens[i].key, r = correctedTokens[piece.new.lowerBound].key
+    guard w != r, negations.contains(w) else { return false }
+    return inputTokens[max(0, i - 4) ..< i].contains { negationMarkers.contains($0.key) }
+  }
+
+  /// Whether a one-word part is a past participle the learner wrote after a form of avoir or être
+  /// (adverbs and "ne" may sit between), swapped for a known word that differs only in its accents and
+  /// is not a participle: "je suis rentré" → "rentre". A real accent fix goes the other way ("il a
+  /// mange" → "mangé": the learner's word is no participle) and stays.
+  static func dropsParticipleAccent(_ piece: Piece, inputTokens: [Tokenizer.Token], correctedTokens: [Tokenizer.Token], lexicon: Lexicon) -> Bool {
+    guard piece.old.count == 1, piece.new.count == 1 else { return false }
+    let i = piece.old.lowerBound
+    let w = inputTokens[i].key, r = correctedTokens[piece.new.lowerBound].key
+    guard CheckPresentation.isAccentOnly(w, r), !Lexicon.isClosedClass(w), lexicon.isPastParticiple(w),
+          !lexicon.isPastParticiple(r), lexicon.knows(r) else { return false }
+    var j = i - 1
+    while j >= 0, adverbs.contains(inputTokens[j].key) || negationMarkers.contains(inputTokens[j].key) { j -= 1 }
+    guard j >= 0 else { return false }
+    let before = inputTokens[j].key
+    return !Lexicon.isClosedClass(before) && isAuxiliaryForm(before, lexicon: lexicon)
+  }
+
+  /// Whether a one-word part swaps "à" for "en" before a vehicle you ride on or before "pied" ("à vélo"
+  /// → "en vélo", "à pied" → "en pied"). "À" is the standard form there, so the learner's words were
+  /// right; "en vélo" → "à vélo" stays a fix, and so does "à voiture" → "en voiture".
+  static func replacesStandardPreposition(_ piece: Piece, inputTokens: [Tokenizer.Token], correctedTokens: [Tokenizer.Token]) -> Bool {
+    guard piece.old.count == 1, piece.new.count == 1 else { return false }
+    let i = piece.old.lowerBound, j = piece.new.lowerBound
+    guard inputTokens[i].key == "à", correctedTokens[j].key == "en",
+          i + 1 < inputTokens.count, j + 1 < correctedTokens.count else { return false }
+    let next = inputTokens[i + 1].key
+    return next == correctedTokens[j + 1].key && ridden.contains(next)
   }
 
   /// Whether a one-word part moves an adjective or past participle away from the gender and number the
@@ -835,6 +895,17 @@ enum RewriteGuard {
   private static let personalPronouns: Set<String> = ["je", "tu", "il", "elle", "on", "nous", "vous"]
   private static let subjectWords: Set<String> = ["je", "j'", "tu", "il", "elle", "on", "nous", "vous", "ils", "elles", "c'", "ce", "qui"]
   private static let negations: Set<String> = ["pas", "jamais", "plus", "rien", "personne", "aucun", "aucune", "ni"]
+  private static let negationMarkers: Set<String> = ["ne", "n'"]
+  /// Pairs of words with opposite meanings that the closed-class list would otherwise treat as grammar.
+  private static let opposites: [[String]] = [
+    ["toujours", "jamais"], ["souvent", "jamais"], ["souvent", "rarement"], ["tôt", "tard"], ["hier", "demain"],
+    ["avant", "après"], ["plus", "moins"], ["beaucoup", "peu"], ["bien", "mal"], ["oui", "non"],
+    ["devant", "derrière"], ["avec", "sans"], ["sur", "sous"], ["ici", "là-bas"], ["près", "loin"],
+  ]
+  private static let articles: Set<String> = ["le", "la", "l'", "les", "un", "une", "des"]
+  private static let possessives: Set<String> = ["mon", "ma", "mes", "ton", "ta", "tes", "son", "sa", "ses", "notre", "nos", "votre", "vos", "leur", "leurs"]
+  /// Vehicles you sit on, and "pied": "à" is the standard preposition before them.
+  private static let ridden: Set<String> = ["vélo", "pied", "cheval", "moto", "scooter", "trottinette"]
   private static let adverbs: Set<String> = ["très", "trop", "assez", "si", "plus", "moins", "aussi", "bien", "vraiment", "toujours", "encore", "déjà", "pas", "jamais", "tellement", "souvent", "parfois", "un", "peu"]
   private static let linkingVerbs: Set<String> = ["être", "sembler", "devenir", "rester", "paraître"]
   private static let clauseWords: Set<String> = ["que", "qu'", "qui", "et", "mais", "ou", "car", "quand", "si", "comme", "parce", "puisque", "puisqu'", "lorsque", "lorsqu'", "où", "dont", "donc"]
