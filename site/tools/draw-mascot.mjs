@@ -1,15 +1,21 @@
 // Draws the ink-drop mascot as SVG files for the website.
 // A line-for-line port of the app's own drawing (ios/Carnet/Design/InkDrop.swift and the
 // MascotPiece helpers in ios/Carnet/Design/Mascot.swift), at full size and still (time 0).
-// Run: node site/tools/draw-mascot.mjs   (writes site/assets/mascot/<mood>.svg)
+// Run: node site/tools/draw-mascot.mjs [outDir]   (writes <outDir or site/assets/mascot>/<mood>.svg,
+// plus listen.svg: the idle drop wearing the Listen tab's headphones)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const outDir = path.join(here, '..', 'assets', 'mascot');
+const outDir = process.argv[2] ? path.resolve(process.argv[2]) : path.join(here, '..', 'assets', 'mascot');
 
-const C = { ink: '#111111', white: '#FFFFFF', pen: '#D7261E', highlighter: '#FAC609', edge: '#F2F2F2' };
+// MascotPiece's colours: blue ink for the drop (brighter on the dark desk), a black fountain pen with
+// a steel nib, and the lime highlighter.
+const C = {
+  ink: '#111111', white: '#FFFFFF', pen: '#1A4BDB', penDark: '#2F62F0', penMarkDark: '#4F8BFF',
+  nibSteel: '#D9D9D9', highlighter: '#CFF24A', edge: '#F2F2F2',
+};
 const f = (n) => +n.toFixed(2);
 const pt = (x, y) => ({ x, y });
 
@@ -57,14 +63,20 @@ function curlD(s) {
     + ` Q${f(t.x + d * 11 * k)} ${f(t.y - 2 * k)} ${f(t.x + d * 6 * k)} ${f(t.y + 1.5 * k)}`;
 }
 
+// A black fountain pen, nib down at angle 0: barrel, a short grip, and a steel nib with its slit and
+// breather hole. The holding hand is drawn over it.
 function pen(hand, angle, scale = 1, handFill = C.ink, handRadius = 4.5) {
   const tf = placed(hand, angle, scale);
   const out = [
-    piece({ d: rrectD(-3.5, -30, 7, 32, 3.5), fill: C.pen, over: 2.2, transform: tf }),
-    piece({ d: 'M-3.5 2 L3.5 2 L0 9Z', fill: C.white, over: 2, transform: tf }),
-    piece({ d: 'M3.5 -26 L6 -26 L6 -12', width: 2, fill: C.ink, silhouette: false, transform: tf, cap: 'round' }),
+    piece({ d: rrectD(-4, -30, 8, 28, 4), fill: C.ink, transform: tf }),
+    piece({ d: rrectD(-3.2, -4, 6.4, 6, 1.5), fill: C.ink, transform: tf }),
+    piece({ d: 'M-3.6 2 Q-3.8 8.5 0 13 Q3.8 8.5 3.6 2Z', fill: C.nibSteel, over: 2, transform: tf }),
   ];
-  if (handFill) out.push(piece({ d: dotD(hand, handRadius), fill: handFill }));
+  if (scale <= 1) {
+    out.push(piece({ d: 'M0 6.4 L0 12', width: 1.3, fill: C.ink, silhouette: false, transform: tf }));
+    out.push(piece({ d: dotD(pt(0, 5.6), 1.3), fill: C.ink, silhouette: false, transform: tf }));
+  }
+  if (handFill) out.push(piece({ d: dotD(hand, handRadius), fill: handFill, under: handFill === C.ink ? 0 : 5 }));
   return out;
 }
 
@@ -81,11 +93,19 @@ function highlighter(hand, angle, scale = 1) {
 const bang = (o, s = 1) => {
   const w = 6.5 * s;
   return [
-    piece({ d: rrectD(o.x, o.y, w, 18 * s, w / 2), fill: C.pen, silhouette: false }),
-    piece({ d: ellipseD(o.x, o.y + 21 * s, w, w), fill: C.pen, silhouette: false }),
+    piece({ d: rrectD(o.x, o.y, w, 18 * s, w / 2), fill: C.pen, silhouette: false, darkFill: C.penMarkDark }),
+    piece({ d: ellipseD(o.x, o.y + 21 * s, w, w), fill: C.pen, silhouette: false, darkFill: C.penMarkDark }),
   ];
 };
 const thoughtDots = (pts) => [2.8, 3.6, 4.4].map((r, i) => piece({ d: dotD(pts[i], r), fill: C.ink, silhouette: false, darkFill: C.edge }));
+// Headphones for the Listen tab: a band over the top of the drop and a cup on each side.
+const headphones = () => [
+  piece({ d: 'M17 70 Q50 6 83 70', width: 5, fill: C.ink }),
+  piece({ d: rrectD(9, 64, 13, 24, 5), fill: C.ink }),
+  piece({ d: rrectD(78, 64, 13, 24, 5), fill: C.ink }),
+  piece({ d: rrectD(18, 68, 4, 16, 2), fill: C.nibSteel, silhouette: false }),
+  piece({ d: rrectD(78, 68, 4, 16, 2), fill: C.nibSteel, silhouette: false }),
+];
 const sleepMarks = (o, s = 1) => {
   const z = (p, size) => ({ ...line([p, pt(p.x + size, p.y), pt(p.x, p.y + size), pt(p.x + size, p.y + size)], 2.6 * s) });
   return [
@@ -134,9 +154,10 @@ function pieces(mood) {
   const leanedPoint = (p) => (s.lean ? rot(p, s.lean, pt(50, 108)) : p);
   const out = [];
   if (mood === 'failed') {
-    for (const [x, y, w, h] of [[14, 102, 70, 9], [4, 104, 7, 5], [87, 101, 6, 5]]) out.push(piece({ d: ellipseD(x, y, w, h), fill: C.ink }));
+    for (const [x, y, w, h] of [[14, 102, 70, 9], [4, 104, 7, 5], [87, 101, 6, 5]]) out.push(piece({ d: ellipseD(x, y, w, h), fill: C.pen, under: 4, darkFill: C.penDark }));
   }
-  out.push(L(piece({ d: dropD(s), fill: C.ink })));
+  // The silhouette: a blue drop with an ink outline, then the curl, arms and feet in ink.
+  out.push(L(piece({ d: dropD(s), fill: C.pen, under: 8, darkFill: C.penDark })));
   out.push(L(piece({ d: curlD(s), width: 5, fill: C.ink })));
   const { holding, other } = hands(mood);
   if (mood === 'asleep') {
@@ -166,8 +187,8 @@ function pieces(mood) {
 }
 
 // Render in the app's order: (dark) light edge around every silhouette piece, ink under-strokes, then fills.
-function svg(mood, title) {
-  const ps = pieces(mood);
+function svg(mood, title, extra = []) {
+  const ps = [...pieces(mood), ...extra];
   const tf = (p) => (p.transform ? ` transform="${p.transform}"` : '');
   const cap = ' stroke-linecap="round" stroke-linejoin="round"';
   const edge = ps.filter((p) => p.silhouette).map((p) => {
@@ -176,13 +197,16 @@ function svg(mood, title) {
   });
   const body = [];
   for (const p of ps) if (p.under > 0) body.push(`<path d="${p.d}" fill="none" stroke="${C.ink}" stroke-width="${p.under}"${cap}${tf(p)}/>`);
+  // Pieces with a dark-mode fill get a class per colour: dk-<hex> for fills, dks-<hex> for strokes.
+  const darks = new Set();
   for (const p of ps) {
-    const dk = p.darkFill ? ' class="dk"' : '';
+    const dk = p.darkFill ? ` class="${p.width ? 'dks' : 'dk'}-${p.darkFill.slice(1)}"` : '';
+    if (p.darkFill) darks.add(`${p.width ? 'dks' : 'dk'}-${p.darkFill.slice(1)}`);
     if (p.width) body.push(`<path${dk} d="${p.d}" fill="none" stroke="${p.fill}" stroke-width="${f(p.width)}"${cap}${tf(p)}/>`);
     else body.push(`<path${dk} d="${p.d}" fill="${p.fill}"${p.over ? ` stroke="${C.ink}" stroke-width="${p.over}"${cap}` : ''}${tf(p)}/>`);
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 110 122" role="img"><title>${title}</title>
-<style>.edge{display:none}@media (prefers-color-scheme:dark){.edge{display:inline}.dk{fill:${C.edge};stroke:${C.edge}}path.dk[fill=none]{fill:none}}</style>
+<style>.edge{display:none}@media (prefers-color-scheme:dark){.edge{display:inline}${[...darks].sort().map((c) => (c.startsWith('dks-') ? `.${c}{stroke:#${c.slice(4)}}` : `.${c}{fill:#${c.slice(3)}}`)).join('')}}</style>
 <g class="edge">${edge.join('')}</g>
 ${body.join('\n')}
 </svg>
@@ -190,15 +214,16 @@ ${body.join('\n')}
 }
 
 const moods = {
-  idle: 'Ink drop holding a red pen',
-  writing: 'Ink drop with its red pen ready to write',
-  thinking: 'Ink drop thinking, its tip curled like a question mark',
-  happy: 'Ink drop smiling with its eyes closed',
-  spotted: 'Ink drop with wide eyes and a red exclamation mark',
-  highlighting: 'Ink drop holding up a yellow highlighter',
-  asleep: 'Ink drop asleep',
-  failed: 'Ink drop with x eyes, ink spilled and pen dropped',
+  idle: 'Blue ink drop holding a fountain pen',
+  writing: 'Blue ink drop with its fountain pen ready to write',
+  thinking: 'Blue ink drop thinking, its tip curled like a question mark',
+  happy: 'Blue ink drop smiling with its eyes closed',
+  spotted: 'Blue ink drop with wide eyes and a blue exclamation mark',
+  highlighting: 'Blue ink drop holding up a lime highlighter',
+  asleep: 'Blue ink drop asleep',
+  failed: 'Blue ink drop with x eyes, blue ink spilled and pen dropped',
 };
 fs.mkdirSync(outDir, { recursive: true });
 for (const [m, t] of Object.entries(moods)) fs.writeFileSync(path.join(outDir, `${m}.svg`), svg(m, t));
-console.log('wrote', Object.keys(moods).length, 'moods to', outDir);
+fs.writeFileSync(path.join(outDir, 'listen.svg'), svg('idle', 'Blue ink drop wearing headphones', headphones()));
+console.log('wrote', Object.keys(moods).length + 1, 'drawings to', outDir);
