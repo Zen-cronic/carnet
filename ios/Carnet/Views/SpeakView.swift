@@ -139,6 +139,8 @@ struct SpeakView: View {
       .background(Theme.desk.ignoresSafeArea())
       .toolbar(.hidden, for: .navigationBar)
       .navigationDestination(isPresented: $showMistakes) { MistakesView() }
+      // My mistakes is pushed inside this tab, so `onDisappear` below doesn't fire: stop the microphone here too.
+      .onChange(of: showMistakes) { _, open in if open { mic.cancel() } }
       .task { await refreshMic() }
       .task { await debugAutoplay() }
     }
