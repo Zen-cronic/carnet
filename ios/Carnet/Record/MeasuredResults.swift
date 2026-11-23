@@ -129,7 +129,8 @@ struct MeasuredResults: Equatable, Sendable {
     let orders = try decode(OrdersScore.self, challengeOrders, Sources.challengeOrders.file)
     let p = try decode(PlanScore.self, plan, Sources.plan.file)
 
-    guard let shown = k.shown?.toolsOff, let phoneChecked = phone.checked?.toolsOff else { throw LoadError.unreadable(Sources.sentences.file) }
+    guard let shown = k.shown?.toolsOff else { throw LoadError.unreadable(Sources.sentences.file) }
+    guard let phoneChecked = phone.checked?.toolsOff else { throw LoadError.unreadable(Sources.sentencesPhone.file) }
     guard let adopted = orders.orders.first(where: { $0.order == orders.decision.adopted }) else { throw LoadError.unreadable(Sources.challengeOrders.file) }
 
     var byKind: [String: Int] = [:]

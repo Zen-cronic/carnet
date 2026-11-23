@@ -5,7 +5,9 @@ import SwiftUI
 struct RecordView: View {
   @State private var record = ProofRecord.shared
   @State private var ledger = MistakeLedger.shared
-  private let measured: MeasuredResults? = try? MeasuredResults.bundled()
+  private var measured: MeasuredResults? { Self.bundledResults }
+  /// Read and decoded once: the files never change while the app runs, and a view struct is made often.
+  private static let bundledResults: MeasuredResults? = try? MeasuredResults.bundled()
 
   var body: some View {
     ScrollViewReader { scroller in
@@ -120,7 +122,8 @@ struct RecordView: View {
           StatRow(label: "Upheld: the correction stood", value: "\(challenges.upheld)", ruled: true)
           StatRow(label: "Inconclusive: no fact settled it, so the correction stayed", value: "\(challenges.inconclusive)", ruled: true)
           if challenges.waiting > 0 {
-            StatRow(label: "Waiting for a signal", value: "\(challenges.waiting)", ruled: true)
+            // Queued for a signal, or under review right now (`ChallengeTally.waiting` counts both).
+            StatRow(label: "Waiting for a signal or under review", value: "\(challenges.waiting)", ruled: true)
           }
           if challenges.unfinished > 0 {
             StatRow(label: "Couldn't finish (try again in My mistakes)", value: "\(challenges.unfinished)", ruled: true)
@@ -350,7 +353,8 @@ private struct OverruleList: View {
         .fixedSize(horizontal: false, vertical: true)
       NotebookPage(margin: false) {
         VStack(alignment: .leading, spacing: 0) {
-          ForEach(Array(items.enumerated()), id: \.element.id) { n, item in
+          // By position: two overrules from one check can share a fact and a time, so their ids can match.
+          ForEach(Array(items.enumerated()), id: \.offset) { n, item in
             OverruleRow(item: item)
               .frame(maxWidth: .infinity, alignment: .leading)
               .padding(.vertical, 12)
