@@ -709,6 +709,29 @@ struct CheckPresentationTests {
     #expect(present("J'ai perdu la clé du voiture.", corrected: "J'ai perdu la clé de ma voiture.").cards.first?.facts == [.init(text: "voiture is feminine", status: .fromDictionary)])
   }
 
+  /// The same model deleted the "le" of "le jeudi" on a correct sentence: every Thursday became this
+  /// Thursday. The article was grammar to the old rules, so the deletion was shown as a fix.
+  @Test func anArticleBeforeADayOrTimeOfDayStays() throws {
+    let input = "Mon équipe joue au hockey le jeudi."
+    let p = try replay(input, #"{"corrected":"Mon équipe joue au hockey jeudi.", "mistakes": [{"span": "le jeudi", "type": "other", "facts": [{"kind": "form", "word": "jeudi", "value": "jeudi"  ,"tense": "", "person": 0}], "correction": "jeudi", "explanation": "In French, 'au' is a contraction of 'à le'. When specifying a day, you don't need the preposition 'à'."}]}"#)
+    #expect(p.isClean, "\(p.cards.map { "\($0.wrong) -> \($0.right)" })")
+    #expect(p.corrected == input)
+
+    for (sentence, model) in [
+      ("Je cours le matin avant le travail.", "Je cours matin avant le travail."),
+      ("Elle travaille la nuit à l'hôpital.", "Elle travaille nuit à l'hôpital."),
+      ("Le musée est fermé les lundis.", "Le musée est fermé lundis."),
+      ("Je fais du sport l'après-midi.", "Je fais du sport après-midi."),
+    ] {
+      #expect(present(sentence, corrected: model).corrected == sentence, "\(sentence)")
+    }
+    // An article of the wrong gender there was a mistake; deleting it stays a fix.
+    #expect(present("On se voit la jeudi.", corrected: "On se voit jeudi.").cards.map(\.wrong) == ["la"])
+    // Deleting an article before another noun is judged as before.
+    let tokens = Tokenizer.tokens("Je range le salon.")
+    #expect(!RewriteGuard.dropsTimeArticle(at: 2, inputTokens: tokens))
+  }
+
   @Test func rewriteGuardRules() {
     let lexicon = Lexicon.shared
     #expect(RewriteGuard.isClipped("ciné", "cinéma", lexicon: lexicon))

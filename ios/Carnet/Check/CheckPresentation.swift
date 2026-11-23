@@ -865,6 +865,7 @@ enum RewriteGuard {
   /// Whether a part changes what the learner said rather than how it is written. With no grammar fact
   /// from the dictionary behind it, it is left out:
   /// - words deleted that carry meaning (a noun, verb, adjective, number, or a negation such as "pas");
+  /// - the article before a day or time of day deleted ("le jeudi" → "jeudi": every Thursday becomes this one);
   /// - a word swapped for a different word, including a clipped or informal word written out in full
   ///   ("ciné" → "cinéma" is a change of register, not a mistake);
   /// - a phrase replaced by a phrase built from other words ("à la cantine" → "chez nous").
@@ -888,6 +889,7 @@ enum RewriteGuard {
     let r = correctedTokens[piece.new].map(\.key)
     if w.isEmpty { return false }
     if r.isEmpty {
+      if piece.old.contains(where: { dropsTimeArticle(at: $0, inputTokens: inputTokens) }) { return true }
       return piece.old.contains { i in
         let k = inputTokens[i].key
         // A word the learner typed twice in a row can go.
@@ -941,6 +943,24 @@ enum RewriteGuard {
           !Set(w).isDisjoint(with: articles.union(contractedArticles)) else { return false }
     let following = Array(correctedTokens[piece.new.upperBound...].prefix(3)).map(\.key)
     return DiffExplainer.explain(wrong: w, right: r, following: following, lexicon: lexicon) == nil
+  }
+
+  /// Whether the word at `i` is an article the learner wrote right before a day or a time of day, in
+  /// the form that noun takes: "le jeudi" (every Thursday), "la nuit", "les lundis", "l'après-midi".
+  /// Deleting it changes the meaning ("jeudi" is this Thursday), so the learner's words stay. An article
+  /// of the wrong form there ("la jeudi") is a mistake, and deleting it stays a fix.
+  static func dropsTimeArticle(at i: Int, inputTokens: [Tokenizer.Token]) -> Bool {
+    guard i + 1 < inputTokens.count else { return false }
+    let article = inputTokens[i].key, noun = inputTokens[i + 1].key
+    switch article {
+    case "le": return timeNouns[noun] == "m"
+    case "la": return timeNouns[noun] == "f"
+    case "l'": return timeNouns[noun] != nil && noun.first.map { "aeiouéèêh".contains($0) } == true
+    case "les":
+      guard noun.hasSuffix("s") else { return false }
+      return timeNouns[String(noun.dropLast())] != nil
+    default: return false
+    }
   }
 
   /// Whether a one-word part swaps the word that completes a negation ("pas", "plus", "jamais", "rien",
@@ -1100,6 +1120,12 @@ enum RewriteGuard {
     ["devant", "derrière"], ["avec", "sans"], ["sur", "sous"], ["ici", "là-bas"], ["près", "loin"],
   ]
   private static let articles: Set<String> = ["le", "la", "l'", "les", "un", "une", "des"]
+  /// Days and times of day, with their gender: after "le", "la" or "les" they say "every" or "in the".
+  private static let timeNouns: [String: String] = [
+    "lundi": "m", "mardi": "m", "mercredi": "m", "jeudi": "m", "vendredi": "m", "samedi": "m", "dimanche": "m",
+    "matin": "m", "midi": "m", "après-midi": "m", "soir": "m", "week-end": "m", "weekend": "m",
+    "nuit": "f", "matinée": "f", "soirée": "f", "journée": "f", "semaine": "f",
+  ]
   /// "de" or "à" joined with an article: "du bureau" is "de le bureau".
   private static let contractedArticles: Set<String> = ["du", "au", "aux"]
   private static let possessives: Set<String> = ["mon", "ma", "mes", "ton", "ta", "tes", "son", "sa", "ses", "notre", "nos", "votre", "vos", "leur", "leurs"]
