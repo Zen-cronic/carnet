@@ -366,7 +366,7 @@ struct ChallengeSheet: View {
   }
 }
 
-/// A change in red pen under a small heading. When the review overturns it, the call's fix is struck in
+/// A change in blue ink under a small heading. When the review overturns it, the call's fix is struck in
 /// ink, and the learner's words lose their strike when the review puts them back.
 private struct CallLine: View {
   let heading: String
@@ -407,7 +407,7 @@ struct ReviewVerdictView: View {
               }
               // 26 pt keeps "Correction overturned" and its icon on one line on a 6.3 inch iPhone.
               .displayFont(26, relativeTo: .title2)
-              // Ink for every outcome: red marks only what was wrong, and an overturned correction is the learner's win.
+              // Ink for every outcome: blue marks only what was wrong, and an overturned correction is the learner's win.
               .foregroundStyle(Theme.ink)
               .accessibilityIdentifier("challengeOutcome")
               Text(ReviewCopy.body(d))

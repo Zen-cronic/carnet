@@ -121,7 +121,7 @@ struct TryItView: View {
       let next = {
         if let next = TryItStep(rawValue: step.rawValue + 1) { step = next } else { onClose() }
       }
-      // One red button at a time: the step's own action until it has run, then "Next step".
+      // One filled button at a time: the step's own action until it has run, then "Next step".
       if (states[step] ?? .idle) == .idle {
         Button(action: next) { label.font(.headline) }
           .buttonStyle(OutlinePillStyle())

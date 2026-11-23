@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One checked answer: where it ran, the dictionary's verdict, your sentence marked in red pen,
+/// One checked answer: where it ran, the dictionary's verdict, your sentence marked in blue ink,
 /// and a card per change with the grammar facts behind it.
 struct ResultView: View {
   let answer: CheckedAnswer
@@ -14,23 +14,24 @@ struct ResultView: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 14) {
-      Text(p.isClean ? (p.upheld.isEmpty ? "Nothing flagged" : "Nothing to fix") : (p.cards.count == 1 ? "1 thing to fix" : "\(p.cards.count) things to fix"))
-        .displayFont(34)
-        .foregroundStyle(Theme.ink)
-        .fixedSize(horizontal: false, vertical: true)
-        .accessibilityAddTraits(.isHeader)
-        .padding(.top, 14)
+      // The headline and the mascot share a row; the source line runs the full width under them.
       HStack(alignment: .bottom, spacing: 12) {
-        SourceLine(answer: answer)
-          .padding(.bottom, 8)
+        Text(p.isClean ? (p.upheld.isEmpty ? "Nothing flagged" : "Nothing to fix") : (p.cards.count == 1 ? "1 thing to fix" : "\(p.cards.count) things to fix"))
+          .displayFont(34)
+          .foregroundStyle(Theme.ink)
+          .fixedSize(horizontal: false, vertical: true)
+          .accessibilityAddTraits(.isHeader)
+          .padding(.bottom, 4)
         Spacer(minLength: 0)
         if !p.isClean || !p.upheld.isEmpty, !typeSize.isAccessibilitySize {
           Mascot(mood: mood)
-            .frame(width: 84)
-            .padding(.top, -40)
-            .padding(.bottom, -6)
+            .frame(width: 76)
+            .padding(.top, -12)
         }
       }
+      .padding(.top, 14)
+      SourceLine(answer: answer)
+        .padding(.top, -6)
       NotebookPage {
         VStack(alignment: .leading, spacing: 14) {
           MarkedSentence(runs: p.runs)
@@ -47,9 +48,8 @@ struct ResultView: View {
             // The clean sentence, in every result, so the learner can copy it whole.
             VStack(alignment: .leading, spacing: 4) {
               Text("Corrected")
-                .font(.caption.weight(.bold))
-                .foregroundStyle(Theme.muted)
-                .textCase(.uppercase)
+                .displayFont(15, weight: 800, relativeTo: .subheadline)
+                .foregroundStyle(Theme.ink)
               Text(p.corrected)
                 .font(.body.weight(.medium))
                 .foregroundStyle(Theme.ink)
@@ -149,7 +149,7 @@ struct SourceLine: View {
   }
 }
 
-/// The learner's words in blue ink; each change struck through in red with the fix written beside it.
+/// The learner's words in ink on a ruled page; each change struck through in blue with the fix written beside it.
 struct MarkedSentence: View {
   let runs: [CheckPresentation.Run]
   @Environment(\.dynamicTypeSize) private var typeSize
@@ -158,6 +158,8 @@ struct MarkedSentence: View {
     Text(attributed)
       .displayFont(23, weight: 560, relativeTo: .title2)
       .lineSpacing(1)
+      .frame(maxWidth: .infinity, alignment: .leading)
+      .baselineRuling(23, weight: 560, relativeTo: .title2, lineSpacing: 1)
       .fixedSize(horizontal: false, vertical: true)
       .accessibilityLabel(spoken)
   }
@@ -214,7 +216,7 @@ struct ChangeText: View {
   var relativeTo: Font.TextStyle = .body
   /// The learner's words stand (a review or the dictionary put them back): ink, not struck.
   var wrongKept = false
-  /// The fix was taken back: muted and struck in ink, not red.
+  /// The fix was taken back: muted and struck in ink, not blue.
   var rightWithdrawn = false
   @Environment(\.dynamicTypeSize) private var typeSize
 

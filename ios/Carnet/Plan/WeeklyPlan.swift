@@ -40,7 +40,7 @@ struct PlanFocus: Codable, Equatable, Sendable, Identifiable {
   var count: Int
   var lastSeenDaysAgo: Int
   var sources: [MistakeSource]
-  /// The learner's own slip, "une ordinateur → un ordinateur", split for the red-pen strike.
+  /// The learner's own slip, "une ordinateur → un ordinateur", split for the blue strike.
   var wrong: String
   var right: String
   /// The model's reason, after code checked its numbers and its grammar claims. When its numbers didn't

@@ -140,8 +140,8 @@ struct OnboardingView: View {
       PageTitle(title: OnboardingCopy.welcomeTitle, line: OnboardingCopy.welcomeLine)
       Spacer(minLength: 28)
       RedPenSnippet()
+      // One spacer above and one below, so the example sits in the middle of the free space.
       Spacer(minLength: 28)
-      Spacer(minLength: 0)
     }
   }
 
@@ -263,7 +263,7 @@ private struct PageTitle: View {
   }
 }
 
-/// The welcome picture: one sentence marked in red pen, its rule and the dictionary's tick, with the
+/// The welcome picture: one sentence marked in blue ink, its rule and the dictionary's tick, with the
 /// mascot peeking over the page. The same marks a real check makes.
 private struct RedPenSnippet: View {
   @Environment(\.dynamicTypeSize) private var typeSize
@@ -272,11 +272,12 @@ private struct RedPenSnippet: View {
     NotebookPage {
       VStack(alignment: .leading, spacing: 14) {
         Text("Je prends \(Text("la").strikethrough(true, color: Theme.pen)) \(Text("le").foregroundStyle(Theme.pen)) bus.")
-          .displayFont(26, weight: 750, relativeTo: .title2)
+          .displayFont(27, weight: 750, relativeTo: .title2)
           .foregroundStyle(Theme.ink)
           .environment(\.locale, Locale(identifier: "fr-CA"))
           .fixedSize(horizontal: false, vertical: true)
-          .padding(.trailing, typeSize.isAccessibilitySize ? 0 : 56)
+          .frame(maxWidth: .infinity, alignment: .leading)
+          .baselineRuling(27, weight: 750, relativeTo: .title2)
         Text("I take the bus.")
           .font(.subheadline)
           .foregroundStyle(Theme.muted)
@@ -292,15 +293,23 @@ private struct RedPenSnippet: View {
         }
       }
     }
+    // A metro ticket on the desk beside the example, for "Je prends le bus."
+    .overlay(alignment: .topLeading) {
+      if !typeSize.isAccessibilitySize {
+        Prop(kind: .ticket)
+          .frame(width: 96)
+          .offset(x: 6, y: -54)
+      }
+    }
     .overlay(alignment: .topTrailing) {
       if !typeSize.isAccessibilitySize {
         Mascot(mood: .spotted)
-          .frame(width: 76)
-          .offset(x: -8, y: -46)
+          .frame(width: 124)
+          .offset(x: -4, y: -116)
           .accessibilityHidden(true)
       }
     }
-    .padding(.top, typeSize.isAccessibilitySize ? 0 : 30)
+    .padding(.top, typeSize.isAccessibilitySize ? 0 : 104)
     .accessibilityElement(children: .ignore)
     .accessibilityLabel("Example: Je prends la bus, corrected to le bus. bus is masculine. Matches the French dictionary.")
   }

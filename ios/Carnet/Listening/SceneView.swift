@@ -262,7 +262,7 @@ struct QuestionBlock: View {
           }
           .buttonStyle(.plain)
         } else {
-          // After it, marked like a teacher would: an ink tick on the right answer, red through a wrong pick.
+          // After it, marked like a teacher would: an ink tick on the right answer, a blue line through a wrong pick.
           choiceRow(i, choice)
             .padding(.horizontal, 10)
             .padding(.vertical, 6)

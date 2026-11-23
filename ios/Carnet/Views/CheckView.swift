@@ -534,7 +534,7 @@ struct FilledPillStyle: ButtonStyle {
   func makeBody(configuration: Configuration) -> some View {
     configuration.label
       .foregroundStyle(isEnabled || busy ? Theme.onAction : Theme.muted)
-      // Waiting for text: neutral grey, so red stays for the action and the corrections.
+      // Waiting for text: neutral grey, so the filled pill means an action that can run.
       .background(isEnabled || busy ? Theme.action.opacity(configuration.isPressed ? 0.8 : 1) : Theme.disabled, in: Capsule())
   }
 }

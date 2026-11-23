@@ -21,7 +21,7 @@ enum MascotMood: Hashable, CaseIterable {
 }
 
 /// Carnet's mascot, drawn in code from flat shapes with a heavy outline. The default is a drop of
-/// black ink holding the teacher's red pen. A young moose with the same moods is on the
+/// blue ink holding a fountain pen. A young moose with the same moods is on the
 /// shortlist and can be shown in debug builds with `-mascot moose`.
 struct Mascot: View {
   typealias Mood = MascotMood
@@ -39,6 +39,8 @@ struct Mascot: View {
   }
 
   var mood: Mood = .idle
+  /// Headphones over the drop, on the Listen tab.
+  var headphones = false
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @Environment(\.colorScheme) private var colorScheme
   @State private var hop: CGFloat = 0
@@ -54,7 +56,7 @@ struct Mascot: View {
         // Below about 44 pt each state gets one bigger cue: a larger pen, highlighter or "!".
         let compact = size.width < 44
         let pieces = switch Self.character {
-        case .inkDrop: InkDropArt.pieces(for: mood, time: t, compact: compact)
+        case .inkDrop: InkDropArt.pieces(for: mood, time: t, compact: compact) + (headphones ? InkDropArt.headphones : [])
         case .moose: MooseArt.pieces(for: mood, time: t, compact: compact)
         }
         MascotPiece.render(pieces, in: &context, dark: colorScheme == .dark)
@@ -88,8 +90,15 @@ struct MascotPiece {
 
   static let ink = Color(UIColor(hex: 0x111111))
   static let white = Color.white
-  static let pen = Color(UIColor(hex: 0xD7261E))
-  static let highlighter = Color(UIColor(hex: 0xFAC609))
+  /// Blue ink: the drop's body, the "!" and the little page's margin.
+  static let pen = Color(UIColor(hex: 0x1A4BDB))
+  /// The same blue, brighter on the dark desk.
+  static let penDark = Color(UIColor(hex: 0x2F62F0))
+  /// Small blue marks on the dark desk (the "!"), light enough to read there.
+  static let penMarkDark = Color(UIColor(hex: 0x4F8BFF))
+  /// The fountain pen's steel nib.
+  static let nibSteel = Color(UIColor(hex: 0xD9D9D9))
+  static let highlighter = Color(UIColor(hex: 0xCFF24A))
   static let edge = Color(UIColor(hex: 0xF2F2F2))
 
   static func render(_ pieces: [MascotPiece], in context: inout GraphicsContext, dark: Bool) {
@@ -124,30 +133,36 @@ struct MascotPiece {
     path.applying(CGAffineTransform(scaleX: scale, y: scale).concatenating(CGAffineTransform(rotationAngle: angle * .pi / 180)).concatenating(CGAffineTransform(translationX: point.x, y: point.y)))
   }
 
-  /// The red ballpoint, nib down at angle 0, with the holding hand drawn over it.
+  /// A black fountain pen, nib down at angle 0: barrel, a short grip, and a steel nib with its slit
+  /// and breather hole. The holding hand is drawn over it.
   static func pen(at hand: CGPoint, angle: Double, scale: CGFloat = 1, hand handFill: Color? = ink, handRadius: CGFloat = 4.5) -> [MascotPiece] {
-    let barrel = Path(roundedRect: CGRect(x: -3.5, y: -30, width: 7, height: 32), cornerRadius: 3.5)
-    var tip = Path()
-    tip.move(to: CGPoint(x: -3.5, y: 2))
-    tip.addLine(to: CGPoint(x: 3.5, y: 2))
-    tip.addLine(to: CGPoint(x: 0, y: 9))
-    tip.closeSubpath()
-    var clip = Path()
-    clip.move(to: CGPoint(x: 3.5, y: -26))
-    clip.addLine(to: CGPoint(x: 6, y: -26))
-    clip.addLine(to: CGPoint(x: 6, y: -12))
+    let barrel = Path(roundedRect: CGRect(x: -4, y: -30, width: 8, height: 28), cornerRadius: 4)
+    let grip = Path(roundedRect: CGRect(x: -3.2, y: -4, width: 6.4, height: 6), cornerRadius: 1.5)
+    var nib = Path()
+    nib.move(to: CGPoint(x: -3.6, y: 2))
+    nib.addQuadCurve(to: CGPoint(x: 0, y: 13), control: CGPoint(x: -3.8, y: 8.5))
+    nib.addQuadCurve(to: CGPoint(x: 3.6, y: 2), control: CGPoint(x: 3.8, y: 8.5))
+    nib.closeSubpath()
+    var slit = Path()
+    slit.move(to: CGPoint(x: 0, y: 6.4))
+    slit.addLine(to: CGPoint(x: 0, y: 12))
     var pieces = [
-      MascotPiece(path: placed(barrel, at: hand, angle: angle, scale: scale), fill: pen, over: 2.2),
-      MascotPiece(path: placed(tip, at: hand, angle: angle, scale: scale), fill: white, over: 2),
-      MascotPiece(path: placed(clip.strokedPath(StrokeStyle(lineWidth: 2, lineCap: .round)), at: hand, angle: angle, scale: scale), fill: ink, silhouette: false),
+      MascotPiece(path: placed(barrel, at: hand, angle: angle, scale: scale), fill: ink),
+      MascotPiece(path: placed(grip, at: hand, angle: angle, scale: scale), fill: ink),
+      MascotPiece(path: placed(nib, at: hand, angle: angle, scale: scale), fill: nibSteel, over: 2),
     ]
+    // The slit and breather hole only where they can be seen; at small sizes they smudge the nib.
+    if scale <= 1 {
+      pieces.append(MascotPiece(path: placed(slit.strokedPath(StrokeStyle(lineWidth: 1.3, lineCap: .round)), at: hand, angle: angle, scale: scale), fill: ink, silhouette: false))
+      pieces.append(MascotPiece(path: placed(dot(CGPoint(x: 0, y: 5.6), 1.3), at: hand, angle: angle, scale: scale), fill: ink, silhouette: false))
+    }
     if let handFill {
       pieces.append(MascotPiece(path: dot(hand, handRadius), fill: handFill, under: handFill == ink ? 0 : 5))
     }
     return pieces
   }
 
-  /// The yellow highlighter, chisel tip up when held at about 200 degrees.
+  /// The lime highlighter, chisel tip up when held at about 200 degrees.
   static func highlighter(at hand: CGPoint, angle: Double, scale: CGFloat = 1, hand handFill: Color = ink, handRadius: CGFloat = 4.5) -> [MascotPiece] {
     let barrel = Path(roundedRect: CGRect(x: -6, y: -26, width: 12, height: 28), cornerRadius: 3)
     let collar = Path(roundedRect: CGRect(x: -5, y: 2, width: 10, height: 4), cornerRadius: 1)
@@ -165,12 +180,12 @@ struct MascotPiece {
     ]
   }
 
-  /// A red "!" by the head when it spots a mistake.
+  /// A blue "!" by the head when it spots a mistake.
   static func bang(at origin: CGPoint, scale: CGFloat = 1) -> [MascotPiece] {
     let w = 6.5 * scale
     return [
-      MascotPiece(path: Path(roundedRect: CGRect(x: origin.x, y: origin.y, width: w, height: 18 * scale), cornerRadius: w / 2), fill: pen, silhouette: false),
-      MascotPiece(path: Path(ellipseIn: CGRect(x: origin.x, y: origin.y + 21 * scale, width: w, height: w)), fill: pen, silhouette: false),
+      MascotPiece(path: Path(roundedRect: CGRect(x: origin.x, y: origin.y, width: w, height: 18 * scale), cornerRadius: w / 2), fill: pen, silhouette: false, darkFill: penMarkDark),
+      MascotPiece(path: Path(ellipseIn: CGRect(x: origin.x, y: origin.y + 21 * scale, width: w, height: w)), fill: pen, silhouette: false, darkFill: penMarkDark),
     ]
   }
 
@@ -194,7 +209,7 @@ struct MascotPiece {
     ]
   }
 
-  /// A small blank page with its red margin, under the pen when writing at small sizes.
+  /// A small blank page with its blue margin, under the pen when writing at small sizes.
   static func page(_ rect: CGRect) -> [MascotPiece] {
     [
       MascotPiece(path: Path(roundedRect: rect, cornerRadius: 1.5), fill: white, over: 2),

@@ -1,13 +1,13 @@
 import SwiftUI
 
 /// The young moose, the shortlisted second mascot. Drawn for small sizes: flat
-/// paddle antlers, a long drooping muzzle and a heavy outline, pale fur, and the red pen as the
+/// paddle antlers, a long drooping muzzle and a heavy outline, pale fur, and the fountain pen as the
 /// only accent. It acts out the same moods as the ink drop.
 enum MooseArt {
   private typealias P = MascotPiece
 
-  private static let fur = Color(UIColor(hex: 0xD6D0C6))
-  private static let muzzle = Color(UIColor(hex: 0x8F887E))
+  private static let fur = Color(UIColor(hex: 0xD6D6D6))
+  private static let muzzle = Color(UIColor(hex: 0x8A8A8A))
   private static let outline: CGFloat = 6
 
   static func pieces(for mood: MascotMood, time: Double, compact: Bool) -> [MascotPiece] {

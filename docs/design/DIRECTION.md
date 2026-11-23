@@ -1,87 +1,109 @@
 # Carnet design direction
 
-Carnet looks like a French school notebook. Your writing sits on a white page, the teacher's corrections are in red pen, and a yellow highlighter marks the one place the dictionary overruled the model. A small drop of black ink holding the red pen reacts to each check.
+Carnet looks like a French school notebook written in blue ink. Your writing sits on a white ruled page, each correction is struck and rewritten in blue ink, and a lime highlighter marks the one place the dictionary overruled the model. A small drop of blue ink holding a fountain pen reacts to each check.
+
+This is the blue-ink direction, picked on 2026-11-22 from three revamp directions (see `revamp/README.md`). It replaced the red-pen direction (grey desk, red #D7261E, yellow highlighter #FAC609, Gabarito); the captures under `screens/` and `../screens/` other than `../screens/revamp/` show that earlier look.
 
 ## The signature detail
 
-**The red pen.** Wherever Carnet corrects you, it works like a teacher marking a page. Your wrong words are struck through in red and the fix is written in red right next to them. The page that quotes your sentence, the Listen scene and each Listen question have a red margin line set in from the left edge, the main button is the same red, the selected tab is red, and the mascot holds the same red pen. Ticks for checked facts and right answers are ink, so red only marks what was wrong. Light and dark mode each use one red for the button and the corrections. Future screens (the weekly plan, reading) reuse the page, the margin line and the red-pen strike.
+**Blue ink.** French pupils write in blue ink, and Carnet marks your sentence the same way. Your wrong words are struck through in blue and the fix is written in blue right next to them. The page that quotes your sentence has a neutral margin line set in from the left edge and one faint rule under each line of your sentence, spaced from the font's own line height so the words sit on the lines at every text size. The Listen scene and each Listen question keep the margin. Blue only ever marks what was wrong: the margin, the main button and the selected tab are ink, and ticks for checked facts and right answers are ink. The mascot is a drop of the same blue ink. Future screens (the weekly plan, reading) reuse the page, the margin line and the blue strike.
 
 ## Mascot
 
-A drop of black ink, the kind a fountain pen leaves on a school page (*une goutte d'encre*). It has a teardrop body with a pointed tip that can curl, two white oval eyes, short arms and two small feet, and it holds the teacher's red ballpoint pen. It is made of the notebook's own materials: black ink, a white page, the red pen and, for one job, the yellow highlighter. It adds no new colour, and it can't be mistaken for a bird or an owl. It is drawn in code from curves (`ios/Carnet/Design/InkDrop.swift`, shown through the `Mascot` view in `Mascot.swift`), so it stays sharp at any size and needs no image files.
+A drop of blue ink, the kind a fountain pen leaves on a school page (*une goutte d'encre*). It has a blue teardrop body with an ink outline and a pointed tip that can curl, two white oval eyes, short arms and two small feet, and it holds a black fountain pen with a steel nib. It is made of the notebook's own materials: blue ink, a white page, the fountain pen and, for one job, the lime highlighter. It adds no new colour, and it can't be mistaken for a bird or an owl. It is drawn in code from curves (`ios/Carnet/Design/InkDrop.swift`, shown through the `Mascot` view in `Mascot.swift`), so it stays sharp at any size and needs no image files.
 
-The tip always keeps its curl, so the outline stays the same character. Each state changes the pose, not just the eyes, so it still reads at 32 pt. On the Write tab the header keeps a fixed slot for it at 84 pt, even when the drop is drawn below, so the text beside it never reflows:
+The tip always keeps its curl, so the outline stays the same character. Each state changes the pose, not just the eyes, so it still reads at 32 pt. On a result, the drop sits at 84 pt beside the headline, and the line saying where the fixes came from runs the full width under both:
 
 | Mood | When | What it does |
 |---|---|---|
 | writing | nothing written yet | full size under the Check button, leaning toward a blank notebook page, eyes down, pen ready |
 | idle | text typed, waiting for Check | small in the header, looking at you, tip in a small curl |
 | thinking | the model is running | the tip curls into a question-mark hook, a trail of three dots rises beside its head, eyes look up and drift, the pen taps (all still when Reduce Motion is on) |
-| spotted | fixes found | in the header: the tip stands taller with only a small flick, eyes wide with raised brows, pen raised, a red "!" by its head, one small hop |
-| highlighting | the dictionary corrected a fact the model got wrong ("Corrected by dictionary") | in the header: the tip tall, holding up the yellow highlighter, eyes on it, one small hop |
+| spotted | fixes found | in the header: the tip stands taller with only a small flick, eyes wide with raised brows, pen raised, a blue "!" by its head, one small hop |
+| highlighting | the dictionary corrected a fact the model got wrong ("Corrected by dictionary") | in the header: the tip tall, holding up the lime highlighter, eyes on it, one small hop |
 | happy | nothing flagged | full size under the sentence, eyes closed in a smile. No tick: nothing flagged is not a promise that nothing is wrong |
 | asleep | Apple's on-device model is unavailable | inside the panel that gives the reason: the same drop slumped lower and wider, its curl drooping, eyes closed, feet out front, no pen, two "z" drawn by the curl |
-| failed | the check didn't finish | in the header: the drop leans over, eyes are two x marks, ink has spilled at its feet and the pen lies dropped in front |
+| failed | the check didn't finish | in the header: the drop leans over, eyes are two x marks, blue ink has spilled at its feet and the pen lies dropped in front |
 
-The hop is skipped under Reduce Motion. In dark mode the drop stays black and one light #F2F2F2 edge runs around the whole figure, pen and highlighter included The thinking dots and the "z" turn light so they don't vanish. Below about 44 pt the pen, highlighter and "!" are drawn larger, the eyes grow, and the writing state gets a small page under the pen, so each state keeps one clear cue at about 25 pt.
+The hop is skipped under Reduce Motion. In dark mode the drop turns a brighter blue (#2F62F0) and one light #F2F2F2 edge runs around the whole figure, pen and highlighter included. The thinking dots, the "z" and the "!" turn light so they don't vanish. Below about 44 pt the pen, highlighter and "!" are drawn larger, the eyes grow, and the writing state gets a small page under the pen, so each state keeps one clear cue at about 25 pt.
 
-The Listen tab uses the same drop: small in its header, full size when there is no pack yet, and next to a scene's score (pleased at a full score, tip up and pen raised at a miss).
+The Listen tab uses the same drop, wearing headphones in its header, full size when there is no pack yet, and next to a scene's score (pleased at a full score, tip up and pen raised at a miss). The dictionary record shows it beside the count, holding up the highlighter.
 
 The mascot's name is used only in code and docs. The interface never names it, so there is no made-up word on screen.
 
 ### Shortlist: the ink drop and a young moose
 
-The ink drop is the default. A young moose is on the shortlist with the same eight moods behind the same `Mascot` view (`ios/Carnet/Design/Moose.swift`). It is pale stone-grey with a heavy outline, flat paddle antlers with three rounded points, a long drooping nose, and the red pen as the only accent. It holds the yellow highlighter for "Corrected by dictionary". Its antlers droop when it is asleep or after a failed check, and its ears go up at a mistake. Debug builds switch between them with the launch flag `-mascot moose` or `-mascot inkdrop`. There is no setting in the app.
+The ink drop is the default. A young moose is on the shortlist with the same eight moods behind the same `Mascot` view (`ios/Carnet/Design/Moose.swift`). It is pale grey with a heavy outline, flat paddle antlers with three rounded points, a long drooping nose, and the fountain pen. It holds the lime highlighter for "Corrected by dictionary". Its antlers droop when it is asleep or after a failed check, and its ears go up at a mistake. Debug builds switch between them with the launch flag `-mascot moose` or `-mascot inkdrop`. There is no setting in the app.
 
 ### Why an ink drop
 
 The first mascot, a sparrow drawn from circles, was read as an owl by a fresh reviewer (big round eyes on an egg-shaped body). Three new directions were drawn as concept boards (see the table below): a notebook with a face on its cover label, a young moose, and an ink drop. The ink drop was picked because:
 
-- it belongs to the notebook world the app already uses, and its colours are the palette's own (ink, page, pen, highlighter).
+- it belongs to the notebook world the app already uses, and its colours are the palette's own (blue ink, page, pen, highlighter).
 - its silhouette carries the state (a curl, a straight tip, a slump, a spill), the way strong app mascots put personality in pose and eyes and stay the same character on every screen.
-- it holds the trust moment: it raises the yellow highlighter exactly when the dictionary overrules the model, and the red pen when it finds a mistake.
+- it holds the trust moment: it raises the lime highlighter exactly when the dictionary overrules the model, and the pen when it finds a mistake.
 - it is a few curves, so it draws cleanly in code at every size.
 
 The runners-up: the notebook read as a small robot with a screen for a face, and a black notebook with an elastic strap looks like one well-known brand. The moose reads instantly and is a nice Canadian link, but it is detailed (wide antlers, a long muzzle), less legible at 32 pt, and it doesn't come from the notebook world.
 
 ## Palette
 
-Neutral base and one loud signature colour (the red pen), plus a yellow highlighter used for a single job.
+Neutral base and one loud signature colour (blue ink, only for what was wrong), plus a lime highlighter used for a single job.
 
 | Token | Light | Dark | Role |
 |---|---|---|---|
-| desk | #EDEDED | #1E1E1E | screen background |
-| page | #FFFFFF | #2A2A2A | cards (notebook pages) |
-| ink | #111111 | #F2F2F2 | text, including the learner's own words |
-| muted | #5E5E5E | #A6A6A6 | secondary text |
-| pen (signature) | #D7261E | #DD3329 | strike lines, corrections, page margin, a wrong answer's cross, selected tab |
-| action | #D7261E | #DD3329 | primary button fill (the same red as the pen in each mode) |
-| onAction | #FFFFFF | #FFFFFF | text on the red button |
-| disabled | #E0E0E0 | #383838 | a button that can't run yet (neutral grey, never a pale red) |
-| highlighter | #FAC609 | #FAC609 | only "Corrected by dictionary" |
-| ruling | #E3E3E3 | #3A3A3A | neutral lines between rows on a page |
+| desk | #EFEFEF | #121212 | screen background |
+| page | #FFFFFF | #1F1F1F | cards (notebook pages) |
+| ink | #0D0D0D | #F4F4F4 | text, including the learner's own words |
+| muted | #5C5C5C | #A8A8A8 | secondary text |
+| pen (signature) | #1A4BDB | #4F8BFF | strike lines, corrections, a wrong answer's cross |
+| action | #0D0D0D | #F4F4F4 | primary button fill (ink), so blue stays for corrections |
+| onAction | #FFFFFF | #0D0D0D | text on the button |
+| disabled | #DEDEDE | #383838 | a button that can't run yet (neutral grey) |
+| highlighter | #CFF24A | #CFF24A | only the dictionary's overrules: "Corrected by dictionary", "Your words were right", the count on the dictionary record |
+| onHighlighter | #0D0D0D | #0D0D0D | text on the highlighter |
+| ruling | #E2E2E2 | #333333 | the rules under the quoted sentence, lines between rows |
+| margin | ink at 30% | ink at 30% | the page margin line |
 
-Mascot illustration colours: ink #111111, eyes white, pen #D7261E, highlighter #FAC609 (only in the highlighting state). In dark mode the drop gets a #F2F2F2 edge so its outline and feet stay visible. The shortlisted moose adds fur #D6D0C6 and nose #8F887E, with the same ink outline, pen and highlighter.
+Mascot colours: the drop #1A4BDB (dark #2F62F0) with an ink #111111 outline, white eyes, a black fountain pen with a #D9D9D9 steel nib, the lime #CFF24A highlighter only in the highlighting state, and a "!" in the drop's blue (#4F8BFF on the dark desk). In dark mode a #F2F2F2 edge runs around the figure. The shortlisted moose uses fur #D6D6D6 and nose #8A8A8A.
 
-Contrast (WCAG 2.x, computed): ink on desk 16.1, ink on page 18.9, muted on page 6.5, muted on desk 5.5, pen on page 5.0 (red text appears only on pages), white on the red button 5.0, ink on highlighter 11.8, muted on the disabled grey 4.9. Dark: ink on page 12.8, muted on page 5.9, muted on desk 6.9, white on the red button 4.6, pen on page 3.1 and on the desk 3.6 (red text in dark mode is only the large, bold corrections, where 3 to 1 is the bar), muted on the disabled grey 4.8. One red in dark mode can't reach 4.5 to 1 both as a button behind white text and as small text on the page, so small red text is not used: the "Couldn't make the pack" label is ink with a red icon.
+Contrast (WCAG 2.x, computed). Light: ink on desk 16.9, ink on page 19.4, muted on page 6.7, muted on desk 5.8, blue on page 6.8, white on the ink button 19.4, ink on lime 15.2, muted on the disabled grey 5.0. Dark: ink on page 15.0, muted on page 6.9, muted on desk 7.9, blue on page 5.1, ink on the light button 17.0, ink on lime 15.2, muted on the disabled grey 4.9. Every text pair passes 4.5 to 1 in both modes, so small blue text is allowed in dark mode too. The blues sit at hue 220 to 226, a true blue rather than indigo, and the dark-mode blue is saturated rather than pale so it doesn't read as periwinkle.
 
-**Why this palette.** It is a neutral grey desk and white pages, one loud colour, and a highlighter yellow that appears only when the dictionary overrules the model. There are no gradients, no purple, indigo or teal, and no tinted "tasteful" neutrals. It is not cream paper with a serif and a rust accent either: the page is pure white on a cool grey desk, the type is a heavy grotesque, and the red is a real red ballpoint. Every colour comes from an object a French learner has handled: a Seyès notebook, a ballpoint pen and a highlighter.
+**Why this palette.** A neutral grey desk and white pages, one loud colour that means one thing (what was wrong), and a lime highlighter that appears only when the dictionary overrules the model. The blue is the blue ink French pupils write with, the ruled page is a Seyès exercise book, and the lime is a highlighter. There are no gradients, no purple or indigo, and no tinted "tasteful" neutrals. A single blue on neutral can read as a stock app theme, so blue is kept off the buttons, the tab bar and the margin, and stays on the corrections and the mascot, beside a heavy newspaper grotesque.
+
+### Accepted exceptions
+
+Both were accepted on 2026-11-22 when the blue-ink build was reviewed against its references.
+
+- **Two meaning colours.** The house rule is one loud colour. Carnet keeps two because each one means one thing: blue marks what was wrong, lime marks where the dictionary overruled the model. Blue is kept off buttons, tabs and the margin so the two never compete for the same job.
+- **The iOS system tab bar.** The floating, translucent Write / Speak / Listen bar is Apple's own iOS 26 tab bar, kept as the system draws it. Every scroll view ends with `Theme.tabBarClearance` of room so its last item clears the bar.
+
+## Objects on the desk
+
+A few everyday objects, drawn in code like the mascot (`ios/Carnet/Design/Props.swift`): flat fills, the same ink outline at the same weight, a light edge in dark mode. They decorate only, so they are hidden from VoiceOver and at the accessibility text sizes. No photos and no generated images.
+
+| Object | Where | Why there |
+|---|---|---|
+| a metro ticket with a small bus on its blue band | beside the welcome example, "Je prends le bus." | the object the sentence is about |
+| a bottle of blue ink | beside the count on the dictionary record, next to the drop holding up the highlighter | the drop's own ink |
+| a paperclip | holding the top of the Dictionary record card on My mistakes | a page clipped into the notebook |
+| headphones, worn by the drop | the Listen tab's header | listening practice |
 
 ## Type
 
-- **Display, and the learner's quoted sentence:** Gabarito, weights 560 to 900. SIL Open Font License, bundled at `ios/Carnet/Resources/Fonts/` with its licence. It is a chunky geometric grotesque with some character. It was picked so the app does not borrow another product's typeface.
+- **Display, and the learner's quoted sentence:** Schibsted Grotesk, weights 560 to 900. SIL Open Font License, bundled at `ios/Carnet/Resources/Fonts/` with its licence. A heavy newspaper grotesque, picked so the app does not borrow another product's typeface. Every use goes through `.displayFont(…)` in `Theme.swift`.
 - **Running English text (explanations, labels):** the iOS system text face. Recorded exception: Dynamic Type, French accents and native legibility matter more here than a second custom face.
 
 ## Layout rules
 
-- The learner's sentence comes back on one page, marked up, with the corrected sentence under it in every result. That page carries the red margin, as do the Listen scene and question pages.
+- The learner's sentence comes back on one page, marked up, with the corrected sentence under it in every result. That page carries the margin and the rules under the sentence; the Listen scene and question pages carry the margin.
 - One source line under the result title says where the fixes came from: "Fixed on this iPhone by Apple Foundation Models, checked against a French dictionary". With nothing flagged it says "Checked on this iPhone by Apple Foundation Models", and when none of the fixes is a fact the dictionary can look up it leaves out the dictionary and the page says so.
 - Each change gets a plain card. Its reason ("bus is masculine") is the largest text on the card, and under it, on the same left edge, a small line says what the dictionary found: "Matches the French dictionary", "Looked up in the French dictionary", or, on the highlighter, "Corrected by dictionary. The model said feminine." The card doesn't repeat the strike-and-replace already marked in the sentence: the fact names its word. Only a card with no fact, when there are several changes, carries a small strike-and-replace to name its change. The explain sheet uses the same fact style, and drops the model's meaning when it only repeats the lesson's.
 - The model's own prose is not shown under a checked fact. A card with no fact the dictionary can check shows it under "What the model wrote (not checked)". Why? opens the longer explanation, with the model's words marked the same way.
 - Content always clears the floating tab bar (`Theme.tabBarClearance` under every scroll view). My mistakes, the dictionary record and the weekly plan open from the header and hide the tab bar while they are open, like a standard iOS detail page, so it never covers their closing notes.
 - Every tap target is at least 44 pt tall. The small outlined actions (Why?, Challenge, Explain this line, Another role-play, My mistakes) share one chip style: a compact outline in ink at 60%, with the tap area extended to 44 pt.
 - Text follows Dynamic Type up to the largest accessibility size. At the accessibility sizes, side-by-side layouts stack: the header puts the wordmark on its own row (and stops growing at the first accessibility size, since it is pinned), the header mascot steps aside so the intro gets the full width, the Why? and Challenge buttons stack, the question-form tally stacks, and Why? and Challenge open full height. A change ("la garage le garage") is always one line of text that wraps like a sentence, never two side-by-side columns.
-- Ticks for checked facts and right answers are ink. Red marks only what was wrong. A Listen answer is marked like a teacher would: an ink tick on the right answer, a red line and cross through a wrong pick, no boxes once answered.
+- Ticks for checked facts and right answers are ink. Blue marks only what was wrong. A Listen answer is marked like a teacher would: an ink tick on the right answer, a blue line and cross through a wrong pick, no boxes once answered.
 - Only buttons have outlines or fills. Status lines ("Ready offline") are plain labels with an icon. The highlighter fill is used only for a fact the dictionary corrected.
 - All three tabs (Write, Speak, Listen) share one header: the "Carnet" wordmark, My mistakes and "Ready offline". Debug builds open the measurement screen with a long press on the wordmark, so the header has no unexplained icon.
 - A Listen pack is titled by its theme ("Class and transit") with the week under it ("Week of Nov 20"); a pack without a theme is titled by its week ("Week of Nov 18"). The model names sit in one small details line, and the next line says "Made in the cloud with Firebase AI Logic"; the Firebase project ID stays in the manifest and is never shown. The pack card on the Listen tab shows the title, the week and the scene count. "Made in the cloud, plays offline" is said once, on the pack page, since the tab's intro already says each pack downloads once and then plays with no signal. Each scene kind has its own ink icon (cart for a store, fork and knife for a restaurant, ticket for an event, bus, tram for train and métro, building for an office, scissors for a salon). The voice reads "Voice: Kore, Canadian French" on the pack page and the player, and durations use the same 0:24 format in both.
@@ -104,6 +126,7 @@ Before drawing anything we looked at shipped iOS apps for language practice, wri
 - A mascot acting out an empty or offline state, which became the asleep mood for "model unavailable".
 - One character carried through every state of an app, never a different illustration per screen.
 - A neutral base, one saturated colour, heavy display type and pill buttons.
+- For the blue-ink revamp (2026-11-22), sampled from current consumer product sites: one loud colour used sparingly, a black pill button, a chartreuse accent kept for one meaning. Details in `revamp/README.md`.
 
 Patterns left out: sparkle icons for AI, dark glass panels, green "correct" colours, verified-seal badges, gamified streak chrome, and tilted badges.
 
@@ -143,6 +166,10 @@ The second mascot round (13 images, fal `nano-banana-2` for the 12 direction boa
 The final mascot is our own vector drawing in SwiftUI, not a generated image.
 
 ## Screens
+
+**Current look (blue ink):** `../screens/revamp/<state>-<mode>.png`, real Simulator captures (iPhone 17 Pro, iOS 26.5, status bar at 9:41 with a full battery, not charging) taken on 2026-11-22. Modes: `light`, `dark` and `xxl` (light mode at the accessibility text size Extra Extra Large). States and their Debug launch flags: `welcome` (`-showOnboarding -onboardingPage 1`), `write-empty`, `write-result` (`-simulateTurnedDown mixed`: an auxiliary fix next to "Your words were right"), `write-trust` (`-simulateTurnedDown`), `write-corrected` (`-simulateDictionaryCorrection`), `write-failed` (`-simulateCheckFailure`), `record` (`-openMistakes -openRecord YES -seedRecord`), `listen`, `speak`, `mistakes` (`-openMistakes -seedLedger`) and `mascots` (`-mascotSheet`, light and dark).
+
+**Earlier look (red pen):** the sets below were captured before the revamp and show the red-pen colours and Gabarito.
 
 Real Simulator captures (iPhone 17 Pro, iOS 26.5 Simulator), with Apple's on-device model running through the host. Every check result is a real check of the sentence shown, with no tool calls (the default). The unavailable, failed and dictionary-correction states are shown with debug-only launch flags. The status bar is overridden to 9:41 with a full, not charging, battery. The Listen captures use the bundled pack. The set was recaptured on 2026-11-20 after the copy and layout round (one source line, one red in dark mode, Listen as notebook pages).
 

@@ -58,9 +58,10 @@
 		6297BF0F1CD3D5F84078681F /* FirebaseRemoteConfig in Frameworks */ = {isa = PBXBuildFile; productRef = C4208E6CAD20413E97B35288 /* FirebaseRemoteConfig */; };
 		635DC23D53A1417081053489 /* MistakesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E439DE98EA1F79A984DF0B40 /* MistakesView.swift */; };
 		6541496298DE72D5EE10DF34 /* InkDrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = E84AE432FA47637FEB4CD6F5 /* InkDrop.swift */; };
+		A1B2C3D4E5F60718293A4B5C /* Props.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C4B3A2918070F6E5D4C3B2A /* Props.swift */; };
 		659F6B9A79C203C018A7B94D /* challenge.score.json in Resources */ = {isa = PBXBuildFile; fileRef = 29D74B76574DD2D70F459F6A /* challenge.score.json */; };
 		66001EE39157B75247271088 /* LineExplainSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = C554AD1E12F3F65A3ED057DA /* LineExplainSheet.swift */; };
-		6667CC97D9DCB902BC86019A /* Gabarito-OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 92978A656977E840F3BBFA9E /* Gabarito-OFL.txt */; };
+		6667CC97D9DCB902BC86019A /* SchibstedGrotesk-OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 92978A656977E840F3BBFA9E /* SchibstedGrotesk-OFL.txt */; };
 		6896DBB2A114496AC470E56D /* WhyPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26AC1ADAF2B880FB32205EEC /* WhyPresentation.swift */; };
 		69AD78F7F005E2848F73953E /* InfoPlistTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C943A0148A4A48FFE347A6ED /* InfoPlistTests.swift */; };
 		6A21D8243D991981CA5AE73E /* KillTestRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 165D96FF595C3704539A9EE6 /* KillTestRunner.swift */; };
@@ -115,7 +116,7 @@
 		E0AE1FCD946C7C70E02BBFC5 /* AITraceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 245F74BBA15C18449E323EA7 /* AITraceTests.swift */; };
 		E118D5D520465E87250190E0 /* FirebasePerformance in Frameworks */ = {isa = PBXBuildFile; productRef = 903F31A09C7D9056A2436B1C /* FirebasePerformance */; };
 		E14F1C6787636B22937ABF52 /* iphone-past_mistakes.score.json in Resources */ = {isa = PBXBuildFile; fileRef = 00007741ED5B2D275E5C9DEF /* iphone-past_mistakes.score.json */; };
-		E380A3780168E0635828AA0E /* Gabarito-Variable.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FDF5BB371895F918ACC710B3 /* Gabarito-Variable.ttf */; };
+		E380A3780168E0635828AA0E /* SchibstedGrotesk-Variable.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FDF5BB371895F918ACC710B3 /* SchibstedGrotesk-Variable.ttf */; };
 		E543B9F1E0CA3A7AA788A68E /* CloudModelConfigTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF41331F8832E1F9F98C721D /* CloudModelConfigTests.swift */; };
 		E56D010BEEBD8ECF37115B36 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = B70D777186299037424DB55E /* FirebaseFirestore */; };
 		E714A925EADF473ECF501BB5 /* CheckResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E2256DFE58677F47C6D9A4B /* CheckResult.swift */; };
@@ -215,7 +216,7 @@
 		86C3B27643FB94221209EB10 /* SentenceChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SentenceChecker.swift; sourceTree = "<group>"; };
 		8C7EF89FA045DE6BB13E1B8A /* PackDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackDetailView.swift; sourceTree = "<group>"; };
 		8E0CA03CF0FBA3A0B7D56EC6 /* LineExplainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LineExplainer.swift; sourceTree = "<group>"; };
-		92978A656977E840F3BBFA9E /* Gabarito-OFL.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Gabarito-OFL.txt"; sourceTree = "<group>"; };
+		92978A656977E840F3BBFA9E /* SchibstedGrotesk-OFL.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "SchibstedGrotesk-OFL.txt"; sourceTree = "<group>"; };
 		9618111D796B09FE19DF4CFA /* CloudSignInTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSignInTests.swift; sourceTree = "<group>"; };
 		96EF08AFA375753B9103BF5D /* Carnet-Release.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Carnet-Release.entitlements"; sourceTree = "<group>"; };
 		991F4841173B3B16A5D89084 /* LedgerAccountTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerAccountTests.swift; sourceTree = "<group>"; };
@@ -254,13 +255,14 @@
 		E439DE98EA1F79A984DF0B40 /* MistakesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MistakesView.swift; sourceTree = "<group>"; };
 		E72E97283D8CB901A3BF456E /* ListenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListenView.swift; sourceTree = "<group>"; };
 		E84AE432FA47637FEB4CD6F5 /* InkDrop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InkDrop.swift; sourceTree = "<group>"; };
+		5C4B3A2918070F6E5D4C3B2A /* Props.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Props.swift; sourceTree = "<group>"; };
 		EDCA7B95EA03CB2F1BF9D789 /* ChallengeRun.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChallengeRun.swift; sourceTree = "<group>"; };
 		EDE0D34F3ED5D943DEFEA0C0 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		F10FF957DD7BED260DCB0A22 /* LedgerModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerModel.swift; sourceTree = "<group>"; };
 		F8C9300AB45EE5C00B00C167 /* SpeakingRun.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeakingRun.swift; sourceTree = "<group>"; };
 		F935035D4E7138397CFDB74A /* AnswerCheckerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnswerCheckerTests.swift; sourceTree = "<group>"; };
 		FBB2700DE82BAE0D4BB0318D /* FirestoreLedgerStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirestoreLedgerStore.swift; sourceTree = "<group>"; };
-		FDF5BB371895F918ACC710B3 /* Gabarito-Variable.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Gabarito-Variable.ttf"; sourceTree = "<group>"; };
+		FDF5BB371895F918ACC710B3 /* SchibstedGrotesk-Variable.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SchibstedGrotesk-Variable.ttf"; sourceTree = "<group>"; };
 		FE5CDFBF7942C2834E0D2554 /* CheckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -366,8 +368,8 @@
 		1D814337D46DEC4A7BA79784 /* Fonts */ = {
 			isa = PBXGroup;
 			children = (
-				92978A656977E840F3BBFA9E /* Gabarito-OFL.txt */,
-				FDF5BB371895F918ACC710B3 /* Gabarito-Variable.ttf */,
+				92978A656977E840F3BBFA9E /* SchibstedGrotesk-OFL.txt */,
+				FDF5BB371895F918ACC710B3 /* SchibstedGrotesk-Variable.ttf */,
 			);
 			path = Fonts;
 			sourceTree = "<group>";
@@ -453,6 +455,7 @@
 			isa = PBXGroup;
 			children = (
 				E84AE432FA47637FEB4CD6F5 /* InkDrop.swift */,
+				5C4B3A2918070F6E5D4C3B2A /* Props.swift */,
 				DF5EFB850F36BBC033C049C5 /* Mascot.swift */,
 				1AE5A71A49B124AF0F846CC4 /* MascotScenes.swift */,
 				B7046087A90D44047D00BEAA /* Moose.swift */,
@@ -739,8 +742,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				7A24BD8206E4AA12BFDD8A07 /* Assets.xcassets in Resources */,
-				6667CC97D9DCB902BC86019A /* Gabarito-OFL.txt in Resources */,
-				E380A3780168E0635828AA0E /* Gabarito-Variable.ttf in Resources */,
+				6667CC97D9DCB902BC86019A /* SchibstedGrotesk-OFL.txt in Resources */,
+				E380A3780168E0635828AA0E /* SchibstedGrotesk-Variable.ttf in Resources */,
 				566B810BEBC89DCA8605DC6B /* GoogleService-Info.plist in Resources */,
 				7D9880AEBC12A41EFABEB25F /* ListeningSeed in Resources */,
 				659F6B9A79C203C018A7B94D /* challenge.score.json in Resources */,
@@ -784,6 +787,7 @@
 				A9147CBC700DD87076C4A4B8 /* FrenchTextView.swift in Sources */,
 				6F45BED45F69C06821F842E0 /* HeardFacts.swift in Sources */,
 				6541496298DE72D5EE10DF34 /* InkDrop.swift in Sources */,
+				A1B2C3D4E5F60718293A4B5C /* Props.swift in Sources */,
 				6A21D8243D991981CA5AE73E /* KillTestRunner.swift in Sources */,
 				04403794F79B5758DBA21545 /* KillTestView.swift in Sources */,
 				4DEEB4E8273A884EB294160E /* LearnerGoal.swift in Sources */,

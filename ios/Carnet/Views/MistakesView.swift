@@ -234,7 +234,7 @@ struct UnfinishedRow: View {
   }
 }
 
-/// One notebook line: the change in red pen, the dictionary fact, where it came from, and how often.
+/// One notebook line: the change in blue ink, the dictionary fact, where it came from, and how often.
 struct MistakeRow: View {
   let entry: LedgerEntry
 

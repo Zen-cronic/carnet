@@ -753,7 +753,7 @@ struct MeasureLine: View {
   }
 }
 
-/// One question as heard, with its form and register; a register that doesn't fit is struck in red.
+/// One question as heard, with its form and register; a register that doesn't fit is struck in blue.
 struct QuestionRow: View {
   let number: Int
   let question: MeasuredQuestion

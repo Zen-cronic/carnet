@@ -755,9 +755,9 @@ struct CheckPresentationTests {
     #expect(!OfflineReadyChip.polls("available"))
   }
 
-  // Gabarito follows Dynamic Type
+  // The display face follows Dynamic Type
 
-  @Test func gabaritoIsScaledForTheViewsTextSize() {
+  @Test func displayFaceIsScaledForTheViewsTextSize() {
     let large = Theme.displayPointSize(23, relativeTo: .title2, typeSize: .large)
     let xxxl = Theme.displayPointSize(23, relativeTo: .title2, typeSize: .xxxLarge)
     let ax5 = Theme.displayPointSize(23, relativeTo: .title2, typeSize: .accessibility5)
@@ -766,10 +766,10 @@ struct CheckPresentationTests {
     #expect(ax5 > xxxl)
   }
 
-  /// A Gabarito font made in a view's body is fixed once made, so a text-size change made while the screen
+  /// A display font made in a view's body is fixed once made, so a text-size change made while the screen
   /// is open never reached it. Every view sets it with `.displayFont`, which reads the Dynamic Type size,
   /// and code that builds an AttributedString passes the size itself.
-  @Test func everyGabaritoFontReadsTheTextSize() throws {
+  @Test func everyDisplayFontReadsTheTextSize() throws {
     let app = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Carnet")
     let walker = try #require(FileManager.default.enumerator(at: app, includingPropertiesForKeys: nil))
     var files = 0
@@ -777,7 +777,7 @@ struct CheckPresentationTests {
       files += 1
       let text = try String(contentsOf: url, encoding: .utf8)
       for (n, line) in text.split(separator: "\n", omittingEmptySubsequences: false).enumerated() where line.contains("Theme.display(") {
-        #expect(line.contains("typeSize: typeSize"), "\(url.lastPathComponent):\(n + 1) makes a Gabarito font that won't follow the text size")
+        #expect(line.contains("typeSize: typeSize"), "\(url.lastPathComponent):\(n + 1) makes a display font that won't follow the text size")
       }
     }
     #expect(files > 20)

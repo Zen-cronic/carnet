@@ -106,7 +106,7 @@ struct ListenView: View {
           .padding(.bottom, 6)
         Spacer(minLength: 0)
         if !library.packs.isEmpty, !typeSize.isAccessibilitySize {
-          Mascot(mood: .idle)
+          Mascot(mood: .idle, headphones: true)
             .frame(width: 84)
             .padding(.top, -40)
             .padding(.bottom, -2)

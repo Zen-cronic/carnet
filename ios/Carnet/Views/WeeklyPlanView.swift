@@ -237,7 +237,7 @@ struct PlanResult: View {
   }
 }
 
-/// One focus: the learner's own slip in red pen, the notebook's count, the checked facts, the reason,
+/// One focus: the learner's own slip in blue ink, the notebook's count, the checked facts, the reason,
 /// exercises and a listening scene.
 struct FocusPage: View {
   let number: Int
