@@ -17,13 +17,18 @@ final class FirstRun {
   /// Counts closes, so views showing the saved goal read it again.
   private(set) var closed = 0
   let state: OnboardingState
+  /// `launch()` runs from the tabs' `.task`, which runs again each time the full-screen cover closes.
+  @ObservationIgnored private var launched = false
 
   init(state: OnboardingState = OnboardingState()) {
     self.state = state
   }
 
-  /// At launch: onboarding if it hasn't been seen. Debug builds open "Try it" with `-tryIt`.
+  /// At launch: onboarding if it hasn't been seen. Debug builds open "Try it" with `-tryIt`. Only the
+  /// first call counts, so closing the cover never opens it again.
   func launch() {
+    guard !launched else { return }
+    launched = true
     let args = ProcessInfo.processInfo.arguments
     #if DEBUG
       let debug = true
