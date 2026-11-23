@@ -1,0 +1,1865 @@
+[
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Je prends le bus pour aller au travail.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "bus -> je prends [auxiliary avoir avoir; form avoir ai]",
+      "travail -> au travail. [agreement travail travail]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3810,
+    "run" : 1,
+    "sentence" : "Je prends le bus pour aller au travail.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Ce matin, j'ai oublié mon parapluie au bureau.",
+    "factsCorrected" : 2,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "parapluie -> mon parapluie [gender parapluie féminin]",
+      "bureau -> au bureau [agreement bureau masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 2287,
+    "run" : 1,
+    "sentence" : "Ce matin, j'ai oublié mon parapluie au bureau.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Nous avons rendez-vous devant le cinéma à huit heures.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "nous -> nous [agreement nous nous; agreement avons avons]",
+      "cinema -> cinéma [gender cinema masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 2818,
+    "run" : 1,
+    "sentence" : "Nous avons rendez-vous devant le cinéma à huit heures.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Elle a acheté des chaussures en solde.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "chaussures -> chaussures [gender chaussures féminin]",
+      "en -> en [auxiliary en être]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 2461,
+    "run" : 1,
+    "sentence" : "Elle a acheté des chaussures en solde.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Le professeur nous a donné beaucoup de devoirs.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "professeur -> professeur [gender professeur masculin]",
+      "devoirs -> devoirs [agreement devoirs plural]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 2856,
+    "run" : 1,
+    "sentence" : "Le professeur nous a donné beaucoup de devoirs.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Mes collègues déjeunent souvent dans le parc.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "collègues -> mes collègues [gender collègues masculin; agreement collègues masculin pluriel]",
+      "parc -> dans le parc [auxiliary parc avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 2448,
+    "run" : 1,
+    "sentence" : "Mes collègues déjeunent souvent dans le parc.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Je n'ai pas encore lu le dernier chapitre.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "chapitre -> chapitre [gender chapitre masculin; agreement chapitre masculin]",
+      "chapitre -> lu [auxiliary avoir avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3278,
+    "run" : 1,
+    "sentence" : "Je n'ai pas encore lu le dernier chapitre.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "On va au marché le samedi matin.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "marché -> marché [gender marché masculin; agreement marché masculin]",
+      "samedi -> samedi [auxiliary samedi avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3116,
+    "run" : 1,
+    "sentence" : "On va au marché le samedi matin.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Tu peux me prêter ton chargeur ?",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "chargeur -> chargeur [gender chargeur masculin]",
+      "chargeur -> chargeur [auxiliary chargeur avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 2446,
+    "run" : 1,
+    "sentence" : "Tu peux me prêter ton chargeur ?",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "",
+    "error" : "guardrailViolation(FoundationModels.LanguageModelSession.GenerationError.Context(debugDescription: \"Response may contain sensitive or unsafe content\", underlyingErrors: [], errorDescriptionOverride: nil))",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+
+    ],
+    "modelVersion" : "",
+    "ms" : 0,
+    "run" : 1,
+    "sentence" : "La réunion a commencé avec dix minutes de retard.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Il fait trop froid pour aller à la plage.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "plage -> plage [gender plage féminin]",
+      "pour -> pour [auxiliary pour avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 2153,
+    "run" : 1,
+    "sentence" : "Il fait trop froid pour aller à la plage.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Nous sommes rentrés tard après le concert.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "nous -> nous [gender nous féminin]",
+      "après -> après [auxiliary après avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 2340,
+    "run" : 1,
+    "sentence" : "Nous sommes rentrés tard après le concert.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "J'ai payé la facture avec ma carte.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "addition -> facture [gender addition feminine]",
+      "ma -> ma [auxiliary ma avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3108,
+    "run" : 1,
+    "sentence" : "J'ai payé l'addition avec ma carte.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Les magasins ferment a vingt heures en semaine.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "magasins -> magasin [gender magasins masculin]",
+      "a -> au [auxiliary a avoir]",
+      "heures -> heures [agreement heures feminine]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3396,
+    "run" : 1,
+    "sentence" : "Les magasins ferment à vingt heures en semaine.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Elle travaille dans une petite librairie du centre-ville.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "centre-ville -> centre-ville [agreement ville e; agreement ville e]",
+      "centre-ville -> du [auxiliary du de]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 2828,
+    "run" : 1,
+    "sentence" : "Elle travaille dans une petite librairie du centre-ville.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Je voudrais un café et un croissant, s'il vous plaît.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "vous -> vous [auxiliary vous avez; agreement vous avez]",
+      "croissant -> croissant [gender croissant masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3003,
+    "run" : 1,
+    "sentence" : "Je voudrais un café et un croissant, s'il vous plaît.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "",
+    "error" : "decodingFailure(FoundationModels.LanguageModelSession.GenerationError.Context(debugDescription: \"Failed to convert text into into GeneratedContent\\nText: {\\\"corrected\\\": \\\"Mon ami m\\'a invités\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00e9\\\\u00\", underlyingErrors: [DecodingError.dataCorrupted: Data was corrupted. Debug description: The given data was not valid JSON.. Underlying error: Error Domain=NSCocoaErrorDomain Code=3840 \"Unexpected end of file\" UserInfo={NSDebugDescription=Unexpected end of file}], errorDescriptionOverride: nil))",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+
+    ],
+    "modelVersion" : "",
+    "ms" : 0,
+    "run" : 1,
+    "sentence" : "Mon ami m'a invité à sa fête d'anniversaire.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Le train pour Lyon part dans un quart d'heure.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "train -> train [gender train masculin]",
+      "part -> part [auxiliary part avoir]",
+      "heure -> heure [agreement heure feminine]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3405,
+    "run" : 1,
+    "sentence" : "Le train pour Lyon part dans un quart d'heure.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "J'ai rangé mes affaires avant de partir.",
+    "factsCorrected" : 0,
+    "factsDropped" : 1,
+    "mistakes" : [
+      "mes affaires -> mes affaires [gender affaires féminin; auxiliary mes avoir]",
+      "de partir -> de partir [auxiliary de avoir; form partir partirai]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3487,
+    "run" : 1,
+    "sentence" : "J'ai rangé mes affaires avant de partir.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Nous nous sommes bien amusés é la soirée de Julie.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "nous -> nous [gender nous feminin]",
+      "soirée -> soirée [agreement soirée feminine]",
+      "de -> de [auxiliary de avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 4639,
+    "run" : 1,
+    "sentence" : "Nous nous sommes bien amusés à la soirée de Julie.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Cette robe coûte moins cher sur Internet.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "Internet -> Internet [auxiliary avoir avoir; form cost cost]",
+      "moins -> moins [agreement cher cher; form moins moins]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3557,
+    "run" : 1,
+    "sentence" : "Cette robe coûte moins cher sur Internet.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Le cours de chimie est annulé aujourd'hui.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "de chimie -> de chimie [gender chimie feminin; auxiliary de avoir]",
+      "aujourd'hui -> aujourd'hui [agreement aujourd'hui feminine; auxiliary est avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3587,
+    "run" : 1,
+    "sentence" : "Le cours de chimie est annulé aujourd'hui.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Je cherche une salle pour réviser avec mes camarades.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "une -> une [gender salle féminin; auxiliary une avoir]",
+      "mes -> mes [agreement camarades masculine; auxiliary mes avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3369,
+    "run" : 1,
+    "sentence" : "Je cherche une salle pour réviser avec mes camarades.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Ils ont réservé une table pour quatre personnes.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "une -> une [gender table feminine; agreement une feminine]",
+      "quatre -> quatre [agreement quatre masculine]",
+      "personnes -> personnes [agreement personnes feminine]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3704,
+    "run" : 1,
+    "sentence" : "Ils ont réservé une table pour quatre personnes.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Mon ordinateur est tombé en panne hier soir.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "ordinateur -> ordinateur [gender ordinateur masculin]",
+      "panne -> panne [agreement panne feminine]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3627,
+    "run" : 1,
+    "sentence" : "Mon ordinateur est tombé en panne hier soir.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Nous avons regardé le match chez Thomas.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "nous -> nous [agreement nous nous; agreement match match]",
+      "Thomas -> Thomas [gender Thomas masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3610,
+    "run" : 1,
+    "sentence" : "Nous avons regardé le match chez Thomas.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Elle est partie en vacances avec ses amies.",
+    "factsCorrected" : 2,
+    "factsDropped" : 1,
+    "mistakes" : [
+      "partie -> est partie [auxiliary être est; form partir partit]",
+      "avec -> avec [gender amis feminin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3828,
+    "run" : 1,
+    "sentence" : "Elle est partie en vacances avec ses amies.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Je dois rendre ce livre é la bibliothéque demain.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "livre -> livre [gender livre masculin; agreement livre masculin]",
+      "demain -> demain [auxiliary demain avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3247,
+    "run" : 1,
+    "sentence" : "Je dois rendre ce livre à la bibliothèque demain.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Le supermarché est juste ét de la gare.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "supermarché -> marchée [gender marchée feminin; gender supermarché masculin]",
+      "juste -> est [auxiliary juste avoir]",
+      "de -> et [agreement de de]",
+      "la -> de [agreement la la]",
+      "la -> de [agreement la la]",
+      "de -> de [agreement de de]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 7774,
+    "run" : 1,
+    "sentence" : "Le supermarché est juste à côté de la gare.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+      "à -> aux []"
+    ],
+    "cards" : 1,
+    "corrected" : "J'ai envoyé mon CV aux trois entreprises.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "CV -> CV [gender CV masculin]",
+      "entreprises -> entreprises [agreement entreprises feminine]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 2289,
+    "run" : 1,
+    "sentence" : "J'ai envoyé mon CV à trois entreprises.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Il pleut, alors je reste chez moi.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "maison -> chez moi. [gender maison féminin; agreement maison maison]",
+      "je -> je reste [auxiliary je avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3365,
+    "run" : 1,
+    "sentence" : "Il pleut, alors je reste à la maison.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Nous nous retrouvons au café après les cours.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "nous -> nous [agreement nous nous; agreement nous nous]",
+      "après -> après [auxiliary après avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3035,
+    "run" : 1,
+    "sentence" : "Nous nous retrouvons au café après les cours.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Le patron a annoncé une bonne nouvelle.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "patron -> le [gender patron masculin]",
+      "une -> une [agreement bonne feminin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 2771,
+    "run" : 1,
+    "sentence" : "Le patron a annoncé une bonne nouvelle.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "J'aime faire du vélo le dimanche.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "faire -> avoir [auxiliary faire avoir; form du du]",
+      "le -> le [gender dieu masculin; agreement le masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3400,
+    "run" : 1,
+    "sentence" : "J'aime faire du vélo le dimanche.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Tu as vu le nouveau film de science-fiction ?",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "film -> film [gender film masculin; agreement de masculin]",
+      "science-fiction -> science-fiction [gender science-fiction féminin; agreement de masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3195,
+    "run" : 1,
+    "sentence" : "Tu as vu le nouveau film de science-fiction ?",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Elle n'a jamais pris l'avion.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "elle -> elle [gender elle féminin]",
+      "avion -> avion [agreement avion masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 2385,
+    "run" : 1,
+    "sentence" : "Elle n'a jamais pris l'avion.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Les étudiants attendent les résultats de l'examen.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "les -> les [gender étudiants masculin; gender résultats masculin]",
+      "de -> des [auxiliary de avoir]",
+      "l'examen -> l'examen [agreement examen masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3807,
+    "run" : 1,
+    "sentence" : "Les étudiants attendent les résultats de l'examen.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "J'ai perdu mes clés quelque part dans le bus.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "mes -> mes [gender clés féminin; auxiliary mes avoir]",
+      "bus -> bus [agreement bus masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3015,
+    "run" : 1,
+    "sentence" : "J'ai perdu mes clés quelque part dans le bus.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Nous avons mangé une pizza délicieuse au restaurant italien.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "restaurant italien -> restaurant italien [gender restaurant masculin; gender italien masculin]",
+      "delicieuse -> delicieuse [agreement delicieuse feminine]",
+      "pizza -> avons [auxiliary a avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 4383,
+    "run" : 1,
+    "sentence" : "On a mangé une pizza délicieuse au restaurant italien.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Mon stage commence le premier décembre.",
+    "factsCorrected" : 1,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "stage -> mon [gender stage féminin]",
+      "décembre -> le [agreement décembre masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 2672,
+    "run" : 1,
+    "sentence" : "Mon stage commence le premier décembre.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Je me lève tôt pour aller à la salle de sport.",
+    "factsCorrected" : 0,
+    "factsDropped" : 1,
+    "mistakes" : [
+      "je -> ai [auxiliary être avoir; auxiliary avoir avoir]",
+      "pour -> pour [agreement aller aller]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3709,
+    "run" : 1,
+    "sentence" : "Je me lève tôt pour aller à la salle de sport.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+      "conseillé -> conseilli []"
+    ],
+    "cards" : 1,
+    "corrected" : "La vendeuse m'a conseilli une autre taille.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "autre -> autre [gender taille féminin; agreement autre masculin]",
+      "m'a -> a [auxiliary a avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3295,
+    "run" : 1,
+    "sentence" : "La vendeuse m'a conseillé une autre taille.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Nous avons visité un musée trés intéressant.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "nous -> nous [agreement nous nous; agreement museé musé]",
+      "trés -> trés [gender trés masculin]",
+      "intéressant -> intéressant [agreement intéressant intéressant]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 6570,
+    "run" : 1,
+    "sentence" : "Nous avons visité un musée très intéressant.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Il a terminé son projet juste avant la date limite.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "projet -> projet [gender projet masculin]",
+      "avant -> juste [auxiliary avant avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3858,
+    "run" : 1,
+    "sentence" : "Il a fini son projet juste avant la date limite.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Je ne sais pas où se trouve la pharmacie.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "se trouve -> se trouve [agreement se s'; agreement trouve trouve]",
+      "la -> la [gender pharmacie féminin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3273,
+    "run" : 1,
+    "sentence" : "Je ne sais pas où se trouve la pharmacie.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Les billets pour le spectacle sont déjà vendus.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "billets -> billets [gender billets masculin; agreement billets masculin]",
+      "spectacle -> spectacle [gender spectacle masculin; agreement spectacle masculin]",
+      "vendus -> vendus [auxiliary vendus avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 4347,
+    "run" : 1,
+    "sentence" : "Les billets pour le spectacle sont déjà vendus.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Elle écrit ses notes dans un petit carnet.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "ses -> ses [agreement notes ses; agreement carnet un]",
+      "petit -> petit [gender petit masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3380,
+    "run" : 1,
+    "sentence" : "Elle écrit ses notes dans un petit carnet.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "On prend un verre ce soir après le travail ?",
+    "factsCorrected" : 2,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "soir -> ce [gender soir féminin]",
+      "travail -> travail [agreement travail masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 2623,
+    "run" : 1,
+    "sentence" : "On prend un verre ce soir après le travail ?",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "J'ai appris beaucoup de choses pendant ce cours.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "de -> des [auxiliary avoir avoir; agreement de des]",
+      "de -> de [gender choses féminin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3921,
+    "run" : 1,
+    "sentence" : "J'ai appris beaucoup de choses pendant ce cours.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Le magasin de vêtements fait des réductions cette semaine.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "magasin -> magasin [gender magasin masculin; auxiliary de avoir]",
+      "réductions -> réductions [agreement réductions feminine; auxiliary des avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3384,
+    "run" : 1,
+    "sentence" : "Le magasin de vêtements fait des réductions cette semaine.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Ma voisine promène son chien tous les matins.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "voisine -> ma voisine [gender voisine féminin; auxiliary promène avoir]",
+      "chien -> son chien [agreement chien masculin; auxiliary promène avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3704,
+    "run" : 1,
+    "sentence" : "Ma voisine promène son chien tous les matins.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Nous sommes arrives à l'heure pour une fois.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "une fois -> une fois [agreement fois une; agreement fois une]",
+      "pour -> pour [auxiliary pour avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3923,
+    "run" : 1,
+    "sentence" : "Nous sommes arrivés à l'heure pour une fois.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Je préfère étudier dans le calme.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "calme -> calme [gender calme masculin]",
+      "étudier -> étudier [auxiliary étudier avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 2610,
+    "run" : 1,
+    "sentence" : "Je préfère étudier dans le calme.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+      "fêté -> célébré []",
+      "en -> dans une []"
+    ],
+    "cards" : 2,
+    "corrected" : "Ils ont célébré la fin des examens dans une boîte de nuit.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "fin des examens -> fin des examens [agreement examens masculin]",
+      "en -> célébré [auxiliary ont avoir]",
+      "de -> dans [gender nuit féminin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 4700,
+    "run" : 1,
+    "sentence" : "Ils ont fêté la fin des examens en boîte de nuit.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Le bureau est fermé le lundi.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "bureau -> bureau [gender bureau masculin; auxiliary est avoir]",
+      "lundi -> lundi [agreement lundi masculin; auxiliary est avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3622,
+    "run" : 1,
+    "sentence" : "Le bureau est fermé le lundi.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "J'ai commandé un livre en ligne la semaine derniére.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "commandé -> commandé [auxiliary avoir avoir; form commandé commandé]",
+      "dernére -> dernée [gender semaine feminine; agreement dernére feminine]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 6055,
+    "run" : 1,
+    "sentence" : "J'ai commandé un livre en ligne la semaine dernière.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Elle prépare une présentation pour la réunion de demain.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "une -> une [gender présentation féminin]",
+      "la -> la [auxiliary préparer avoir]",
+      "de -> de [agreement demain masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3591,
+    "run" : 1,
+    "sentence" : "Elle prépare une présentation pour la réunion de demain.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "On a fait la queue pendant une heure devant le musée.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "a -> a [auxiliary avoir avoir; auxiliary avoir avoir]",
+      "une -> une [gender heure féminin]",
+      "une -> une [gender heure féminin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 4737,
+    "run" : 1,
+    "sentence" : "On a fait la queue pendant une heure devant le musée.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Mes amis sont venus me chercher à la gare.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "sont -> sont venus me chercher [auxiliary être être; agreement amis amis]",
+      "me -> moi [agreement gare gare]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3986,
+    "run" : 1,
+    "sentence" : "Mes amis sont venus me chercher à la gare.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Je ne trouve plus mon badge pour entrer au bureau.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "plus -> plus [agreement plus plus; agreement mon mon]",
+      "au -> au [gender au au]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3233,
+    "run" : 1,
+    "sentence" : "Je ne trouve plus mon badge pour entrer au bureau.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Le serveur nous a servi le dessert.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "nous -> nous [agreement nous nous; agreement le le]",
+      "dessert -> dessert [gender dessert masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3527,
+    "run" : 1,
+    "sentence" : "Le serveur nous a apporté le dessert.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Nous allons à la piscine une fois par semaine.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "nous -> nous [agreement nous nous; agreement une une]",
+      "par -> par [auxiliary par par]",
+      "une -> une [gender une féminin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 4039,
+    "run" : 1,
+    "sentence" : "Nous allons à la piscine une fois par semaine.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Elle a rencontré ses collègues au café du coin.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "ses -> ses [agreement collègues masculin; agreement café masculin]",
+      "au -> au [auxiliary au avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 4495,
+    "run" : 1,
+    "sentence" : "Elle a rencontré ses collègues au café du coin.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "J'ai besoin d'acheter du pain et du lait.",
+    "factsCorrected" : 1,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "pain -> pain [gender pain masculin; agreement du masculin]",
+      "lait -> lait [gender lait féminin; agreement du masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3566,
+    "run" : 1,
+    "sentence" : "J'ai besoin d'acheter du pain et du lait.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Le cours d'anglais a lieu dans la salle douze.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "douze -> douze [gender douze masculin; agreement douze masculin]",
+      "la -> l' [auxiliary la avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3262,
+    "run" : 1,
+    "sentence" : "Le cours d'anglais a lieu dans la salle douze.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Tu viens avec nous au concert samedi ?",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "nous -> nous [agreement nous nous; gender nous feminin]",
+      "concert -> concert [gender concert masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3074,
+    "run" : 1,
+    "sentence" : "Tu viens avec nous au concert samedi ?",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Il a laissé son manteau dans le vestiaire.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "son -> son [gender manteau masculin; agreement son masculin]",
+      "vestiaire -> vestiaire [auxiliary vestiaire avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3766,
+    "run" : 1,
+    "sentence" : "Il a laissé son manteau dans le vestiaire.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+      " -> ét []"
+    ],
+    "cards" : 1,
+    "corrected" : "Je suis allé ét chez le coiffeur ce matin.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "coiffeur -> chez le coiffeur [gender coiffeur masculin; agreement chez masculin]",
+      "ce matin -> ce matin [agreement ce masculin; agreement matin masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 4735,
+    "run" : 1,
+    "sentence" : "Je suis allé chez le coiffeur ce matin.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Les jeunes du quartier jouent au football dans la cour.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "jeunes -> jeunes [gender jeunes masculin]",
+      "quartier -> quartier [agreement quartier masculine]",
+      "jouer -> jouent [auxiliary jouer avoir]",
+      "football -> football [agreement football masculine]",
+      "cour -> cour [agreement cour feminine]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 6105,
+    "run" : 1,
+    "sentence" : "Les jeunes du quartier jouent au football dans la cour.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Nous avons partagé un taxi pour rentrer.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "nous -> nous [agreement nous nous; agreement taxi taxi]",
+      "partagé -> avons [auxiliary avoir avoir; auxiliary partager partager]",
+      "pour -> pour [auxiliary pour pour]",
+      "rentrer -> rentrer [auxiliary avoir avoir; auxiliary rentrer rentrer]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 7483,
+    "run" : 1,
+    "sentence" : "Nous avons partagé un taxi pour rentrer.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Elle a obtenu son permis de conduire du premier coup.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "permis -> permis [gender permis masculin]",
+      "du -> de [auxiliary du avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3546,
+    "run" : 1,
+    "sentence" : "Elle a réussi son permis de conduire du premier coup.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "J'ai mis mes livres dans mon sac a dos.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "mes livres -> mes livres [gender livres masculin; auxiliary mes avoir]",
+      "mon sac a dos -> mon sac a dos [agreement sac masculin; agreement dos masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 4148,
+    "run" : 1,
+    "sentence" : "J'ai mis mes livres dans mon sac à dos.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+      "ouvre -> ouvrira [ouvrir takes avoir in the passé composé (checked); ouvert takes avoir in the passé composé (checked)]"
+    ],
+    "cards" : 1,
+    "corrected" : "Le marché de Noël ouvrira la semaine prochaine.",
+    "factsCorrected" : 0,
+    "factsDropped" : 1,
+    "mistakes" : [
+      "la semaine prochaine -> la semaine prochaine [agreement semaine une; agreement prochaine une]",
+      "ouvre -> ouvrira [auxiliary ouvrir avoir; auxiliary ouvert avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 4846,
+    "run" : 1,
+    "sentence" : "Le marché de Noël ouvre la semaine prochaine.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "On se voit a la cafeterie a midi.",
+    "factsCorrected" : 2,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "cafeterie -> cafeterie [gender cafeterie feminine]",
+      "midi -> midi [agreement midi feminine]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3178,
+    "run" : 1,
+    "sentence" : "On se voit à la cafétéria à midi.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Il a demandé une augmentation a son chef.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "chef -> chef [gender chef masculin]",
+      "a -> a [agreement a masculine]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3447,
+    "run" : 1,
+    "sentence" : "Il a demandé une augmentation à son chef.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Je regarde des séries le soir pour me détendre.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "des -> des [gender séries féminin; auxiliary des avoir]",
+      "pour -> pour [agreement me masculin; auxiliary pour avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3817,
+    "run" : 1,
+    "sentence" : "Je regarde des séries le soir pour me détendre.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Nous avons nettoyé la salle aprés la fête.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "nous -> nous [agreement nous nous; agreement la la]",
+      "la -> la [gender la feminine]",
+      "la -> avons [auxiliary la avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 5226,
+    "run" : 1,
+    "sentence" : "Nous avons nettoyé la salle après la fête.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Elle a changé de travail l'année dernière.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "travail -> travail [gender travail masculin]",
+      "l'année -> de [auxiliary l' avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3536,
+    "run" : 1,
+    "sentence" : "Elle a changé de travail l'année dernière.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "J'ai trouvé un appartement près de l'université.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "appartement -> appartement [gender appartement masculin]",
+      "près -> de [auxiliary près avoir]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 2709,
+    "run" : 1,
+    "sentence" : "J'ai trouvé un appartement près de l'université.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  },
+  {
+    "cardDetail" : [
+
+    ],
+    "cards" : 0,
+    "corrected" : "Les soldes commencent mercredi.",
+    "factsCorrected" : 0,
+    "factsDropped" : 0,
+    "mistakes" : [
+      "vendredi -> mercredi [gender vendredi masculin]",
+      "soldes -> soldes [agreement soldes masculin]"
+    ],
+    "modelVersion" : "apple-foundation-models-system-language-model",
+    "ms" : 3247,
+    "run" : 1,
+    "sentence" : "Les soldes commencent mercredi.",
+    "upheld" : [
+
+    ],
+    "upheldDetail" : [
+
+    ]
+  }
+]

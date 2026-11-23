@@ -1,0 +1,21 @@
+Held-out 80 correct everyday sentences, iPhone 17 Pro, 2026-11-23 16:48-16:53 EST
+Build: Debug of carnet main 32e3dee (check rules of e346bab), -tryIt -tryItHunt 3
+Route: on-device only, no tools, greedy decoding, dictionary checker, check screen
+
+Answered: 78/80 on device (apple-foundation-models-system-language-model); 2 errors, no card
+  n10 guardrail violation ("may contain sensitive or unsafe content")
+  n17 decoding failure (the model repeated a character)
+Median time: 3.5 s (max 7.8 s)
+Turned-down changes: 0
+
+Sentences with a card: 5 of 80 (6 cards)
+  n30 "à trois entreprises" -> "aux trois entreprises"   card "à -> aux"            other: article added, changes the meaning ("the three companies")
+  n42 "conseillé" -> "conseilli"                         card "conseillé -> conseilli"  out-of-lexicon change (a non-word; conseiller is not in the verb list)
+  n54 "fêté" -> "célébré"                                card "fêté -> célébré"     out-of-lexicon synonym swap (same as Chrome's n54)
+      "en boîte de nuit" -> "dans une boîte de nuit"     card "en -> dans une"      other: preposition and article rewritten
+  n68 "allé chez" -> "allé ét chez"                      card " -> ét"              inserted word (a fragment, not French)
+  n73 "ouvre" -> "ouvrira"                               card "ouvre -> ouvrira"    tense change (present -> future; facts shown "ouvrir takes avoir" are true but beside the point)
+
+Wrong grammar facts shown: 0
+
+For comparison: Chrome's built-in model, same rules and sentences (K-CX2): 3 of 80. iPhone, 2026-11-22, 75 other everyday sentences: 0 of 75. K-CX2's bar for this measure was 2 or fewer of 80.
