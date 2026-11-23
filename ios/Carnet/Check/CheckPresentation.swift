@@ -875,7 +875,7 @@ enum RewriteGuard {
   ///   "jamais", "rien", "personne") swapped for another word ("ne marche plus" → "marche toujours");
   /// - an adverb or preposition swapped for its opposite ("toujours" → "jamais", "tôt" → "tard");
   /// - a possessive put where the learner wrote an article, with no gender fix behind it ("un ami" →
-  ///   "mon ami" says whose friend it is);
+  ///   "mon ami" says whose friend it is, and so does "du bureau" → "de mon bureau");
   /// - a past participle after avoir or être swapped for a form that differs only in its accents and is
   ///   no participle ("je suis rentré" → "je suis rentre", "sommes arrivés" → "sommes arrives"): the
   ///   learner's passé composé was right, and the change makes it another tense.
@@ -895,13 +895,10 @@ enum RewriteGuard {
         return !repeated && (!isGrammarWord(k, lexicon: lexicon) || negations.contains(k) || negationMarkers.contains(k))
       }
     }
+    if addsPossessive(piece, inputTokens: inputTokens, correctedTokens: correctedTokens, lexicon: lexicon) { return true }
     if w.count == 1, r.count == 1 {
       if takesOutNegation(piece, inputTokens: inputTokens, correctedTokens: correctedTokens) { return true }
       if opposites.contains(where: { $0 == [w[0], r[0]] || $0 == [r[0], w[0]] }) { return true }
-      if articles.contains(w[0]), possessives.contains(r[0]) {
-        let following = Array(correctedTokens[piece.new.upperBound...].prefix(3)).map(\.key)
-        if DiffExplainer.explain(wrong: w, right: r, following: following, lexicon: lexicon) == nil { return true }
-      }
       if dropsParticipleAccent(piece, inputTokens: inputTokens, correctedTokens: correctedTokens, lexicon: lexicon) { return true }
     }
     let wl = w.map { lemmaKeys($0, lexicon: lexicon) }
@@ -932,6 +929,18 @@ enum RewriteGuard {
       return !(fixesANonWord || unknown.contains { isRespelling($0, word) })
     }
     return drops || brings
+  }
+
+  /// Whether a part puts a possessive where the learner wrote an article, with no gender fix behind it,
+  /// whatever the number of words on either side: "un ami" → "mon ami", "du bureau" → "de mon bureau",
+  /// "au travail" → "à mon travail". The possessive says whose it is, which the learner didn't say. A
+  /// possessive that fixes the gender stays ("un clé" → "ma clé"), and so does one that replaces another.
+  static func addsPossessive(_ piece: Piece, inputTokens: [Tokenizer.Token], correctedTokens: [Tokenizer.Token], lexicon: Lexicon) -> Bool {
+    let w = inputTokens[piece.old].map(\.key), r = correctedTokens[piece.new].map(\.key)
+    guard !w.isEmpty, !Set(r).isDisjoint(with: possessives), Set(w).isDisjoint(with: possessives),
+          !Set(w).isDisjoint(with: articles.union(contractedArticles)) else { return false }
+    let following = Array(correctedTokens[piece.new.upperBound...].prefix(3)).map(\.key)
+    return DiffExplainer.explain(wrong: w, right: r, following: following, lexicon: lexicon) == nil
   }
 
   /// Whether a one-word part swaps the word that completes a negation ("pas", "plus", "jamais", "rien",
@@ -1091,6 +1100,8 @@ enum RewriteGuard {
     ["devant", "derrière"], ["avec", "sans"], ["sur", "sous"], ["ici", "là-bas"], ["près", "loin"],
   ]
   private static let articles: Set<String> = ["le", "la", "l'", "les", "un", "une", "des"]
+  /// "de" or "à" joined with an article: "du bureau" is "de le bureau".
+  private static let contractedArticles: Set<String> = ["du", "au", "aux"]
   private static let possessives: Set<String> = ["mon", "ma", "mes", "ton", "ta", "tes", "son", "sa", "ses", "notre", "nos", "votre", "vos", "leur", "leurs"]
   /// Vehicles you sit on, and "pied": "à" is the standard preposition before them.
   private static let ridden: Set<String> = ["vélo", "pied", "cheval", "moto", "scooter", "trottinette"]

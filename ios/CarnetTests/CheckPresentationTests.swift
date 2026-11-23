@@ -695,6 +695,20 @@ struct CheckPresentationTests {
     #expect(CheckPresentation.longestCommonRun(["à", "montréal"], ["avec", "à", "montréal"]) == ["à", "montréal"])
   }
 
+  /// The same model wrote "du bureau" → "de mon bureau" on a correct sentence, with "bureau is
+  /// masculine": true, but no reason to say whose office it is.
+  @Test func aPossessivePutForAnArticleIsLeftOutWhateverTheWordCount() throws {
+    let input = "J'ai oublié la clé du bureau."
+    let p = try replay(input, #"{"corrected": "J'ai oublié la clé de mon bureau.", "mistakes": [ {"span": "du", "type": "gender", "facts": [ {"kind": "gender", "word": "bureau", "value": "masculin"  , "tense": "", "person": 0} ], "correction": "de mon", "explanation": "The preposition 'de' requires the possessive adjective 'mon' to agree in gender with the noun 'bureau'."}]}"#)
+    #expect(p.isClean, "\(p.cards.map { "\($0.wrong) -> \($0.right)" })")
+    #expect(p.corrected == input)
+
+    #expect(present("Je vais au travail en bus.", corrected: "Je vais à mon travail en bus.").corrected == "Je vais au travail en bus.")
+    #expect(present("Elle parle des voisins.", corrected: "Elle parle de ses voisins.").isClean)
+    // A possessive that fixes the gender stays, as one word or two.
+    #expect(present("J'ai perdu la clé du voiture.", corrected: "J'ai perdu la clé de ma voiture.").cards.first?.facts == [.init(text: "voiture is feminine", status: .fromDictionary)])
+  }
+
   @Test func rewriteGuardRules() {
     let lexicon = Lexicon.shared
     #expect(RewriteGuard.isClipped("ciné", "cinéma", lexicon: lexicon))
