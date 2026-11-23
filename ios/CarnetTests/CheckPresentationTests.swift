@@ -732,6 +732,92 @@ struct CheckPresentationTests {
     #expect(!RewriteGuard.dropsTimeArticle(at: 2, inputTokens: tokens))
   }
 
+  /// The same "sur le mur" answer without its fact: the change made is "le" deleted, so the card shows
+  /// that, never the listed "le → la" (the sentence's "La" is another word), and not the model's
+  /// explanation of a change it didn't make.
+  @Test func aCardNeverQuotesAListedChangeTheSentenceDidNotMake() throws {
+    let input = "La photo de classe est sur le mur."
+    let p = try replay(input, #"{"corrected":"La photo de classe est sur mur.", "mistakes":[ {"span": "le", "type": "gender", "facts": [], "correction": "la", "explanation": "The noun 'photo' is feminine, so it needs the feminine definite article 'la'."}]}"#)
+    #expect(p.cards.map { "\($0.wrong) -> \($0.right)" } == ["le -> "])
+    #expect(p.cards.first?.explanation == nil)
+    for card in p.cards { expectMade(card, input: input, corrected: p.corrected) }
+  }
+
+  /// Every card is a change the corrected sentence made, in that place: its words are the learner's at
+  /// `at`, and its replacement is what the corrected sentence wrote where they were.
+  private func expectMade(_ card: CheckPresentation.Card, input: String, corrected: String, sourceLocation: SourceLocation = #_sourceLocation) {
+    let a = Tokenizer.tokens(input), c = Tokenizer.tokens(corrected)
+    let wrong = Tokenizer.tokens(card.wrong).map(\.key), right = Tokenizer.tokens(card.right).map(\.key)
+    let label = "\(input): \(card.wrong) -> \(card.right)"
+    guard let at = card.at, at >= 0, at + wrong.count <= a.count else {
+      Issue.record("no place: \(label)", sourceLocation: sourceLocation)
+      return
+    }
+    #expect(Array(a[at ..< at + wrong.count].map(\.key)) == wrong, "\(label)", sourceLocation: sourceLocation)
+    let place = at ..< at + wrong.count
+    let hunk = WordDiff.hunks(a.map(\.key), c.map(\.key)).first { h in
+      place.isEmpty || h.old.isEmpty ? (h.old.lowerBound >= place.lowerBound && h.old.lowerBound <= place.upperBound) : h.old.overlaps(place)
+    }
+    guard let hunk else {
+      Issue.record("the corrected sentence changes nothing there: \(label)", sourceLocation: sourceLocation)
+      return
+    }
+    guard !right.isEmpty else { return }
+    let written = c.count >= right.count && (0 ... c.count - right.count).contains { s in
+      let r = s ..< s + right.count
+      guard Array(c[r].map(\.key)) == right else { return false }
+      return hunk.new.isEmpty ? (r.contains(hunk.new.lowerBound) || r.upperBound == hunk.new.lowerBound) : r.overlaps(hunk.new)
+    }
+    #expect(written, "not written there: \(label) in \(corrected)", sourceLocation: sourceLocation)
+  }
+
+  /// The invariant on every recorded answer in the repository's evaluation files: the iPhone kill test
+  /// (tools off and on) and the 75 correct sentences of the iPhone hunt, which still show no card.
+  @Test func everyCardOnRecordedAnswersIsAChangeTheSentenceMade() throws {
+    let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+    func json(_ path: String) throws -> Any { try JSONSerialization.jsonObject(with: Data(contentsOf: root.appendingPathComponent(path))) }
+    let sentences = try #require(try json("eval/killtest/sentences.json") as? [String: Any])
+    let texts = Dictionary(uniqueKeysWithValues: try #require(sentences["sentences"] as? [[String: Any]]).map { ($0["id"] as! String, $0["text"] as! String) })
+    let export = try #require(try json("eval/results/2026-11-22-iphone/killtest-2026-11-22T16-46-57Z.json") as? [String: Any])
+    var cards = 0
+    for run in try #require(export["runs"] as? [[String: Any]]) {
+      for item in try #require(run["items"] as? [[String: Any]]) {
+        guard let output = item["output"] as? [String: Any], let input = texts[item["id"] as! String] else { continue }
+        let raw = try JSONSerialization.data(withJSONObject: output)
+        let p = try replay(input, String(decoding: raw, as: UTF8.self))
+        for card in p.cards { expectMade(card, input: input, corrected: p.corrected) }
+        cards += p.cards.count
+      }
+    }
+    #expect(cards == 43)
+
+    // The hunt files keep each mistake as "span -> correction [kind word value; …]" (no explanation).
+    func mistake(_ line: String) -> Mistake {
+      var head = line, facts: [GrammarFact] = []
+      if line.hasSuffix("]"), let open = line.range(of: " [", options: .backwards) {
+        head = String(line[..<open.lowerBound])
+        facts = line[open.upperBound ..< line.index(before: line.endIndex)].components(separatedBy: "; ").filter { !$0.isEmpty }.map { f in
+          let bits = f.split(separator: " ", maxSplits: 2, omittingEmptySubsequences: false).map(String.init) + ["", "", ""]
+          return GrammarFact(kind: bits[0], word: bits[1], value: bits[2], tense: "", person: 0)
+        }
+      }
+      let parts = head.components(separatedBy: " -> ")
+      return Mistake(span: parts[0], type: "other", facts: facts, correction: parts.dropFirst().joined(separator: " -> "), explanation: "")
+    }
+    var hunted = 0
+    for file in ["hunt-a-try-it-hunt-r3-2026-11-22T16-51-40Z.json", "hunt-b-try-it-hunt-r3-2026-11-22T16-53-13Z.json"] {
+      for row in try #require(try json("eval/results/2026-11-22-iphone/\(file)") as? [[String: Any]]) {
+        let input = try #require(row["sentence"] as? String)
+        let (checked, report) = AnswerChecker.check(CheckResult(corrected: row["corrected"] as? String ?? "", mistakes: (row["mistakes"] as? [String] ?? []).map(mistake)))
+        let p = CheckPresentation(input: input, checked: checked, report: report)
+        #expect(p.isClean, "\(input): \(p.cards.map { "\($0.wrong) -> \($0.right)" })")
+        #expect(p.corrected == input)
+        hunted += 1
+      }
+    }
+    #expect(hunted == 75)
+  }
+
   @Test func rewriteGuardRules() {
     let lexicon = Lexicon.shared
     #expect(RewriteGuard.isClipped("ciné", "cinéma", lexicon: lexicon))

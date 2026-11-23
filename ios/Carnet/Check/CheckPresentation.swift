@@ -296,9 +296,15 @@ struct CheckPresentation: Equatable {
         built.unbacked.append(hunk)
         continue
       }
-      // Quote the shortest listed mistake that matches the corrected sentence; otherwise the change itself.
-      let quote = mistakes.filter(\.consistent).min { $0.span.count < $1.span.count }
-      let explanation = mistakes.map(\.explanation).first { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
+      // Quote the shortest listed mistake the corrected sentence makes here: its words at this change in
+      // the learner's sentence, its correction at this change in the corrected one. "le → la" is not
+      // quoted for "sur le mur" → "sur mur" because the sentence starts with "La". Otherwise the card
+      // shows the change itself, and the model's explanation of a change it didn't make stays off it.
+      let quotable = mistakes.filter { m in
+        m.consistent && writes(m.span, at: hunk.old, in: inputTokens) && writes(m.correction, at: hunk.new, in: correctedTokens)
+      }
+      let quote = quotable.min { $0.span.count < $1.span.count }
+      let explanation = quotable.map(\.explanation).first { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
       built.marks.append((range, right))
       let at = quote.map { Self.start(of: $0.span, in: inputTokens, near: hunk.old) } ?? hunk.old.lowerBound
       built.cards.append((range.lowerBound, Card(id: 0, wrong: quote?.span ?? wrong, right: quote?.correction ?? right, explanation: explanation, facts: facts, source: .model, at: at)))
@@ -307,6 +313,17 @@ struct CheckPresentation: Equatable {
     // A listed mistake that touches no change is one the model's own corrected sentence did not make
     // (or a span that isn't in the text). Showing it would contradict the corrected sentence, so it is left out.
     return built
+  }
+
+  /// Whether `phrase` is written in `tokens` at the change `change` covers: an occurrence that overlaps
+  /// it, or for an empty change (words deleted or added there), one that touches its place.
+  static func writes(_ phrase: String, at change: Range<Int>, in tokens: [Tokenizer.Token]) -> Bool {
+    let needle = Tokenizer.tokens(phrase).map(\.key)
+    guard !needle.isEmpty else { return false }
+    let s = start(of: phrase, in: tokens, near: change)
+    guard s >= 0, s + needle.count <= tokens.count, tokens[s ..< s + needle.count].map(\.key) == needle else { return false }
+    let r = s ..< s + needle.count
+    return change.isEmpty ? (r.contains(change.lowerBound) || r.upperBound == change.lowerBound) : r.overlaps(change)
   }
 
   /// `corrected` with the learner's own words back in place of each of `hunks` (changes between the
