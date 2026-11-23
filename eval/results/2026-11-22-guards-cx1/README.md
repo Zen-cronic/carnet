@@ -34,3 +34,7 @@ All 39 answers (raw and checked; s18 tools off is the known decoding failure) ar
 - A moved phrase is recognized only when its words come back unchanged; a phrase moved and reworded at once is judged word by word by the older rules.
 - An article deleted before an ordinary noun ("sur le mur" → "sur mur" with no fact listed) is still shown as a fix.
 - A card whose listed mistake isn't quotable still shows that mistake's dictionary-checked facts, even when the fact is a verb form the change doesn't write.
+
+## iPhone 17 Pro rerun
+
+Debug build of e360b15 on the iPhone 17 Pro (iOS 26.7.1), launched with `-autorunKillTest` on 2026-11-22 at 22:17 EST. Tools off, shown view: **19/25 caught, 0 wrong facts shown, 0 false alarms, median 3.3 s** (19/20 answered; s18 is the known decoding failure), the same as before these rules. Score: `iphone-killtest-2026-11-23T03-20-27Z.score.txt`.
