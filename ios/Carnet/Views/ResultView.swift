@@ -205,7 +205,9 @@ struct MarkedSentence: View {
       switch $0 {
       case let .text(t): t
       case let .kept(t): " \(t), kept "
-      case let .change(wrong, right): wrong.isEmpty ? " add \(right) " : " \(wrong), corrected to \(right) "
+      case let .change(wrong, right):
+        // The spaces drawn around a fix are not read out.
+        wrong.isEmpty ? " add \(right.trimmingCharacters(in: .whitespaces)) " : " \(wrong), corrected to \(right.trimmingCharacters(in: .whitespaces)) "
       }
     }.joined()
   }

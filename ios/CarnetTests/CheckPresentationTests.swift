@@ -1351,6 +1351,29 @@ struct CheckPresentationTests {
     #expect(q.cards.map { "\($0.wrong) -> \($0.right)" } == ["ancien -> ancienne"])
   }
 
+  /// A word added where nothing was is drawn with the spaces around it: "travaille pas demain", never
+  /// "pasdemain", and at the end of the sentence before its final punctuation ("comprends pas."), never
+  /// after it. An added elision joins the word after it ("à l'école").
+  @Test func anAddedWordIsDrawnWithItsSpaces() {
+    // The sentence as the marks draw it: struck words, a space, then the fix; an added word alone.
+    func drawn(_ runs: [CheckPresentation.Run]) -> String {
+      runs.map { run in
+        switch run {
+        case let .text(t), let .kept(t): t
+        case let .change(wrong, right): wrong.isEmpty ? right : "\(wrong) \(right)"
+        }
+      }.joined()
+    }
+    let p = present("Il ne travaille demain.", corrected: "Il ne travaille pas demain.")
+    #expect(p.runs == [.text("Il ne travaille "), .change(wrong: "", right: "pas "), .text("demain.")])
+    #expect(drawn(p.runs) == "Il ne travaille pas demain.")
+    let q = present("Je ne comprends.", corrected: "Je ne comprends pas.")
+    #expect(q.runs == [.text("Je ne comprends"), .change(wrong: "", right: " pas"), .text(".")])
+    #expect(drawn(q.runs) == "Je ne comprends pas.")
+    #expect(drawn(present("Je ne comprends", corrected: "Je ne comprends pas").runs) == "Je ne comprends pas")
+    #expect(drawn(present("Je vais à école.", corrected: "Je vais à l'école.").runs) == "Je vais à l'école.")
+  }
+
   /// A deletion listed with an empty correction keeps the model's explanation on its card.
   @Test func aDeletionListedWithAnEmptyCorrectionKeepsItsExplanation() {
     let p = present("Il est le professeur de maths.", corrected: "Il est professeur de maths.", [

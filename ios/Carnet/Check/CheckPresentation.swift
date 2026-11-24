@@ -170,8 +170,18 @@ struct CheckPresentation: Equatable {
       }
       // "l'heure" → "une heure": the elided word had no space after it, the replacement needs one.
       let elided = wrong.hasSuffix("'") || wrong.hasSuffix("’")
-      let needsSpace = elided && !(right.hasSuffix("'") || right.hasSuffix("’")) && edit.range.upperBound < input.endIndex && !input[edit.range.upperBound].isWhitespace
-      runs.append(.change(wrong: wrong, right: needsSpace ? right + " " : right))
+      let rightElided = right.hasSuffix("'") || right.hasSuffix("’")
+      let needsSpace = elided && !rightElided && edit.range.upperBound < input.endIndex && !input[edit.range.upperBound].isWhitespace
+      if wrong.isEmpty {
+        // A word added where nothing was: a space after it before the next word ("pas demain"), and one
+        // before it right after a word ("comprends pas."). An added elision joins the next word ("l'école").
+        let at = edit.range.lowerBound
+        let afterWord = at > input.startIndex && (input[input.index(before: at)].isLetter || input[input.index(before: at)].isNumber)
+        let beforeWord = at < input.endIndex && (input[at].isLetter || input[at].isNumber)
+        runs.append(.change(wrong: "", right: (afterWord ? " " : "") + right + (beforeWord && !rightElided ? " " : "")))
+      } else {
+        runs.append(.change(wrong: wrong, right: needsSpace ? right + " " : right))
+      }
       cursor = edit.range.upperBound
     }
     if cursor < input.endIndex { runs.append(.text(String(input[cursor...]))) }
@@ -268,7 +278,8 @@ struct CheckPresentation: Equatable {
       if let first = wrongTokens.first, let last = wrongTokens.last {
         range = first.range.lowerBound ..< last.range.upperBound
       } else {
-        let at = hunk.old.lowerBound < inputTokens.count ? inputTokens[hunk.old.lowerBound].range.lowerBound : input.endIndex
+        // Words added at the end go after the last word, before the final punctuation.
+        let at = hunk.old.lowerBound < inputTokens.count ? inputTokens[hunk.old.lowerBound].range.lowerBound : inputTokens.last?.range.upperBound ?? input.endIndex
         range = at ..< at
       }
       let touching = listed.indices.filter { k in
