@@ -1,10 +1,13 @@
+import FirebaseAILogic
 import Foundation
+import FoundationModels
 import Testing
 @testable import Carnet
 
 /// After Apple's on-device model couldn't answer a text, the Write tab offers to check it in the cloud,
 /// and sends nothing until the learner taps. These tests pin when the offer appears, that the tap uses
-/// the cloud-only route (no quiet fallback to the phone), and that the Remote Config switch turns it off.
+/// the cloud-only route (no quiet fallback to the phone), that the cloud answer has room for the text and
+/// says plainly why it stopped, and that the Remote Config switch turns the offer off.
 @Suite("Check it in the cloud instead")
 struct CloudRetryTests {
   struct Failure: Error, CustomStringConvertible {
@@ -73,5 +76,51 @@ struct CloudRetryTests {
     // No failure offered the button.
     #expect(CheckView.cloudRetryInput(failed: nil, editor: failed) == nil)
     #expect(CheckView.cloudRetryInput(failed: "", editor: "") == nil)
+  }
+
+  @Test func theCloudAnswerHasRoomForTheWholeText() {
+    // Apple's model keeps the measured 800-token cap; Gemini's budget grows with the text.
+    #expect(SentenceChecker.maxResponseTokens == 800)
+    let short = "Je prends la bus pour aller au travail."
+    let middle = String(repeating: "a", count: 3_000)
+    let long = String(repeating: "Hier soir, je suis allé au cinéma avec mes amis du bureau. ", count: 200)
+    #expect(SentenceChecker.cloudResponseTokens(for: short) == 2_048)
+    #expect(SentenceChecker.cloudResponseTokens(for: middle) == 4_024)
+    #expect(SentenceChecker.cloudResponseTokens(for: long) == 8_192)
+    for text in [short, middle, long] {
+      let onDevice = FoundationModels.GenerationOptions(sampling: .greedy, maximumResponseTokens: 800)
+      let gemini = GenerationConfig(temperature: 0, maxOutputTokens: SentenceChecker.cloudResponseTokens(for: text))
+      let options = { (route: SentenceChecker.Route) in SentenceChecker(route: route).options(retry: false, text: text).responseGenerationOptions }
+      // The on-device route is exactly as measured; the cloud routes give Gemini its own budget.
+      #expect(options(.onDeviceOnly) == onDevice.responseGenerationOptions)
+      #expect(options(.cloudOnly) == gemini.responseGenerationOptions)
+      #expect(options(.cloudFirst) == ResponseGenerationOptions.hybrid(gemini: gemini, foundationModels: onDevice))
+      #expect(options(.hybrid) == ResponseGenerationOptions.hybrid(gemini: gemini, foundationModels: onDevice))
+      #expect(options(.cloudOnly) != GenerationConfig(temperature: 0, maxOutputTokens: 800).responseGenerationOptions)
+    }
+    // The one retry samples on both halves, with the same budgets.
+    let retry = SentenceChecker(route: .cloudOnly).options(retry: true, text: short).responseGenerationOptions
+    #expect(retry == GenerationConfig(temperature: 0.4, maxOutputTokens: 2_048).responseGenerationOptions)
+  }
+
+  @Test func aCloudAnswerCutShortSaysWhy() {
+    let empty = GenerateContentResponse(candidates: [])
+    let tooLong = GenerateContentError.responseStoppedEarly(reason: .maxTokens, response: empty)
+    let unsafe = GenerateContentError.responseStoppedEarly(reason: .safety, response: empty)
+    let blocked = GenerateContentError.promptBlocked(response: GenerateContentResponse(candidates: [], promptFeedback: PromptFeedback(blockReason: .safety, safetyRatings: [])))
+    #expect(CloudFailure.stop(tooLong) == .tooLong)
+    #expect(CloudFailure.stop(unsafe) == .declined)
+    #expect(CloudFailure.stop(GenerateContentError.responseStoppedEarly(reason: .prohibitedContent, response: empty)) == .declined)
+    #expect(CloudFailure.stop(blocked) == .declined)
+    // Other stops and other errors keep their existing messages.
+    #expect(CloudFailure.stop(GenerateContentError.responseStoppedEarly(reason: .other, response: empty)) == nil)
+    #expect(CloudFailure.stop(backendError(503)) == nil)
+    #expect(CloudFailure.stop(URLError(.timedOut)) == nil)
+    for route in [SentenceChecker.Route.cloudOnly, .cloudFirst] {
+      #expect(CheckView.plainError(tooLong, route: route) == "The text is too long for one cloud check. Check a few sentences at a time.")
+      #expect(CheckView.plainError(unsafe, route: route) == "The cloud model declined to check this text. Try rewording it.")
+      #expect(CheckView.plainError(blocked, route: route) == "The cloud model declined to check this text. Try rewording it.")
+      #expect(CheckView.plainError(backendError(503), route: route) == "The cloud model was busy. Try again in a minute.")
+    }
   }
 }

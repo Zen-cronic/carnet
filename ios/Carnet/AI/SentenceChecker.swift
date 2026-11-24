@@ -68,6 +68,14 @@ struct SentenceChecker {
   /// Keeps one check inside the on-device model's 4,096-token context (greedy decoding can repeat itself).
   static let maxResponseTokens = 800
 
+  /// Gemini's output budget for one check: one token per character of the text plus 1,024 for the list
+  /// of mistakes, from 2,048 up to 8,192. Gemini has no 4,096-token context to fit, and its corrected text
+  /// repeats the whole text (about a token per three or four characters of French). The cloud check is
+  /// offered for texts too long for Apple's model, so the on-device cap of 800 would cut its answer short.
+  static func cloudResponseTokens(for text: String) -> Int {
+    min(8_192, max(2_048, text.count + 1_024))
+  }
+
   struct Outcome: Sendable {
     /// The model's answer as it came back.
     let result: CheckResult
@@ -149,12 +157,12 @@ struct SentenceChecker {
     let answer: (response: GenerativeModelSession.Response<CheckResult>, log: ToolCallLog)
     do {
       do {
-        answer = try await respond(to: text, ai: ai, model: model, options: options(retry: false))
+        answer = try await respond(to: text, ai: ai, model: model, options: options(retry: false, text: text))
       } catch where Self.isDecodingFailure(error) {
         // Greedy decoding can loop on one token until the answer no longer parses. Asking again
         // greedily would repeat the same loop, so the one retry samples (seeded, so runs repeat).
         retried = true
-        answer = try await respond(to: text, ai: ai, model: model, options: options(retry: true))
+        answer = try await respond(to: text, ai: ai, model: model, options: options(retry: true, text: text))
       }
     } catch {
       trace.failed(metrics: ["retries": retried ? 1 : 0])
@@ -189,21 +197,21 @@ struct SentenceChecker {
   /// Seed for the single retry after a decoding failure.
   static let retrySeed: UInt64 = 1
 
-  private func options(retry: Bool) -> any GenerationOptionsRepresentable {
+  /// The options for one attempt at checking `text`. Apple's model keeps its 800-token cap on every route;
+  /// Gemini gets `cloudResponseTokens(for:)`.
+  func options(retry: Bool, text: String) -> any GenerationOptionsRepresentable {
     let sampling: FoundationModels.GenerationOptions.SamplingMode = retry
       ? .random(probabilityThreshold: 0.9, seed: Self.retrySeed)
       : .greedy
     let onDevice = FoundationModels.GenerationOptions(sampling: sampling, maximumResponseTokens: Self.maxResponseTokens)
+    let gemini = GenerationConfig(temperature: retry ? 0.4 : 0, maxOutputTokens: Self.cloudResponseTokens(for: text))
     return switch route {
     case .onDeviceOnly:
       onDevice
     case .hybrid, .cloudFirst:
-      .hybrid(
-        gemini: GenerationConfig(temperature: retry ? 0.4 : 0, maxOutputTokens: Self.maxResponseTokens),
-        foundationModels: onDevice
-      )
+      .hybrid(gemini: gemini, foundationModels: onDevice)
     case .cloudOnly:
-      GenerationConfig(temperature: retry ? 0.4 : 0, maxOutputTokens: Self.maxResponseTokens)
+      gemini
     }
   }
 

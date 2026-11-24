@@ -67,6 +67,30 @@ enum CloudFailure: Equatable, Sendable {
     guard let r = text.range(of: #"http (\d{3})"#, options: .regularExpression) else { return nil }
     return Int(text[r].dropFirst(5))
   }
+
+  /// Why Gemini stopped before a complete answer, when the reason tells the learner what to do.
+  enum Stop: Equatable, Sendable {
+    /// The answer reached its output limit (finish reason `MAX_TOKENS`): the text is too long for one answer.
+    case tooLong
+    /// The prompt was blocked, or the answer was stopped as unsafe (`SAFETY`, `PROHIBITED_CONTENT`,
+    /// `BLOCKLIST`, `SPII`): the model declined the text.
+    case declined
+  }
+
+  /// Reads Firebase AI Logic's `GenerateContentError.responseStoppedEarly` and `.promptBlocked`. Nil for
+  /// every other error, and for a stop the learner can't act on (`RECITATION`, `OTHER`).
+  static func stop(_ error: any Error) -> Stop? {
+    guard let e = error as? GenerateContentError else { return nil }
+    switch e {
+    case .promptBlocked:
+      return .declined
+    case let .responseStoppedEarly(reason, _):
+      if reason == .maxTokens { return .tooLong }
+      return [FinishReason.safety, .prohibitedContent, .blocklist, .spii].contains(reason) ? .declined : nil
+    default:
+      return nil
+    }
+  }
 }
 
 /// The models a cloud job may use, in order, and the retry rule.

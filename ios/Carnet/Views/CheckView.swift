@@ -313,9 +313,15 @@ struct CheckView: View {
   /// cloud call failed, so its "not available" error there means the cloud didn't answer and this iPhone
   /// can't check offline, not that the on-device model is the problem. A cloud error that says
   /// "UNAVAILABLE" (a busy server) is read as a cloud error, never as Apple's model.
-  static func plainError(_ error: any Error, route: SentenceChecker.Route) -> String {
+  nonisolated static func plainError(_ error: any Error, route: SentenceChecker.Route) -> String {
     let text = String(describing: error)
     print("Check failed: \(text)")
+    // Gemini stopped before a complete answer: the text was too long for one answer, or it declined it.
+    switch CloudFailure.stop(error) {
+    case .tooLong?: return "The text is too long for one cloud check. Check a few sentences at a time."
+    case .declined?: return "The cloud model declined to check this text. Try rewording it."
+    case nil: break
+    }
     // What Apple's on-device model says about its own answer.
     if text.contains("exceededContextWindowSize") { return "The text is too long for the on-device model. Check one or two sentences at a time." }
     if text.contains("guardrailViolation") { return "The on-device model declined to read this text. Try rewording it." }
