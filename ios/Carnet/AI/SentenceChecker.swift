@@ -76,6 +76,13 @@ struct SentenceChecker {
     min(8_192, max(2_048, text.count + 1_024))
   }
 
+  /// How long a check waits for Gemini before it gives up, on every route that asks it. The SDK's own
+  /// default is 180 s; like every other cloud job, the check sets its own.
+  static let cloudTimeout: TimeInterval = 30
+  static var cloudRequestOptions: RequestOptions { RequestOptions(timeout: cloudTimeout) }
+  /// The one Gemini model a check can ask, with the check's own request timeout.
+  static var cloudModel: GeminiModelProvider { .geminiModel(name: cloudModelName, requestOptions: cloudRequestOptions) }
+
   struct Outcome: Sendable {
     /// The model's answer as it came back.
     let result: CheckResult
@@ -142,11 +149,11 @@ struct SentenceChecker {
     case .onDeviceOnly:
       .systemModel()
     case .hybrid:
-      .hybridModel(primary: .systemModel(), secondary: .geminiModel(name: Self.cloudModelName))
+      .hybridModel(primary: .systemModel(), secondary: Self.cloudModel)
     case .cloudFirst:
-      .hybridModel(primary: .geminiModel(name: Self.cloudModelName), secondary: .systemModel())
+      .hybridModel(primary: Self.cloudModel, secondary: .systemModel())
     case .cloudOnly:
-      .geminiModel(name: Self.cloudModelName)
+      Self.cloudModel
     }
     // One Performance Monitoring trace per check, tagged with where it actually ran (AITrace),
     // so on-device and cloud latency show up separately in the console.

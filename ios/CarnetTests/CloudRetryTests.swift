@@ -44,7 +44,7 @@ struct CloudRetryTests {
     let ios = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
     let checker = try String(contentsOf: ios.appendingPathComponent("Carnet/AI/SentenceChecker.swift"), encoding: .utf8)
     // The cloud-only route is Gemini alone, with no HybridModel around it.
-    #expect(checker.contains("case .cloudOnly:\n      .geminiModel(name: Self.cloudModelName)"))
+    #expect(checker.contains("case .cloudOnly:\n      Self.cloudModel\n"))
     let root = ios.appendingPathComponent("Carnet")
     var users: [String] = []
     let files = FileManager.default.enumerator(at: root, includingPropertiesForKeys: nil)!
@@ -91,6 +91,21 @@ struct CloudRetryTests {
     let view = try String(contentsOf: ios.appendingPathComponent("Carnet/Views/CheckView.swift"), encoding: .utf8)
     #expect(view.contains("checkingRoute = route\n    phase = .checking"))
     #expect(view.contains("Self.buttonTitle(checking: phase == .checking ? checkingRoute : nil, onDeviceReady: onDeviceReady)"))
+  }
+
+  @Test func everyGeminiCallInACheckHasItsOwnTimeout() throws {
+    // Like every other cloud job, the check sets its own timeout instead of the SDK's 180 s.
+    #expect(SentenceChecker.cloudTimeout == 30)
+    #expect(SentenceChecker.cloudRequestOptions == RequestOptions(timeout: 30))
+    #expect(SentenceChecker.cloudRequestOptions != RequestOptions())
+    // The check makes its one Gemini model in one place, with that timeout, and every cloud route uses it.
+    let ios = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+    let checker = try String(contentsOf: ios.appendingPathComponent("Carnet/AI/SentenceChecker.swift"), encoding: .utf8)
+    #expect(checker.components(separatedBy: ".geminiModel(").count == 2)
+    #expect(checker.contains("static var cloudModel: GeminiModelProvider { .geminiModel(name: cloudModelName, requestOptions: cloudRequestOptions) }"))
+    #expect(checker.contains("case .hybrid:\n      .hybridModel(primary: .systemModel(), secondary: Self.cloudModel)"))
+    #expect(checker.contains("case .cloudFirst:\n      .hybridModel(primary: Self.cloudModel, secondary: .systemModel())"))
+    #expect(checker.contains("case .cloudOnly:\n      Self.cloudModel\n"))
   }
 
   @Test func theCloudAnswerHasRoomForTheWholeText() {
