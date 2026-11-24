@@ -246,6 +246,21 @@ struct PlanTests {
     #expect(!PlanGate.bannedTopic("Marc a son vélo depuis lundi."))
   }
 
+  /// A family word in the plural or inside a compound is still a family word.
+  @Test func pluralsAndCompoundsOfFamilyWordsStayOut() {
+    for text in [
+      "Mes frères prennent le métro.", "Ses sœurs habitent à Montréal.", "Ma belle-sœur arrive demain.",
+      "Write to your brothers about the trip.", "Her sisters work downtown.", "Les neveux jouent au parc.",
+      "Mes grands-mères aiment le jardin.",
+    ] {
+      #expect(PlanGate.bannedTopic(text), "\(text)")
+    }
+    // Words that only end the same way stay allowed.
+    for text in ["Je prends le bus avec mes collègues.", "Les sons de la ville sont forts le matin.", "Il range ses papiers.", "On fait des courses lundi après-midi."] {
+      #expect(!PlanGate.bannedTopic(text), "\(text)")
+    }
+  }
+
   /// "Four" is French too (an oven), so before the possessive "son" it says nothing about family. A number
   /// word marks the family noun only before the plural "sons".
   @Test func anOvenBeforeThePossessiveIsNoFamilyWord() {

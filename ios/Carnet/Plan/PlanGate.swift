@@ -313,13 +313,20 @@ enum PlanGate {
   /// Family members, illness or death: never in a practice sentence or a task.
   static func bannedTopic(_ text: String) -> Bool {
     let words = Lexicon.normalize(text).split(whereSeparator: { !$0.isLetter && $0 != "-" }).map(String.init)
-    if words.contains(where: banned.contains) { return true }
+    if words.contains(where: { forms($0).contains(where: banned.contains) }) { return true }
     return words.indices.dropFirst().contains { i in
       guard englishSon.contains(words[i]) else { return false }
       if beforeEnglishSon.contains(words[i - 1]) { return true }
       if words[i] == "sons", beforeEnglishSons.contains(words[i - 1]) { return true }
       return i >= 2 && (words[i - 1] == "a" || words[i - 1] == "an") && englishHave.contains(words[i - 2])
     }
+  }
+
+  /// A word, the parts of a compound ("belle-sœur" → "sœur"), and each of them without a final "s" or
+  /// "x" ("frères" → "frère", "neveux" → "neveu", "sisters" → "sister").
+  private static func forms(_ word: String) -> [String] {
+    let parts = word.contains("-") ? [word] + word.split(separator: "-").map(String.init) : [word]
+    return parts.flatMap { p in p.count > 3 && (p.hasSuffix("s") || p.hasSuffix("x")) ? [p, String(p.dropLast())] : [p] }
   }
 
   // Listening and the TCF task
