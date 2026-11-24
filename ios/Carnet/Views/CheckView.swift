@@ -18,8 +18,9 @@ struct CheckView: View {
   @State private var showMistakes = false
   /// The "seen before" line for each card of the current result, from the notebook as it was before it.
   @State private var seenNotes: [Int: String] = [:]
-  /// Whether the failure panel offers to check the same text in the cloud (`offersCloudRetry`).
-  @State private var cloudRetryOffered = false
+  /// The text Apple's on-device model couldn't answer, when its failure offers to check that text in the
+  /// cloud (`offersCloudRetry`). The button shows, and sends this text, only while the editor holds it.
+  @State private var cloudRetryText: String?
   @Environment(\.dynamicTypeSize) private var typeSize
 
   static let example = "Je pense que tu as pris la bus ce matin."
@@ -63,8 +64,8 @@ struct CheckView: View {
             // The reason sits right above the Check button, which is also the retry.
             if case let .failed(message) = phase {
               FailurePanel(message: message)
-              if cloudRetryOffered {
-                cloudRetry
+              if let input = Self.cloudRetryInput(failed: cloudRetryText, editor: text) {
+                cloudRetry(input)
               }
             }
             actions
@@ -215,17 +216,18 @@ struct CheckView: View {
   }
 
   /// Offered only after Apple's on-device model couldn't answer: the same text, checked by the cloud model
-  /// of the check's cloud route, and only when the learner taps. Nothing is sent without the tap.
-  private var cloudRetry: some View {
+  /// of the check's cloud route, and only when the learner taps. Nothing is sent without the tap, and the
+  /// tap sends the text the on-device model tried (`cloudRetryInput`), never an edited one.
+  private func cloudRetry(_ input: String) -> some View {
     VStack(alignment: .leading, spacing: 6) {
       Button {
-        Task { await check(route: .cloudOnly) }
+        Task { await check(route: .cloudOnly, input: input) }
       } label: {
         Text("Check it in the cloud instead")
           .frame(maxWidth: .infinity)
       }
       .buttonStyle(OutlinePillStyle())
-      .disabled(phase == .checking || trimmed.isEmpty)
+      .disabled(phase == .checking)
       .accessibilityIdentifier("cloudRetryButton")
       Text("Sends this text to \(CloudModelConfig.checkCloudModel) through Firebase AI Logic. Nothing is sent unless you tap.")
         .font(.footnote)
@@ -262,19 +264,29 @@ struct CheckView: View {
     return onDeviceReady ? "Check" : "Check in the cloud"
   }
 
-  private func check(route: SentenceChecker.Route) async {
-    let input = trimmed
+  /// Checks `input`, or the editor's text when it is nil.
+  private func check(route: SentenceChecker.Route, input: String? = nil) async {
+    let input = input ?? trimmed
     guard !input.isEmpty else { return }
     editorFocused = false
-    cloudRetryOffered = false
+    cloudRetryText = nil
     phase = .checking
     do {
       let outcome = try await SentenceChecker(route: route, tools: .default).checkSignedIn(input)
       show(CheckedAnswer(input: input, outcome: outcome))
     } catch {
       phase = .failed(Self.plainError(error, route: route))
-      cloudRetryOffered = Self.offersCloudRetry(error, route: route, enabled: CloudModelConfig.cloudRetryEnabled)
+      cloudRetryText = Self.offersCloudRetry(error, route: route, enabled: CloudModelConfig.cloudRetryEnabled) ? input : nil
     }
+  }
+
+  /// The text "Check it in the cloud instead" sends: the text Apple's on-device model couldn't answer,
+  /// offered only while the editor still holds it (spaces around it aside). The failure messages ask the
+  /// learner to shorten or reword the text; once they do, the button goes, so a tap never sends a text
+  /// the on-device model didn't try. Putting the same text back brings the button back.
+  nonisolated static func cloudRetryInput(failed: String?, editor: String) -> String? {
+    guard let failed, !failed.isEmpty, editor.trimmingCharacters(in: .whitespacesAndNewlines) == failed else { return nil }
+    return failed
   }
 
   /// Whether a failed check offers "Check it in the cloud instead": only when Apple's on-device model ran
@@ -333,7 +345,7 @@ struct CheckView: View {
       // Renders the failure state without breaking the model, for screenshots of that state.
       if args.contains("-simulateCheckFailure") {
         phase = .failed(Self.plainError(SimulatedFailure.decodingFailure, route: .onDeviceOnly))
-        cloudRetryOffered = Self.offersCloudRetry(SimulatedFailure.decodingFailure, route: .onDeviceOnly, enabled: CloudModelConfig.cloudRetryEnabled)
+        cloudRetryText = Self.offersCloudRetry(SimulatedFailure.decodingFailure, route: .onDeviceOnly, enabled: CloudModelConfig.cloudRetryEnabled) ? trimmed : nil
         return
       }
       // Renders a dictionary correction without waiting for the model to misstate a fact: a fixed

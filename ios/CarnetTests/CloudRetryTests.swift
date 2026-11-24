@@ -47,14 +47,31 @@ struct CloudRetryTests {
     let files = FileManager.default.enumerator(at: root, includingPropertiesForKeys: nil)!
     for case let url as URL in files where url.pathExtension == "swift" {
       let text = try String(contentsOf: url, encoding: .utf8)
-      if text.contains("check(route: .cloudOnly)") { users.append(url.lastPathComponent) }
+      if text.contains("check(route: .cloudOnly") { users.append(url.lastPathComponent) }
       #expect(!text.contains("SentenceChecker(route: .cloudOnly"), "\(url.lastPathComponent) builds a cloud-only check outside the button")
     }
     #expect(users == ["CheckView.swift"])
     let view = try String(contentsOf: root.appendingPathComponent("Views/CheckView.swift"), encoding: .utf8)
     // One call site, inside the button's action; and it goes through the sign-in wait like every check.
-    #expect(view.components(separatedBy: "check(route: .cloudOnly)").count == 2)
-    #expect(view.contains("Task { await check(route: .cloudOnly) }"))
+    #expect(view.components(separatedBy: "check(route: .cloudOnly").count == 2)
+    #expect(view.contains("Task { await check(route: .cloudOnly, input: input) }"))
     #expect(view.contains("SentenceChecker(route: route, tools: .default).checkSignedIn(input)"))
+    // The button exists only for the text the on-device model failed on, and that text is what it sends.
+    #expect(view.contains("if let input = Self.cloudRetryInput(failed: cloudRetryText, editor: text) {\n                cloudRetry(input)"))
+    #expect(view.contains("cloudRetryText = Self.offersCloudRetry(error, route: route, enabled: CloudModelConfig.cloudRetryEnabled) ? input : nil"))
+  }
+
+  @Test func theButtonSendsOnlyTheTextTheOnDeviceModelTried() {
+    let failed = "Hier, j'ai allé au marché avec mes amis après le travail."
+    // The editor still holds the text that failed (spaces around it don't count): that text is sent.
+    #expect(CheckView.cloudRetryInput(failed: failed, editor: failed) == failed)
+    #expect(CheckView.cloudRetryInput(failed: failed, editor: "  \(failed)\n") == failed)
+    // The learner shortened or reworded it, as the failure message asks: no button, nothing to send.
+    #expect(CheckView.cloudRetryInput(failed: failed, editor: "Hier, j'ai allé au marché.") == nil)
+    #expect(CheckView.cloudRetryInput(failed: failed, editor: failed + " Il faisait beau.") == nil)
+    #expect(CheckView.cloudRetryInput(failed: failed, editor: "") == nil)
+    // No failure offered the button.
+    #expect(CheckView.cloudRetryInput(failed: nil, editor: failed) == nil)
+    #expect(CheckView.cloudRetryInput(failed: "", editor: "") == nil)
   }
 }
