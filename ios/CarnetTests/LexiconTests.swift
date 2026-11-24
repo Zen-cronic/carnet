@@ -35,6 +35,20 @@ struct LexiconTests {
     }
   }
 
+  @Test func savoirsFormsBelongToSavoirAlone() {
+    // Lexique files savoir's futur and conditionnel under "saurer" (to smoke herring) as well; the
+    // dictionary leaves that lemma out, so these forms have one verb.
+    for form in ["saurions", "saurons", "saurez", "sauriez", "saurais", "saurait", "sauraient"] {
+      #expect(lex.lemmas(of: form) == ["savoir"], "\(form)")
+      #expect(HeardFacts.infinitiveForForm[form] == "savoir", "\(form)")
+    }
+    #expect(lex.verbs["saurer"] == nil)
+    #expect(lex.tenses(of: "saurions", verb: "savoir") == [.conditionnel])
+    // Of two verbs that share a form, the dictionary knows which is the more frequent.
+    #expect(lex.mostFrequent(of: ["parer", "parier"]) == "parier")
+    #expect(lex.mostFrequent(of: ["taire", "tuer"]) == "tuer")
+  }
+
   @Test func pronounsAreNeverParticiples() {
     // "lui" is spelt like luire's participle and "tu" like taire's; as pronouns they are neither.
     #expect(!lex.isPastParticiple("lui"))

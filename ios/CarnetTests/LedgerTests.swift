@@ -122,6 +122,22 @@ struct LedgerTests {
     #expect(classify("arrivé", "arrivée", "Elle est arrivée.") == (.agreement, "arriver"))
   }
 
+  /// When two words share more than one lemma, the choice never rests on spelling order: of two verbs
+  /// the more frequent is meant ("parions" → "pariez" is parier's présent, not parer's imparfait), and
+  /// a participle that agrees with être belongs to its verb even when an adjective or a noun has its
+  /// spelling ("parti" → "partie" files under partir, as "arrivé" → "arrivée" files under arriver).
+  @Test func theRuleNeverRestsOnSpellingOrder() {
+    func classify(_ wrong: String, _ right: String, _ corrected: String) -> (RuleKind, String) {
+      LedgerMapping.classify(wrong: wrong, right: right, facts: [], corrected: corrected)
+    }
+    #expect(classify("saurait", "saurais", "Je saurais quoi dire.") == (.form, "savoir"))
+    #expect(classify("parions", "pariez", "Vous pariez sur le match.") == (.form, "parier"))
+    #expect(classify("parti", "partie", "Elle est partie avant moi.") == (.agreement, "partir"))
+    // A noun's plural is still left to the other rules, and an adjective is still filed as itself.
+    #expect(classify("porte", "portes", "Les portes ferment.") == (.other, "portes"))
+    #expect(classify("vieille", "vieilles", "Les vieilles maisons.") == (.agreement, "vieux"))
+  }
+
   @Test func aLaterNounDoesNotDecideAnArticleSwap() {
     // "la salle de bain" → "le salle de bain" is not a mistake about "bain".
     let (rule, lemma) = LedgerMapping.classify(wrong: "la", right: "le", facts: [], corrected: "Je range le salle de bain.")

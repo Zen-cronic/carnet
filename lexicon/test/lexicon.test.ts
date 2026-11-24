@@ -163,6 +163,47 @@ test('verbs: pronominal-only verbs take être under their bare infinitive', () =
   assert.equal(auxiliaryOf('laver'), 'avoir');
 });
 
+test('verbs: every verb has a form of its own, and verbOrder lists them most frequent first', () => {
+  // Lexique also files savoir's futur and conditionnel (saurais, saurons) under "saurer", to smoke
+  // herring; a lemma whose attested forms all belong to a more frequent verb is left out.
+  assert.equal(data.verbs.saurer, undefined);
+  assert.equal(conjugate('savoir', 'conditionnel', 'nous')?.form, 'saurions');
+  assert.deepEqual(data.verbOrder, Object.keys(data.verbs));
+  assert.equal(data.verbOrder.indexOf('parier') < data.verbOrder.indexOf('parer'), true);
+  const seen = new Set<string>();
+  for (const v of data.verbOrder) {
+    const e = data.verbs[v];
+    const attested = (['pres', 'impf', 'fut', 'cond', 'subj'] as const).flatMap((t) =>
+      e[t].filter((f: string | null, i: number) => f !== null && !e.derived?.includes(`${t}:${i}`)));
+    const forms = [...attested, ...(e.pp ? [e.pp] : [])];
+    assert.ok(forms.some((f) => !seen.has(f)), v);
+    for (const f of forms) seen.add(f);
+  }
+});
+
+test('file: no two adjective entries and no two noun entries share two forms', () => {
+  // The app ranks lemmas that share a word by frequency only among verbs; for adjectives and nouns
+  // this keeps the choice from ever falling to spelling order.
+  const shared = (entries: [string, (string | null)[]][]) => {
+    const byForm = new Map<string, string[]>();
+    for (const [lemma, forms] of entries) {
+      for (const f of new Set(forms.filter((x): x is string => x !== null))) byForm.set(f, [...(byForm.get(f) ?? []), lemma]);
+    }
+    const pairs = new Map<string, number>();
+    for (const lemmas of byForm.values()) {
+      for (let i = 0; i < lemmas.length; i++) {
+        for (let j = i + 1; j < lemmas.length; j++) {
+          const key = [lemmas[i], lemmas[j]].sort().join('/');
+          pairs.set(key, (pairs.get(key) ?? 0) + 1);
+        }
+      }
+    }
+    return [...pairs].filter(([, n]) => n >= 2).map(([k]) => k);
+  };
+  assert.deepEqual(shared(Object.entries(data.adjectives).map(([l, a]: [string, any]) => [l, [l, a.ms, a.fs, a.mp, a.fp]])), []);
+  assert.deepEqual(shared(Object.entries(data.nouns).map(([l, n]: [string, any]) => [l, [l, n.pl]])), []);
+});
+
 test('verbs: avoir verbs are not être verbs', () => {
   for (const v of ['manger', 'faire', 'prendre', 'habiter', 'travailler']) {
     assert.equal(isEtreVerb(v), false, v);

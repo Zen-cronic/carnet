@@ -205,24 +205,39 @@ enum LedgerMapping {
     // Agreement or a verb form: a word swapped for another form of the same lemma.
     for old in w where !rs.contains(old) {
       for new in r where !ws.contains(new) {
-        var shared = lexicon.lemmas(of: old).intersection(lexicon.lemmas(of: new))
-        // The participle of a verb that takes avoir agrees only with a direct object before it, so when
-        // the word is also an adjective or a noun, the change is that word's own: "parfait" → "parfaite"
-        // is the adjective, not parfaire, and "entreprise" → "entreprises" is a noun's plural, not
-        // entreprendre, left to the rules below like any other noun's.
-        let avoirParticiple = shared.filter { lexicon.auxiliary(of: $0) == "avoir" && lexicon.agreedForms(of: $0).contains(new) }
-        if !avoirParticiple.isEmpty, shared.contains(where: { lexicon.adjectives[$0] != nil || lexicon.nouns[$0] != nil }) {
-          shared.subtract(avoirParticiple)
-          guard let adjective = shared.sorted().first(where: { lexicon.adjectives[$0] != nil }) else { continue }
-          return (.agreement, adjective)
-        }
-        guard let lemma = shared.sorted().first else { continue }
-        if lexicon.isPastParticiple(new) || lexicon.adjectiveForms(of: new) != nil { return (.agreement, lemma) }
-        if lexicon.auxiliary(of: lemma) != nil { return (.form, lemma) }
+        let shared = lexicon.lemmas(of: old).intersection(lexicon.lemmas(of: new))
+        if let rule = sharedLemmaRule(new: new, shared: shared, lexicon: lexicon) { return rule }
       }
     }
     let subject = right.isEmpty ? wrong : right
     return (.other, Lexicon.normalize(subject))
+  }
+
+  /// The rule for a word swapped for another form of a lemma, read from the lemmas both words share.
+  /// When several share them, the choice never rests on spelling order:
+  /// - a participle that agrees with être is its verb's agreement ("arrivé" → "arrivée": arriver);
+  /// - then an adjective's form is its agreement ("parfait" → "parfaite": the participle of parfaire,
+  ///   which takes avoir, agrees only with a direct object before it);
+  /// - then a noun's plural is left to the other rules, like any noun's ("entreprise" → "entreprises",
+  ///   not entreprendre);
+  /// - then the more frequent verb is meant ("parions" → "pariez" is parier, not parer): its participle
+  ///   is agreement, any other of its forms a verb form.
+  /// No two adjective entries or two noun entries share two forms, so only verbs are ever ranked.
+  static func sharedLemmaRule(new: String, shared: Set<String>, lexicon: Lexicon) -> (RuleKind, String)? {
+    let verbs = shared.filter { lexicon.verbs[$0] != nil }
+    let agreesWithEtre = verbs.filter { lexicon.auxiliary(of: $0) != "avoir" && lexicon.agreedForms(of: $0).contains(new) }
+    if let verb = lexicon.mostFrequent(of: agreesWithEtre) { return (.agreement, verb) }
+    let adjectives = shared.filter { lemma in
+      guard let a = lexicon.adjectives[lemma] else { return false }
+      return [a.ms, a.fs, a.mp, a.fp].contains { $0.map(Lexicon.formKey) == new }
+    }
+    if let adjective = adjectives.min() { return (.agreement, adjective) }
+    // A lemma can be a noun and a verb ("le savoir"): only the noun's own singular or plural counts.
+    if shared.contains(where: { lemma in
+      lexicon.nouns[lemma].map { Lexicon.formKey(lemma) == new || $0.pl.map(Lexicon.formKey) == new } ?? false
+    }) { return nil }
+    guard let verb = lexicon.mostFrequent(of: verbs) else { return nil }
+    return (lexicon.agreedForms(of: verb).contains(new) ? .agreement : .form, verb)
   }
 
   /// Reads back a fact sentence: "bus is masculine", "arriver takes être in the passé composé",

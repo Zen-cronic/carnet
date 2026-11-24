@@ -138,6 +138,21 @@ struct AnswerCheckerTests {
     #expect(!q.cards.flatMap(\.facts).contains { $0.text.contains("luire") }, "\(q.cards.map(\.facts))")
   }
 
+  /// Savoir's conditionnel and futur are read as savoir's: after "si" with a présent, "saurions" →
+  /// "saurons" (conditionnel to futur) is the tense the sentence calls for and stays; and "saurais"
+  /// is no imparfait, so it doesn't make "sais" → "savais" look called for.
+  @Test func savoirsTensesAreReadAsSavoirs() {
+    let p = screen("Si elle répond, nous saurions la vérité.", corrected: "Si elle répond, nous saurons la vérité.", [
+      Mistake(span: "saurions", type: "form", facts: [], correction: "saurons", explanation: ""),
+    ])
+    #expect(p.corrected == "Si elle répond, nous saurons la vérité.")
+    #expect(cards(p) == ["saurions -> saurons"])
+
+    let q = screen("Je sais que tu saurais la réparer.", corrected: "Je savais que tu saurais la réparer.", [])
+    #expect(q.corrected == "Je sais que tu saurais la réparer.")
+    #expect(q.isClean)
+  }
+
   /// The check reads "quelqu'un" as "quelqu'" and "un"; both are known words, so a fix that writes it
   /// stays.
   @Test func aFixToQuelquUnStays() {

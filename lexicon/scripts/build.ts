@@ -57,6 +57,14 @@ const PRONOMINAL_ONLY = [
 // "acharner les chiens"): either auxiliary can be right.
 const PRONOMINAL_OR_TRANSITIVE = ['acharner', 'balader', 'débrouiller'];
 
+// Lemmas Lexique files another verb's forms under. "saurer" (to smoke herring)
+// has no attested form of its own: Lexique gives it savoir's futur and
+// conditionnel (saurais, saurons, sauriez), so it would claim seven of
+// savoir's forms. Left out before the frequency cut, like EXCLUDED_NOUNS; the
+// build stops if a selected verb has no attested form of its own, so another
+// such lemma has to be decided here by hand.
+const EXCLUDED_VERBS = new Set(['saurer']);
+
 // Past participles that Lexique files under another lemma ("plu" is listed
 // only under pleuvoir, "éclos" only as an adjective).
 const PARTICIPLE_OVERRIDES: Record<string, string> = {
@@ -370,7 +378,7 @@ function buildAdjectives(rows: Row[]) {
 }
 
 function buildVerbs(rows: Row[]) {
-  const verbRows = rows.filter((r) => (r.cgram === 'VER' || r.cgram === 'AUX') && isWord(r.lemme));
+  const verbRows = rows.filter((r) => (r.cgram === 'VER' || r.cgram === 'AUX') && isWord(r.lemme) && !EXCLUDED_VERBS.has(r.lemme));
   const byLemma = groupBy(verbRows, (r) => r.lemme);
   const etre = new Set([...ETRE_ONLY, ...PRONOMINAL_ONLY]);
   const both = new Set([...ETRE_OR_AVOIR, ...PRONOMINAL_OR_TRANSITIVE]);
@@ -459,7 +467,22 @@ function buildVerbs(rows: Row[]) {
     verbs[lemma] = verb;
   }
   const etreVerbs = [...etre, ...both].filter((v) => v in verbs).sort((a, b) => a.localeCompare(b, 'fr'));
-  return { verbs, etreVerbs, missing };
+  // The verbs most frequent first, the order they were built in, so code that has to choose between
+  // two verbs sharing a form can take the more frequent one.
+  const verbOrder = Object.keys(verbs);
+  // A verb whose attested forms (cells read from the corpus, and its participle) all belong to a more
+  // frequent verb is a Lexique filing error like saurer.
+  const seen = new Set<string>();
+  const shadowed: string[] = [];
+  for (const v of verbOrder) {
+    const e = verbs[v];
+    const forms = (['pres', 'impf', 'fut', 'cond', 'subj'] as const)
+      .flatMap((t) => e[t].filter((f, i): f is string => f !== null && !e.derived?.includes(`${t}:${i}`)));
+    if (e.pp) forms.push(e.pp);
+    if (!forms.some((f) => !seen.has(f))) shadowed.push(v);
+    for (const f of forms) seen.add(f);
+  }
+  return { verbs, etreVerbs, verbOrder, missing, shadowed };
 }
 
 // Nouns that Lexique tags more often as an adjective or determiner (ADJ, ADJ:ind, ADJ:pos, ADJ:num...)
@@ -486,6 +509,7 @@ function serialise(data: {
   adjectives: Record<string, Adjective>;
   verbs: Record<string, Verb>;
   etreVerbs: string[];
+  verbOrder: string[];
   modifiers: string[];
 }): string {
   const section = (obj: Record<string, unknown>) =>
@@ -496,6 +520,7 @@ function serialise(data: {
     '"adjectives":' + section(data.adjectives) + ',\n' +
     '"verbs":' + section(data.verbs) + ',\n' +
     '"etreVerbs":' + JSON.stringify(data.etreVerbs) + ',\n' +
+    '"verbOrder":' + JSON.stringify(data.verbOrder) + ',\n' +
     '"modifiers":' + JSON.stringify(data.modifiers) + '\n}\n';
 }
 
@@ -507,13 +532,19 @@ function main() {
 
   const { nouns, unresolved } = buildNouns(rows);
   const adjectives = buildAdjectives(rows);
-  const { verbs, etreVerbs, missing } = buildVerbs(rows);
+  const { verbs, etreVerbs, verbOrder, missing, shadowed } = buildVerbs(rows);
   const modifiers = buildModifiers(rows, nouns);
 
   if (unresolved.length) {
     // Every selected noun needs a reviewed gender; add these to noun-genders.ts.
     console.error(`Nouns with no gender in Lexique and no reviewed override (${unresolved.length}):`);
     console.error(unresolved.join(' '));
+    process.exit(1);
+  }
+  if (shadowed.length) {
+    // Every selected verb needs a form of its own; check these and add them to EXCLUDED_VERBS.
+    console.error(`Verbs whose attested forms all belong to a more frequent verb (${shadowed.length}):`);
+    console.error(shadowed.join(' '));
     process.exit(1);
   }
   if (missing.length) console.error(`Listed verbs not found in Lexique, skipped: ${missing.join(', ')}`);
@@ -544,7 +575,7 @@ function main() {
       modifiers: modifiers.length,
     },
   };
-  const text = serialise({ meta, nouns, adjectives, verbs, etreVerbs, modifiers });
+  const text = serialise({ meta, nouns, adjectives, verbs, etreVerbs, verbOrder, modifiers });
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, text);
   console.log(`Wrote ${out} (${Buffer.byteLength(text)} bytes)`);

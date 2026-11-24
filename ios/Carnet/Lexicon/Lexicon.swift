@@ -30,6 +30,8 @@ final class Lexicon: Sendable {
     let adjectives: [String: Adjective]?
     let verbs: [String: Verb]
     let etreVerbs: [String]
+    /// The verbs, most frequent first (Lexique lemma frequency in films and books).
+    let verbOrder: [String]?
     let modifiers: [String]?
   }
 
@@ -85,6 +87,8 @@ final class Lexicon: Sendable {
   private let formToLemmas: [String: Set<String>]
   /// Every adjective form and agreed past participle to the agreements it carries ("froide" → fs).
   private let formToAgreements: [String: Set<Agreement>]
+  /// Each verb's place in the frequency order, 0 for the most frequent.
+  private let verbRanks: [String: Int]
 
   static let shared: Lexicon = {
     guard let url = Bundle.main.url(forResource: "lexicon-fr", withExtension: "json") else {
@@ -104,6 +108,7 @@ final class Lexicon: Sendable {
     verbs = file.verbs
     etreVerbs = Set(file.etreVerbs)
     modifiers = Set(file.modifiers ?? [])
+    verbRanks = Dictionary((file.verbOrder ?? []).enumerated().map { ($1, $0) }, uniquingKeysWith: { first, _ in first })
     var plurals: [String: String] = [:]
     for (lemma, noun) in file.nouns {
       if let pl = noun.pl, pl != lemma, plurals[pl] == nil { plurals[pl] = lemma }
@@ -332,6 +337,15 @@ final class Lexicon: Sendable {
     if v.hasPrefix("se ") { return (String(v.dropFirst(3)), true) }
     if v.hasPrefix("s'") { return (String(v.dropFirst(2)), true) }
     return (v, false)
+  }
+
+  /// The most frequent of these verbs ("parions" is a form of parer and of parier: parier). A verb the
+  /// frequency order doesn't list comes after the ones it does.
+  func mostFrequent(of candidates: some Collection<String>) -> String? {
+    candidates.min { a, b in
+      let (ra, rb) = (verbRanks[a] ?? Int.max, verbRanks[b] ?? Int.max)
+      return ra != rb ? ra < rb : a < b
+    }
   }
 
   /// "être", "avoir" or "both" (verbs like passer or sortir that take avoir when they have an object).
