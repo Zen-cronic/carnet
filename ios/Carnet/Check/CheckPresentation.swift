@@ -6,12 +6,14 @@ import Foundation
 /// and adds a card for any change in the corrected sentence that no mistake explains. Changes the
 /// dictionary shows to be wrong are left out, and the learner's own words stay in the corrected
 /// sentence there: a word the dictionary doesn't know written over one it does ("problème" →
-/// "probléme"), an accent change to a form it doesn't know, a change of meaning the dictionary can't
-/// explain as grammar (see `RewriteGuard`), and an adjective or participle moved out of the agreement
-/// the sentence already had. A change whose own fact the dictionary corrected, when the correction
-/// shows the learner's words were right ("la salle" → "le salle", "salle is masculine"; the dictionary
-/// says feminine), is not a fix either: the learner's words stay, and it is shown as an `Upheld` item
-/// instead of a card. Pure data: no SwiftUI, so tests can build it from a hand-written answer.
+/// "probléme") or over another unlisted word, an accent change to a form it doesn't know, a change of
+/// meaning the dictionary can't explain as grammar (see `RewriteGuard`: a different word, a tense the
+/// sentence doesn't call for, an added word that carries meaning), and an adjective or participle moved
+/// out of the agreement the sentence already had. A change whose own fact the dictionary corrected,
+/// when the correction shows the learner's words were right ("la salle" → "le salle", "salle is
+/// masculine"; the dictionary says feminine), is not a fix either: the learner's words stay, and it is
+/// shown as an `Upheld` item instead of a card. Pure data: no SwiftUI, so tests can build it from a
+/// hand-written answer.
 struct CheckPresentation: Equatable {
   /// A run of the learner's text: unchanged, or a marked change with the words that replace it.
   enum Run: Equatable {
@@ -550,7 +552,9 @@ struct CheckPresentation: Equatable {
   }
 
   /// The corrected sentence with the learner's words put back wherever the model wrote a word the
-  /// dictionary doesn't know over one it does, or changed only an accent to a form it doesn't know.
+  /// dictionary doesn't know: over one it does ("problème" → "probléme"), or over another word it
+  /// doesn't know either ("fêté" → "célébré" when neither verb is listed). The dictionary can stand
+  /// behind neither change, so the learner's words stay.
   static func keepingKnownWords(input: String, inputTokens: [Tokenizer.Token], corrected: String, lexicon: Lexicon) -> String {
     let correctedTokens = Tokenizer.tokens(corrected)
     var edits: [(range: Range<String.Index>, with: String)] = []
@@ -560,9 +564,9 @@ struct CheckPresentation: Equatable {
       if wrong.count == right.count {
         // Word for word ("la problème" → "le probléme"): keep the fixes, put back the unknown words.
         for (w, r) in zip(wrong, right) where w.key != r.key && !lexicon.knows(r.key) {
-          if lexicon.knows(w.key) || isAccentOnly(w.key, r.key) { edits.append((r.range, w.text)) }
+          edits.append((r.range, w.text))
         }
-      } else if wrong.allSatisfy({ lexicon.knows($0.key) }), right.contains(where: { !lexicon.knows($0.key) }),
+      } else if right.contains(where: { r in !lexicon.knows(r.key) && !wrong.contains { $0.key == r.key } }),
                 let first = right.first, let last = right.last {
         edits.append((first.range.lowerBound ..< last.range.upperBound, Tokenizer.text(of: wrong, in: input)))
       }
@@ -625,7 +629,10 @@ struct CheckPresentation: Equatable {
         text = Tokenizer.text(of: Array(inputTokens[hunk.old]), in: input)
       }
       let right = Array(correctedTokens[hunk.new])
-      if let first = right.first, let last = right.last {
+      if !right.isEmpty, text.isEmpty {
+        // Words the model only added go, with the space before them ("allé ét chez" → "allé chez").
+        edits.append((removal(of: hunk.new, in: correctedTokens, text: corrected), ""))
+      } else if let first = right.first, let last = right.last {
         edits.append((first.range.lowerBound ..< last.range.upperBound, text))
       } else if !text.isEmpty {
         // Words the model deleted go back in front of the word that followed them, unless the model
@@ -911,14 +918,21 @@ enum RewriteGuard {
   /// - a past participle after avoir or être swapped for a form that differs only in its accents and is
   ///   no participle ("je suis rentré" → "je suis rentre", "sommes arrivés" → "sommes arrives"): the
   ///   learner's passé composé was right, and the change makes it another tense.
+  /// - a verb form swapped for another tense or mood of the same verb that the sentence doesn't call
+  ///   for (`changesTense`: "ouvre" → "ouvrira", "sont partis" → "étaient partis");
+  /// - "the" added between "à" or "de" and a number ("à trois entreprises" → "aux trois entreprises");
+  /// - "en" before a bare noun rewritten as "dans" or "sur" with an article ("en boîte" → "dans une boîte");
+  /// - a word added where nothing was that is not a small grammar word, or that the dictionary doesn't
+  ///   know ("salle douze" → "salle numéro douze", "allé ét chez").
   /// Articles, prepositions, pronouns and the forms of avoir and être are otherwise grammar, so swapping
-  /// them is a fix ("la" → "le", "a" → "est", "il à fini" → "il a fini"). So is another form of the same
-  /// word ("allé" → "allée"), a word added where nothing was, and a respelling of a word the dictionary
-  /// doesn't know.
+  /// them is a fix ("la" → "le", "a" → "est", "il à fini" → "il a fini"), and so is adding one where it
+  /// was missing ("à école" → "à l'école", "ne mange" → "ne mange pas"). So is another form of the same
+  /// word in the same tense ("allé" → "allée", "ils parle" → "ils parlent"), and a respelling of a word
+  /// the dictionary doesn't know into one it does.
   static func changesMeaning(_ piece: Piece, inputTokens: [Tokenizer.Token], correctedTokens: [Tokenizer.Token], lexicon: Lexicon) -> Bool {
     let w = inputTokens[piece.old].map(\.key)
     let r = correctedTokens[piece.new].map(\.key)
-    if w.isEmpty { return false }
+    if w.isEmpty { return r.contains { !lexicon.knows($0) || !isGrammarWord($0, lexicon: lexicon) } }
     if r.isEmpty {
       if piece.old.contains(where: { dropsTimeArticle(at: $0, inputTokens: inputTokens) }) { return true }
       return piece.old.contains { i in
@@ -929,10 +943,13 @@ enum RewriteGuard {
       }
     }
     if addsPossessive(piece, inputTokens: inputTokens, correctedTokens: correctedTokens, lexicon: lexicon) { return true }
+    if addsArticleBeforeNumber(piece, inputTokens: inputTokens, correctedTokens: correctedTokens) { return true }
+    if rewritesEn(piece, inputTokens: inputTokens, correctedTokens: correctedTokens) { return true }
     if w.count == 1, r.count == 1 {
       if takesOutNegation(piece, inputTokens: inputTokens, correctedTokens: correctedTokens, lexicon: lexicon) { return true }
       if opposites.contains(where: { $0 == [w[0], r[0]] || $0 == [r[0], w[0]] }) { return true }
       if dropsParticipleAccent(piece, inputTokens: inputTokens, correctedTokens: correctedTokens, lexicon: lexicon) { return true }
+      if changesTense(piece, inputTokens: inputTokens, correctedTokens: correctedTokens, lexicon: lexicon) { return true }
     }
     let wl = w.map { lemmaKeys($0, lexicon: lexicon) }
     let rl = r.map { lemmaKeys($0, lexicon: lexicon) }
@@ -951,7 +968,7 @@ enum RewriteGuard {
     let unknown = w.filter { !lexicon.knows($0) }
     // One lower-case word the dictionary doesn't know, replaced by one it does, is a fix of a word that
     // doesn't exist ("lisé" → "lu"); a capitalised one may be a name, so it only counts when respelt.
-    let fixesANonWord = w.count == 1 && r.count == 1 && unknown.count == 1
+    let fixesANonWord = w.count == 1 && r.count == 1 && unknown.count == 1 && lexicon.knows(r[0])
       && inputTokens[piece.old.lowerBound].text.first.map { !$0.isUppercase } == true
     let drops = zip(w, wl).contains { word, lemmas in
       guard !isGrammarWord(word, lexicon: lexicon), lemmas.isDisjoint(with: allR) else { return false }
@@ -974,6 +991,92 @@ enum RewriteGuard {
           !Set(w).isDisjoint(with: articles.union(contractedArticles)) else { return false }
     let following = Array(correctedTokens[piece.new.upperBound...].prefix(3)).map(\.key)
     return DiffExplainer.explain(wrong: w, right: r, following: following, lexicon: lexicon) == nil
+  }
+
+  /// Whether a part puts "the" between a bare "à" or "de" and a number: "à trois entreprises" → "aux
+  /// trois entreprises", "de deux amis" → "des deux amis". Three companies become the three companies,
+  /// which the learner didn't say. "À le parc" → "au parc" keeps its article and stays a fix.
+  static func addsArticleBeforeNumber(_ piece: Piece, inputTokens: [Tokenizer.Token], correctedTokens: [Tokenizer.Token]) -> Bool {
+    let w = inputTokens[piece.old].map(\.key), r = correctedTokens[piece.new].map(\.key)
+    guard w.count == 1, ["à", "de", "d'"].contains(w[0]) else { return false }
+    let addsThe = (r.count == 1 && ["au", "aux", "du", "des"].contains(r[0]))
+      || (r.count == 2 && r[0] == w[0] && ["le", "la", "l'", "les"].contains(r[1]))
+    guard addsThe, piece.new.upperBound < correctedTokens.count else { return false }
+    return isNumber(correctedTokens[piece.new.upperBound].key)
+  }
+
+  /// A number written in figures or in words ("12", "trois", "dix-neuf"); "un" and "une" are left out,
+  /// since they are articles too.
+  static func isNumber(_ word: String) -> Bool {
+    if word.contains(where: \.isNumber) { return true }
+    return word.split(separator: "-").first.map { numberWords.contains(String($0)) } ?? false
+  }
+
+  /// Whether a part rewrites "en" before a noun with no article as "dans" or "sur" with one: "en boîte de
+  /// nuit" → "dans une boîte de nuit", "en terrasse" → "sur la terrasse". "En" takes no article, so the
+  /// learner wrote a set phrase and the rewrite says something else. "En le magasin" → "dans le magasin"
+  /// keeps the learner's article and stays a fix, and so does "en Canada" → "au Canada".
+  static func rewritesEn(_ piece: Piece, inputTokens: [Tokenizer.Token], correctedTokens: [Tokenizer.Token]) -> Bool {
+    let w = inputTokens[piece.old].map(\.key), r = correctedTokens[piece.new].map(\.key)
+    guard w == ["en"], r.count >= 2, ["dans", "sur"].contains(r[0]),
+          r.dropFirst().contains(where: { articles.contains($0) }) else { return false }
+    let next = piece.old.upperBound < inputTokens.count ? inputTokens[piece.old.upperBound].key : ""
+    return !articles.contains(next) && !contractedArticles.contains(next)
+  }
+
+  /// Whether a one-word part swaps a verb form for another tense or mood of the same verb when nothing in
+  /// the sentence calls for it: "la piscine ouvre lundi" → "ouvrira", "ils sont partis" → "étaient
+  /// partis". The learner's tense was a choice the dictionary can't fault. A change the sentence does
+  /// call for stays a fix:
+  /// - the subjonctif after "que" ("il faut que tu fais" → "fasses"), or the indicative there;
+  /// - the conditionnel or the futur in a sentence with "si" ("si j'avais le temps, je lirai" → "lirais");
+  /// - the imparfait or the présent right after "si" ("si j'aurais su" → "si j'avais su");
+  /// - the imparfait for a présent beside another verb in the imparfait ("quand j'étais petite, je vais"
+  ///   → "j'allais"). Not for an auxiliary: a passé composé beside an imparfait is plain French
+  ///   ("il pleuvait quand nous sommes sortis"), and "étions sortis" says something else.
+  /// Another person or number in the same tense is agreement, not a tense change ("ils parle" → "parlent").
+  static func changesTense(_ piece: Piece, inputTokens: [Tokenizer.Token], correctedTokens: [Tokenizer.Token], lexicon: Lexicon) -> Bool {
+    guard piece.old.count == 1, piece.new.count == 1 else { return false }
+    let w = inputTokens[piece.old.lowerBound].key, r = correctedTokens[piece.new.lowerBound].key
+    guard w != r else { return false }
+    let at = piece.new.lowerBound
+    let keys = correctedTokens.map(\.key)
+    for verb in lexicon.lemmas(of: w).intersection(lexicon.lemmas(of: r)).sorted() where lexicon.verbs[verb] != nil {
+      let had = lexicon.tenses(of: w, verb: verb), now = lexicon.tenses(of: r, verb: verb)
+      guard !had.isEmpty, !now.isEmpty, had.isDisjoint(with: now) else { continue }
+      let auxiliary = ["être", "avoir"].contains(verb) && participleFollows(at, tokens: correctedTokens, lexicon: lexicon)
+      return !tenseCalledFor(now, had: had, at: at, keys: keys, auxiliary: auxiliary, lexicon: lexicon)
+    }
+    return false
+  }
+
+  /// Whether the sentence calls for the new tense (`changesTense`).
+  static func tenseCalledFor(_ now: Set<Lexicon.Tense>, had: Set<Lexicon.Tense>, at: Int, keys: [String], auxiliary: Bool, lexicon: Lexicon) -> Bool {
+    let que = keys[..<at].contains { $0 == "que" || $0 == "qu'" }
+    let si = keys.indices.contains { isSi(at: $0, keys: keys) }
+    let rightAfterSi = (max(0, at - 3) ..< at).contains { isSi(at: $0, keys: keys) }
+    if que, now.contains(.subjonctif) || now.contains(.present) { return true }
+    if si, now.contains(.conditionnel) || now.contains(.futur) { return true }
+    if rightAfterSi, now.contains(.imparfait) || now.contains(.present) { return true }
+    if !auxiliary, now.contains(.imparfait), had.contains(.present) {
+      return keys.indices.contains { i in
+        i != at && lexicon.lemmas(of: keys[i]).contains { lexicon.tenses(of: keys[i], verb: $0).contains(.imparfait) }
+      }
+    }
+    return false
+  }
+
+  /// "si" as "if" ("si j'avais"), and "s'" before "il" or "ils" ("s'il pleut").
+  private static func isSi(at i: Int, keys: [String]) -> Bool {
+    keys[i] == "si" || (keys[i] == "s'" && i + 1 < keys.count && ["il", "ils"].contains(keys[i + 1]))
+  }
+
+  /// Whether a past participle follows the word at `index`, with only adverbs or a negation between:
+  /// the word is then an auxiliary ("sont venus", "n'avait pas fini").
+  static func participleFollows(_ index: Int, tokens: [Tokenizer.Token], lexicon: Lexicon) -> Bool {
+    var j = index + 1
+    while j < tokens.count, adverbs.contains(tokens[j].key) || negationMarkers.contains(tokens[j].key) { j += 1 }
+    return j < tokens.count && lexicon.isPastParticiple(tokens[j].key)
   }
 
   /// Whether the word at `i` is an article the learner wrote right before a day or a time of day, in
@@ -1157,6 +1260,10 @@ enum RewriteGuard {
     ["devant", "derrière"], ["avec", "sans"], ["sur", "sous"], ["ici", "là-bas"], ["près", "loin"],
   ]
   private static let articles: Set<String> = ["le", "la", "l'", "les", "un", "une", "des"]
+  private static let numberWords: Set<String> = [
+    "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze", "treize",
+    "quatorze", "quinze", "seize", "vingt", "trente", "quarante", "cinquante", "soixante", "cent", "mille",
+  ]
   /// Days and times of day, with their gender: after "le", "la" or "les" they say "every" or "in the".
   private static let timeNouns: [String: String] = [
     "lundi": "m", "mardi": "m", "mercredi": "m", "jeudi": "m", "vendredi": "m", "samedi": "m", "dimanche": "m",

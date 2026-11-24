@@ -109,13 +109,15 @@ struct CheckPresentationTests {
   }
 
   @Test func marksAChangeTheDictionaryCannotExplainAsFixedWithoutExplanation() {
-    let p = present([], corrected: "Hier, j'ai entré dans la grande garage.")
+    let p = present([], corrected: "Hier, j'ai entré à la garage.")
     let card = p.cards.first
     #expect(card?.source == .diff)
-    #expect(card?.wrong == "")
-    #expect(card?.right == "grande")
+    #expect(card?.wrong == "dans")
+    #expect(card?.right == "à")
     #expect(card?.facts.isEmpty == true)
     #expect(card?.explanation == nil)
+    // An added word that carries meaning is no fix at all: the learner's sentence stays.
+    #expect(present([], corrected: "Hier, j'ai entré dans la grande garage.").isClean)
   }
 
   @Test func hidesCorrectionsThatRepeatTheOriginal() {
@@ -597,8 +599,10 @@ struct CheckPresentationTests {
 
   /// The kill-test answers from the iPhone (2026-11-22) give the same screen on today's rules: the guards
   /// above remove no planted-error fix and add no card. Raw model answers in, the export's shown view out.
-  /// One screen changes, on purpose: tools off, s15's "regardé une" → "regarde un" was half wrong (the
-  /// learner's participle after "avons" was right), so only "une" → "un" is shown now.
+  /// Two screens change, on purpose: tools off, s15's "regardé une" → "regarde un" was half wrong (the
+  /// learner's participle after "avons" was right), so only "une" → "un" is shown now; and tools on,
+  /// s18 (a correct sentence) no longer shows "je suis" → "j'étais": that turned a passé composé into a
+  /// plus-que-parfait nothing in the sentence calls for, so it was a false alarm.
   @Test func theKillTestScreenIsUnchangedByTheGuards() throws {
     let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
     let url = root.appendingPathComponent("eval/results/2026-11-22-iphone/killtest-2026-11-22T16-46-57Z.json")
@@ -627,6 +631,10 @@ struct CheckPresentationTests {
           #expect(cards == ["regardé une -> regarde un"])
           (corrected, cards) = ("Hier soir, nous avons regardé un film à la maison.", ["une -> un"])
         }
+        if run["mode"] as? String == "tools_on", id == "s18" {
+          #expect(cards == ["je suis -> j'étais"])
+          (corrected, cards) = (texts[id], [])
+        }
         #expect(p.corrected == corrected, "\(run["mode"] ?? "") \(id)")
         #expect(p.cards.map { "\($0.wrong) -> \($0.right)" } == cards, "\(run["mode"] ?? "") \(id)")
         compared += 1
@@ -637,7 +645,9 @@ struct CheckPresentationTests {
 
   /// The latest iPhone kill test (2026-11-23, the build with today's check rules, the run the README quotes:
   /// 19/25 caught, 0 wrong facts shown, 0 false alarms with tools off) gives the very same screen on the
-  /// current rules, sentence by sentence, so the measured numbers still hold.
+  /// current rules, sentence by sentence, so the measured numbers still hold. One screen changes, tools
+  /// on only: s18, a correct sentence, no longer shows the tense change "je suis" → "j'étais" (a false
+  /// alarm), so tools on shows 1 false alarm instead of 2.
   @Test func theLatestIPhoneKillTestScreenIsUnchanged() throws {
     let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
     let url = root.appendingPathComponent("eval/results/2026-11-22-guards-cx1/iphone-killtest-2026-11-23T03-20-27Z.json")
@@ -652,13 +662,49 @@ struct CheckPresentationTests {
         let raw = CheckResult(corrected: output["corrected"] as? String ?? "", mistakes: recordedMistakes(output))
         let (checked, report) = AnswerChecker.check(raw)
         let p = CheckPresentation(input: try #require(texts[id]), checked: checked, report: report)
-        let cards = (shown["errors"] as? [[String: Any]] ?? []).map { "\($0["span"] ?? "") -> \($0["correction"] ?? "")" }
-        #expect(p.corrected == shown["corrected"] as? String, "\(run["mode"] ?? "") \(id)")
+        var cards = (shown["errors"] as? [[String: Any]] ?? []).map { "\($0["span"] ?? "") -> \($0["correction"] ?? "")" }
+        var corrected = shown["corrected"] as? String
+        if run["mode"] as? String == "tools_on", id == "s18" {
+          #expect(cards == ["je suis -> j'étais"])
+          (corrected, cards) = (texts[id], [])
+        }
+        #expect(p.corrected == corrected, "\(run["mode"] ?? "") \(id)")
         #expect(p.cards.map { "\($0.wrong) -> \($0.right)" } == cards, "\(run["mode"] ?? "") \(id)")
         compared += 1
       }
     }
     #expect(compared == 39)
+  }
+
+  /// The latest iPhone kill test with each "shown" view rebuilt on the current rules, written to the path
+  /// in `CARNET_REPLAY_OUT` when it is set, so `eval/scripts/score.ts` can score the rules on the same
+  /// recorded answers. No model calls.
+  @Test func theLatestIPhoneKillTestCanBeScoredOnTheCurrentRules() throws {
+    let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+    let url = root.appendingPathComponent("eval/results/2026-11-22-guards-cx1/iphone-killtest-2026-11-23T03-20-27Z.json")
+    var export = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+    let sentences = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: root.appendingPathComponent("eval/killtest/sentences.json"))) as? [String: Any])
+    let texts = Dictionary(uniqueKeysWithValues: try #require(sentences["sentences"] as? [[String: Any]]).map { ($0["id"] as! String, $0["text"] as! String) })
+    var runs: [[String: Any]] = []
+    for var run in try #require(export["runs"] as? [[String: Any]]) {
+      var items: [[String: Any]] = []
+      for var item in try #require(run["items"] as? [[String: Any]]) {
+        if let output = item["output"] as? [String: Any], item["shown"] != nil {
+          let raw = CheckResult(corrected: output["corrected"] as? String ?? "", mistakes: recordedMistakes(output))
+          let (checked, report) = AnswerChecker.check(raw)
+          let p = CheckPresentation(input: try #require(texts[item["id"] as! String]), checked: checked, report: report)
+          item["shown"] = try JSONSerialization.jsonObject(with: JSONEncoder().encode(ExportOutput(p)))
+        }
+        items.append(item)
+      }
+      run["items"] = items
+      runs.append(run)
+    }
+    export["runs"] = runs
+    #expect(runs.count == 2)
+    if let out = ProcessInfo.processInfo.environment["CARNET_REPLAY_OUT"] {
+      try JSONSerialization.data(withJSONObject: export, options: [.prettyPrinted, .sortedKeys]).write(to: URL(fileURLWithPath: out))
+    }
   }
 
   private func recordedMistakes(_ out: [String: Any]) -> [Mistake] {
@@ -824,26 +870,14 @@ struct CheckPresentationTests {
         cards += p.cards.count
       }
     }
-    #expect(cards == 43)
+    // 43 on the rules of 2026-11-23; s18's tense change (tools on, a correct sentence) is now left out.
+    #expect(cards == 42)
 
-    // The hunt files keep each mistake as "span -> correction [kind word value; …]" (no explanation).
-    func mistake(_ line: String) -> Mistake {
-      var head = line, facts: [GrammarFact] = []
-      if line.hasSuffix("]"), let open = line.range(of: " [", options: .backwards) {
-        head = String(line[..<open.lowerBound])
-        facts = line[open.upperBound ..< line.index(before: line.endIndex)].components(separatedBy: "; ").filter { !$0.isEmpty }.map { f in
-          let bits = f.split(separator: " ", maxSplits: 2, omittingEmptySubsequences: false).map(String.init) + ["", "", ""]
-          return GrammarFact(kind: bits[0], word: bits[1], value: bits[2], tense: "", person: 0)
-        }
-      }
-      let parts = head.components(separatedBy: " -> ")
-      return Mistake(span: parts[0], type: "other", facts: facts, correction: parts.dropFirst().joined(separator: " -> "), explanation: "")
-    }
     var hunted = 0
     for file in ["hunt-a-try-it-hunt-r3-2026-11-22T16-51-40Z.json", "hunt-b-try-it-hunt-r3-2026-11-22T16-53-13Z.json"] {
       for row in try #require(try json("eval/results/2026-11-22-iphone/\(file)") as? [[String: Any]]) {
         let input = try #require(row["sentence"] as? String)
-        let (checked, report) = AnswerChecker.check(CheckResult(corrected: row["corrected"] as? String ?? "", mistakes: (row["mistakes"] as? [String] ?? []).map(mistake)))
+        let (checked, report) = AnswerChecker.check(CheckResult(corrected: row["corrected"] as? String ?? "", mistakes: (row["mistakes"] as? [String] ?? []).map(huntMistake)))
         let p = CheckPresentation(input: input, checked: checked, report: report)
         #expect(p.isClean, "\(input): \(p.cards.map { "\($0.wrong) -> \($0.right)" })")
         #expect(p.corrected == input)
@@ -851,6 +885,39 @@ struct CheckPresentationTests {
       }
     }
     #expect(hunted == 75)
+  }
+
+  /// The hunt files keep each mistake as "span -> correction [kind word value; …]" (no explanation).
+  private func huntMistake(_ line: String) -> Mistake {
+    var head = line, facts: [GrammarFact] = []
+    if line.hasSuffix("]"), let open = line.range(of: " [", options: .backwards) {
+      head = String(line[..<open.lowerBound])
+      facts = line[open.upperBound ..< line.index(before: line.endIndex)].components(separatedBy: "; ").filter { !$0.isEmpty }.map { f in
+        let bits = f.split(separator: " ", maxSplits: 2, omittingEmptySubsequences: false).map(String.init) + ["", "", ""]
+        return GrammarFact(kind: bits[0], word: bits[1], value: bits[2], tense: "", person: 0)
+      }
+    }
+    let parts = head.components(separatedBy: " -> ")
+    return Mistake(span: parts[0], type: "other", facts: facts, correction: parts.dropFirst().joined(separator: " -> "), explanation: "")
+  }
+
+  /// The 80 correct sentences the iPhone checked on 2026-11-23 (`eval/results/2026-11-23-heldout80-iphone/`)
+  /// showed a card on 5. These rules were written while looking at those five, so this is in-sample: it
+  /// shows the fixes do what they say, not how often the check is right on French it hasn't seen.
+  @Test func theHeldOutEightyShowNoCardOnTheCurrentRules() throws {
+    let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+    let url = root.appendingPathComponent("eval/results/2026-11-23-heldout80-iphone/iphone-heldout80-2026-11-23T21-53-58Z.json")
+    let rows = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [[String: Any]])
+    var checked = 0
+    for row in rows where row["error"] == nil {
+      let input = try #require(row["sentence"] as? String)
+      let (answer, report) = AnswerChecker.check(CheckResult(corrected: row["corrected"] as? String ?? "", mistakes: (row["mistakes"] as? [String] ?? []).map(huntMistake)))
+      let p = CheckPresentation(input: input, checked: answer, report: report)
+      #expect(p.isClean, "\(input): \(p.cards.map { "\($0.wrong) -> \($0.right)" })")
+      #expect(p.corrected == input, "\(input)")
+      checked += 1
+    }
+    #expect(checked == 78)
   }
 
   /// Another form of the word that completes a negation is agreement, not a negation taken out:
@@ -900,6 +967,98 @@ struct CheckPresentationTests {
     #expect(present("Je pars le lundi prochain.", corrected: "Je pars lundi prochain.").corrected == "Je pars lundi prochain.")
     // With a time of day the article stays: "la nuit dernière", "le week-end prochain".
     #expect(present("J'ai mal dormi la nuit dernière.", corrected: "J'ai mal dormi nuit dernière.").isClean)
+  }
+
+  /// A change between two words the dictionary doesn't list is one it can't stand behind, synonym or
+  /// non-word alike: the learner's word stays.
+  @Test func aChangeBetweenTwoUnlistedWordsGoesBack() {
+    let lexicon = Lexicon.shared
+    #expect(!lexicon.knows("déconseillé") && !lexicon.knows("griffonné") && !lexicon.knows("gribouillé"))
+    for (input, corrected) in [
+      ("Le vendeur m'a déconseillé ce modèle.", "Le vendeur m'a déconseilli ce modèle."),
+      ("Elle a griffonné une note sur un ticket.", "Elle a gribouillé une note sur un ticket."),
+    ] {
+      let p = present(input, corrected: corrected)
+      #expect(p.isClean, "\(input): \(p.cards.map { "\($0.wrong) -> \($0.right)" })")
+      #expect(p.corrected == input)
+    }
+    // A word the dictionary doesn't know, written as one it does, is still a fix.
+    #expect(present("Vous faisez du bruit.", corrected: "Vous faites du bruit.").cards.map(\.right) == ["faites"])
+  }
+
+  /// The verb list covers everyday verbs beyond the 400 most frequent, so a synonym swap between two of
+  /// them is a change of words, and a non-word made from one is a word the dictionary doesn't know.
+  @Test func everydayVerbsAreInTheDictionary() {
+    let lexicon = Lexicon.shared
+    for word in ["conseillé", "fêté", "célébré", "imprimé", "déménagé", "augmenté"] {
+      #expect(lexicon.knows(word), "\(word)")
+    }
+    #expect(present("On a fêté son départ au bureau.", corrected: "On a célébré son départ au bureau.").isClean)
+    #expect(present("Le libraire m'a conseillé ce roman.", corrected: "Le libraire m'a conseilli ce roman.").isClean)
+  }
+
+  /// A verb form swapped for another tense of the same verb is a change of what the learner said, unless
+  /// the sentence calls for that tense.
+  @Test func aTenseTheSentenceDoesNotCallForGoesBack() {
+    for (input, corrected) in [
+      ("La piscine ouvre lundi.", "La piscine ouvrira lundi."),
+      ("Nos collègues sont partis tôt.", "Nos collègues étaient partis tôt."),
+      ("Il pleuvait quand nous sommes partis.", "Il pleuvait quand nous étions partis."),
+      ("Je pense que le magasin ferme à midi.", "Je pense que le magasin fermera à midi."),
+      ("Je veux un thé.", "Je voudrais un thé."),
+    ] {
+      let p = present(input, corrected: corrected)
+      #expect(p.isClean, "\(input): \(p.cards.map { "\($0.wrong) -> \($0.right)" })")
+      #expect(p.corrected == input)
+    }
+  }
+
+  @Test func aTenseTheSentenceCallsForStaysAFix() {
+    for (input, corrected, right) in [
+      ("Si j'avais une voiture, je partirai plus souvent.", "Si j'avais une voiture, je partirais plus souvent.", "partirais"),
+      ("Il faut que tu viens demain.", "Il faut que tu viennes demain.", "viennes"),
+      ("Si j'aurais su, je serais venu.", "Si j'avais su, je serais venu.", "avais"),
+      ("Quand j'étais jeune, je joue au tennis.", "Quand j'étais jeune, je jouais au tennis.", "jouais"),
+      ("Ils parle trop vite.", "Ils parlent trop vite.", "parlent"),
+    ] {
+      let p = present(input, corrected: corrected)
+      #expect(p.corrected == corrected, "\(input)")
+      #expect(p.cards.map(\.right) == [right], "\(input)")
+    }
+  }
+
+  /// A word the model only added stays when it is a small grammar word that was missing, and goes when
+  /// it carries meaning or isn't a word at all.
+  @Test func anAddedWordStaysOnlyWhenItIsGrammar() {
+    for (input, corrected) in [
+      ("Je suis passé chez le boulanger.", "Je suis passé ét chez le boulanger."),
+      ("Le rendez-vous est dans la salle neuf.", "Le rendez-vous est dans la salle numéro neuf."),
+      ("On mange au restaurant.", "On mange au restaurant italien."),
+    ] {
+      let p = present(input, corrected: corrected)
+      #expect(p.isClean, "\(input): \(p.cards.map { "\($0.wrong) -> \($0.right)" })")
+      #expect(p.corrected == input)
+    }
+    #expect(present("Je vais à école.", corrected: "Je vais à l'école.").corrected == "Je vais à l'école.")
+    #expect(present("Il ne travaille demain.", corrected: "Il ne travaille pas demain.").corrected == "Il ne travaille pas demain.")
+  }
+
+  /// "The" added before a number, and "en" rewritten with an article, change what the learner said.
+  @Test func anArticleAddedBeforeANumberOrAfterEnGoesBack() {
+    for (input, corrected) in [
+      ("J'ai écrit à deux amis.", "J'ai écrit aux deux amis."),
+      ("Elle parle de trois films.", "Elle parle des trois films."),
+      ("Ils ont dîné en terrasse.", "Ils ont dîné sur la terrasse."),
+      ("Nous sommes sortis en boîte.", "Nous sommes sortis dans une boîte."),
+    ] {
+      let p = present(input, corrected: corrected)
+      #expect(p.isClean, "\(input): \(p.cards.map { "\($0.wrong) -> \($0.right)" })")
+      #expect(p.corrected == input)
+    }
+    // The learner's own article, contracted or kept, is still a fix.
+    #expect(present("Je parle à les clients.", corrected: "Je parle aux clients.").corrected == "Je parle aux clients.")
+    #expect(present("Il va en le magasin.", corrected: "Il va dans le magasin.").corrected == "Il va dans le magasin.")
+    #expect(present("Elle habite en Canada.", corrected: "Elle habite au Canada.").corrected == "Elle habite au Canada.")
   }
 
   /// A deletion listed with an empty correction keeps the model's explanation on its card.

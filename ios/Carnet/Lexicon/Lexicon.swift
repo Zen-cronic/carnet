@@ -333,6 +333,16 @@ final class Lexicon: Sendable {
     return reflexive ? "être" : entry.aux
   }
 
+  /// The simple tenses and moods in which `word` is a form of `verb` ("vais" → présent, "veniez" →
+  /// imparfait and subjonctif). Empty when it is none of them: a past participle, an infinitive, or not
+  /// a form of that verb.
+  func tenses(of word: String, verb: String) -> Set<Tense> {
+    guard let entry = verbs[Lexicon.stripReflexive(verb).verb] else { return [] }
+    let w = Lexicon.formKey(word)
+    let tables: [(Tense, [String?]?)] = [(.present, entry.pres), (.imparfait, entry.impf), (.futur, entry.fut), (.conditionnel, entry.cond), (.subjonctif, entry.subj)]
+    return Set(tables.compactMap { tense, table in (table ?? []).contains { $0.map(Lexicon.formKey) == w } ? tense : nil })
+  }
+
   struct VerbFact: Sendable, Equatable {
     let verb: String
     let tense: Tense
