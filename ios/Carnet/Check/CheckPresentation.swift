@@ -1064,7 +1064,7 @@ enum RewriteGuard {
     if w.count == 1, r.count == 1, Lexicon.isClosedClass(w[0]), !Lexicon.isClosedClass(r[0]), isAuxiliaryForm(r[0], lexicon: lexicon) {
       let at = piece.new.lowerBound
       let afterSubject = at > 0 && subjectWords.contains(correctedTokens[at - 1].key)
-      let beforeParticiple = at + 1 < correctedTokens.count && lexicon.isPastParticiple(correctedTokens[at + 1].key)
+      let beforeParticiple = at + 1 < correctedTokens.count && isParticiple(correctedTokens[at + 1].key, lexicon: lexicon)
       if !afterSubject, !beforeParticiple { return true }
     }
     let allW = wl.reduce(into: Set<String>()) { $0.formUnion($1) }
@@ -1178,9 +1178,21 @@ enum RewriteGuard {
   /// Whether a past participle follows the word at `index`, with only adverbs or a negation between:
   /// the word is then an auxiliary ("sont venus", "n'avait pas fini").
   static func participleFollows(_ index: Int, tokens: [Tokenizer.Token], lexicon: Lexicon) -> Bool {
+    participle(after: index, in: tokens.map(\.key), lexicon: lexicon) != nil
+  }
+
+  /// Where the past participle after the word at `index` is, with only adverbs or a negation between
+  /// ("est venu", "n'a pas fini"); nil when the next other word is no participle.
+  static func participle(after index: Int, in words: [String], lexicon: Lexicon) -> Int? {
     var j = index + 1
-    while j < tokens.count, adverbs.contains(tokens[j].key) || negationMarkers.contains(tokens[j].key) { j += 1 }
-    return j < tokens.count && lexicon.isPastParticiple(tokens[j].key)
+    while j < words.count, adverbs.contains(words[j]) || negationMarkers.contains(words[j]) { j += 1 }
+    return j < words.count && isParticiple(words[j], lexicon: lexicon) ? j : nil
+  }
+
+  /// Whether a word is a past participle. A small grammar word never is: "lui" is the participle of
+  /// luire too, but in "à lui" and "chez lui" it is the pronoun.
+  static func isParticiple(_ word: String, lexicon: Lexicon) -> Bool {
+    !Lexicon.isClosedClass(word) && lexicon.isPastParticiple(word)
   }
 
   /// Whether the word at `i` is an article the learner wrote right before a day or a time of day, in
@@ -1424,12 +1436,16 @@ enum DiffExplainer {
         if usesRightGender, hadOtherGender { return "\(noun.lemma) is \(noun.gender == "m" ? "masculine" : "feminine")" }
       }
     }
-    // Auxiliary: avoir became être (or the other way) before a past participle.
+    // Auxiliary: avoir became être (or the other way) before a past participle. Only the participle
+    // right after the new auxiliary counts, past adverbs or a negation: in "est arrivé chez lui" the
+    // fact is about arriver, never about a word further on.
     let toEtre = !w.isDisjoint(with: avoirForms) && !r.isDisjoint(with: etreForms)
     let toAvoir = !w.isDisjoint(with: etreForms) && !r.isDisjoint(with: avoirForms)
     if toEtre || toAvoir {
-      for candidate in following + right {
-        guard let verb = lexicon.verb(forParticiple: candidate), let aux = lexicon.auxiliary(of: verb) else { continue }
+      let words = right + following
+      for k in right.indices where (toEtre ? etreForms : avoirForms).contains(right[k]) {
+        guard let p = RewriteGuard.participle(after: k, in: words, lexicon: lexicon),
+              let verb = lexicon.verb(forParticiple: words[p]), let aux = lexicon.auxiliary(of: verb) else { continue }
         if (toEtre && aux == "être") || (toAvoir && aux == "avoir") {
           return "\(verb) takes \(aux) in the passé composé"
         }

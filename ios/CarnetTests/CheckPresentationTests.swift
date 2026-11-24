@@ -1226,6 +1226,25 @@ struct CheckPresentationTests {
     }
   }
 
+  /// "Lui" is also the past participle of luire, but in "à lui" and "chez lui" it is the pronoun. A
+  /// small grammar word is never read as a participle, and the dictionary's auxiliary fact is about the
+  /// participle right after the auxiliary, never a word further on.
+  @Test func aPronounIsNeverReadAsAParticiple() {
+    let lexicon = Lexicon.shared
+    #expect(lexicon.isPastParticiple("lui") && Lexicon.isClosedClass("lui"))
+    #expect(!RewriteGuard.isParticiple("lui", lexicon: lexicon))
+    #expect(RewriteGuard.isParticiple("arrivé", lexicon: lexicon))
+    let p = present("Ce sac est à lui.", corrected: "Ce sac est a lui.")
+    #expect(p.isClean, "\(p.cards.map { "\($0.wrong) -> \($0.right)" })")
+    #expect(p.corrected == "Ce sac est à lui.")
+    let q = present("Le colis est arrivé chez lui.", corrected: "Le colis a arrivé chez lui.")
+    #expect(!q.cards.flatMap(\.facts).contains { $0.text.contains("luire") }, "\(q.cards.map(\.facts))")
+    #expect(DiffExplainer.explain(wrong: ["est"], right: ["a"], following: ["arrivé", "chez", "lui"], lexicon: lexicon) == nil)
+    // The participle after the auxiliary still speaks, past a negation or an adverb.
+    #expect(DiffExplainer.explain(wrong: ["a"], right: ["est"], following: ["pas", "venu", "chez"], lexicon: lexicon) == "venir takes être in the passé composé")
+    #expect(DiffExplainer.explain(wrong: ["j'", "ai"], right: ["je", "suis"], following: ["déjà", "parti", "en"], lexicon: lexicon) == "partir takes être in the passé composé")
+  }
+
   @Test func tokenizerKeepsElisionsApart() {
     #expect(Tokenizer.tokens("J’ai vu l'arbre.").map(\.key) == ["j'", "ai", "vu", "l'", "arbre"])
     #expect(WordDiff.hunks(["a", "b", "c"], ["a", "x", "y", "c"]) == [WordDiff.Hunk(old: 1 ..< 2, new: 1 ..< 3)])
