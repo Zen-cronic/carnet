@@ -26,6 +26,27 @@ struct CloudRetryTests {
     }
   }
 
+  @Test func aTextApplesModelRefusedIsOfferedTheCloudAndReadsAsDeclined() {
+    // The error as Foundation Models throws it, and its description, which is what the screen reads.
+    typealias GenerationError = FoundationModels.LanguageModelSession.GenerationError
+    let refusal = GenerationError.refusal(GenerationError.Refusal(transcriptEntries: []), GenerationError.Context(debugDescription: "The model refused."))
+    #expect(String(describing: refusal as any Error).hasPrefix("refusal(FoundationModels.LanguageModelSession.GenerationError.Refusal("))
+    let declined = "The on-device model declined to read this text. Try rewording it."
+    #expect(CheckView.offersCloudRetry(refusal, route: .onDeviceOnly, enabled: true))
+    #expect(CheckView.plainError(refusal, route: .onDeviceOnly) == declined)
+    let described = Failure(description: "refusal(FoundationModels.LanguageModelSession.GenerationError.Refusal(record: x), FoundationModels.LanguageModelSession.GenerationError.Context(debugDescription: \"x\"))")
+    #expect(CheckView.offersCloudRetry(described, route: .onDeviceOnly, enabled: true))
+    #expect(CheckView.plainError(described, route: .onDeviceOnly) == declined)
+    // A guardrail reads the same way.
+    let guardrail = GenerationError.guardrailViolation(GenerationError.Context(debugDescription: "Detected content likely to be unsafe"))
+    #expect(CheckView.plainError(guardrail, route: .onDeviceOnly) == declined)
+    // The word alone is not Apple's refusal.
+    #expect(!CheckView.offersCloudRetry(Failure(description: "the server sent a refusal(403)"), route: .onDeviceOnly, enabled: true))
+    // Still never after a cloud check, and never with the switch off.
+    #expect(!CheckView.offersCloudRetry(refusal, route: .cloudOnly, enabled: true))
+    #expect(!CheckView.offersCloudRetry(refusal, route: .onDeviceOnly, enabled: false))
+  }
+
   @Test func theRemoteConfigSwitchTurnsTheOfferOff() {
     #expect(!CheckView.offersCloudRetry(Failure(description: "decodingFailure"), route: .onDeviceOnly, enabled: false))
     #expect(CloudModelConfig.defaults[CloudModelConfig.cloudRetryKey] as? String == "true")

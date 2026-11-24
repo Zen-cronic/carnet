@@ -303,13 +303,21 @@ struct CheckView: View {
   }
 
   /// Whether a failed check offers "Check it in the cloud instead": only when Apple's on-device model ran
-  /// and couldn't answer this text (an incomplete answer even after the retry, a declined text, a text too
-  /// long for it), never when the model isn't on this iPhone (the Check button already goes to the cloud
-  /// there), never after a cloud check, and never when Remote Config `check_cloud_retry` is off.
+  /// and couldn't answer this text (an incomplete answer even after the retry, a text it declined through
+  /// a guardrail or its own refusal, a text too long for it), never when the model isn't on this iPhone
+  /// (the Check button already goes to the cloud there), never after a cloud check, and never when Remote
+  /// Config `check_cloud_retry` is off.
   nonisolated static func offersCloudRetry(_ error: any Error, route: SentenceChecker.Route, enabled: Bool) -> Bool {
     guard enabled, route == .onDeviceOnly else { return false }
     let text = String(describing: error)
-    return ["decodingFailure", "guardrailViolation", "exceededContextWindowSize"].contains { text.contains($0) }
+    return isRefusal(text) || ["decodingFailure", "guardrailViolation", "exceededContextWindowSize"].contains { text.contains($0) }
+  }
+
+  /// Whether an error's description is Apple's model refusing the text
+  /// (`LanguageModelSession.GenerationError.refusal`), which reads
+  /// "refusal(FoundationModels.LanguageModelSession.GenerationError.Refusal(…), …)".
+  nonisolated static func isRefusal(_ description: String) -> Bool {
+    description.hasPrefix("refusal(") || description.contains("GenerationError.Refusal(")
   }
 
   /// Shows a finished check. Each card is noted in the notebook; a card whose lemma and rule were seen
@@ -337,7 +345,7 @@ struct CheckView: View {
     }
     // What Apple's on-device model says about its own answer.
     if text.contains("exceededContextWindowSize") { return "The text is too long for the on-device model. Check one or two sentences at a time." }
-    if text.contains("guardrailViolation") { return "The on-device model declined to read this text. Try rewording it." }
+    if text.contains("guardrailViolation") || isRefusal(text) { return "The on-device model declined to read this text. Try rewording it." }
     if text.contains("decodingFailure") { return "The model's answer came back incomplete, twice. Try again, or shorten the text." }
     if route == .onDeviceOnly {
       if text.contains("assetsUnavailable") || text.contains("unavailable") { return "Apple's on-device model is not ready on this iPhone yet." }
