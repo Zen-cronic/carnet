@@ -78,6 +78,21 @@ struct CloudRetryTests {
     #expect(CheckView.cloudRetryInput(failed: "", editor: "") == nil)
   }
 
+  @Test func theBusyButtonSaysWhereTheCheckRuns() throws {
+    // "Check it in the cloud instead" runs where Apple's model is ready: the title still says the cloud.
+    #expect(CheckView.buttonTitle(checking: .cloudOnly, onDeviceReady: true) == "Checking in the cloud…")
+    #expect(CheckView.buttonTitle(checking: .cloudFirst, onDeviceReady: false) == "Checking in the cloud…")
+    #expect(CheckView.buttonTitle(checking: .onDeviceOnly, onDeviceReady: true) == "Checking on this iPhone…")
+    // At rest, the title says what a tap does.
+    #expect(CheckView.buttonTitle(checking: nil, onDeviceReady: true) == "Check")
+    #expect(CheckView.buttonTitle(checking: nil, onDeviceReady: false) == "Check in the cloud")
+    // The screen keeps the route of the check it started and titles the button from it.
+    let ios = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+    let view = try String(contentsOf: ios.appendingPathComponent("Carnet/Views/CheckView.swift"), encoding: .utf8)
+    #expect(view.contains("checkingRoute = route\n    phase = .checking"))
+    #expect(view.contains("Self.buttonTitle(checking: phase == .checking ? checkingRoute : nil, onDeviceReady: onDeviceReady)"))
+  }
+
   @Test func theCloudAnswerHasRoomForTheWholeText() {
     // Apple's model keeps the measured 800-token cap; Gemini's budget grows with the text.
     #expect(SentenceChecker.maxResponseTokens == 800)

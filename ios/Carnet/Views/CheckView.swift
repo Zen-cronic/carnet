@@ -21,6 +21,8 @@ struct CheckView: View {
   /// The text Apple's on-device model couldn't answer, when its failure offers to check that text in the
   /// cloud (`offersCloudRetry`). The button shows, and sends this text, only while the editor holds it.
   @State private var cloudRetryText: String?
+  /// The route of the check that is running, so the busy button says where it runs.
+  @State private var checkingRoute: SentenceChecker.Route = .onDeviceOnly
   @Environment(\.dynamicTypeSize) private var typeSize
 
   static let example = "Je pense que tu as pris la bus ce matin."
@@ -260,8 +262,18 @@ struct CheckView: View {
   }
 
   private var buttonTitle: String {
-    if phase == .checking { return onDeviceReady ? "Checking on this iPhone…" : "Checking in the cloud…" }
-    return onDeviceReady ? "Check" : "Check in the cloud"
+    Self.buttonTitle(checking: phase == .checking ? checkingRoute : nil, onDeviceReady: onDeviceReady)
+  }
+
+  /// The Check button's title. While a check runs (`route` is the route it took) it says where: in the
+  /// cloud on the cloud-first and cloud-only routes, on this iPhone otherwise. A cloud check can run on an
+  /// iPhone where Apple's model is ready ("Check it in the cloud instead"), so readiness doesn't decide it.
+  nonisolated static func buttonTitle(checking route: SentenceChecker.Route?, onDeviceReady: Bool) -> String {
+    switch route {
+    case .cloudOnly?, .cloudFirst?: "Checking in the cloud…"
+    case .onDeviceOnly?, .hybrid?: "Checking on this iPhone…"
+    case nil: onDeviceReady ? "Check" : "Check in the cloud"
+    }
   }
 
   /// Checks `input`, or the editor's text when it is nil.
@@ -270,6 +282,7 @@ struct CheckView: View {
     guard !input.isEmpty else { return }
     editorFocused = false
     cloudRetryText = nil
+    checkingRoute = route
     phase = .checking
     do {
       let outcome = try await SentenceChecker(route: route, tools: .default).checkSignedIn(input)
