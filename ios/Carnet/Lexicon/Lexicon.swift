@@ -75,7 +75,8 @@ final class Lexicon: Sendable {
   /// Noun entries Lexique uses more often as an adjective or determiner ("autre", "seul", "petite").
   let modifiers: Set<String>
   private let pluralToLemma: [String: String]
-  /// Every agreed past participle form (allé, allée, allés, allées) to the infinitives that have it.
+  /// Every agreed past participle form (allé, allée, allés, allées) to the infinitives that have it,
+  /// leaving out the small grammar words of `closedClass` ("lui", "tu").
   private let participleToVerbs: [String: [String]]
   /// Every adjective form to all four forms of its adjective.
   private let adjectiveFormFamily: [String: Set<String>]
@@ -114,6 +115,9 @@ final class Lexicon: Sendable {
       for f in [false, true] {
         for p in [false, true] {
           let form = Lexicon.agree(participle: pp, auxiliary: "être", feminine: f, plural: p)
+          // A pronoun or other small grammar word is never a participle, even when a verb's participle
+          // is spelt the same way ("lui" from luire, "tu" from taire, "plus" from plaire).
+          if Lexicon.isClosedClass(form) { continue }
           if !(participles[form]?.contains(verb) ?? false) { participles[form, default: []].append(verb) }
         }
       }
@@ -169,8 +173,10 @@ final class Lexicon: Sendable {
       guard let pp = entry.pp else { continue }
       for f in [false, true] {
         for p in [false, true] {
-          agreements[Lexicon.formKey(Lexicon.agree(participle: pp, auxiliary: "être", feminine: f, plural: p)), default: []]
-            .insert(Agreement(gender: f ? "f" : "m", plural: p))
+          let form = Lexicon.agree(participle: pp, auxiliary: "être", feminine: f, plural: p)
+          // As above, a small grammar word carries no participle agreement.
+          if Lexicon.isClosedClass(form) { continue }
+          agreements[Lexicon.formKey(form), default: []].insert(Agreement(gender: f ? "f" : "m", plural: p))
         }
       }
     }

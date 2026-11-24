@@ -27,6 +27,19 @@ struct LexiconTests {
     #expect(!Lexicon.isClosedClass("fenêtre"))
   }
 
+  @Test func pronounsAreNeverParticiples() {
+    // "lui" is spelt like luire's participle and "tu" like taire's; as pronouns they are neither.
+    #expect(!lex.isPastParticiple("lui"))
+    #expect(lex.verb(forParticiple: "lui") == nil)
+    #expect(!lex.isPastParticiple("tu"))
+    #expect(lex.verb(forParticiple: "tu") == nil)
+    #expect(lex.agreements(of: "lui").isEmpty)
+    // Participles that are not small grammar words still read as participles.
+    #expect(lex.isPastParticiple("lu"))
+    #expect(lex.verb(forParticiple: "tuées") == "tuer")
+    #expect(!lex.agreements(of: "venues").isEmpty)
+  }
+
   @Test func auxiliaries() {
     #expect(lex.auxiliary(of: "aller") == "être")
     #expect(lex.auxiliary(of: "manger") == "avoir")

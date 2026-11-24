@@ -89,6 +89,19 @@ struct AnswerCheckerTests {
     #expect(q.upheld.isEmpty)
   }
 
+  /// "lui" after "à" is the pronoun, not luire's participle: "à lui" never reads as avoir and a
+  /// participle, and no fact about luire is put on a change next to it.
+  @Test func pronounsAreNotReadAsParticiples() {
+    let p = screen("Ce sac est à lui.", corrected: "Ce sac est a lui.", [
+      Mistake(span: "à lui", type: "other", facts: [], correction: "a lui", explanation: ""),
+    ])
+    #expect(p.corrected == "Ce sac est à lui.")
+    #expect(p.isClean)
+
+    let q = screen("Le facteur est entré chez lui.", corrected: "Le facteur a entré chez lui.", [])
+    #expect(!q.cards.flatMap(\.facts).contains { $0.text.contains("luire") }, "\(q.cards.map(\.facts))")
+  }
+
   @Test func verbsThatTakeEitherAuxiliaryAreNeverCorrected() {
     for verb in ["monter", "descendre", "rentrer"] {
       #expect(rule(fact("auxiliary", verb, "avoir")) == .confirmed)
