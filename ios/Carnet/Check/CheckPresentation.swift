@@ -702,6 +702,13 @@ struct CheckPresentation: Equatable {
     "italiens", "italiennes", "espagnol", "espagnole", "espagnols", "espagnoles", "allemand", "allemande",
     "allemands", "allemandes", "chinois", "chinoise", "chinoises", "japonais", "japonaise", "japonaises",
     "mexicain", "mexicaine", "mexicains", "mexicaines", "portugais", "portugaise", "portugaises",
+    "québécois", "québécoise", "québécoises", "belge", "belges", "suisse", "suisses", "russe", "russes",
+    "marocain", "marocaine", "marocains", "marocaines", "libanais", "libanaise", "libanaises",
+    "sénégalais", "sénégalaise", "sénégalaises", "haïtien", "haïtienne", "haïtiens", "haïtiennes",
+    "vietnamien", "vietnamienne", "vietnamiens", "vietnamiennes", "coréen", "coréenne", "coréens", "coréennes",
+    "algérien", "algérienne", "algériens", "algériennes", "tunisien", "tunisienne", "tunisiens", "tunisiennes",
+    "indien", "indienne", "indiens", "indiennes", "brésilien", "brésilienne", "brésiliens", "brésiliennes",
+    "doré", "dorée", "dorés", "dorées", "argenté", "argentée", "argentés", "argentées", "turquoise", "turquoises",
   ]
 
   /// Whether a one-word move takes a colour or nationality from right before a noun to right after the

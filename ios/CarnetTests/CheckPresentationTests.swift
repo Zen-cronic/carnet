@@ -786,6 +786,16 @@ struct CheckPresentationTests {
     #expect(p.cards.map { "\($0.wrong) -> \($0.right)" } == ["rouge voiture -> voiture rouge"])
     #expect(present("Il a une canadienne amie.", corrected: "Il a une amie canadienne.").corrected == "Il a une amie canadienne.")
     #expect(present("Je porte les noires chaussures.", corrected: "Je porte les chaussures noires.").corrected == "Je porte les chaussures noires.")
+    // Any colour or nationality, not only the commonest ones.
+    let firm = present("Je travaille pour une québécoise entreprise.", corrected: "Je travaille pour une entreprise québécoise.")
+    #expect(firm.cards.map { "\($0.wrong) -> \($0.right)" } == ["québécoise entreprise -> entreprise québécoise"])
+    for (input, corrected) in [
+      ("On mange dans un libanais restaurant.", "On mange dans un restaurant libanais."),
+      ("Elle a une dorée montre.", "Elle a une montre dorée."),
+      ("J'ai un suisse couteau.", "J'ai un couteau suisse."),
+    ] {
+      #expect(present(input, corrected: corrected).corrected == corrected, "\(input)")
+    }
     // The learner's order goes back when it was right: an adjective that may come first, or a colour
     // already after its noun.
     #expect(present("J'ai vu un beau film.", corrected: "J'ai vu un film beau.").corrected == "J'ai vu un beau film.")
