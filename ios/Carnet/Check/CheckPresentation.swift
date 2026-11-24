@@ -725,25 +725,66 @@ struct CheckPresentation: Equatable {
 
   /// The corrected sentence with the learner's words put back wherever the model wrote a word the
   /// dictionary doesn't know: over one it does ("problème" → "probléme"), or over another word it
-  /// doesn't know either ("fêté" → "célébré" when neither verb is listed). The dictionary can stand
-  /// behind neither change, so the learner's words stay.
+  /// doesn't know either ("fêté" → "célébré" when neither verb is listed, "déconseillé" →
+  /// "déconseilli"). The dictionary can stand behind neither change, so the learner's words stay. The
+  /// same unlisted word spelt again is a fix, though (`isSameUnlistedWord`: "révise" → "révises",
+  /// "courament" → "couramment", "Montreal" → "Montréal").
   static func keepingKnownWords(input: String, inputTokens: [Tokenizer.Token], corrected: String, lexicon: Lexicon) -> String {
     let correctedTokens = Tokenizer.tokens(corrected)
     var edits: [(range: Range<String.Index>, with: String)] = []
+    func respells(_ w: Tokenizer.Token, _ r: Tokenizer.Token) -> Bool {
+      !lexicon.knows(w.key) && isSameUnlistedWord(w.key, r.key)
+    }
     for hunk in WordDiff.hunks(inputTokens.map(\.key), correctedTokens.map(\.key)) where !hunk.old.isEmpty && !hunk.new.isEmpty {
       let wrong = Array(inputTokens[hunk.old])
       let right = Array(correctedTokens[hunk.new])
       if wrong.count == right.count {
         // Word for word ("la problème" → "le probléme"): keep the fixes, put back the unknown words.
-        for (w, r) in zip(wrong, right) where w.key != r.key && !lexicon.knows(r.key) {
+        for (w, r) in zip(wrong, right) where w.key != r.key && !lexicon.knows(r.key) && !respells(w, r) {
           edits.append((r.range, w.text))
         }
-      } else if right.contains(where: { r in !lexicon.knows(r.key) && !wrong.contains { $0.key == r.key } }),
+      } else if right.contains(where: { r in !lexicon.knows(r.key) && !wrong.contains { $0.key == r.key || respells($0, r) } }),
                 let first = right.first, let last = right.last {
         edits.append((first.range.lowerBound ..< last.range.upperBound, Tokenizer.text(of: wrong, in: input)))
       }
     }
     return replacing(edits, in: corrected)
+  }
+
+  /// Whether the model's word is the learner's word spelt right, when the dictionary knows neither:
+  /// accents added where the learner wrote none ("Montreal" → "Montréal"), another ending on the same
+  /// stem ("révise" → "révises", "révisé"), or an adverb in -ment respelt inside ("courament" →
+  /// "couramment"). A respelling never takes away an accent the learner wrote: "bibliothécaire" →
+  /// "bibliothecaire" and "révisé" → "révise" go back, as a correct word the model got wrong. Two
+  /// different words ("griffonné" → "gribouillé") are not one, and neither is a word and a non-word made
+  /// from it by changing its ending ("déconseillé" → "déconseilli").
+  static func isSameUnlistedWord(_ learner: String, _ model: String) -> Bool {
+    func plain(_ s: String) -> String { s.folding(options: .diacriticInsensitive, locale: nil) }
+    if isAccentOnly(learner, model) {
+      return zip(learner, model).allSatisfy { a, b in a == b || String(a) == plain(String(b)) }
+    }
+    func accents(_ s: String) -> Int { s.filter { String($0) != plain(String($0)) }.count }
+    guard accents(model) >= accents(learner) else { return false }
+    if stem(learner) == stem(model) { return true }
+    return learner.hasSuffix("ment") && model.hasSuffix("ment") && RewriteGuard.isRespelling(learner, model)
+  }
+
+  /// A word without its ending: -e, -es, -ent, -ez, -ons, -s, -é, -ée, -és, -ées or -er ("révises" →
+  /// "révis"). An adverb in -amment, -emment or -ment is read as its adjective first ("couramment" →
+  /// "courant", "heureusement" → "heureuse" → "heureus").
+  static func stem(_ word: String) -> String {
+    var w = word
+    if w.hasSuffix("amment") {
+      w = String(w.dropLast(6)) + "ant"
+    } else if w.hasSuffix("emment") {
+      w = String(w.dropLast(6)) + "ent"
+    } else if w.hasSuffix("ment"), w.count > 6 {
+      w = String(w.dropLast(4))
+    }
+    for ending in ["ées", "ent", "ons", "ez", "es", "ée", "és", "er", "e", "s", "é"] where w.hasSuffix(ending) && w.count - ending.count >= 3 {
+      return String(w.dropLast(ending.count))
+    }
+    return w
   }
 
   /// Whether two words differ only in accents ("fenêtre", "fenétre").

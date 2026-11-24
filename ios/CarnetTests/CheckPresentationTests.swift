@@ -1072,6 +1072,47 @@ struct CheckPresentationTests {
     #expect(present("Vous faisez du bruit.", corrected: "Vous faites du bruit.").cards.map(\.right) == ["faites"])
   }
 
+  /// Between two words the dictionary doesn't know, the same word spelt again is still a fix: another
+  /// ending on the same stem ("révise" → "révises", "révisé"), an accent ("Montreal" → "Montréal"), or
+  /// an adverb respelt ("courament" → "couramment"). A different word, or a non-word made from the
+  /// learner's word, still goes back, in a stretch of any length.
+  @Test func theSameUnlistedWordSpeltRightStaysAFix() {
+    let lexicon = Lexicon.shared
+    for word in ["courament", "couramment", "révise", "révises", "révisé", "malheuresement", "malheureusement", "montreal", "montréal", "quebec", "québec"] {
+      #expect(!lexicon.knows(word), "\(word)")
+    }
+    for (input, corrected) in [
+      ("Je parle courament français.", "Je parle couramment français."),
+      ("Tu révise tes notes ce soir.", "Tu révises tes notes ce soir."),
+      ("Malheuresement, il pleut.", "Malheureusement, il pleut."),
+      ("Hier soir, je révise pour l'examen.", "Hier soir, j'ai révisé pour l'examen."),
+      ("Je suis aller Montreal hier.", "Je suis allé à Montréal hier."),
+      ("Je viens de le Quebec.", "Je viens du Québec."),
+    ] {
+      let p = present(input, corrected: corrected)
+      #expect(p.corrected == corrected, "\(input): \(p.corrected)")
+      #expect(!p.isClean, "\(input)")
+    }
+    #expect(CheckPresentation.isSameUnlistedWord("révise", "révises"))
+    #expect(CheckPresentation.isSameUnlistedWord("courament", "couramment"))
+    #expect(!CheckPresentation.isSameUnlistedWord("déconseillé", "déconseilli"))
+    #expect(!CheckPresentation.isSameUnlistedWord("griffonné", "gribouillé"))
+    // An accent the learner wrote and the model took away is the model's slip: the learner's word stays.
+    for (input, corrected) in [
+      ("J'ai demandé de l'aide à la bibliothécaire.", "J'ai demandé de l'aide à la bibliothecaire."),
+      ("Hier soir, j'ai révisé pour l'examen.", "Hier soir, j'ai révise pour l'examen."),
+      ("C'est évidemment vrai.", "C'est evidemment vrai."),
+    ] {
+      let p = present(input, corrected: corrected)
+      #expect(p.isClean, "\(input): \(p.cards.map { "\($0.wrong) -> \($0.right)" })")
+      #expect(p.corrected == input)
+    }
+    // A non-word written over an unlisted word goes back when the stretch has more words, too.
+    let p = present("Le vendeur m'a déconseillé ce modèle.", corrected: "Le vendeur m'a déconseilli de ce modèle.")
+    #expect(p.isClean, "\(p.cards.map { "\($0.wrong) -> \($0.right)" })")
+    #expect(p.corrected == "Le vendeur m'a déconseillé ce modèle.")
+  }
+
   /// The verb list covers everyday verbs beyond the 400 most frequent, so a synonym swap between two of
   /// them is a change of words, and a non-word made from one is a word the dictionary doesn't know.
   @Test func everydayVerbsAreInTheDictionary() {
