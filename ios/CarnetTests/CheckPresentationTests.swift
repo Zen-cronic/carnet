@@ -1340,6 +1340,17 @@ struct CheckPresentationTests {
     #expect(own.cards.map(\.right) == ["son"])
   }
 
+  /// A change that writes "ma", "ta" or "sa" before a vowel loses only that word: the learner's word goes
+  /// back in its place, and the other fixes in the same stretch stay.
+  @Test func onlyThePossessiveBeforeAVowelGoesBack() {
+    let p = present("Mes parents invite son amie à dîner.", corrected: "Mes parents invitent sa amie à dîner.")
+    #expect(p.corrected == "Mes parents invitent son amie à dîner.", "\(p.corrected)")
+    #expect(p.cards.map { "\($0.wrong) -> \($0.right)" } == ["invite -> invitent"])
+    let q = present("J'ai visité son ancien école.", corrected: "J'ai visité sa ancienne école.")
+    #expect(q.corrected == "J'ai visité son ancienne école.", "\(q.corrected)")
+    #expect(q.cards.map { "\($0.wrong) -> \($0.right)" } == ["ancien -> ancienne"])
+  }
+
   /// A deletion listed with an empty correction keeps the model's explanation on its card.
   @Test func aDeletionListedWithAnEmptyCorrectionKeepsItsExplanation() {
     let p = present("Il est le professeur de maths.", corrected: "Il est professeur de maths.", [

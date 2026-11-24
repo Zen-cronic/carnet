@@ -395,17 +395,31 @@ struct CheckPresentation: Equatable {
   /// when the fact beside it is true ("amie is feminine"). Rules after other put-backs: "son amie" →
   /// "sa sœur" with "sœur" put back leaves "sa amie". No list of h-aspiré words: putting the learner's
   /// words back is always safe, and at worst leaves "ma hache" unmarked. The learner's own "sa amie"
-  /// fixed to "son amie" stays a fix.
+  /// fixed to "son amie" stays a fix. Only the possessive goes back, so the other fixes in the same
+  /// stretch stay ("invite son amie" → "invitent sa amie" reads "invitent son amie"): the learner's word
+  /// in its place, or "mon", "ton" or "son" where the stretch has no word for word match. When the
+  /// learner's own "ma", "ta" or "sa" is left before a changed word, that change goes back whole.
   static func keepingVowelPossessives(input: String, inputTokens: [Tokenizer.Token], corrected: String) -> String {
-    let correctedTokens = Tokenizer.tokens(corrected)
-    let keys = correctedTokens.map(\.key)
-    func clash(at i: Int) -> Bool {
+    func clash(_ i: Int, _ keys: [String]) -> Bool {
       i >= 0 && i + 1 < keys.count && ["ma", "ta", "sa"].contains(keys[i]) && startsWithVowelOrH(keys[i + 1])
     }
-    let bad = WordDiff.hunks(inputTokens.map(\.key), keys).filter { h in
-      h.new.contains(where: clash) || (!h.new.isEmpty && clash(at: h.new.lowerBound - 1))
+    // First the possessive alone, where the word that goes back in its place fits before the vowel.
+    let tokens = Tokenizer.tokens(corrected), keys = tokens.map(\.key)
+    var edits: [(range: Range<String.Index>, with: String)] = []
+    for h in WordDiff.hunks(inputTokens.map(\.key), keys) where h.new.contains(where: { clash($0, keys) }) {
+      let words = h.new.filter { clash($0, keys) }.map { i in
+        (i, h.old.count == h.new.count ? inputTokens[h.old.lowerBound + i - h.new.lowerBound].text : possessive(tokens[i].text, before: keys[i + 1]))
+      }
+      guard !words.contains(where: { ["ma", "ta", "sa"].contains(Lexicon.normalize($0.1)) }) else { continue }
+      edits += words.map { (tokens[$0.0].range, $0.1) }
     }
-    return bad.isEmpty ? corrected : restoring(bad, input: input, inputTokens: inputTokens, corrected: corrected)
+    let text = replacing(edits, in: corrected)
+    // Then any change still leaving "ma", "ta" or "sa" before a vowel goes back whole.
+    let mended = Tokenizer.tokens(text).map(\.key)
+    let bad = WordDiff.hunks(inputTokens.map(\.key), mended).filter { h in
+      h.new.contains { clash($0, mended) } || (!h.new.isEmpty && clash(h.new.lowerBound - 1, mended))
+    }
+    return bad.isEmpty ? text : restoring(bad, input: input, inputTokens: inputTokens, corrected: text)
   }
 
   /// The model's fix of a colour or nationality written before its noun ("une rouge voiture" → "une
