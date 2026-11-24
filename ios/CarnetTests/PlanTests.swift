@@ -236,6 +236,14 @@ struct PlanTests {
     #expect(PlanGate.bannedTopic("Ask her sons where the station is."))
     #expect(PlanGate.bannedTopic("Your son's school opens at eight."))
     #expect(PlanGate.bannedTopic("Elle attend son fils à la gare."))
+    // An English adjective or "has a" before son also marks the family noun.
+    #expect(PlanGate.bannedTopic("Write about her only son."))
+    #expect(PlanGate.bannedTopic("The eldest son takes the bus."))
+    #expect(PlanGate.bannedTopic("She has a son who works downtown."))
+    #expect(PlanGate.bannedTopic("They had two sons."))
+    // French "a son" (avoir + possessive) stays allowed.
+    #expect(!PlanGate.bannedTopic("Il a son billet pour le concert."))
+    #expect(!PlanGate.bannedTopic("Marc a son vélo depuis lundi."))
   }
 
   // Listening and the TCF task

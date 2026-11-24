@@ -297,15 +297,26 @@ enum PlanGate {
   ]
 
   /// English "son" and "sons" are also French words (the possessive "son livre", "les sons" = sounds), so
-  /// they count only after an English word that marks the family noun ("your son", "her sons").
+  /// they count only after an English word that marks the family noun ("your son", "her sons", "her only
+  /// son", "the eldest son", "she has a son"). Each word here is English only, never French; French "a"
+  /// ("il a son vélo") counts only after "has", "have" or "had".
   private static let englishSon: Set<String> = ["son", "sons"]
-  private static let beforeEnglishSon: Set<String> = ["my", "your", "his", "her", "our", "their", "the"]
+  private static let beforeEnglishSon: Set<String> = [
+    "my", "your", "his", "her", "our", "their", "the", "only", "eldest", "oldest", "youngest", "younger",
+    "older", "elder", "little", "grown", "adult", "teenage", "newborn", "firstborn", "first",
+    "two", "three", "four",
+  ]
+  private static let englishHave: Set<String> = ["has", "have", "had"]
 
   /// Family members, illness or death: never in a practice sentence or a task.
   static func bannedTopic(_ text: String) -> Bool {
     let words = Lexicon.normalize(text).split(whereSeparator: { !$0.isLetter && $0 != "-" }).map(String.init)
     if words.contains(where: banned.contains) { return true }
-    return words.indices.dropFirst().contains { englishSon.contains(words[$0]) && beforeEnglishSon.contains(words[$0 - 1]) }
+    return words.indices.dropFirst().contains { i in
+      guard englishSon.contains(words[i]) else { return false }
+      if beforeEnglishSon.contains(words[i - 1]) { return true }
+      return i >= 2 && (words[i - 1] == "a" || words[i - 1] == "an") && englishHave.contains(words[i - 2])
+    }
   }
 
   // Listening and the TCF task
