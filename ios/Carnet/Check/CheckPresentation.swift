@@ -277,8 +277,17 @@ struct CheckPresentation: Equatable {
       }
       let wrongKeys = wrongTokens.map(\.key), rightKeys = rightTokens.map(\.key)
       let context = Array(correctedTokens[hunk.new.upperBound...].prefix(3)).map(\.key)
+      // A colour or nationality moved after its noun with the word before it changed ("un rouge voiture"
+      // → "une voiture rouge"): the dictionary speaks to that word, with the noun after it.
+      let swap = isAdjectiveSwap(wrongKeys, rightKeys)
+      func explained() -> String? {
+        if swap, wrongKeys.count == 3 {
+          return DiffExplainer.explain(wrong: [wrongKeys[0]], right: [rightKeys[0]], following: Array(rightKeys.dropFirst()) + context, lexicon: lexicon)
+        }
+        return DiffExplainer.explain(wrong: wrongKeys, right: rightKeys, following: context, lexicon: lexicon)
+      }
       if touching.isEmpty {
-        let fact = DiffExplainer.explain(wrong: wrongKeys, right: rightKeys, following: context, lexicon: lexicon)
+        let fact = explained()
         built.marks.append((range, right))
         built.cards.append((range.lowerBound, Card(id: 0, wrong: wrong, right: right, explanation: nil, facts: fact.map { [FactLine(text: $0, status: .fromDictionary)] } ?? [], source: .diff, at: hunk.old.lowerBound)))
         continue
@@ -301,7 +310,7 @@ struct CheckPresentation: Equatable {
       for f in listedFacts.map(\.line) where !facts.contains(where: { $0.text.lowercased() == f.text.lowercased() }) { facts.append(f) }
       if facts.isEmpty {
         // The model gave no fact the dictionary could confirm; say what the dictionary knows about this change.
-        if let fact = DiffExplainer.explain(wrong: wrongKeys, right: rightKeys, following: context, lexicon: lexicon) {
+        if let fact = explained() {
           facts.append(FactLine(text: fact, status: .fromDictionary))
         }
       }
@@ -317,6 +326,11 @@ struct CheckPresentation: Equatable {
       // shows the change itself, and the model's explanation of a change it didn't make stays off it.
       let quotable = mistakes.filter { m in
         guard writes(m.span, at: hunk.old, in: inputTokens) else { return false }
+        // A swap is quoted only by a listed mistake that names all of it, never by the determiner alone.
+        if swap {
+          let s = start(of: m.span, in: inputTokens, near: hunk.old)
+          guard s <= hunk.old.lowerBound, s + Tokenizer.tokens(m.span).count >= hunk.old.upperBound else { return false }
+        }
         // A deletion listed with an empty correction is made where the change deletes those very words.
         if Tokenizer.tokens(m.correction).isEmpty {
           return hunk.new.isEmpty && Tokenizer.tokens(m.span).map(\.key) == wrongKeys
@@ -397,27 +411,82 @@ struct CheckPresentation: Equatable {
   /// The model's fix of a colour or nationality written before its noun ("une rouge voiture" → "une
   /// voiture rouge"). The rules that put back dropped, added or moved words read the two halves of that
   /// swap as separate changes, so the swap is written again here when the model made it and the sentence
-  /// still has the learner's order at the same place.
+  /// still has the learner's order at the same place. The word before the noun is matched as the same
+  /// small word in any form ("l'" and "la", "un" and "une", "ma" and "mon"), because the swap often
+  /// changes it ("l'italienne cuisine" → "la cuisine italienne"), and it is written with the swap, so
+  /// the determiner change never stands alone. Before a noun that starts with a vowel or an h, "ma",
+  /// "ta" and "sa" become "mon", "ton" and "son" ("sa noire écharpe" → "son écharpe noire"). Each swap
+  /// is matched to its own place, so the same words twice are fixed twice.
   static func keepingAdjectiveAfterNoun(input: String, inputTokens: [Tokenizer.Token], model: String, corrected: String, lexicon: Lexicon) -> String {
     let modelTokens = Tokenizer.tokens(model), m = modelTokens.map(\.key)
     let correctedTokens = Tokenizer.tokens(corrected), c = correctedTokens.map(\.key)
     let k = inputTokens.map(\.key)
     var edits: [(range: Range<String.Index>, with: String)] = []
+    var usedInModel = Set<Int>(), usedInCorrected = Set<Int>()
     for i in k.indices.dropLast() where afterNounOnly.contains(k[i]) {
       let noun = k[i + 1]
       guard lexicon.lookupNoun(noun) != nil, !lexicon.isModifier(noun) else { continue }
       let before = i > 0 ? k[i - 1] : nil
-      func anchored(_ words: [String], _ j: Int) -> Bool { before == nil ? j == 0 : j > 0 && words[j - 1] == before }
-      guard let j = m.indices.dropLast().first(where: { m[$0] == noun && m[$0 + 1] == k[i] && anchored(m, $0) }),
-            let at = c.indices.dropLast().first(where: { c[$0] == k[i] && c[$0 + 1] == noun && anchored(c, $0) }) else { continue }
-      edits.append((correctedTokens[at].range.lowerBound ..< correctedTokens[at + 1].range.upperBound,
-                    Tokenizer.text(of: [modelTokens[j], modelTokens[j + 1]], in: model)))
+      guard let j = m.indices.dropLast().first(where: { j in
+        guard !usedInModel.contains(j), m[j] == noun, m[j + 1] == k[i] else { return false }
+        guard let before else { return j == 0 }
+        return j > 0 && isSameSmallWord(m[j - 1], before)
+      }) else { continue }
+      // The model's word before the noun; the sentence so far may have it or the learner's.
+      let anchor = before == nil ? nil : j - 1
+      func anchored(_ at: Int) -> Bool {
+        guard let before, let anchor else { return at == 0 }
+        return at > 0 && (c[at - 1] == before || c[at - 1] == m[anchor])
+      }
+      let first = anchor ?? j
+      // The model's words from the one before the noun, with a possessive that fits the noun.
+      var words = Tokenizer.text(of: Array(modelTokens[first ... j + 1]), in: model)
+      if let anchor {
+        let written = possessive(modelTokens[anchor].text, before: noun)
+        words = written + words.dropFirst(modelTokens[anchor].text.count)
+      }
+      if let at = c.indices.dropLast().first(where: { !usedInCorrected.contains($0) && c[$0] == k[i] && c[$0 + 1] == noun && anchored($0) }) {
+        usedInModel.insert(j)
+        usedInCorrected.insert(at)
+        let from = anchor == nil ? at : at - 1
+        edits.append((correctedTokens[from].range.lowerBound ..< correctedTokens[at + 1].range.upperBound, words))
+      } else if let anchor, let at = c.indices.dropLast().first(where: { !usedInCorrected.contains($0) && c[$0] == noun && c[$0 + 1] == k[i] && anchored($0) }) {
+        // The swap is already written; only "ma", "ta" or "sa" before a vowel needs mending.
+        usedInModel.insert(j)
+        usedInCorrected.insert(at)
+        let written = possessive(correctedTokens[at - 1].text, before: noun)
+        if written != correctedTokens[at - 1].text, c[at - 1] == m[anchor] { edits.append((correctedTokens[at - 1].range, written)) }
+      }
     }
     return replacing(edits, in: corrected)
   }
 
-  /// The diff reads "rouge voiture" → "voiture rouge" as a word added and a word dropped; one card for
-  /// the swap reads better ("rouge voiture" → "voiture rouge").
+  /// Whether two small words are the same word in any form ("l'" and "la", "un" and "une", "ma" and "mon").
+  static func isSameSmallWord(_ a: String, _ b: String) -> Bool {
+    a == b || Lexicon.closedClass[a].map { $0 == Lexicon.closedClass[b] } == true
+  }
+
+  /// "Ma", "ta" or "sa" as written before `next`: "mon", "ton" or "son" when it starts with a vowel or an
+  /// h, keeping a capital. Any other word is returned as it is.
+  static func possessive(_ word: String, before next: String) -> String {
+    let masculine = ["ma": "mon", "ta": "ton", "sa": "son"]
+    guard let form = masculine[word.lowercased()], startsWithVowelOrH(next) else { return word }
+    return word.first?.isUppercase == true ? form.prefix(1).uppercased() + form.dropFirst() : form
+  }
+
+  /// Whether a change is the swap of a colour or nationality from before its noun to after it, alone
+  /// ("rouge voiture" → "voiture rouge") or with the word before the noun in another form ("l'italienne
+  /// cuisine" → "la cuisine italienne").
+  static func isAdjectiveSwap(_ old: [String], _ new: [String]) -> Bool {
+    guard old.count == new.count, old.count == 2 || old.count == 3 else { return false }
+    let pair = Array(old.suffix(2)), moved = Array(new.suffix(2))
+    guard afterNounOnly.contains(pair[0]), moved == Array(pair.reversed()) else { return false }
+    return old.count == 2 || isSameSmallWord(old[0], new[0]) && Lexicon.isClosedClass(old[0])
+  }
+
+  /// The diff reads "rouge voiture" → "voiture rouge" as a word added and a word dropped (and "l'italienne
+  /// cuisine" → "la cuisine italienne" as "l'" → "la cuisine" and "cuisine" dropped); one card for the
+  /// swap reads better ("rouge voiture" → "voiture rouge").
   static func joiningAdjectiveSwaps(_ hunks: [WordDiff.Hunk], input: [String], corrected: [String]) -> [WordDiff.Hunk] {
     var out: [WordDiff.Hunk] = []
     var i = 0
@@ -425,8 +494,7 @@ struct CheckPresentation: Equatable {
       if i + 1 < hunks.count {
         let a = hunks[i], b = hunks[i + 1]
         let old = a.old.lowerBound ..< b.old.upperBound, new = a.new.lowerBound ..< b.new.upperBound
-        if old.count == 2, new.count == 2, afterNounOnly.contains(input[old.lowerBound]),
-           Array(corrected[new]) == Array(input[old].reversed()) {
+        if isAdjectiveSwap(Array(input[old]), Array(corrected[new])) {
           out.append(WordDiff.Hunk(old: old, new: new))
           i += 2
           continue

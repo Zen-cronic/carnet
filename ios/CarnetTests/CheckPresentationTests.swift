@@ -794,6 +794,53 @@ struct CheckPresentationTests {
     #expect(present("Elle a une robe rouge pour la fête.", corrected: "Elle a une robe pour la fête rouge.").corrected == "Elle a une robe rouge pour la fête.")
   }
 
+  /// When the swap also changes the word before the noun ("l'italienne cuisine" → "la cuisine
+  /// italienne", "un rouge voiture" → "une voiture rouge"), the whole of the model's fix is written, and
+  /// the card shows the whole change, never the determiner change alone. Each swap is written once, in
+  /// its own place.
+  @Test func aSwapThatAlsoChangesTheWordBeforeTheNounIsWrittenWhole() {
+    for (input, corrected) in [
+      ("J'adore l'italienne cuisine.", "J'adore la cuisine italienne."),
+      ("On mange dans l'italien restaurant.", "On mange dans le restaurant italien."),
+      ("J'ai acheté un rouge voiture.", "J'ai acheté une voiture rouge."),
+    ] {
+      let p = present(input, corrected: corrected)
+      #expect(p.corrected == corrected, "\(input): \(p.corrected)")
+      #expect(p.cards.count == 1, "\(input): \(p.cards.map { "\($0.wrong) -> \($0.right)" })")
+      for card in p.cards { expectMade(card, input: input, corrected: p.corrected) }
+    }
+    #expect(present("J'adore l'italienne cuisine.", corrected: "J'adore la cuisine italienne.").cards.map { "\($0.wrong) -> \($0.right)" } == ["l'italienne cuisine -> la cuisine italienne"])
+    let car = present("J'ai acheté un rouge voiture.", corrected: "J'ai acheté une voiture rouge.")
+    #expect(car.cards.map { "\($0.wrong) -> \($0.right)" } == ["un rouge voiture -> une voiture rouge"])
+    #expect(car.cards.first?.facts == [.init(text: "voiture is feminine", status: .fromDictionary)])
+
+    // A listed mistake that names only the determiner is not quoted for the whole swap.
+    let scarf = present("J'ai perdu ma bleue écharpe.", corrected: "J'ai perdu mon écharpe bleue.", [
+      Mistake(span: "ma", type: "gender", facts: [fact("gender", "écharpe", "féminin")], correction: "mon", explanation: ""),
+    ])
+    #expect(scarf.corrected == "J'ai perdu mon écharpe bleue.", "\(scarf.corrected)")
+    #expect(scarf.cards.map { "\($0.wrong) -> \($0.right)" } == ["ma bleue écharpe -> mon écharpe bleue"])
+
+    let twice = present("J'ai vu une rouge voiture et une rouge voiture.", corrected: "J'ai vu une voiture rouge et une voiture rouge.")
+    #expect(twice.corrected == "J'ai vu une voiture rouge et une voiture rouge.", "\(twice.corrected)")
+    #expect(twice.cards.map { "\($0.wrong) -> \($0.right)" } == ["rouge voiture -> voiture rouge", "rouge voiture -> voiture rouge"])
+  }
+
+  /// A swap that puts a noun starting with a vowel right after "ma", "ta" or "sa" writes "mon", "ton" or
+  /// "son" there: "sa noire écharpe" → "son écharpe noire", never "sa écharpe".
+  @Test func aSwapNeverLeavesAPossessiveBeforeAVowel() {
+    for (input, corrected, expected) in [
+      ("Elle a perdu sa noire écharpe.", "Elle a perdu sa écharpe noire.", "Elle a perdu son écharpe noire."),
+      ("J'ai rencontré sa canadienne amie.", "J'ai rencontré sa amie canadienne.", "J'ai rencontré son amie canadienne."),
+      ("Sa noire écharpe est là.", "Sa écharpe noire est là.", "Son écharpe noire est là."),
+    ] {
+      let p = present(input, corrected: corrected)
+      #expect(p.corrected == expected, "\(input): \(p.corrected)")
+      #expect(p.cards.count == 1, "\(input): \(p.cards.map { "\($0.wrong) -> \($0.right)" })")
+    }
+    #expect(present("Elle a perdu sa noire écharpe.", corrected: "Elle a perdu sa écharpe noire.").cards.map { "\($0.wrong) -> \($0.right)" } == ["sa noire écharpe -> son écharpe noire"])
+  }
+
   /// The same model wrote "du bureau" → "de mon bureau" on a correct sentence, with "bureau is
   /// masculine": true, but no reason to say whose office it is.
   @Test func aPossessivePutForAnArticleIsLeftOutWhateverTheWordCount() throws {
