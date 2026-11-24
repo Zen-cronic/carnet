@@ -776,6 +776,24 @@ struct CheckPresentationTests {
     #expect(CheckPresentation.longestCommonRun(["à", "montréal"], ["avec", "à", "montréal"]) == ["à", "montréal"])
   }
 
+  /// A colour or nationality goes after its noun in French ("une voiture rouge", never "une rouge
+  /// voiture"). The model's fix used to read as a moved word and went back, so "une rouge voiture"
+  /// showed no card.
+  @Test func anAdjectiveThatOnlyGoesAfterItsNounIsMovedThere() {
+    let p = present("J'ai acheté une rouge voiture.", corrected: "J'ai acheté une voiture rouge.")
+    #expect(p.corrected == "J'ai acheté une voiture rouge.", "\(p.corrected)")
+    #expect(!p.isClean, "\(p.cards.map { "\($0.wrong) -> \($0.right)" })")
+    #expect(p.cards.map { "\($0.wrong) -> \($0.right)" } == ["rouge voiture -> voiture rouge"])
+    #expect(present("Il a une canadienne amie.", corrected: "Il a une amie canadienne.").corrected == "Il a une amie canadienne.")
+    #expect(present("Je porte les noires chaussures.", corrected: "Je porte les chaussures noires.").corrected == "Je porte les chaussures noires.")
+    // The learner's order goes back when it was right: an adjective that may come first, or a colour
+    // already after its noun.
+    #expect(present("J'ai vu un beau film.", corrected: "J'ai vu un film beau.").corrected == "J'ai vu un beau film.")
+    #expect(present("J'ai acheté une voiture rouge.", corrected: "J'ai acheté une rouge voiture.").corrected == "J'ai acheté une voiture rouge.")
+    // A colour moved further than past its own noun is still a move.
+    #expect(present("Elle a une robe rouge pour la fête.", corrected: "Elle a une robe pour la fête rouge.").corrected == "Elle a une robe rouge pour la fête.")
+  }
+
   /// The same model wrote "du bureau" → "de mon bureau" on a correct sentence, with "bureau is
   /// masculine": true, but no reason to say whose office it is.
   @Test func aPossessivePutForAnArticleIsLeftOutWhateverTheWordCount() throws {

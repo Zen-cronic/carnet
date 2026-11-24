@@ -135,7 +135,9 @@ struct CheckPresentation: Equatable {
     let known = Self.keepingKnownWords(input: input, inputTokens: inputTokens, corrected: ordered, lexicon: lexicon)
     let meaning = Self.keepingLearnersMeaning(input: input, inputTokens: inputTokens, corrected: known, lexicon: lexicon)
     // Last, a change that leaves "ma", "ta" or "sa" before a vowel or an h goes back: that is never French.
-    var repaired = Self.keepingVowelPossessives(input: input, inputTokens: inputTokens, corrected: meaning)
+    let possessives = Self.keepingVowelPossessives(input: input, inputTokens: inputTokens, corrected: meaning)
+    // A colour or nationality the model put after its noun stays there, whatever the rules above did to it.
+    var repaired = Self.keepingAdjectiveAfterNoun(input: input, inputTokens: inputTokens, model: turnedDown.corrected, corrected: possessives, lexicon: lexicon)
     var built = Self.build(input: input, inputTokens: inputTokens, repaired: repaired, checked: checked, report: report, excluded: turnedDown.mistakes, lexicon: lexicon)
     // An article change backed only by a gender fact about another noun is no fix: "sur le mur" → "sur
     // mur" with "photo is feminine" puts "le" back. Putting one back frees its listed mistake for the next
@@ -253,7 +255,8 @@ struct CheckPresentation: Equatable {
   private static func build(input: String, inputTokens: [Tokenizer.Token], repaired: String, checked: CheckResult, report: CheckReport, excluded: Set<Int>, lexicon: Lexicon) -> Built {
     let listed = listedMistakes(input: input, repaired: repaired, checked: checked, report: report, excluded: excluded, lexicon: lexicon)
     let correctedTokens = Tokenizer.tokens(repaired)
-    let hunks = WordDiff.hunks(inputTokens.map(\.key), correctedTokens.map(\.key))
+    let hunks = joiningAdjectiveSwaps(WordDiff.hunks(inputTokens.map(\.key), correctedTokens.map(\.key)),
+                                      input: inputTokens.map(\.key), corrected: correctedTokens.map(\.key))
     var built = Built()
     var used = Set<Int>()
     for hunk in hunks {
@@ -391,6 +394,50 @@ struct CheckPresentation: Equatable {
     return bad.isEmpty ? corrected : restoring(bad, input: input, inputTokens: inputTokens, corrected: corrected)
   }
 
+  /// The model's fix of a colour or nationality written before its noun ("une rouge voiture" → "une
+  /// voiture rouge"). The rules that put back dropped, added or moved words read the two halves of that
+  /// swap as separate changes, so the swap is written again here when the model made it and the sentence
+  /// still has the learner's order at the same place.
+  static func keepingAdjectiveAfterNoun(input: String, inputTokens: [Tokenizer.Token], model: String, corrected: String, lexicon: Lexicon) -> String {
+    let modelTokens = Tokenizer.tokens(model), m = modelTokens.map(\.key)
+    let correctedTokens = Tokenizer.tokens(corrected), c = correctedTokens.map(\.key)
+    let k = inputTokens.map(\.key)
+    var edits: [(range: Range<String.Index>, with: String)] = []
+    for i in k.indices.dropLast() where afterNounOnly.contains(k[i]) {
+      let noun = k[i + 1]
+      guard lexicon.lookupNoun(noun) != nil, !lexicon.isModifier(noun) else { continue }
+      let before = i > 0 ? k[i - 1] : nil
+      func anchored(_ words: [String], _ j: Int) -> Bool { before == nil ? j == 0 : j > 0 && words[j - 1] == before }
+      guard let j = m.indices.dropLast().first(where: { m[$0] == noun && m[$0 + 1] == k[i] && anchored(m, $0) }),
+            let at = c.indices.dropLast().first(where: { c[$0] == k[i] && c[$0 + 1] == noun && anchored(c, $0) }) else { continue }
+      edits.append((correctedTokens[at].range.lowerBound ..< correctedTokens[at + 1].range.upperBound,
+                    Tokenizer.text(of: [modelTokens[j], modelTokens[j + 1]], in: model)))
+    }
+    return replacing(edits, in: corrected)
+  }
+
+  /// The diff reads "rouge voiture" → "voiture rouge" as a word added and a word dropped; one card for
+  /// the swap reads better ("rouge voiture" → "voiture rouge").
+  static func joiningAdjectiveSwaps(_ hunks: [WordDiff.Hunk], input: [String], corrected: [String]) -> [WordDiff.Hunk] {
+    var out: [WordDiff.Hunk] = []
+    var i = 0
+    while i < hunks.count {
+      if i + 1 < hunks.count {
+        let a = hunks[i], b = hunks[i + 1]
+        let old = a.old.lowerBound ..< b.old.upperBound, new = a.new.lowerBound ..< b.new.upperBound
+        if old.count == 2, new.count == 2, afterNounOnly.contains(input[old.lowerBound]),
+           Array(corrected[new]) == Array(input[old].reversed()) {
+          out.append(WordDiff.Hunk(old: old, new: new))
+          i += 2
+          continue
+        }
+      }
+      out.append(hunks[i])
+      i += 1
+    }
+    return out
+  }
+
   /// Whether a word starts with a vowel (any accent, "y", "œ") or an "h".
   static func startsWithVowelOrH(_ word: String) -> Bool {
     guard let first = word.lowercased().folding(options: .diacriticInsensitive, locale: nil).first else { return false }
@@ -511,6 +558,13 @@ struct CheckPresentation: Equatable {
         guard !run.isEmpty, run == taken || run == put,
               run.contains(where: { !RewriteGuard.isGrammarWord($0, lexicon: lexicon) }),
               let from = firstIndex(of: run, in: taken), let to = firstIndex(of: run, in: put) else { continue }
+        // A colour or nationality the model moved from before its noun to right after it is French word
+        // order, not style: "une rouge voiture" → "une voiture rouge" stays.
+        if movesAdjectiveAfterItsNoun(run, from: hunks[a].old.lowerBound + from, in: inputTokens,
+                                      to: hunks[b].new.lowerBound + to, in: correctedTokens, lexicon: lexicon) {
+          touched.formUnion([a, b])
+          break
+        }
         // The copy the model wrote goes; the rest of that change stays.
         let copy = hunks[b].new.lowerBound + to ..< hunks[b].new.lowerBound + to + run.count
         edits.append((removal(of: copy, in: correctedTokens, text: corrected), ""))
@@ -539,6 +593,29 @@ struct CheckPresentation: Equatable {
       }
     }
     return replacing(edits, in: corrected)
+  }
+
+  /// Adjectives that go after their noun in French and never before it: colours and nationalities.
+  static let afterNounOnly: Set<String> = [
+    "rouge", "rouges", "bleu", "bleue", "bleus", "bleues", "vert", "verte", "verts", "vertes", "jaune", "jaunes",
+    "noir", "noire", "noirs", "noires", "blanc", "blanche", "blancs", "blanches", "gris", "grise", "grises",
+    "rose", "roses", "orange", "oranges", "violet", "violette", "violets", "violettes", "marron", "brun", "brune",
+    "bruns", "brunes", "beige", "beiges",
+    "français", "française", "françaises", "anglais", "anglaise", "anglaises", "canadien", "canadienne",
+    "canadiens", "canadiennes", "américain", "américaine", "américains", "américaines", "italien", "italienne",
+    "italiens", "italiennes", "espagnol", "espagnole", "espagnols", "espagnoles", "allemand", "allemande",
+    "allemands", "allemandes", "chinois", "chinoise", "chinoises", "japonais", "japonaise", "japonaises",
+    "mexicain", "mexicaine", "mexicains", "mexicaines", "portugais", "portugaise", "portugaises",
+  ]
+
+  /// Whether a one-word move takes a colour or nationality from right before a noun to right after the
+  /// same noun. The learner's order was wrong French, so the move is a fix. The other way round, or a
+  /// move past more than its own noun, is still a move.
+  static func movesAdjectiveAfterItsNoun(_ run: [String], from i: Int, in input: [Tokenizer.Token],
+                                          to j: Int, in corrected: [Tokenizer.Token], lexicon: Lexicon) -> Bool {
+    guard run.count == 1, afterNounOnly.contains(run[0]), i + 1 < input.count, j >= 1 else { return false }
+    let noun = input[i + 1].key
+    return corrected[j - 1].key == noun && lexicon.lookupNoun(noun) != nil && !lexicon.isModifier(noun)
   }
 
   /// Where a run of tokens starts in a list of words.
