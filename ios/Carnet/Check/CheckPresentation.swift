@@ -133,7 +133,9 @@ struct CheckPresentation: Equatable {
     // The learner's words go back where the model wrote a word the dictionary doesn't know, changed
     // the meaning, or broke an agreement that was right.
     let known = Self.keepingKnownWords(input: input, inputTokens: inputTokens, corrected: ordered, lexicon: lexicon)
-    var repaired = Self.keepingLearnersMeaning(input: input, inputTokens: inputTokens, corrected: known, lexicon: lexicon)
+    let meaning = Self.keepingLearnersMeaning(input: input, inputTokens: inputTokens, corrected: known, lexicon: lexicon)
+    // Last, a change that leaves "ma", "ta" or "sa" before a vowel or an h goes back: that is never French.
+    var repaired = Self.keepingVowelPossessives(input: input, inputTokens: inputTokens, corrected: meaning)
     var built = Self.build(input: input, inputTokens: inputTokens, repaired: repaired, checked: checked, report: report, excluded: turnedDown.mistakes, lexicon: lexicon)
     // An article change backed only by a gender fact about another noun is no fix: "sur le mur" → "sur
     // mur" with "photo is feminine" puts "le" back. Putting one back frees its listed mistake for the next
@@ -368,6 +370,31 @@ struct CheckPresentation: Equatable {
       }
     }
     return replacing(edits, in: corrected)
+  }
+
+  /// The corrected sentence with the learner's words put back wherever a change leaves "ma", "ta" or
+  /// "sa" right before a word that starts with a vowel or an h: "de son amie" → "de sa amie". Before a
+  /// vowel French takes "mon", "ton", "son" whatever the gender, so the change writes wrong French, even
+  /// when the fact beside it is true ("amie is feminine"). Rules after other put-backs: "son amie" →
+  /// "sa sœur" with "sœur" put back leaves "sa amie". No list of h-aspiré words: putting the learner's
+  /// words back is always safe, and at worst leaves "ma hache" unmarked. The learner's own "sa amie"
+  /// fixed to "son amie" stays a fix.
+  static func keepingVowelPossessives(input: String, inputTokens: [Tokenizer.Token], corrected: String) -> String {
+    let correctedTokens = Tokenizer.tokens(corrected)
+    let keys = correctedTokens.map(\.key)
+    func clash(at i: Int) -> Bool {
+      i >= 0 && i + 1 < keys.count && ["ma", "ta", "sa"].contains(keys[i]) && startsWithVowelOrH(keys[i + 1])
+    }
+    let bad = WordDiff.hunks(inputTokens.map(\.key), keys).filter { h in
+      h.new.contains(where: clash) || (!h.new.isEmpty && clash(at: h.new.lowerBound - 1))
+    }
+    return bad.isEmpty ? corrected : restoring(bad, input: input, inputTokens: inputTokens, corrected: corrected)
+  }
+
+  /// Whether a word starts with a vowel (any accent, "y", "œ") or an "h".
+  static func startsWithVowelOrH(_ word: String) -> Bool {
+    guard let first = word.lowercased().folding(options: .diacriticInsensitive, locale: nil).first else { return false }
+    return "aeiouyhœæ".contains(first)
   }
 
   /// A change the dictionary turned down, found in the model's corrected sentence.

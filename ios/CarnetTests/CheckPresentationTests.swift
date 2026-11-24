@@ -921,9 +921,10 @@ struct CheckPresentationTests {
   }
 
   /// The 80 new correct sentences, written before these rules and run once on the iPhone on the frozen
-  /// rules (`eval/results/2026-11-23-heldout-new-iphone/`): the screen showed a card on 6 of 80. The
-  /// replay gives the same six cards, so the measured number is the rules' own.
-  @Test func theNewHeldOutSetShowsTheSameSixCardsOnReplay() throws {
+  /// rules (`eval/results/2026-11-23-heldout-new-iphone/`): the screen showed a card on 6 of 80, and the
+  /// replay on those rules gave the same six. One of them wrote "sa amie"; the possessive rule written
+  /// after that run puts it back, so the replay now shows five. That one is in-sample.
+  @Test func theNewHeldOutSetShowsFiveCardsOnReplay() throws {
     let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
     let url = root.appendingPathComponent("eval/results/2026-11-23-heldout-new-iphone/iphone-heldout-r-2026-11-24T00-07-40Z.json")
     let rows = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [[String: Any]])
@@ -932,11 +933,12 @@ struct CheckPresentationTests {
       let input = try #require(row["sentence"] as? String)
       let (answer, report) = AnswerChecker.check(CheckResult(corrected: row["corrected"] as? String ?? "", mistakes: (row["mistakes"] as? [String] ?? []).map(huntMistake)))
       let p = CheckPresentation(input: input, checked: answer, report: report)
-      #expect(p.cards.count == row["cards"] as? Int, "\(input)")
+      let expected = input.contains("de son amie") ? 0 : row["cards"] as? Int
+      #expect(p.cards.count == expected, "\(input)")
       if !p.isClean { withCards.append(p.corrected) }
     }
     print("NEW-HELDOUT screens:", withCards)
-    #expect(withCards.count == 6)
+    #expect(withCards.count == 5)
   }
 
   /// Another form of the word that completes a negation is agreement, not a negation taken out:
@@ -1078,6 +1080,31 @@ struct CheckPresentationTests {
     #expect(present("Je parle à les clients.", corrected: "Je parle aux clients.").corrected == "Je parle aux clients.")
     #expect(present("Il va en le magasin.", corrected: "Il va dans le magasin.").corrected == "Il va dans le magasin.")
     #expect(present("Elle habite en Canada.", corrected: "Elle habite au Canada.").corrected == "Elle habite au Canada.")
+  }
+
+  /// "Ma", "ta" and "sa" never stand before a vowel or an h: a change that leaves one there goes back,
+  /// even with a true gender fact beside it, and even when it is what is left of a larger rewrite.
+  @Test func aPossessiveBeforeAVowelIsNeverWritten() {
+    for (input, corrected) in [
+      ("Je dîne avec son amie ce soir.", "Je dîne avec sa amie ce soir."),
+      ("J'ai appelé son amie hier.", "J'ai appelé sa sœur hier."),
+      ("Je vais à mon école à pied.", "Je vais à ma école à pied."),
+      ("Tu as vu ton histoire préférée ?", "Tu as vu ta histoire préférée ?"),
+    ] {
+      let p = present(input, corrected: corrected, [
+        Mistake(span: "son", type: "gender", facts: [fact("gender", "amie", "féminin")], correction: "sa", explanation: ""),
+      ])
+      #expect(p.isClean, "\(input): \(p.cards.map { "\($0.wrong) -> \($0.right)" })")
+      #expect(p.corrected == input)
+    }
+    // Before a consonant the possessive still takes the gender, and that fix stays.
+    let car = present("J'ai lavé mon voiture.", corrected: "J'ai lavé ma voiture.")
+    #expect(car.corrected == "J'ai lavé ma voiture.")
+    #expect(car.cards.map(\.right) == ["ma"])
+    // The learner's own "sa amie", fixed to "son amie", stays a fix.
+    let own = present("Je parle avec sa amie.", corrected: "Je parle avec son amie.")
+    #expect(own.corrected == "Je parle avec son amie.")
+    #expect(own.cards.map(\.right) == ["son"])
   }
 
   /// A deletion listed with an empty correction keeps the model's explanation on its card.
