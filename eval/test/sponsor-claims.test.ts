@@ -155,3 +155,63 @@ test("the README makes no App Check enforcement claim the project doesn't back",
     assert.ok(!readme.includes(phrase), `the README says "${phrase}"`);
   }
 });
+
+/** The value of one `static let <name> = "…"` declaration in a Swift file. */
+export function swiftString(swift: string, name: string): string | undefined {
+  return swift.match(new RegExp(`^\\s*static let ${name}(?:: \\w+)? = "([^"]*)"`, "m"))?.[1];
+}
+
+test("the README states the cloud model order the app uses", () => {
+  // The plan and the scenes ask hydrogen first and the fast model after it; a review asks the fast
+  // model first (order C) and hydrogen only as a second opinion. Template and in-app defaults agree.
+  const hydrogen = "gemini-4-hydrogen";
+  const fast = "gemini-3.5-flash-lite";
+  assert.equal(swiftString(config, "defaultModel"), hydrogen);
+  assert.equal(swiftString(config, "defaultSceneModel"), hydrogen);
+  assert.equal(swiftString(config, "defaultReviewModel"), hydrogen);
+  assert.equal(swiftString(config, "defaultFastModel"), fast);
+  const reviewer = readFileSync("ios/Carnet/Check/CallReviewer.swift", "utf8");
+  assert.match(reviewer, /^\s*static let defaultOrder: Order = \.fastFirst$/m);
+  const value = (k: string) => (template.parameters[k] as { defaultValue: { value: string } }).defaultValue.value;
+  assert.deepEqual([value("hybrid_cloud_model"), value("scene_model"), value("review_model"), value("fast_model"), value("review_order")], [hydrogen, hydrogen, hydrogen, fast, "C"]);
+  const featureRow = (label: string) => readme.split("\n").find((l) => l.startsWith(`| ${label} |`)) ?? "";
+  const firstThenFast = `Asks \`${hydrogen}\` first and \`${fast}\` when hydrogen is unavailable`;
+  assert.ok(featureRow("Plan the week from a month of mistakes").includes(firstThenFast));
+  assert.ok(featureRow("Write the weekly listening scenes").includes(firstThenFast));
+  assert.ok(featureRow("Challenge a correction").includes(`| \`${fast}\`; \`${hydrogen}\` only when flash-lite can't settle it.`));
+});
+
+/** Whether a README says App Check is enforced ("enforced") or built and not enforced ("built"), from
+ * its Security rows and its Built with Firebase row; throws if they disagree or say neither. */
+export function appCheckStatus(markdown: string): "built" | "enforced" {
+  const row = (label: string) => markdown.split("\n").find((l) => l.startsWith(`| ${label} |`)) ?? "";
+  const token = row("App Check token on every Firebase AI Logic request");
+  const enforced = row("App Check enforced on Firebase AI Logic");
+  const tag = builtWithRows(markdown).find((r) => r[0] === "firebase-app-check")?.join(" | ") ?? "";
+  const dated = /\*\*Enforced \(\d{4}-\d{2}-\d{2}\)/;
+  if (token.includes("| **Built, not enforced yet.**") && enforced.includes("| **Not yet.**") && tag.includes("Enforcement is not on yet")) return "built";
+  if (dated.test(token) && dated.test(enforced) && tag.includes("Enforced")) return "enforced";
+  throw new assert.AssertionError({ message: "the App Check rows disagree, or an Enforced row has no date (YYYY-MM-DD)" });
+}
+
+test("App Check is described one way everywhere: built and not enforced, or enforced with a date", () => {
+  assert.equal(appCheckStatus(readme), "built");
+  for (const phrase of ["App Check is enforced", "enforced App Check"]) assert.ok(!readme.includes(phrase), `the README says "${phrase}"`);
+});
+
+test("negative control: an App Check claim without a date, or rows that disagree, fail", () => {
+  const security = (a: string, b: string) => `| App Check token on every Firebase AI Logic request | ${a} |\n| App Check enforced on Firebase AI Logic | ${b} |\n`;
+  const tag = (t: string) => `## Built with Firebase\n\n| Tag | P | W | Code | See |\n|---|---|---|---|---|\n| firebase-app-check | x | ${t} | c | z |\n\n## Next\n`;
+  assert.equal(appCheckStatus(tag("Enforcement is not on yet") + security("**Built, not enforced yet.** x", "**Not yet.** y")), "built");
+  assert.equal(appCheckStatus(tag("Enforced on Firebase AI Logic") + security("**Enforced (2026-11-25).** x", "**Enforced (2026-11-25)** y")), "enforced");
+  assert.throws(() => appCheckStatus(tag("Enforced") + security("**Enforced.** x", "**Enforced (2026-11-25)** y")), /no date/);
+  assert.throws(() => appCheckStatus(tag("Enforcement is not on yet") + security("**Built, not enforced yet.** x", "**Enforced (2026-11-25)** y")), /disagree/);
+});
+
+test("the 30-day clean-up of anonymous accounts is stated where the learner and the judge read", () => {
+  const known = readme.slice(readme.indexOf("## What we'll tell you before you find it"));
+  assert.ok(known.includes("**Your notebook starts again empty 30 days after Carnet made your anonymous account**"));
+  assert.ok(readme.includes("**Anonymous accounts are deleted 30 days after they were created**"), "What's stored says it");
+  const onboarding = readFileSync("ios/Carnet/FirstRun/OnboardingView.swift", "utf8");
+  assert.ok(onboarding.includes("\"Anonymous accounts are deleted 30 days after they were created. After that nobody can read that account's mistake log, and the app starts a new, empty notebook under a new account.\""));
+});
