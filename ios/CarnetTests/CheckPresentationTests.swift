@@ -920,6 +920,25 @@ struct CheckPresentationTests {
     #expect(checked == 78)
   }
 
+  /// The 80 new correct sentences, written before these rules and run once on the iPhone on the frozen
+  /// rules (`eval/results/2026-11-23-heldout-new-iphone/`): the screen showed a card on 6 of 80. The
+  /// replay gives the same six cards, so the measured number is the rules' own.
+  @Test func theNewHeldOutSetShowsTheSameSixCardsOnReplay() throws {
+    let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+    let url = root.appendingPathComponent("eval/results/2026-11-23-heldout-new-iphone/iphone-heldout-r-2026-11-24T00-07-40Z.json")
+    let rows = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [[String: Any]])
+    var withCards: [String] = []
+    for row in rows where row["error"] == nil {
+      let input = try #require(row["sentence"] as? String)
+      let (answer, report) = AnswerChecker.check(CheckResult(corrected: row["corrected"] as? String ?? "", mistakes: (row["mistakes"] as? [String] ?? []).map(huntMistake)))
+      let p = CheckPresentation(input: input, checked: answer, report: report)
+      #expect(p.cards.count == row["cards"] as? Int, "\(input)")
+      if !p.isClean { withCards.append(p.corrected) }
+    }
+    print("NEW-HELDOUT screens:", withCards)
+    #expect(withCards.count == 6)
+  }
+
   /// Another form of the word that completes a negation is agreement, not a negation taken out:
   /// "aucun idée" → "aucune idée", "ces personne" → "ces personnes".
   @Test func aNegationWordInAnotherFormStaysAFix() {

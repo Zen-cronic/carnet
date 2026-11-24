@@ -1,0 +1,23 @@
+80 new correct everyday sentences (r01-r80), iPhone 17 Pro, 2026-11-23 19:02-19:07 EST
+Preregistered before the rules were changed: suite research/kcx3-2026-11-23/PREREG-RULES2.md (sha256 of the set eeabb5fe...b8102cae)
+Build: Debug of fix/check-gaps-2 ab5bb83 (rules frozen and pushed before the run), -tryIt -tryItHunt 3
+Route: on-device only, no tools, greedy decoding, dictionary checker, check screen
+One run, no repair, no sentence removed. The phone stayed connected; the run logged 80 of 80 and wrote one export.
+
+Answered: 79/80 on device (apple-foundation-models-system-language-model); 1 error, no card
+  r34 decoding failure
+Median time: 3.3 s (max 11.0 s)
+Turned-down changes: 0
+
+Sentences with a card: 6 of 80 (6 cards). Screen as shown (replayed byte for byte in CheckPresentationTests):
+  r26 "déjeuner aujourd'hui." -> "déjeuner."                 card "aujourd'hui -> (deleted)"   an adverb deleted: "aujourd'hui" is in the small-word list, so deleting it counts as grammar
+  r27 "son amie" -> "sa amie"                                card "son -> sa"                  [amie is feminine (from dictionary)]: a true fact behind a wrong change ("son" before a vowel is right); the model also swapped "amie" for another noun, which the screen put back
+  r40 "de photographie" -> "de photographies"                card "photographie -> photographies"   singular noun made plural, nothing in the sentence calls for it
+  r45 "m'a rendu la monnaie" -> "m'a rendue la monnaie"      card "rendu -> rendue"            participle agreement after avoir with no direct object before it
+  r77 "je me suis trompé" -> "je me suis trompée"            card "trompé -> trompée"          participle agreement the sentence doesn't settle ("je" can be either)
+  r80 "de chez lui" -> "chez lui"                            card "de -> (deleted)"            a preposition deleted from correct French ("travailler de chez soi")
+
+Wrong grammar facts shown: 0 (the one fact shown, "amie is feminine", agrees with the dictionary; the change it backs is wrong)
+None of the six is one of the gaps fixed in this build (unlisted word swaps, unasked tense changes, added words, an article before a number, "en" rewritten).
+
+For comparison: 2026-11-23 before these rules, iPhone, another 80 sentences: 5 of 80 (those 80 are now in-sample and show 0 on replay). K-CX2's bar for this measure was 2 or fewer of 80.
