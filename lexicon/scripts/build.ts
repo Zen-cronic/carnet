@@ -16,7 +16,7 @@ import { EXCLUDED_NOUNS, NOUN_GENDER_OVERRIDES } from './noun-genders.ts';
 // Selection sizes
 const NOUN_LIMIT = 6000;
 const ADJECTIVE_LIMIT = 2000;
-const VERB_LIMIT = 400;
+const VERB_LIMIT = 1000;
 
 const LEXIQUE_URL = 'http://www.lexique.org/databases/Lexique383/Lexique383.zip';
 
@@ -413,7 +413,13 @@ function buildVerbs(rows: Row[]) {
     // their forms are refused elsewhere, except where French really reuses a
     // form: subjonctif je/tu/il/ils = présent (-er verbs) and subjonctif
     // nous/vous = imparfait.
-    const impf = table('impf');
+    // The imparfait has one stem (spelt "ç"/"ge" before "a": commençais, commencions): a nous/vous
+    // candidate on another stem is a présent form Lexique also tags as imparfait ("parions" for parier,
+    // whose imparfait is "pariions"), and is refused so the stem rule fills the cell.
+    const stemKey = (s: string) => s.replace(/ç$/, 'c').replace(/ge$/, 'g');
+    const singularImpf = table('impf');
+    const impfStems = new Set([0, 1, 2, 5].map((p) => singularImpf[p]).filter((f): f is string => f !== null).map((f) => stemKey(f.replace(/(ais|ait|aient)$/, ''))));
+    const impf = table('impf', (f, p) => (p === 3 || p === 4) && impfStems.size > 0 && !impfStems.has(stemKey(f.replace(/(ions|iez)$/, ''))));
     const fut = table('fut');
     const cond = table('cond');
     const taken = new Set([...impf, ...fut, ...cond].filter((f) => f !== null));
