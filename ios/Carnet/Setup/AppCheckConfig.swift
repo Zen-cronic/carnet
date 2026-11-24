@@ -14,7 +14,7 @@ import Foundation
 /// - Debug builds use the debug provider with a registered debug token (`AppCheckDebugToken` in the
 ///   scheme's environment), which is how the Simulator and Xcode installs reach the models.
 ///
-/// Firebase AI Logic enforces App Check, so a cloud call without a valid token is rejected.
+/// Once App Check is enforced for Firebase AI Logic in the console, a cloud call without a valid token is rejected.
 enum AppCheckConfig {
   /// Installs the provider for this build type. Call before `FirebaseApp.configure()`.
   static func installProvider() {

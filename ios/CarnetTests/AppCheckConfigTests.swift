@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import Carnet
 
-/// Firebase AI Logic enforces App Check, so the judges' TestFlight build (a Release build) reaches the
+/// Once App Check is enforced for Firebase AI Logic, the TestFlight build (a Release build) reaches the
 /// models only if it attests with App Attest in Apple's production environment. These tests read the
 /// sources and the project settings, because a Release-only path can't run inside a Debug test run.
 @Suite("App Check")

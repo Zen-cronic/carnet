@@ -1,6 +1,8 @@
 # App Attest for Release builds and limited-use App Check tokens (2026-11-21)
 
-Firebase AI Logic enforces App Check, so a build without a valid App Check token can't reach the models.
+Once App Check is enforced for Firebase AI Logic, a build without a valid App Check token can't reach the models.
+(Rechecked on 2026-11-24: enforcement was off in the project, so a passing call here shows the request
+shape, not that the token was checked.)
 Debug builds use the debug provider. Release builds (TestFlight, App Store) use App Attest, which needs
 the App Attest entitlement set to `production`: App Check doesn't accept tokens from Apple's sandbox.
 

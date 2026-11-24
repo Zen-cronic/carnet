@@ -26,6 +26,14 @@ Every number the README states, where its data lives, and how to recompute it. R
 | Weekly plan check | 13 of 13 focuses from the notebook, 0 wrong facts shown | `eval/results/2026-11-20-weekly-plan/` | `npm run eval:score-plan` |
 | Speech engine choice | `SpeechTranscriber` fr-CA, picked by its word error rate in a pre-registered measurement | `eval/prereg/speaking-2026-11-21.md`, `eval/results/2026-11-21-speaking/` | `npm run eval:score-speaking` |
 
+## The Built with Firebase table
+
+| Claim | Source | Checked by |
+|---|---|---|
+| Every file the table cites exists, and one of them imports that row's Firebase module | README "Built with Firebase", `ios/Carnet/` | **CI** (`eval/test/sponsor-claims.test.ts`) |
+| Every Gemini model the README names is called in the app | README, `ios/Carnet/` | **CI** (same test) |
+| Every Remote Config key the README names is in the published template and read by the app | `remoteconfig.template.json`, `ios/Carnet/Setup/CloudModelConfig.swift` | **CI** (same test) |
+
 ## Known limits
 
 The limits we found ourselves are in the README, under "What we'll tell you before you find it".
