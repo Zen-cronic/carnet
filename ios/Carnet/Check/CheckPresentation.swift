@@ -409,7 +409,9 @@ struct CheckPresentation: Equatable {
   /// fixed to "son amie" stays a fix. Only the possessive goes back, so the other fixes in the same
   /// stretch stay ("invite son amie" → "invitent sa amie" reads "invitent son amie"): the learner's word
   /// in its place, or "mon", "ton" or "son" where the stretch has no word for word match. When the
-  /// learner's own "ma", "ta" or "sa" is left before a changed word, that change goes back whole.
+  /// learner's own "ma", "ta" or "sa" is left before a changed word, or before a vowel once the words
+  /// between were deleted ("sa très ancienne collègue" → "sa ancienne collègue"), that change goes back
+  /// whole.
   static func keepingVowelPossessives(input: String, inputTokens: [Tokenizer.Token], corrected: String) -> String {
     func clash(_ i: Int, _ keys: [String]) -> Bool {
       i >= 0 && i + 1 < keys.count && ["ma", "ta", "sa"].contains(keys[i]) && startsWithVowelOrH(keys[i + 1])
@@ -425,10 +427,11 @@ struct CheckPresentation: Equatable {
       edits += words.map { (tokens[$0.0].range, $0.1) }
     }
     let text = replacing(edits, in: corrected)
-    // Then any change still leaving "ma", "ta" or "sa" before a vowel goes back whole.
+    // Then any change still leaving "ma", "ta" or "sa" before a vowel goes back whole: one that writes the
+    // word after it, or one that deletes the words between ("sa très ancienne" → "sa ancienne").
     let mended = Tokenizer.tokens(text).map(\.key)
     let bad = WordDiff.hunks(inputTokens.map(\.key), mended).filter { h in
-      h.new.contains { clash($0, mended) } || (!h.new.isEmpty && clash(h.new.lowerBound - 1, mended))
+      h.new.contains { clash($0, mended) } || clash(h.new.lowerBound - 1, mended)
     }
     return bad.isEmpty ? text : restoring(bad, input: input, inputTokens: inputTokens, corrected: text)
   }

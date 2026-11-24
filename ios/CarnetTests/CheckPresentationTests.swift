@@ -1323,6 +1323,8 @@ struct CheckPresentationTests {
       ("J'ai appelé son amie hier.", "J'ai appelé sa sœur hier."),
       ("Je vais à mon école à pied.", "Je vais à ma école à pied."),
       ("Tu as vu ton histoire préférée ?", "Tu as vu ta histoire préférée ?"),
+      // A word deleted between "sa" and a vowel leaves the same clash.
+      ("Je dîne avec sa très ancienne collègue.", "Je dîne avec sa ancienne collègue."),
     ] {
       let p = present(input, corrected: corrected, [
         Mistake(span: "son", type: "gender", facts: [fact("gender", "amie", "féminin")], correction: "sa", explanation: ""),
