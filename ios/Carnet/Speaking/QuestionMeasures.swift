@@ -192,7 +192,11 @@ enum QuestionMeasurer {
       var v = i
       if ["se", "s"].contains(words[v]), v + 1 < words.count { v += 1 }
       let verb = words[v]
-      if subjectPronouns[verb] == nil, isForm(verb, person: 3, lexicon: lexicon) || isForm(verb, person: 6, lexicon: lexicon) { return true }
+      // Straight after "quel" comes its noun, even one a verb shares ("Quelle cuisine vous préférez ?",
+      // cuisiner); of the verbs, only être goes there ("Quelle est la date ?").
+      let afterQuel = v == i && i > 0 && ["quel", "quelle", "quels", "quelles"].contains(words[i - 1])
+      let quelNoun = afterQuel && lexicon.lookupNoun(verb) != nil && !lexicon.lemmas(of: verb).contains("être")
+      if !quelNoun, subjectPronouns[verb] == nil, isForm(verb, person: 3, lexicon: lexicon) || isForm(verb, person: 6, lexicon: lexicon) { return true }
     }
     return false
   }

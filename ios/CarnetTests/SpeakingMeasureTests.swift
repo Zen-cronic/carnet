@@ -29,6 +29,11 @@ struct SpeakingMeasureTests {
     "J'ai un rendez-vous jeudi.",
     "Est-ce que vous avez ton horaire ?",
     "Bonjour. Avez-vous des casiers ? Merci",
+    "Quelle cuisine vous préférez ?",
+    "Quelle date tu préfères ?",
+    "Quel guide vous recommandez ?",
+    "Facturez-vous les serviettes ?",
+    "Quelle est la date limite ?",
   ]
 
   @Test func estCeQueWithOrWithoutHyphenOrQuestionMark() {
@@ -40,8 +45,12 @@ struct SpeakingMeasureTests {
 
   @Test func inversionWithAPronounOrANounAfterTheQuestionWord() {
     #expect(form(Self.sentences[3]) == .inversion)
-    // "louer" isn't in the dictionary; the hyphen still marks the inversion.
+    // The dictionary confirms "louez" is the vous form of louer.
     #expect(form(Self.sentences[4]) == .inversion)
+    // "facturer" isn't in the dictionary; the hyphen still marks the inversion.
+    #expect(form(Self.sentences[23]) == .inversion)
+    // After "quel", a form of être is the verb, with the noun subject after it.
+    #expect(form(Self.sentences[24]) == .inversion)
     // Without a hyphen, the dictionary confirms "avez" is the vous form.
     #expect(form(Self.sentences[5]) == .inversion)
     #expect(form(Self.sentences[6]) == .inversion)
@@ -56,6 +65,11 @@ struct SpeakingMeasureTests {
     #expect(form(Self.sentences[12]) == .intonation)
     #expect(form(Self.sentences[13]) == .intonation)
     #expect(form(Self.sentences[14]) == .intonation)
+    // After "quel" comes its noun, even when a verb has that spelling (cuisiner, dater, guider); the
+    // subject and verb after it are in statement order.
+    #expect(form(Self.sentences[20]) == .intonation)
+    #expect(form(Self.sentences[21]) == .intonation)
+    #expect(form(Self.sentences[22]) == .intonation)
     // The same words with no question mark: a rising tone can't be seen in text, so it isn't counted.
     #expect(form(Self.sentences[15]) == nil)
   }
