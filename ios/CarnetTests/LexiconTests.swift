@@ -27,6 +27,14 @@ struct LexiconTests {
     #expect(!Lexicon.isClosedClass("fenêtre"))
   }
 
+  @Test func knowsTheSmallWordsTheTokenizerSplitsOff() {
+    // "quelqu'un" is read as "quelqu'" and "un", "presqu'île" as "presqu'" and "île".
+    for word in ["quelqu'", "chacun", "chacune", "presque", "presqu'", "quoique", "quoiqu'"] {
+      #expect(lex.knows(word), "\(word)")
+      #expect(Lexicon.isClosedClass(word), "\(word)")
+    }
+  }
+
   @Test func pronounsAreNeverParticiples() {
     // "lui" is spelt like luire's participle and "tu" like taire's; as pronouns they are neither.
     #expect(!lex.isPastParticiple("lui"))

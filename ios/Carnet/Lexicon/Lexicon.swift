@@ -211,7 +211,7 @@ final class Lexicon: Sendable {
       "mon": ["mon", "ma", "mes"], "ton": ["ton", "ta", "tes"], "son": ["son", "sa", "ses"],
       "notre": ["notre", "nos"], "votre": ["votre", "vos"], "leur": ["leur", "leurs"],
       "ce": ["ce", "cet", "cette", "ces", "c'"], "quel": ["quel", "quelle", "quels", "quelles"],
-      "tout": ["tout", "toute", "tous", "toutes"], "aucun": ["aucun", "aucune"], "quelque": ["quelque", "quelques"],
+      "tout": ["tout", "toute", "tous", "toutes"], "aucun": ["aucun", "aucune"], "quelque": ["quelque", "quelques", "quelqu'"],
       "chaque": ["chaque"], "plusieurs": ["plusieurs"], "certain": ["certain", "certaine", "certains", "certaines"],
       // Pronouns
       "je": ["je", "j'"], "tu": ["tu"], "il": ["il", "ils"], "elle": ["elle", "elles"], "on": ["on"],
@@ -220,6 +220,7 @@ final class Lexicon: Sendable {
       "ça": ["ça", "cela", "ceci"], "celui": ["celui", "celle", "ceux", "celles"], "qui": ["qui"],
       "que": ["que", "qu'"], "quoi": ["quoi"], "dont": ["dont"], "où": ["où"],
       "lequel": ["lequel", "laquelle", "lesquels", "lesquelles"], "rien": ["rien"], "t": ["t"],
+      "chacun": ["chacun", "chacune"],
       // Prepositions
       "à": ["à"], "de": ["de", "d'"], "dans": ["dans"], "sur": ["sur"], "sous": ["sous"], "avec": ["avec"],
       "sans": ["sans"], "pour": ["pour"], "par": ["par"], "chez": ["chez"], "vers": ["vers"], "entre": ["entre"],
@@ -229,7 +230,7 @@ final class Lexicon: Sendable {
       // Conjunctions
       "et": ["et"], "ou": ["ou"], "mais": ["mais"], "donc": ["donc"], "or": ["or"], "ni": ["ni"], "car": ["car"],
       "quand": ["quand"], "si": ["si"], "comme": ["comme"], "lorsque": ["lorsque", "lorsqu'"],
-      "puisque": ["puisque", "puisqu'"], "parce": ["parce"],
+      "puisque": ["puisque", "puisqu'"], "parce": ["parce"], "quoique": ["quoique", "quoiqu'"],
       // Negation and common adverbs
       "ne": ["ne", "n'"], "pas": ["pas"], "plus": ["plus"], "jamais": ["jamais"], "très": ["très"],
       "bien": ["bien"], "aussi": ["aussi"], "trop": ["trop"], "peu": ["peu"], "beaucoup": ["beaucoup"],
@@ -238,6 +239,7 @@ final class Lexicon: Sendable {
       "ici": ["ici"], "là": ["là"], "maintenant": ["maintenant"], "ensuite": ["ensuite"], "puis": ["puis"],
       "alors": ["alors"], "oui": ["oui"], "non": ["non"], "assez": ["assez"], "moins": ["moins"],
       "tard": ["tard"], "tôt": ["tôt"], "vraiment": ["vraiment"], "seulement": ["seulement"], "vite": ["vite"],
+      "presque": ["presque", "presqu'"],
     ]
     var out: [String: String] = [:]
     for (lemma, words) in groups {

@@ -102,6 +102,16 @@ struct AnswerCheckerTests {
     #expect(!q.cards.flatMap(\.facts).contains { $0.text.contains("luire") }, "\(q.cards.map(\.facts))")
   }
 
+  /// The check reads "quelqu'un" as "quelqu'" and "un"; both are known words, so a fix that writes it
+  /// stays.
+  @Test func aFixToQuelquUnStays() {
+    let p = screen("J'ai vu quelqun dans le jardin.", corrected: "J'ai vu quelqu'un dans le jardin.", [
+      Mistake(span: "quelqun", type: "other", facts: [], correction: "quelqu'un", explanation: ""),
+    ])
+    #expect(p.corrected == "J'ai vu quelqu'un dans le jardin.")
+    #expect(cards(p) == ["quelqun -> quelqu'un"])
+  }
+
   /// An adjective is ruled on as one when the stated form is one of its forms, even when a verb that
   /// takes avoir has a participle spelt the same way (parfait from parfaire, déçu from décevoir).
   @Test func anAdjectiveIsRuledOnAsAnAdjective() {
