@@ -1444,14 +1444,16 @@ enum DiffExplainer {
   /// determiner (`Lexicon.isModifier`: autre, seul, petite) is the adjective of the word after it, so
   /// "une autre fois" is about "fois"; with no noun or adjective after it, nothing settles the article.
   /// The word after it must not be a verb form either: "est" and "sort" are nouns too (east, fate), so
-  /// in "la vidéo est drôle" the modifier list would otherwise hand the article to "est".
+  /// in "la vidéo est drôle" the modifier list would otherwise hand the article to "est". A verb form
+  /// the modifier agrees with is still its noun ("une autre classe", "une petite fête": classer and fêter
+  /// are verbs too), unless it is a form of avoir or être.
   static func firstNoun(in words: [String], lexicon: Lexicon) -> Lexicon.NounFact? {
     for (i, word) in words.enumerated() {
       guard let noun = lexicon.lookupNoun(word) else { continue }
       if lexicon.isModifier(word) {
         let next = i + 1 < words.count ? words[i + 1] : nil
         if let next, lexicon.lookupNoun(next) != nil || lexicon.adjectiveForms(of: next) != nil,
-           !isVerbForm(next, lexicon: lexicon) { continue }
+           !isVerbForm(next, lexicon: lexicon) || agrees(word, withNoun: next, lexicon: lexicon) { continue }
         return nil
       }
       if noun.gender != "mf" { return noun }
@@ -1463,6 +1465,19 @@ enum DiffExplainer {
   /// A form of a verb the dictionary conjugates ("est", "sort", "porte"), or its past participle.
   static func isVerbForm(_ word: String, lexicon: Lexicon) -> Bool {
     lexicon.lemmas(of: word).contains { lexicon.verbs[$0] != nil }
+  }
+
+  /// Whether a modifier has the gender and number of the noun after it ("petite fête", "autres
+  /// classes"), so that word reads as its noun even when it is a verb form too. A form of avoir or être
+  /// never does ("la vidéo est drôle"), and neither does a word of the other gender ("ma voisine sort").
+  static func agrees(_ modifier: String, withNoun word: String, lexicon: Lexicon) -> Bool {
+    guard let noun = lexicon.lookupNoun(word), !RewriteGuard.isAuxiliaryForm(word, lexicon: lexicon) else { return false }
+    let singular = Lexicon.formKey(word) == Lexicon.formKey(noun.lemma)
+    // A noun whose plural is spelt like its singular ("bras") can be either.
+    let plural = !singular || noun.plural.map { Lexicon.formKey($0) == Lexicon.formKey(noun.lemma) } == true
+    return lexicon.agreements(of: modifier).contains { a in
+      (noun.gender == "mf" || a.gender == noun.gender) && (a.plural ? plural : singular)
+    }
   }
 }
 

@@ -1198,6 +1198,34 @@ struct CheckPresentationTests {
     #expect(DiffExplainer.explain(wrong: ["un"], right: ["une"], following: ["petite", "fille"], lexicon: .shared) == "fille is feminine")
   }
 
+  /// "Classe" and "fête" are verb forms too (classer, fêter). After a modifier that agrees with them
+  /// ("autre classe", "petite fête") they are still the noun the article goes with, so a wrong gender
+  /// change there is turned down. A modifier that disagrees with the word after it ("voisine sort"), or
+  /// a form of être or avoir after it ("vidéo est"), still settles nothing.
+  @Test func aModifierThatAgreesWithTheNextNounHandsItTheArticle() throws {
+    let lexicon = Lexicon.shared
+    #expect(DiffExplainer.isVerbForm("classe", lexicon: lexicon) && DiffExplainer.isVerbForm("fête", lexicon: lexicon))
+    #expect(DiffExplainer.firstNoun(in: ["autre", "classe"], lexicon: lexicon)?.lemma == "classe")
+    #expect(DiffExplainer.firstNoun(in: ["petite", "fête", "samedi"], lexicon: lexicon)?.lemma == "fête")
+    #expect(DiffExplainer.firstNoun(in: ["autres", "classes"], lexicon: lexicon)?.lemma == "classe")
+    #expect(DiffExplainer.firstNoun(in: ["voisine", "sort", "ce"], lexicon: lexicon) == nil)
+    #expect(DiffExplainer.firstNoun(in: ["vidéo", "est", "drôle"], lexicon: lexicon) == nil)
+    for (input, corrected, span, correction, noun) in [
+      ("Mon cours est dans une autre classe.", "Mon cours est dans un autre classe.", "une autre classe", "un autre classe", "classe"),
+      ("On organise une petite fête samedi.", "On organise un petite fête samedi.", "une petite fête", "un petite fête", "fête"),
+    ] {
+      let p = present(input, corrected: corrected, [
+        Mistake(span: span, type: "gender", facts: [fact("gender", noun, "masculin")], correction: correction, explanation: ""),
+      ])
+      #expect(p.corrected == input, "\(input)")
+      #expect(p.isClean, "\(input): \(p.cards.map { "\($0.wrong) -> \($0.right)" })")
+      let item = try #require(p.upheld.first)
+      #expect(item.words == span)
+      #expect(item.fact == .init(text: "\(noun) is feminine", status: .corrected(modelSaid: "masculine")))
+      #expect(p.chip == .checked)
+    }
+  }
+
   @Test func tokenizerKeepsElisionsApart() {
     #expect(Tokenizer.tokens("J’ai vu l'arbre.").map(\.key) == ["j'", "ai", "vu", "l'", "arbre"])
     #expect(WordDiff.hunks(["a", "b", "c"], ["a", "x", "y", "c"]) == [WordDiff.Hunk(old: 1 ..< 2, new: 1 ..< 3)])
