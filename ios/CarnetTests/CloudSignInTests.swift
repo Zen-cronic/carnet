@@ -231,28 +231,54 @@ struct CloudSignInTests {
 
   // On-device calls never wait
 
-  @Test func theOnDeviceCheckNeverAwaitsTheWait() async {
+  @Test func theOnDeviceCheckNeverAwaitsTheWait() async throws {
     let count = Counter()
     let waiter: CloudSignIn.Waiter = { count.add() }
-    await CloudSignIn.beforeCheck(.onDeviceOnly, waiter: waiter)
+    try await CloudSignIn.beforeCheck(.onDeviceOnly, waiter: waiter)
     // The hybrid route asks Apple's model first, so it doesn't wait either.
-    await CloudSignIn.beforeCheck(.hybrid, waiter: waiter)
+    try await CloudSignIn.beforeCheck(.hybrid, waiter: waiter)
     #expect(count.value == 0)
-    await CloudSignIn.beforeCheck(.cloudFirst, waiter: waiter)
+    try await CloudSignIn.beforeCheck(.cloudFirst, waiter: waiter)
     #expect(count.value == 1)
+    try await CloudSignIn.beforeCheck(.cloudOnly, waiter: waiter)
+    #expect(count.value == 2)
     #expect(!SentenceChecker.Route.onDeviceOnly.waitsForSignIn)
     #expect(!SentenceChecker.Route.hybrid.waitsForSignIn)
     #expect(SentenceChecker.Route.cloudFirst.waitsForSignIn)
   }
 
-  @Test func theCloudFirstCheckWaitsAndAFailedWaitLeavesTheCheckToRun() async {
+  @Test func theCloudFirstCheckWaitsAndAFailedWaitLeavesTheCheckToRun() async throws {
     let count = Counter()
-    await CloudSignIn.beforeCheck(.cloudFirst) {
+    try await CloudSignIn.beforeCheck(.cloudFirst) {
       count.add()
       throw CloudSignInError.offline
     }
     // No throw: the check then runs, and its hybrid model handles the missing signal as it always has.
     #expect(count.value == 1)
+  }
+
+  @Test func theCloudOnlyCheckStopsAtAFailedWaitAndSaysItNeedsTheInternet() async throws {
+    // "Check it in the cloud instead" has no model to stand in: no signal to sign in with ends the check
+    // before any request, as offline, instead of a request without the account and a generic error.
+    for failure in [CloudSignInError.offline, .timedOut] {
+      let count = Counter()
+      do {
+        try await CloudSignIn.beforeCheck(.cloudOnly) {
+          count.add()
+          throw failure
+        }
+        Issue.record("expected the wait to throw")
+      } catch {
+        #expect(error as? CloudSignInError == failure)
+        #expect(CloudFailure.classify(error) == .offline)
+        #expect(CheckView.plainError(error, route: .cloudOnly) == "The cloud check needs an internet connection.")
+      }
+      #expect(count.value == 1)
+    }
+    // The screens' check waits first and stops there when the wait throws.
+    let text = try #require(try swiftFiles().first { $0.path == "Setup/CloudSignIn.swift" }).text
+    #expect(text.contains("try await CloudSignIn.beforeCheck(route, waiter: waiter)\n    return try await check(text)"))
+    #expect(text.contains("if route == .cloudOnly {\n      try await ready(waiter)"))
   }
 
   @Test func aCloudInstanceIsNeverMadeBeforeTheWaitPasses() async {

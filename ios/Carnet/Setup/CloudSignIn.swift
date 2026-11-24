@@ -10,7 +10,8 @@ import Foundation
 /// with a 401. Waiting here closes that gap.
 ///
 /// On-device calls never wait: the Why? sheet and "Explain this line" take `AppCheckConfig.ai()`, and
-/// the everyday check waits only on its cloud-first route (iPhones without Apple Intelligence).
+/// the everyday check waits only on its cloud routes: cloud-first (iPhones without Apple Intelligence)
+/// and cloud-only ("Check it in the cloud instead").
 enum CloudSignIn {
   typealias Waiter = @Sendable () async throws -> Void
 
@@ -23,25 +24,33 @@ enum CloudSignIn {
     try await waiter()
   }
 
-  /// Before an everyday check. Only the cloud-first route waits. If the wait fails (no signal), the check
-  /// still runs, so the hybrid model's own path decides what happens, exactly as before the wait existed.
-  static func beforeCheck(_ route: SentenceChecker.Route, waiter: Waiter = shared) async {
+  /// Before an everyday check, on the routes that ask the cloud first or only. The cloud-only route has
+  /// no model to stand in, so a failed wait (no signal) throws `CloudSignInError`, which the screen reads
+  /// as offline, and nothing is sent without the account. On the cloud-first route a failed wait is let
+  /// go: the check still runs and the hybrid model's own path decides (Apple's model can stand in when
+  /// the cloud can't be reached), exactly as before the wait existed.
+  static func beforeCheck(_ route: SentenceChecker.Route, waiter: Waiter = shared) async throws {
     guard route.waitsForSignIn else { return }
-    _ = try? await waiter()
+    if route == .cloudOnly {
+      try await ready(waiter)
+    } else {
+      _ = try? await waiter()
+    }
   }
 }
 
 extension SentenceChecker.Route {
-  /// Whether a check on this route asks the cloud first. `.hybrid` asks Apple's on-device model first,
-  /// so it doesn't wait (it is used only by the eval runner).
+  /// Whether a check on this route asks the cloud first (cloud-first) or only (cloud-only). `.hybrid`
+  /// asks Apple's on-device model first, so it doesn't wait (it is used only by the eval runner).
   var waitsForSignIn: Bool { self == .cloudFirst || self == .cloudOnly }
 }
 
 extension SentenceChecker {
-  /// What the screens call: the check, after the account wait on the cloud-first route. On the
-  /// on-device route this is `check(_:)` with nothing in front of it.
+  /// What the screens call: the check, after the account wait on the cloud routes (on the cloud-only
+  /// route a failed wait ends the check before any request). On the on-device route this is `check(_:)`
+  /// with nothing in front of it.
   func checkSignedIn(_ text: String, waiter: CloudSignIn.Waiter = CloudSignIn.shared) async throws -> Outcome {
-    await CloudSignIn.beforeCheck(route, waiter: waiter)
+    try await CloudSignIn.beforeCheck(route, waiter: waiter)
     return try await check(text)
   }
 }
