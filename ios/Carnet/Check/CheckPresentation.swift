@@ -1277,14 +1277,31 @@ enum RewriteGuard {
 
   /// Whether a part puts "the" between a bare "à" or "de" and a number: "à trois entreprises" → "aux
   /// trois entreprises", "de deux amis" → "des deux amis". Three companies become the three companies,
-  /// which the learner didn't say. "À le parc" → "au parc" keeps its article and stays a fix.
+  /// which the learner didn't say. "À le parc" → "au parc" keeps its article and stays a fix. So does
+  /// the article before an ordinal ("au 3e étage", "du dix-neuvième siècle"), a date ("du 20 décembre",
+  /// "du 3 au 5 mai") or a street number ("au 12 rue Sherbrooke"): French takes it there.
   static func addsArticleBeforeNumber(_ piece: Piece, inputTokens: [Tokenizer.Token], correctedTokens: [Tokenizer.Token]) -> Bool {
     let w = inputTokens[piece.old].map(\.key), r = correctedTokens[piece.new].map(\.key)
     guard w.count == 1, ["à", "de", "d'"].contains(w[0]) else { return false }
     let addsThe = (r.count == 1 && ["au", "aux", "du", "des"].contains(r[0]))
       || (r.count == 2 && r[0] == w[0] && ["le", "la", "l'", "les"].contains(r[1]))
-    guard addsThe, piece.new.upperBound < correctedTokens.count else { return false }
-    return isNumber(correctedTokens[piece.new.upperBound].key)
+    let after = correctedTokens[piece.new.upperBound...].map(\.key)
+    guard addsThe, let number = after.first, isNumber(number) else { return false }
+    if isOrdinal(number) { return false }
+    if after.count > 1, streetWords.contains(after[1]) { return false }
+    // A date: a month after the number, past more numbers and "au", "à", "et" or "ou" ("du 3 au 5 mai").
+    let word = after.dropFirst().first { !isNumber($0) && !["au", "à", "et", "ou"].contains($0) }
+    return !(word.map(months.contains) ?? false)
+  }
+
+  /// An ordinal number: figures with an ordinal ending ("3e", "1er", "2nde", "20ᵉ", "3èmes"), or a word
+  /// in -ième ("troisième", "dix-neuvième").
+  static func isOrdinal(_ word: String) -> Bool {
+    let digits = word.prefix { $0.isNumber }
+    guard !digits.isEmpty else { return word.hasSuffix("ième") || word.hasSuffix("ieme") }
+    var ending = String(word.dropFirst(digits.count))
+    if ending.count > 1, ending.hasSuffix("s") { ending.removeLast() }
+    return ["e", "er", "re", "ère", "ème", "eme", "nd", "nde", "ᵉ", "ᵉʳ"].contains(ending)
   }
 
   /// A number written in figures or in words ("12", "trois", "dix-neuf"); "un" and "une" are left out,
@@ -1646,6 +1663,12 @@ enum RewriteGuard {
     "nuit": "f", "matinée": "f", "soirée": "f", "journée": "f", "semaine": "f",
   ]
   private static let weekdays: Set<String> = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+  private static let months: Set<String> = [
+    "janvier", "février", "fevrier", "mars", "avril", "mai", "juin", "juillet", "août", "aout", "septembre", "octobre",
+    "novembre", "décembre", "decembre",
+  ]
+  /// Words of an address after a street number ("12 rue", "4 bis"); not "cours", which is a lesson too.
+  private static let streetWords: Set<String> = ["rue", "avenue", "boulevard", "chemin", "place", "route", "allée", "impasse", "quai", "bis", "ter"]
   /// Words that put a sentence in the present: an imparfait there is no fix.
   private static let presentTimeWords: Set<String> = ["maintenant", "actuellement", "aujourd'"]
   /// Times that "dernier" makes past: "l'année dernière", "lundi dernier", "la dernière fois".

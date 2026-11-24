@@ -1293,6 +1293,22 @@ struct CheckPresentationTests {
       #expect(p.isClean, "\(input): \(p.cards.map { "\($0.wrong) -> \($0.right)" })")
       #expect(p.corrected == input)
     }
+    // An ordinal, a date or a street number takes the article: those stay fixes.
+    for (input, corrected) in [
+      ("Les vacances vont de 20 décembre à 3 janvier.", "Les vacances vont du 20 décembre au 3 janvier."),
+      ("Il habite à 3e étage.", "Il habite au 3e étage."),
+      ("J'habite à 12 rue Sherbrooke.", "J'habite au 12 rue Sherbrooke."),
+      ("C'est un roman de 20e siècle.", "C'est un roman du 20e siècle."),
+      ("Le magasin est fermé jusqu'à 1er juillet.", "Le magasin est fermé jusqu'au 1er juillet."),
+      ("Le festival dure de 3 à 5 mai.", "Le festival dure du 3 au 5 mai."),
+      ("C'est un château de dix-neuvième siècle.", "C'est un château du dix-neuvième siècle."),
+    ] {
+      let p = present(input, corrected: corrected)
+      #expect(p.corrected == corrected, "\(input): \(p.corrected)")
+      #expect(!p.isClean, "\(input)")
+    }
+    #expect(RewriteGuard.isOrdinal("3e") && RewriteGuard.isOrdinal("1er") && RewriteGuard.isOrdinal("2nde") && RewriteGuard.isOrdinal("3ᵉ"))
+    #expect(RewriteGuard.isOrdinal("dix-neuvième") && !RewriteGuard.isOrdinal("trois") && !RewriteGuard.isOrdinal("12"))
     // The learner's own article, contracted or kept, is still a fix.
     #expect(present("Je parle à les clients.", corrected: "Je parle aux clients.").corrected == "Je parle aux clients.")
     #expect(present("Il va en le magasin.", corrected: "Il va dans le magasin.").corrected == "Il va dans le magasin.")
