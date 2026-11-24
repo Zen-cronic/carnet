@@ -118,6 +118,7 @@
 		E14F1C6787636B22937ABF52 /* iphone-past_mistakes.score.json in Resources */ = {isa = PBXBuildFile; fileRef = 00007741ED5B2D275E5C9DEF /* iphone-past_mistakes.score.json */; };
 		E380A3780168E0635828AA0E /* SchibstedGrotesk-Variable.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FDF5BB371895F918ACC710B3 /* SchibstedGrotesk-Variable.ttf */; };
 		E543B9F1E0CA3A7AA788A68E /* CloudModelConfigTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF41331F8832E1F9F98C721D /* CloudModelConfigTests.swift */; };
+		C9E3738271AAD7043B5B0E72 /* CloudRetryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0030CF26E2B4F2FAB579A2F /* CloudRetryTests.swift */; };
 		E56D010BEEBD8ECF37115B36 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = B70D777186299037424DB55E /* FirebaseFirestore */; };
 		E714A925EADF473ECF501BB5 /* CheckResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E2256DFE58677F47C6D9A4B /* CheckResult.swift */; };
 		EC0AA06FB61AAC353A056550 /* QuestionMeasures.swift in Sources */ = {isa = PBXBuildFile; fileRef = E208EDEBCB11337666B75B09 /* QuestionMeasures.swift */; };
@@ -238,6 +239,7 @@
 		C7D14F28EA3022D822B1F804 /* PackStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackStore.swift; sourceTree = "<group>"; };
 		C943A0148A4A48FFE347A6ED /* InfoPlistTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoPlistTests.swift; sourceTree = "<group>"; };
 		CF41331F8832E1F9F98C721D /* CloudModelConfigTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudModelConfigTests.swift; sourceTree = "<group>"; };
+		A0030CF26E2B4F2FAB579A2F /* CloudRetryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudRetryTests.swift; sourceTree = "<group>"; };
 		D614D09406AA64B4B679E003 /* FirebaseSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseSetup.swift; sourceTree = "<group>"; };
 		D80C56D43F16E5724F5E44D3 /* SpeechEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechEngine.swift; sourceTree = "<group>"; };
 		D8AD788B14B20D46E4A8ED35 /* LedgerSeed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerSeed.swift; sourceTree = "<group>"; };
@@ -555,6 +557,7 @@
 				41BF9D36160DB2ED6B70BE13 /* CallReviewTests.swift */,
 				82993C075528D8EEFE9B116C /* CheckPresentationTests.swift */,
 				CF41331F8832E1F9F98C721D /* CloudModelConfigTests.swift */,
+				A0030CF26E2B4F2FAB579A2F /* CloudRetryTests.swift */,
 				9618111D796B09FE19DF4CFA /* CloudSignInTests.swift */,
 				28B9EEEC5E8263CA2221BA97 /* FirebaseSetupTests.swift */,
 				33072BA7471AD4B262594D93 /* FirstRunTests.swift */,
@@ -858,6 +861,7 @@
 				7236D847D4CBA8282BCF0EDD /* CallReviewTests.swift in Sources */,
 				72CF8DB4E21F40AB8AC3DF46 /* CheckPresentationTests.swift in Sources */,
 				E543B9F1E0CA3A7AA788A68E /* CloudModelConfigTests.swift in Sources */,
+				C9E3738271AAD7043B5B0E72 /* CloudRetryTests.swift in Sources */,
 				F4189DB4769B2F0B3C847C63 /* CloudSignInTests.swift in Sources */,
 				6D9B9967B6F4153A178FAC86 /* FirebaseSetupTests.swift in Sources */,
 				7469AF216DC80DC6A8C4FB5B /* FirstRunTests.swift in Sources */,

@@ -45,12 +45,17 @@ struct SentenceChecker {
     case hybrid
     /// Gemini in the cloud first, Apple's on-device model if the cloud call fails (for example offline).
     case cloudFirst = "cloud_first"
+    /// Gemini in the cloud only, with no fallback to Apple's model. Used only when the learner asks for the
+    /// cloud after Apple's on-device model couldn't answer, so the answer can't quietly come from the
+    /// phone again.
+    case cloudOnly = "cloud_only"
 
     var traceRoute: AITrace.Route {
       switch self {
       case .onDeviceOnly: .onDeviceOnly
       case .hybrid: .hybrid
       case .cloudFirst: .cloudFirst
+      case .cloudOnly: .cloudOnly
       }
     }
   }
@@ -132,6 +137,8 @@ struct SentenceChecker {
       .hybridModel(primary: .systemModel(), secondary: .geminiModel(name: Self.cloudModelName))
     case .cloudFirst:
       .hybridModel(primary: .geminiModel(name: Self.cloudModelName), secondary: .systemModel())
+    case .cloudOnly:
+      .geminiModel(name: Self.cloudModelName)
     }
     // One Performance Monitoring trace per check, tagged with where it actually ran (AITrace),
     // so on-device and cloud latency show up separately in the console.
@@ -161,6 +168,7 @@ struct SentenceChecker {
     case .onDeviceOnly: false
     case .hybrid: !ranOnDevice
     case .cloudFirst: ranOnDevice
+    case .cloudOnly: false
     }
     trace.succeeded(
       modelVersion: version, model: AITrace.modelName(modelVersion: version, cloudModel: Self.cloudModelName), fallback: fallback,
@@ -194,6 +202,8 @@ struct SentenceChecker {
         gemini: GenerationConfig(temperature: retry ? 0.4 : 0, maxOutputTokens: Self.maxResponseTokens),
         foundationModels: onDevice
       )
+    case .cloudOnly:
+      GenerationConfig(temperature: retry ? 0.4 : 0, maxOutputTokens: Self.maxResponseTokens)
     }
   }
 

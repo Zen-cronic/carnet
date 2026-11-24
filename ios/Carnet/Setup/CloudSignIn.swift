@@ -34,7 +34,7 @@ enum CloudSignIn {
 extension SentenceChecker.Route {
   /// Whether a check on this route asks the cloud first. `.hybrid` asks Apple's on-device model first,
   /// so it doesn't wait (it is used only by the eval runner).
-  var waitsForSignIn: Bool { self == .cloudFirst }
+  var waitsForSignIn: Bool { self == .cloudFirst || self == .cloudOnly }
 }
 
 extension SentenceChecker {

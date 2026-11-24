@@ -18,6 +18,8 @@ struct CheckView: View {
   @State private var showMistakes = false
   /// The "seen before" line for each card of the current result, from the notebook as it was before it.
   @State private var seenNotes: [Int: String] = [:]
+  /// Whether the failure panel offers to check the same text in the cloud (`offersCloudRetry`).
+  @State private var cloudRetryOffered = false
   @Environment(\.dynamicTypeSize) private var typeSize
 
   static let example = "Je pense que tu as pris la bus ce matin."
@@ -61,6 +63,9 @@ struct CheckView: View {
             // The reason sits right above the Check button, which is also the retry.
             if case let .failed(message) = phase {
               FailurePanel(message: message)
+              if cloudRetryOffered {
+                cloudRetry
+              }
             }
             actions
             // Without the on-device model, the cloud button stays in reach; the mascot sleeps below it.
@@ -209,6 +214,26 @@ struct CheckView: View {
     }
   }
 
+  /// Offered only after Apple's on-device model couldn't answer: the same text, checked by the cloud model
+  /// of the check's cloud route, and only when the learner taps. Nothing is sent without the tap.
+  private var cloudRetry: some View {
+    VStack(alignment: .leading, spacing: 6) {
+      Button {
+        Task { await check(route: .cloudOnly) }
+      } label: {
+        Text("Check it in the cloud instead")
+          .frame(maxWidth: .infinity)
+      }
+      .buttonStyle(OutlinePillStyle())
+      .disabled(phase == .checking || trimmed.isEmpty)
+      .accessibilityIdentifier("cloudRetryButton")
+      Text("Sends this text to \(CloudModelConfig.checkCloudModel) through Firebase AI Logic. Nothing is sent unless you tap.")
+        .font(.footnote)
+        .foregroundStyle(Theme.muted)
+        .fixedSize(horizontal: false, vertical: true)
+    }
+  }
+
   private var resultActions: some View {
     VStack(spacing: 10) {
       Button {
@@ -241,13 +266,25 @@ struct CheckView: View {
     let input = trimmed
     guard !input.isEmpty else { return }
     editorFocused = false
+    cloudRetryOffered = false
     phase = .checking
     do {
       let outcome = try await SentenceChecker(route: route, tools: .default).checkSignedIn(input)
       show(CheckedAnswer(input: input, outcome: outcome))
     } catch {
       phase = .failed(Self.plainError(error, route: route))
+      cloudRetryOffered = Self.offersCloudRetry(error, route: route, enabled: CloudModelConfig.cloudRetryEnabled)
     }
+  }
+
+  /// Whether a failed check offers "Check it in the cloud instead": only when Apple's on-device model ran
+  /// and couldn't answer this text (an incomplete answer even after the retry, a declined text, a text too
+  /// long for it), never when the model isn't on this iPhone (the Check button already goes to the cloud
+  /// there), never after a cloud check, and never when Remote Config `check_cloud_retry` is off.
+  nonisolated static func offersCloudRetry(_ error: any Error, route: SentenceChecker.Route, enabled: Bool) -> Bool {
+    guard enabled, route == .onDeviceOnly else { return false }
+    let text = String(describing: error)
+    return ["decodingFailure", "guardrailViolation", "exceededContextWindowSize"].contains { text.contains($0) }
   }
 
   /// Shows a finished check. Each card is noted in the notebook; a card whose lemma and rule were seen
@@ -296,6 +333,7 @@ struct CheckView: View {
       // Renders the failure state without breaking the model, for screenshots of that state.
       if args.contains("-simulateCheckFailure") {
         phase = .failed(Self.plainError(SimulatedFailure.decodingFailure, route: .onDeviceOnly))
+        cloudRetryOffered = Self.offersCloudRetry(SimulatedFailure.decodingFailure, route: .onDeviceOnly, enabled: CloudModelConfig.cloudRetryEnabled)
         return
       }
       // Renders a dictionary correction without waiting for the model to misstate a fact: a fixed

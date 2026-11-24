@@ -45,6 +45,11 @@
       "description": "Performance Monitoring traces around every AI call (feature, where it ran, model). false turns them off; nothing else changes.",
       "valueType": "STRING"
     },
+    "check_cloud_retry": {
+      "defaultValue": { "value": "true" },
+      "description": "When Apple's on-device model can't answer a sentence (an incomplete answer twice, a declined text, a text too long), the Write tab offers a button to check that text in the cloud with check_cloud_model. Nothing is sent without the tap. false hides the button.",
+      "valueType": "STRING"
+    },
     "appcheck_limited_use": {
       "defaultValue": { "value": "false" },
       "description": "true = every AI request carries a fresh limited-use App Check token (needed for Firebase AI Logic replay protection). Turn on only after the TestFlight build passes a smoke test with it; false returns to cached session tokens.",

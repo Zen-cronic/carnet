@@ -29,6 +29,9 @@ enum CloudModelConfig {
   static let thinkingLevelKey = "hydrogen_thinking_level"
   /// Off stops the Performance Monitoring traces around AI calls (`AITrace`); nothing else changes.
   static let tracesEnabledKey = "ai_traces_enabled"
+  /// Off hides the "Check it in the cloud instead" button that a failed on-device check offers; the
+  /// failure then reads as before. On (the default) only offers the button: nothing is sent without a tap.
+  static let cloudRetryKey = "check_cloud_retry"
 
   // In-app defaults
 
@@ -52,6 +55,7 @@ enum CloudModelConfig {
       ttsModelKey: defaultTTSModel as NSObject,
       thinkingLevelKey: defaultThinkingLevel.rawValue as NSObject,
       tracesEnabledKey: "true" as NSObject,
+      cloudRetryKey: "true" as NSObject,
       // App Check limited-use tokens (`AppCheckConfig`), off until the TestFlight smoke passes with it on.
       AppCheckConfig.limitedUseKey: (AppCheckConfig.defaultLimitedUse ? "true" : "false") as NSObject,
     ]
@@ -119,6 +123,8 @@ enum CloudModelConfig {
     return HydrogenThinking.parse(remote(thinkingLevelKey)) ?? defaultThinkingLevel
   }
   static var tracesEnabled: Bool { enabled(remote(tracesEnabledKey)) }
+  /// Whether a failed on-device check offers to check the same text in the cloud.
+  static var cloudRetryEnabled: Bool { enabled(remote(cloudRetryKey)) }
 
   // Parsing (pure, unit-tested)
 
