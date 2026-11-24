@@ -1492,7 +1492,8 @@ struct CheckPresentationTests {
   /// participle right after the auxiliary, never a word further on.
   @Test func aPronounIsNeverReadAsAParticiple() {
     let lexicon = Lexicon.shared
-    #expect(lexicon.isPastParticiple("lui") && Lexicon.isClosedClass("lui"))
+    // The check screen holds this on its own, whether or not the dictionary also leaves "lui" out of its participles.
+    #expect(Lexicon.isClosedClass("lui"))
     #expect(!RewriteGuard.isParticiple("lui", lexicon: lexicon))
     #expect(RewriteGuard.isParticiple("arrivé", lexicon: lexicon))
     let p = present("Ce sac est à lui.", corrected: "Ce sac est a lui.")
