@@ -213,7 +213,7 @@ struct CallReviewTests {
 
     init(_ replies: [Result<String, any Error>]) { self.replies = replies }
 
-    func ask(model: String, prompt: String) async throws -> (text: String, modelVersion: String?) {
+    func ask(model: String, instructions: String, prompt: String) async throws -> (text: String, modelVersion: String?) {
       let next: Result<String, any Error> = lock.withLock {
         asked.append(model)
         return replies.isEmpty ? .failure(URLError(.badServerResponse)) : replies.removeFirst()
@@ -297,21 +297,26 @@ struct CallReviewTests {
     private(set) var asked: [String] = []
     /// The request timeout each call carried (nil: the referee's own).
     private(set) var timeouts: [Duration?] = []
+    /// The system instructions and the prompt each call carried.
+    private(set) var instructions: [String] = []
+    private(set) var prompts: [String] = []
 
     init(_ replies: [String: [Reply]]) { self.replies = replies }
 
-    func ask(model: String, prompt: String) async throws -> (text: String, modelVersion: String?) {
-      try await answer(model: model, timeout: nil)
+    func ask(model: String, instructions: String, prompt: String) async throws -> (text: String, modelVersion: String?) {
+      try await answer(model: model, instructions: instructions, prompt: prompt, timeout: nil)
     }
 
-    func ask(model: String, prompt: String, timeout: Duration) async throws -> (text: String, modelVersion: String?) {
-      try await answer(model: model, timeout: timeout)
+    func ask(model: String, instructions: String, prompt: String, timeout: Duration) async throws -> (text: String, modelVersion: String?) {
+      try await answer(model: model, instructions: instructions, prompt: prompt, timeout: timeout)
     }
 
-    private func answer(model: String, timeout: Duration?) async throws -> (text: String, modelVersion: String?) {
+    private func answer(model: String, instructions: String, prompt: String, timeout: Duration?) async throws -> (text: String, modelVersion: String?) {
       let next: Reply = lock.withLock {
         asked.append(model)
         timeouts.append(timeout)
+        self.instructions.append(instructions)
+        prompts.append(prompt)
         guard var list = replies[model], !list.isEmpty else { return .error(URLError(.badServerResponse)) }
         let first = list.removeFirst()
         replies[model] = list
@@ -490,6 +495,87 @@ struct CallReviewTests {
     #expect(p.contains("« la fromage » → « le fromage »"))
     #expect(p.contains("fromage is masculine"))
     #expect(CallReviewer.prompt(ReviewCall(sentence: "a", corrected: "a b", wrong: "", right: "b")).contains("The on-device model gave no reason."))
+  }
+
+  // Where the challenged correction was made
+
+  @Test func theRefereeIsToldWhereTheCorrectionWasMade() {
+    // Apple's on-device model made it: the prompt and the instructions are the measured ones, word for word.
+    #expect(rightCall.correctedBy == nil)
+    #expect(CallReviewer.instructions(for: rightCall) == CallReviewer.instructions)
+    #expect(CallReviewer.prompt(rightCall) == "Learner's sentence: Je coupe la fromage pour le pique-nique.\nOn-device correction: Je coupe le fromage pour le pique-nique.\nChallenged change: « la fromage » → « le fromage »\nThe on-device model's reasons: fromage is masculine")
+    // The cloud check made it: nothing calls it on-device.
+    let cloud = ReviewCall(sentence: rightCall.sentence, corrected: rightCall.corrected, wrong: rightCall.wrong, right: rightCall.right, reasons: rightCall.reasons, correctedBy: "gemini-3.5-flash-lite")
+    let prompt = CallReviewer.prompt(cloud)
+    #expect(prompt == "Learner's sentence: Je coupe la fromage pour le pique-nique.\nCloud correction: Je coupe le fromage pour le pique-nique.\nChallenged change: « la fromage » → « le fromage »\nThe cloud model's reasons: fromage is masculine")
+    let instructions = CallReviewer.instructions(for: cloud)
+    #expect(instructions.contains("A cloud model corrected the learner's sentence, and the learner challenged one of its changes."))
+    #expect(instructions.contains("That model's reasons may be wrong; do not repeat them unless they are right."))
+    for text in [prompt, instructions] { #expect(!text.contains("on-device"), "\(text)") }
+    #expect(CallReviewer.prompt(ReviewCall(sentence: "a", corrected: "a b", wrong: "", right: "b", correctedBy: "gemini-3.5-flash-lite")).hasSuffix("The cloud model gave no reason."))
+  }
+
+  @Test func aCardsChallengeCarriesWhereItsCheckRan() throws {
+    let sentence = "Je coupe la fromage pour le pique-nique."
+    let model = CheckResult(corrected: "Je coupe le fromage pour le pique-nique.", mistakes: [
+      Mistake(span: "la fromage", type: "gender", facts: [GrammarFact(kind: "gender", word: "fromage", value: "masculin", tense: "", person: 0)], correction: "le fromage", explanation: ""),
+    ])
+    let (checked, report) = AnswerChecker.check(model)
+    func answer(ranOn version: String) -> CheckedAnswer {
+      CheckedAnswer(input: sentence, outcome: .init(result: model, checked: checked, report: report, modelVersion: version, toolCalls: [], latency: .seconds(1), retried: false), cloudModel: "gemini-3.5-flash-lite")
+    }
+    let onDevice = answer(ranOn: SentenceChecker.onDeviceModelVersion)
+    let cloud = answer(ranOn: "gemini-3.5-flash-lite-001")
+    #expect(WhyContext(onDevice).correctedBy == nil)
+    #expect(WhyContext(cloud).correctedBy == "gemini-3.5-flash-lite")
+    #expect(WhyContext(cloud).sentence == sentence)
+    let card = try #require(cloud.presentation.cards.first)
+    #expect(ReviewCall(card: card, context: WhyContext(cloud)).correctedBy == "gemini-3.5-flash-lite")
+    #expect(ReviewCall(card: card, context: WhyContext(onDevice)).correctedBy == nil)
+  }
+
+  @Test func aChangeTheCloudMadeIsNotRefereedFirstByTheModelThatMadeIt() async throws {
+    let fast = CallReviewer.fast
+    let c = CallReviewer.Plan(.fastFirst, newest: "gemini-4-hydrogen")
+    // Apple's model made it: the configured plan.
+    #expect(c.first(notBy: nil) == c)
+    // The cloud check's default model is the fast model: the newest goes first, with its 20 s timeout,
+    // and the fast model only when the newest doesn't answer.
+    let cloud = c.first(notBy: fast)
+    #expect(cloud.ladder == ModelLadder(primary: "gemini-4-hydrogen", fallbacks: [fast], primaryRetries: 0))
+    #expect(cloud.timeouts == ["gemini-4-hydrogen": .seconds(20)])
+    #expect(cloud.escalation == nil)
+    #expect(cloud.models == ["gemini-4-hydrogen", fast])
+    // A cloud model the plan doesn't ask first changes nothing.
+    #expect(c.first(notBy: "gemini-3.5-flash") == c)
+    let a = CallReviewer.Plan(.newestWithRetry, newest: "gemini-4-hydrogen")
+    #expect(a.first(notBy: fast) == a)
+    // The newest made it (check_cloud_model set to it): the fast model goes first.
+    #expect(a.first(notBy: "gemini-4-hydrogen").models == [fast, "gemini-4-hydrogen"])
+    // Only one model is configured: it is the only one that can answer.
+    let single = CallReviewer.Plan(.fastFirst, newest: fast)
+    #expect(single.first(notBy: fast) == single)
+
+    // A challenge of a change the cloud check made, with the app's plan.
+    let call = ReviewCall(sentence: wrongCall.sentence, corrected: wrongCall.corrected, wrong: wrongCall.wrong, right: wrongCall.right, explanation: wrongCall.explanation, correctedBy: fast)
+    let script = ModelScript(["gemini-4-hydrogen": [.json(Self.overturnJSON)], fast: [.json(Self.overturnJSON)]])
+    let r = try await CallReviewer(referee: script, clock: NoSleep()).review(call)
+    #expect(script.asked == ["gemini-4-hydrogen"])
+    #expect(script.timeouts == [.seconds(20)])
+    #expect(r.model == "gemini-4-hydrogen")
+    #expect(r.decision.outcome == .overturned)
+    #expect(script.instructions == [CallReviewer.instructions(for: call)])
+    #expect(script.prompts == [CallReviewer.prompt(call)])
+    // The newest is busy: the fast model answers, and the source line says the newest was busy.
+    let busy = ModelScript(["gemini-4-hydrogen": [.error(Self.rateLimited)], fast: [.json(Self.overturnJSON)]])
+    let r2 = try await CallReviewer(referee: busy, clock: NoSleep()).review(call)
+    #expect(busy.asked == ["gemini-4-hydrogen", fast])
+    #expect(ReviewCopy.source(model: r2.model, attempts: r2.attempts) == "Reviewed in the cloud by gemini-3.5-flash-lite (gemini-4-hydrogen was busy), checked against a French dictionary")
+    // The same change made on the device: the fast model first, with the measured instructions.
+    let onDevice = ModelScript([fast: [.json(Self.overturnJSON)]])
+    _ = try await CallReviewer(referee: onDevice, clock: NoSleep()).review(wrongCall)
+    #expect(onDevice.asked == [fast])
+    #expect(onDevice.instructions == [CallReviewer.instructions])
   }
 
   // Copy

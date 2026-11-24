@@ -5,6 +5,20 @@ import UIKit
 struct WhyContext: Equatable {
   let sentence: String
   let corrected: String
+  /// The cloud model that made the corrections, or nil when Apple's on-device model made them. A card's
+  /// challenge carries it (`ReviewCall.correctedBy`).
+  let correctedBy: String?
+
+  /// The context of a finished check.
+  init(_ answer: CheckedAnswer) {
+    self.init(sentence: answer.input, corrected: answer.presentation.corrected, correctedBy: answer.ranOnDevice ? nil : answer.cloudModel)
+  }
+
+  init(sentence: String, corrected: String, correctedBy: String? = nil) {
+    self.sentence = sentence
+    self.corrected = corrected
+    self.correctedBy = correctedBy
+  }
 }
 
 extension EnvironmentValues {
@@ -23,7 +37,7 @@ private struct WhyContextModifier: ViewModifier {
 
   func body(content: Content) -> some View {
     content
-      .environment(\.whyContext, WhyContext(sentence: answer.input, corrected: answer.presentation.corrected))
+      .environment(\.whyContext, WhyContext(answer))
     #if DEBUG
       .onAppear { WhyDebug.checked(answer) }
       .task {

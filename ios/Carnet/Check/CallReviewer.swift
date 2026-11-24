@@ -1,16 +1,17 @@
 import FirebaseAILogic
 import Foundation
 
-/// Asks one named cloud model for a review and returns its JSON.
+/// Asks one named cloud model for a review and returns its JSON. `instructions` is the system instruction
+/// for the call (`CallReviewer.instructions(for:)`), which says where the challenged correction was made.
 protocol RefereeCalling: Sendable {
-  func ask(model: String, prompt: String) async throws -> (text: String, modelVersion: String?)
+  func ask(model: String, instructions: String, prompt: String) async throws -> (text: String, modelVersion: String?)
   /// The same call with its own request timeout.
-  func ask(model: String, prompt: String, timeout: Duration) async throws -> (text: String, modelVersion: String?)
+  func ask(model: String, instructions: String, prompt: String, timeout: Duration) async throws -> (text: String, modelVersion: String?)
 }
 
 extension RefereeCalling {
-  func ask(model: String, prompt: String, timeout: Duration) async throws -> (text: String, modelVersion: String?) {
-    try await ask(model: model, prompt: prompt)
+  func ask(model: String, instructions: String, prompt: String, timeout: Duration) async throws -> (text: String, modelVersion: String?) {
+    try await ask(model: model, instructions: instructions, prompt: prompt)
   }
 }
 
@@ -19,11 +20,11 @@ extension RefereeCalling {
 struct FirebaseReferee: RefereeCalling {
   var timeout: TimeInterval = 60
 
-  func ask(model: String, prompt: String) async throws -> (text: String, modelVersion: String?) {
-    try await ask(model: model, prompt: prompt, timeout: timeout)
+  func ask(model: String, instructions: String, prompt: String) async throws -> (text: String, modelVersion: String?) {
+    try await ask(model: model, instructions: instructions, prompt: prompt, timeout: timeout)
   }
 
-  func ask(model: String, prompt: String, timeout: TimeInterval) async throws -> (text: String, modelVersion: String?) {
+  func ask(model: String, instructions: String, prompt: String, timeout: TimeInterval) async throws -> (text: String, modelVersion: String?) {
     let ai = try await AppCheckConfig.cloudAI()
     let generativeModel = ai.generativeModel(
       modelName: model,
@@ -31,7 +32,7 @@ struct FirebaseReferee: RefereeCalling {
         temperature: 0, responseMIMEType: "application/json", responseSchema: CallReviewer.schema,
         thinkingConfig: CloudModelConfig.thinkingConfig(for: model)
       ),
-      systemInstruction: ModelContent(role: "system", parts: CallReviewer.instructions),
+      systemInstruction: ModelContent(role: "system", parts: instructions),
       requestOptions: RequestOptions(timeout: timeout)
     )
     let response = try await generativeModel.generateContent(prompt)
@@ -39,8 +40,8 @@ struct FirebaseReferee: RefereeCalling {
     return (text, response.modelVersion)
   }
 
-  func ask(model: String, prompt: String, timeout: Duration) async throws -> (text: String, modelVersion: String?) {
-    try await ask(model: model, prompt: prompt, timeout: TimeInterval(timeout.components.seconds) + Double(timeout.components.attoseconds) / 1e18)
+  func ask(model: String, instructions: String, prompt: String, timeout: Duration) async throws -> (text: String, modelVersion: String?) {
+    try await ask(model: model, instructions: instructions, prompt: prompt, timeout: TimeInterval(timeout.components.seconds) + Double(timeout.components.attoseconds) / 1e18)
   }
 }
 
@@ -113,6 +114,25 @@ struct CallReviewer: Sendable {
 
     /// Every model this order may ask, in order.
     var models: [String] { [ladder.primary] + ladder.fallbacks + [escalation].compactMap { $0 } }
+
+    /// The plan for a correction `maker` made in the cloud. The model that made a change never referees
+    /// it first: when this plan would ask `maker` first, the plan's other models go first, each once, and
+    /// `maker` is asked last, only when none of them answers. With the default models the cloud check's
+    /// `gemini-3.5-flash-lite` is also the fast model, so the newest model (`review_model`) goes first,
+    /// with its 20 s timeout. Any other plan, and a correction Apple's model made (`maker` nil), is kept.
+    func first(notBy maker: String?) -> Plan {
+      guard let maker, ladder.primary == maker else { return self }
+      let others = models.filter { $0 != maker }
+      // Only the maker is configured (`review_model` names the fast model): it is the only referee.
+      guard let primary = others.first else { return self }
+      var plan = self
+      plan.ladder = ModelLadder(
+        primary: primary, fallbacks: Array(others.dropFirst()) + [maker], primaryRetries: 0,
+        backoff: ladder.backoff, retryAfterTimeout: ladder.retryAfterTimeout
+      )
+      plan.escalation = nil
+      return plan
+    }
   }
 
   /// The configured order's ladder: its primary is the model asked first.
@@ -165,6 +185,18 @@ struct CallReviewer: Sendable {
     )
   }
 
+  /// The instructions for one call. A correction Apple's on-device model made gets `instructions` as
+  /// measured (eval/results/2026-11-21-var-latency/); one the cloud check made gets the same rules,
+  /// naming a cloud model instead of the on-device one.
+  static func instructions(for call: ReviewCall) -> String {
+    guard call.correctedBy != nil else { return instructions }
+    return instructions
+      .replacingOccurrences(of: "A small on-device model corrected", with: "A cloud model corrected")
+      .replacingOccurrences(of: "The on-device model's reasons may be wrong", with: "That model's reasons may be wrong")
+  }
+
+  /// The call as the referee reads it, saying where the correction was made: unchanged for a correction
+  /// Apple's on-device model made, "Cloud correction" for one the cloud check made.
   static func prompt(_ call: ReviewCall) -> String {
     let change: String = if call.wrong.isEmpty {
       "add « \(call.right) »"
@@ -173,27 +205,31 @@ struct CallReviewer: Sendable {
     } else {
       "« \(call.wrong) » → « \(call.right) »"
     }
+    let maker = call.correctedBy == nil ? "on-device" : "cloud"
     var out = "Learner's sentence: \(call.sentence)\n"
-    out += "On-device correction: \(call.corrected)\n"
+    out += call.correctedBy == nil ? "On-device correction: \(call.corrected)\n" : "Cloud correction: \(call.corrected)\n"
     out += "Challenged change: \(change)\n"
     let reasons = call.reasons + [call.explanation ?? ""].filter { !$0.isEmpty }
-    out += reasons.isEmpty ? "The on-device model gave no reason." : "The on-device model's reasons: \(reasons.joined(separator: "; "))"
+    out += reasons.isEmpty ? "The \(maker) model gave no reason." : "The \(maker) model's reasons: \(reasons.joined(separator: "; "))"
     return out
   }
 
-  /// Reviews one call: the plan's cloud models, then the dictionary gate. Throws `LadderError` when no
-  /// model answered (its `failure` is `.offline` without a network).
+  /// Reviews one call: the plan's cloud models (`Plan.first(notBy:)`: never first the model that made the
+  /// change), then the dictionary gate. Throws `LadderError` when no model answered (its `failure` is
+  /// `.offline` without a network).
   func review(_ call: ReviewCall) async throws -> ReviewResult {
     let start = ContinuousClock.now
     let prompt = Self.prompt(call)
+    let instructions = Self.instructions(for: call)
+    let plan = self.plan.first(notBy: call.correctedBy)
     let referee = self.referee
     let timeouts = plan.timeouts
     let ask: @Sendable (String) async throws -> (RefereeAnswer, String?) = { model in
       let reply: (text: String, modelVersion: String?)
       if let timeout = timeouts[model] {
-        reply = try await Self.withDeadline(timeout) { try await referee.ask(model: model, prompt: prompt, timeout: timeout) }
+        reply = try await Self.withDeadline(timeout) { try await referee.ask(model: model, instructions: instructions, prompt: prompt, timeout: timeout) }
       } else {
-        reply = try await referee.ask(model: model, prompt: prompt)
+        reply = try await referee.ask(model: model, instructions: instructions, prompt: prompt)
       }
       return (try RefereeAnswer.decode(reply.text), reply.modelVersion)
     }

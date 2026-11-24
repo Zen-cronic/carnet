@@ -1,10 +1,11 @@
 import Foundation
 
-/// One correction the learner challenges: the call the on-device check made on their sentence.
+/// One correction the learner challenges: the call the check made on their sentence, on the device or,
+/// after "Check it in the cloud instead" or on an iPhone without Apple Intelligence, in the cloud.
 struct ReviewCall: Codable, Sendable, Equatable, Hashable {
   /// The learner's sentence.
   let sentence: String
-  /// The sentence as the on-device check corrected it.
+  /// The sentence as the check corrected it.
   let corrected: String
   /// The learner's words the call changed (empty when it added a word).
   let wrong: String
@@ -18,8 +19,13 @@ struct ReviewCall: Codable, Sendable, Equatable, Hashable {
   /// The notebook's copy in Firestore doesn't keep it; `ReviewGate.spanRange` then finds the place from
   /// where the corrected sentence differs.
   let at: Int?
+  /// The cloud model that made the correction (the check's cloud model, `check_cloud_model`), or nil when
+  /// Apple's on-device model made it. The referee's wording and its first model depend on it
+  /// (`CallReviewer.instructions(for:)`, `CallReviewer.Plan.first(notBy:)`). A challenge read back from the
+  /// notebook doesn't keep it, and reads as made on the device.
+  let correctedBy: String?
 
-  init(sentence: String, corrected: String, wrong: String, right: String, reasons: [String] = [], explanation: String? = nil, at: Int? = nil) {
+  init(sentence: String, corrected: String, wrong: String, right: String, reasons: [String] = [], explanation: String? = nil, at: Int? = nil, correctedBy: String? = nil) {
     self.sentence = sentence
     self.corrected = corrected
     self.wrong = wrong
@@ -27,6 +33,7 @@ struct ReviewCall: Codable, Sendable, Equatable, Hashable {
     self.reasons = reasons
     self.explanation = explanation
     self.at = at
+    self.correctedBy = correctedBy
   }
 
   /// The call on a mistake card, in the sentence it belongs to.
@@ -38,7 +45,8 @@ struct ReviewCall: Codable, Sendable, Equatable, Hashable {
       right: card.right,
       reasons: card.facts.map(\.text),
       explanation: card.explanation,
-      at: card.at
+      at: card.at,
+      correctedBy: context.correctedBy
     )
   }
 }
