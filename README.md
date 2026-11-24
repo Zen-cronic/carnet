@@ -10,7 +10,7 @@ Carnet checks your French on the phone with Apple's on-device model through Fire
 
 ![How Carnet checks your French: Apple Foundation Models checks the sentence on the iPhone, a French dictionary in the app confirms, corrects or removes every grammar fact before the screen shows it, and the Challenge review, the weekly plan and the listening packs run in the cloud through Firebase AI Logic](docs/architecture.png)
 
-> Status: early build. Sections marked "pending" are filled in as each part lands.
+Every number in this README, its data and how to recompute it: [FACTS.md](FACTS.md). The headline above is recomputed from the recorded iPhone run by `npm test`.
 
 ## How the work is split: inference mode per feature
 
@@ -238,5 +238,3 @@ Carnet pins firebase-ios-sdk 12.19.3 because it is the last release where Fireba
 - In the weekly plan, the practice sentences are written by the model. They are exercises, not facts: code leaves out a sentence that pairs a noun with an article of the other gender, uses the focus verb with the other auxiliary, or mentions family, illness or death, but it does not check every word of a sentence.
 - The on-device model sometimes "fixes" words that were right. The check screen puts your own words back, in code, where a change is no grammar fix: a word the dictionary doesn't know written over one it does, a change of meaning (words dropped or swapped, a negation taken out as in *ne marche plus* → *marche toujours*, an adverb swapped for its opposite, a possessive put for an article as in *un ami* → *mon ami* or *du bureau* → *de mon bureau*, the article of a day or time of day deleted as in *le jeudi* → *jeudi*), a phrase only moved to another place in the sentence (it goes back where you wrote it, and is never written twice), an accent dropped from a correct past participle (*je suis rentré* → *rentre*), *à vélo* or *à pied* turned into *en*, and an agreement moved away from a form that already agreed (`RewriteGuard` in `ios/Carnet/Check/CheckPresentation.swift`, each rule with tests). A gender fact backs an article change only when it names the noun that article goes with, and an article change whose only fact named another noun is left out. A card quotes the model's listed change only when the corrected sentence made that change in that place; otherwise it shows the change itself. Changes outside these rules still reach the screen: another preposition or determiner swapped with no grammar reason is shown as a fix, an article deleted before an ordinary noun is shown as a fix, and a moved phrase is recognized only when its words come back unchanged.
 - The rule on a notebook entry is decided in code from the change and the dictionary. A change the dictionary can't explain is filed under "Other fixes" by its words, so two different wordings of the same slip can be two entries.
-
-Other sections pending.
