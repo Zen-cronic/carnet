@@ -304,8 +304,10 @@ enum PlanGate {
   private static let beforeEnglishSon: Set<String> = [
     "my", "your", "his", "her", "our", "their", "the", "only", "eldest", "oldest", "youngest", "younger",
     "older", "elder", "little", "grown", "adult", "teenage", "newborn", "firstborn", "first",
-    "two", "three", "four",
   ]
+  /// Number words mark the family noun only before the plural "sons" ("they had four sons"): "four" is
+  /// French too (an oven), and "au four, son ami arrive" is about a friend.
+  private static let beforeEnglishSons: Set<String> = ["two", "three", "four", "five", "seven", "eight", "nine", "ten", "several", "many"]
   private static let englishHave: Set<String> = ["has", "have", "had"]
 
   /// Family members, illness or death: never in a practice sentence or a task.
@@ -315,6 +317,7 @@ enum PlanGate {
     return words.indices.dropFirst().contains { i in
       guard englishSon.contains(words[i]) else { return false }
       if beforeEnglishSon.contains(words[i - 1]) { return true }
+      if words[i] == "sons", beforeEnglishSons.contains(words[i - 1]) { return true }
       return i >= 2 && (words[i - 1] == "a" || words[i - 1] == "an") && englishHave.contains(words[i - 2])
     }
   }

@@ -246,6 +246,15 @@ struct PlanTests {
     #expect(!PlanGate.bannedTopic("Marc a son vélo depuis lundi."))
   }
 
+  /// "Four" is French too (an oven), so before the possessive "son" it says nothing about family. A number
+  /// word marks the family noun only before the plural "sons".
+  @Test func anOvenBeforeThePossessiveIsNoFamilyWord() {
+    #expect(!PlanGate.bannedTopic("Mets le plat au four, son ami arrive."))
+    #expect(!PlanGate.bannedTopic("Le pain sort du four, son odeur remplit la cuisine."))
+    #expect(PlanGate.bannedTopic("They had four sons."))
+    #expect(PlanGate.bannedTopic("They had two sons."))
+  }
+
   // Listening and the TCF task
 
   @Test func theListeningLinkMustBeOnThePhone() {
