@@ -805,7 +805,7 @@ struct CheckPresentation: Equatable {
     for hunk in WordDiff.hunks(inputTokens.map(\.key), correctedTokens.map(\.key)) {
       let pieces = RewriteGuard.pieces(old: hunk.old, new: hunk.new, inputTokens: inputTokens, correctedTokens: correctedTokens, lexicon: lexicon)
       let meaning = pieces.map {
-        RewriteGuard.changesMeaning($0, inputTokens: inputTokens, correctedTokens: correctedTokens, lexicon: lexicon)
+        RewriteGuard.changesMeaning($0, inputTokens: inputTokens, correctedTokens: correctedTokens, corrected: corrected, lexicon: lexicon)
           || RewriteGuard.replacesStandardPreposition($0, inputTokens: inputTokens, correctedTokens: correctedTokens)
       }
       // A word only added after the other changes ("jouent ensemble", "payer l'addition") goes on its own
@@ -1170,7 +1170,7 @@ enum RewriteGuard {
   /// was missing ("à école" → "à l'école", "ne mange" → "ne mange pas"). So is another form of the same
   /// word in the same tense ("allé" → "allée", "ils parle" → "ils parlent"), and a respelling of a word
   /// the dictionary doesn't know into one it does.
-  static func changesMeaning(_ piece: Piece, inputTokens: [Tokenizer.Token], correctedTokens: [Tokenizer.Token], lexicon: Lexicon) -> Bool {
+  static func changesMeaning(_ piece: Piece, inputTokens: [Tokenizer.Token], correctedTokens: [Tokenizer.Token], corrected: String, lexicon: Lexicon) -> Bool {
     let w = inputTokens[piece.old].map(\.key)
     let r = correctedTokens[piece.new].map(\.key)
     if w.isEmpty {
@@ -1194,7 +1194,7 @@ enum RewriteGuard {
       if takesOutNegation(piece, inputTokens: inputTokens, correctedTokens: correctedTokens, lexicon: lexicon) { return true }
       if opposites.contains(where: { $0 == [w[0], r[0]] || $0 == [r[0], w[0]] }) { return true }
       if dropsParticipleAccent(piece, inputTokens: inputTokens, correctedTokens: correctedTokens, lexicon: lexicon) { return true }
-      if changesTense(piece, inputTokens: inputTokens, correctedTokens: correctedTokens, lexicon: lexicon) { return true }
+      if changesTense(piece, inputTokens: inputTokens, correctedTokens: correctedTokens, corrected: corrected, lexicon: lexicon) { return true }
     }
     let wl = w.map { lemmaKeys($0, lexicon: lexicon) }
     let rl = r.map { lemmaKeys($0, lexicon: lexicon) }
@@ -1309,48 +1309,129 @@ enum RewriteGuard {
   /// Whether a one-word part swaps a verb form for another tense or mood of the same verb when nothing in
   /// the sentence calls for it: "la piscine ouvre lundi" → "ouvrira", "ils sont partis" → "étaient
   /// partis". The learner's tense was a choice the dictionary can't fault. A change the sentence does
-  /// call for stays a fix:
-  /// - the subjonctif after "que" ("il faut que tu fais" → "fasses"), or the indicative there;
-  /// - the conditionnel or the futur in a sentence with "si" ("si j'avais le temps, je lirai" → "lirais");
-  /// - the imparfait or the présent right after "si" ("si j'aurais su" → "si j'avais su");
-  /// - the imparfait for a présent beside another verb in the imparfait ("quand j'étais petite, je vais"
-  ///   → "j'allais"). Not for an auxiliary: a passé composé beside an imparfait is plain French
-  ///   ("il pleuvait quand nous sommes sortis"), and "étions sortis" says something else.
-  /// Another person or number in the same tense is agreement, not a tense change ("ils parle" → "parlent").
-  static func changesTense(_ piece: Piece, inputTokens: [Tokenizer.Token], correctedTokens: [Tokenizer.Token], lexicon: Lexicon) -> Bool {
+  /// call for stays a fix (`tenseCalledFor`), and so does the futur and the conditionnel mixed up where
+  /// their forms differ only by a final "s" ("je voudrai un thé" → "je voudrais", "demain je serais" →
+  /// "serai"): that is a slip of spelling. Another person or number in the same tense is agreement, not
+  /// a tense change ("ils parle" → "parlent").
+  static func changesTense(_ piece: Piece, inputTokens: [Tokenizer.Token], correctedTokens: [Tokenizer.Token], corrected: String, lexicon: Lexicon) -> Bool {
     guard piece.old.count == 1, piece.new.count == 1 else { return false }
     let w = inputTokens[piece.old.lowerBound].key, r = correctedTokens[piece.new.lowerBound].key
     guard w != r else { return false }
     let at = piece.new.lowerBound
-    let keys = correctedTokens.map(\.key)
     for verb in lexicon.lemmas(of: w).intersection(lexicon.lemmas(of: r)).sorted() where lexicon.verbs[verb] != nil {
       let had = lexicon.tenses(of: w, verb: verb), now = lexicon.tenses(of: r, verb: verb)
       guard !had.isEmpty, !now.isEmpty, had.isDisjoint(with: now) else { continue }
-      let auxiliary = ["être", "avoir"].contains(verb) && participleFollows(at, tokens: correctedTokens, lexicon: lexicon)
-      return !tenseCalledFor(now, had: had, at: at, keys: keys, auxiliary: auxiliary, lexicon: lexicon)
+      let futureOrConditional: Set<Lexicon.Tense> = [.futur, .conditionnel]
+      if w + "s" == r || r + "s" == w, !had.isDisjoint(with: futureOrConditional), !now.isDisjoint(with: futureOrConditional) { return false }
+      let auxiliary = isAuxiliary(verb, at: at, tokens: correctedTokens, lexicon: lexicon)
+      return !tenseCalledFor(now, had: had, at: at, tokens: correctedTokens, text: corrected,
+                             learner: inputTokens.map(\.key), learnerAt: piece.old.lowerBound, auxiliary: auxiliary, lexicon: lexicon)
     }
     return false
   }
 
-  /// Whether the sentence calls for the new tense (`changesTense`).
-  static func tenseCalledFor(_ now: Set<Lexicon.Tense>, had: Set<Lexicon.Tense>, at: Int, keys: [String], auxiliary: Bool, lexicon: Lexicon) -> Bool {
+  /// Whether a form of avoir or être at `at` is the auxiliary of a passé composé: a participle follows,
+  /// past adverbs or a negation. Être is one only before the participle of a verb that takes être (or
+  /// either), or after a reflexive pronoun ("je me suis levé"); before another participle it says how
+  /// something is ("le magasin est fermé").
+  static func isAuxiliary(_ verb: String, at: Int, tokens: [Tokenizer.Token], lexicon: Lexicon) -> Bool {
+    let keys = tokens.map(\.key)
+    guard ["être", "avoir"].contains(verb), let p = participle(after: at, in: keys, lexicon: lexicon) else { return false }
+    guard verb == "être" else { return true }
+    if at > 0, ["me", "m'", "te", "t'", "se", "s'", "nous", "vous"].contains(keys[at - 1]) { return true }
+    guard let participleOf = lexicon.verb(forParticiple: keys[p]), let aux = lexicon.auxiliary(of: participleOf) else { return true }
+    return aux != "avoir"
+  }
+
+  /// Whether the sentence calls for the new tense (`changesTense`). `at` is the verb's place in the
+  /// corrected sentence (`tokens`, `text`), `learnerAt` its place in the learner's sentence. The other
+  /// verbs and the time words are read from the learner's own sentence, never the model's rewrite.
+  /// - the subjonctif after "que" ("il faut que tu fais" → "fasses"), and the présent there when the
+  ///   learner's form reads as présent or subjonctif (not "fermera" → "ferme"). A form that is présent
+  ///   and subjonctif alike ("ferme") counts as the présent;
+  /// - in a sentence with "si": the futur and the conditionnel swapped ("si j'avais le temps, je lirai"
+  ///   → "lirais"), or the conditionnel beside an imparfait; never a présent made futur ("s'il pleut, je
+  ///   reste" stays). "S'il vous plaît" and "s'il te plaît" are no "si";
+  /// - the imparfait or the présent at the head of a clause opened by "si" ("si j'aurais su" → "si
+  ///   j'avais su", "si ma petite sœur aurait le temps" → "avait");
+  /// - the futur for a présent in a clause opened by "quand", "lorsque", "dès que" or "aussitôt que",
+  ///   when the learner's sentence has another verb in the futur ("quand j'arrive, je t'appellerai");
+  /// - the imparfait for a présent beside another verb in the imparfait ("quand j'étais petite, je vais"
+  ///   → "j'allais"), or after a past-time word ("hier", "avant-hier", "autrefois", "l'année dernière",
+  ///   "il y a deux ans"), unless a present-time word is there too ("maintenant", "actuellement",
+  ///   "aujourd'hui"). Not for an auxiliary: a passé composé beside an imparfait is plain French ("il
+  ///   pleuvait quand nous sommes sortis"), and "étions sortis" says something else.
+  static func tenseCalledFor(_ now: Set<Lexicon.Tense>, had: Set<Lexicon.Tense>, at: Int, tokens: [Tokenizer.Token], text: String,
+                             learner: [String], learnerAt: Int, auxiliary: Bool, lexicon: Lexicon) -> Bool {
+    let keys = tokens.map(\.key)
     let que = keys[..<at].contains { $0 == "que" || $0 == "qu'" }
-    let si = keys.indices.contains { isSi(at: $0, keys: keys) }
-    let rightAfterSi = (max(0, at - 3) ..< at).contains { isSi(at: $0, keys: keys) }
-    if que, now.contains(.subjonctif) || now.contains(.present) { return true }
-    if si, now.contains(.conditionnel) || now.contains(.futur) { return true }
-    if rightAfterSi, now.contains(.imparfait) || now.contains(.present) { return true }
-    if !auxiliary, now.contains(.imparfait), had.contains(.present) {
-      return keys.indices.contains { i in
-        i != at && lexicon.lemmas(of: keys[i]).contains { lexicon.tenses(of: keys[i], verb: $0).contains(.imparfait) }
-      }
+    if que, now.contains(.subjonctif), !now.contains(.present) { return true }
+    if que, now.contains(.present), !had.isDisjoint(with: [.present, .subjonctif]) { return true }
+    if keys.indices.contains(where: { isSi(at: $0, keys: keys) }) {
+      if now.contains(.conditionnel) && had.contains(.futur) || now.contains(.futur) && had.contains(.conditionnel) { return true }
+      if now.contains(.conditionnel), hasOtherVerb(in: .imparfait, learner, except: learnerAt, lexicon: lexicon) { return true }
+    }
+    let opener = clauseOpener(of: at, tokens: tokens, text: text)
+    if let o = opener, isSi(at: o, keys: keys), now.contains(.imparfait) || now.contains(.present) { return true }
+    if let o = opener, opensTimeClause(at: o, keys: keys), now.contains(.futur), had.contains(.present),
+       hasOtherVerb(in: .futur, learner, except: learnerAt, lexicon: lexicon) { return true }
+    if !auxiliary, now.contains(.imparfait), had.contains(.present), !learner.contains(where: presentTimeWords.contains) {
+      return hasOtherVerb(in: .imparfait, learner, except: learnerAt, lexicon: lexicon) || hasPastTimeWord(learner)
     }
     return false
   }
 
-  /// "si" as "if" ("si j'avais"), and "s'" before "il" or "ils" ("s'il pleut").
+  /// "si" as "if" ("si j'avais"), and "s'" before "il" or "ils" ("s'il pleut"), but not "s'il vous plaît"
+  /// or "s'il te plaît".
   private static func isSi(at i: Int, keys: [String]) -> Bool {
-    keys[i] == "si" || (keys[i] == "s'" && i + 1 < keys.count && ["il", "ils"].contains(keys[i + 1]))
+    if keys[i] == "si" { return true }
+    guard keys[i] == "s'", i + 1 < keys.count, ["il", "ils"].contains(keys[i + 1]) else { return false }
+    return !(i + 3 < keys.count && ["vous", "te"].contains(keys[i + 2]) && ["plaît", "plait"].contains(keys[i + 3]))
+  }
+
+  /// The word that opens the clause of the word at `index` ("si", "quand", "que"): the nearest one
+  /// before it with no punctuation between; nil when the clause starts after a comma or with the sentence.
+  static func clauseOpener(of index: Int, tokens: [Tokenizer.Token], text: String) -> Int? {
+    let keys = tokens.map(\.key)
+    var j = index - 1
+    while j >= 0 {
+      if breaks(between: tokens[j], tokens[j + 1], in: text) { return nil }
+      if clauseWords.contains(keys[j]) || isSi(at: j, keys: keys) { return j }
+      j -= 1
+    }
+    return nil
+  }
+
+  /// "quand", "lorsque", "dès que" and "aussitôt que": a clause about when something will happen.
+  private static func opensTimeClause(at i: Int, keys: [String]) -> Bool {
+    if ["quand", "lorsque", "lorsqu'"].contains(keys[i]) { return true }
+    return ["que", "qu'"].contains(keys[i]) && i > 0 && ["dès", "aussitôt"].contains(keys[i - 1])
+  }
+
+  /// Whether the learner's sentence has a verb in `tense` besides the one at `except`. A word the
+  /// dictionary has as a noun right after a determiner is the noun ("les avions", not "nous avions").
+  static func hasOtherVerb(in tense: Lexicon.Tense, _ words: [String], except: Int, lexicon: Lexicon) -> Bool {
+    words.indices.contains { i in
+      guard i != except else { return false }
+      if i > 0, determiners[words[i - 1]] != nil, lexicon.lookupNoun(words[i]) != nil { return false }
+      return lexicon.lemmas(of: words[i]).contains { lexicon.tenses(of: words[i], verb: $0).contains(tense) }
+    }
+  }
+
+  /// Whether the sentence names a past time: "hier", "avant-hier", "autrefois", "dernier" beside a time
+  /// word ("l'année dernière", "la dernière fois"), or "il y a" with a span of time ("il y a deux ans";
+  /// not "il y a un an que", which runs up to now).
+  static func hasPastTimeWord(_ words: [String]) -> Bool {
+    words.indices.contains { i in
+      let w = words[i]
+      if ["hier", "avant-hier", "autrefois"].contains(w) { return true }
+      if ["dernier", "dernière", "derniers", "dernières"].contains(w) {
+        return (i > 0 && timeWords.contains(words[i - 1])) || (i + 1 < words.count && timeWords.contains(words[i + 1]))
+      }
+      guard w == "il", i + 3 < words.count, words[i + 1] == "y", words[i + 2] == "a" else { return false }
+      guard let span = (i + 3 ... min(i + 4, words.count - 1)).first(where: { spanWords.contains(words[$0]) }) else { return false }
+      return !(span + 1 < words.count && ["que", "qu'"].contains(words[span + 1]))
+    }
   }
 
   /// Whether a past participle follows the word at `index`, with only adverbs or a negation between:
@@ -1565,6 +1646,18 @@ enum RewriteGuard {
     "nuit": "f", "matinée": "f", "soirée": "f", "journée": "f", "semaine": "f",
   ]
   private static let weekdays: Set<String> = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+  /// Words that put a sentence in the present: an imparfait there is no fix.
+  private static let presentTimeWords: Set<String> = ["maintenant", "actuellement", "aujourd'"]
+  /// Times that "dernier" makes past: "l'année dernière", "lundi dernier", "la dernière fois".
+  private static let timeWords: Set<String> = weekdays.union([
+    "an", "année", "mois", "semaine", "week-end", "weekend", "été", "hiver", "printemps", "automne", "soir", "nuit",
+    "matin", "fois", "jour", "siècle",
+  ])
+  /// Spans of time after "il y a": "il y a deux ans", "il y a longtemps".
+  private static let spanWords: Set<String> = [
+    "an", "ans", "année", "années", "mois", "semaine", "semaines", "jour", "jours", "heure", "heures", "minute", "minutes",
+    "siècle", "siècles", "longtemps",
+  ]
   /// "de" or "à" joined with an article: "du bureau" is "de le bureau".
   private static let contractedArticles: Set<String> = ["du", "au", "aux"]
   private static let possessives: Set<String> = ["mon", "ma", "mes", "ton", "ta", "tes", "son", "sa", "ses", "notre", "nos", "votre", "vos", "leur", "leurs"]

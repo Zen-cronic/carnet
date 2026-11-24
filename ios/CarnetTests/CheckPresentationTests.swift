@@ -1154,6 +1154,55 @@ struct CheckPresentationTests {
     }
   }
 
+  /// Tense changes the sentence does call for: "-rai" and "-rais" mixed up, the futur after "quand" when
+  /// the learner's sentence has one already, the imparfait after a past-time word or beside another
+  /// imparfait (also for être with a participle of a verb that takes avoir: "est fermé" is a state),
+  /// and the imparfait right after "si" at the head of a longer clause.
+  @Test func aTenseTheSentenceCallsForStaysAFixWhereverItIs() {
+    for (input, corrected, right) in [
+      ("Je voudrai un thé.", "Je voudrais un thé.", "voudrais"),
+      ("J'aimerai un café.", "J'aimerais un café.", "aimerais"),
+      ("Demain, je serais à Paris.", "Demain, je serai à Paris.", "serai"),
+      ("Quand j'arrive à Paris, je t'appellerai.", "Quand j'arriverai à Paris, je t'appellerai.", "arriverai"),
+      ("Hier, il fait froid.", "Hier, il faisait froid.", "faisait"),
+      ("L'année dernière, je travaille à Toronto.", "L'année dernière, je travaillais à Toronto.", "travaillais"),
+      ("Quand il pleuvait, le magasin est fermé.", "Quand il pleuvait, le magasin était fermé.", "était"),
+      ("Si ma petite sœur aurait le temps, elle viendrait.", "Si ma petite sœur avait le temps, elle viendrait.", "avait"),
+      ("Il y a deux ans, je travaille à Paris.", "Il y a deux ans, je travaillais à Paris.", "travaillais"),
+      ("Dès que tu arrives, on mangera.", "Dès que tu arriveras, on mangera.", "arriveras"),
+      ("Je pense que tu viennes demain.", "Je pense que tu viens demain.", "viens"),
+    ] {
+      let p = present(input, corrected: corrected)
+      #expect(p.corrected == corrected, "\(input): \(p.corrected)")
+      #expect(p.cards.map(\.right) == [right], "\(input)")
+    }
+  }
+
+  /// Tense changes on correct French go back: "s'il vous plaît" is no "if", "si" never makes a présent a
+  /// futur, "que" doesn't call for a présent over the learner's futur, a present-time word turns the
+  /// imparfait off, "les avions" is a noun, and the other verbs are read from the learner's sentence,
+  /// not from the model's rewrite. "Je me suis levé" keeps its auxiliary: a pronominal verb takes être.
+  @Test func aTenseChangeOnCorrectFrenchGoesBack() {
+    for (input, corrected) in [
+      ("Je veux un thé, s'il vous plaît.", "Je voudrais un thé, s'il vous plaît."),
+      ("S'il pleut, je reste à la maison.", "S'il pleut, je resterai à la maison."),
+      ("Il fait si beau que nous mangeons dehors.", "Il fait si beau que nous mangerons dehors."),
+      ("Je pense que le magasin fermera à midi.", "Je pense que le magasin ferme à midi."),
+      ("Le livre que je lirai demain est long.", "Le livre que je lis demain est long."),
+      ("Hier il pleuvait, mais aujourd'hui il fait beau.", "Hier il pleuvait, mais aujourd'hui il faisait beau."),
+      ("Les avions partent à l'heure.", "Les avions partaient à l'heure."),
+      ("Je pense qu'il dort.", "Je pensais qu'il dormait."),
+      ("Quand il pleuvait, je me suis levé tard.", "Quand il pleuvait, je m'étais levé tard."),
+      ("Quand j'arrive au bureau, je prends un café.", "Quand j'arriverai au bureau, je prendrai un café."),
+      ("Il y a un an que je travaille ici.", "Il y a un an que je travaillais ici."),
+      ("Je lis le dernier livre de la série.", "Je lisais le dernier livre de la série."),
+    ] {
+      let p = present(input, corrected: corrected)
+      #expect(p.isClean, "\(input): \(p.cards.map { "\($0.wrong) -> \($0.right)" })")
+      #expect(p.corrected == input, "\(input): \(p.corrected)")
+    }
+  }
+
   /// A word the model only added stays when it is a small grammar word that was missing, and goes when
   /// it carries meaning or isn't a word at all.
   @Test func anAddedWordStaysOnlyWhenItIsGrammar() {
