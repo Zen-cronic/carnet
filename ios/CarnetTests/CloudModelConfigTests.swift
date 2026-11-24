@@ -57,6 +57,27 @@ struct CloudModelConfigTests {
     #expect(CloudModelConfig.validated("gemini-4-hydrogen; drop", default: "d") == "d")
   }
 
+  @Test func aModelNameMustFitItsJob() throws {
+    // tts_model takes only a speech model, and the text keys never take one.
+    #expect(CloudModelConfig.validated("gemini-3.8-flash-tts", default: "d", role: .speech) == "gemini-3.8-flash-tts")
+    #expect(CloudModelConfig.validated(" gemini-2.5-flash-preview-tts ", default: "d", role: .speech) == "gemini-2.5-flash-preview-tts")
+    #expect(CloudModelConfig.validated("gemini-3.5-flash-lite", default: "gemini-3.8-flash-tts", role: .speech) == "gemini-3.8-flash-tts")
+    #expect(CloudModelConfig.validated("gemini-4-hydrogen", default: "d", role: .speech) == "d")
+    #expect(CloudModelConfig.validated("gemini-3.8-flash-tts", default: "gemini-3.5-flash-lite") == "gemini-3.5-flash-lite")
+    #expect(CloudModelConfig.validated("gemini-3.8-flash-tts", default: "d", role: .text) == "d")
+    // Every in-app default fits its own job.
+    #expect(CloudModelConfig.validated(CloudModelConfig.defaultTTSModel, default: "d", role: .speech) == CloudModelConfig.defaultTTSModel)
+    for model in [CloudModelConfig.defaultModel, CloudModelConfig.defaultFastModel, CloudModelConfig.defaultSceneModel, CloudModelConfig.defaultCheckCloudModel, CloudModelConfig.defaultReviewModel] {
+      #expect(CloudModelConfig.validated(model, default: "d") == model)
+    }
+    #expect(CloudModelConfig.ttsModel == "gemini-3.8-flash-tts")
+    // The speech key is read as a speech model; every other model key as a text model.
+    let config = try String(contentsOf: URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+      .appendingPathComponent("Carnet/Setup/CloudModelConfig.swift"), encoding: .utf8)
+    #expect(config.contains("validated(remote(ttsModelKey), default: defaultTTSModel, role: .speech)"))
+    #expect(config.components(separatedBy: "role: .speech)").count == 2)
+  }
+
   @Test func theReviewOrderIsOneOfTheReviewersOwnOrders() {
     #expect(CloudModelConfig.reviewOrder("A") == .newestWithRetry)
     #expect(CloudModelConfig.reviewOrder(" b ") == .newestShortTimeout)

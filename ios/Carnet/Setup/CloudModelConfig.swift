@@ -112,7 +112,7 @@ enum CloudModelConfig {
   /// The fallback of the plan and scene ladders: the fast model.
   static var fallbackModel: String { fastModel }
   /// The speech model (Remote Config `tts_model`).
-  static var ttsModel: String { validated(remote(ttsModelKey), default: defaultTTSModel) }
+  static var ttsModel: String { validated(remote(ttsModelKey), default: defaultTTSModel, role: .speech) }
   /// The review plan for the configured order (the same `CallReviewer.Plan` the reviewer runs).
   static var reviewPlan: CallReviewer.Plan { CallReviewer.Plan(reviewOrder) }
   /// `gemini-4-hydrogen`'s thinking level. Debug builds can name one with `-hydrogenThinking LOW`.
@@ -128,11 +128,19 @@ enum CloudModelConfig {
 
   // Parsing (pure, unit-tested)
 
-  /// A Gemini model name ("gemini-4-hydrogen"), or the default for anything else (an empty value, a typo
-  /// with spaces, a model from another family).
-  static func validated(_ value: String?, default fallback: String = defaultModel) -> String {
+  /// What a model name is for: text, for every key but one, or speech, for `tts_model`.
+  enum ModelRole: Sendable {
+    case text
+    case speech
+  }
+
+  /// A Gemini model name that fits `role`, or the default for anything else: an empty value, a typo with
+  /// spaces, a model from another family, or a model for the other job. A speech model has "-tts" in its
+  /// name ("gemini-3.8-flash-tts"), so `tts_model` takes only such a name and the text keys never do.
+  static func validated(_ value: String?, default fallback: String = defaultModel, role: ModelRole = .text) -> String {
     let v = (value ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
     guard v.range(of: #"^gemini-[a-z0-9.\-]{1,40}$"#, options: .regularExpression) != nil else { return fallback }
+    guard v.contains("-tts") == (role == .speech) else { return fallback }
     return v
   }
 
