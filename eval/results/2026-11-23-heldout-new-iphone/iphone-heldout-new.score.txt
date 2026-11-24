@@ -1,5 +1,6 @@
 80 new correct everyday sentences (r01-r80), iPhone 17 Pro, 2026-11-23 19:02-19:07 EST
 Preregistered before the rules were changed: suite research/kcx3-2026-11-23/PREREG-RULES2.md (sha256 of the set eeabb5fe...b8102cae)
+  That sha256 is of the preregistered file: the same 80 sentences, each with its id r01-r80. heldout-new-sentences.json here holds them in the same order without ids (sha256 a337ec29...f1389b80).
 Build: Debug of fix/check-gaps-2 ab5bb83 (rules frozen and pushed before the run), -tryIt -tryItHunt 3
 Route: on-device only, no tools, greedy decoding, dictionary checker, check screen
 One run, no repair, no sentence removed. The phone stayed connected; the run logged 80 of 80 and wrote one export.
@@ -9,7 +10,7 @@ Answered: 79/80 on device (apple-foundation-models-system-language-model); 1 err
 Median time: 3.3 s (max 11.0 s)
 Turned-down changes: 0
 
-Sentences with a card: 6 of 80 (6 cards). Screen as shown (replayed byte for byte in CheckPresentationTests):
+Sentences with a card: 6 of 80 (6 cards). Screen as shown (CheckPresentationTests replays each sentence's card count, not the card text):
   r26 "déjeuner aujourd'hui." -> "déjeuner."                 card "aujourd'hui -> (deleted)"   an adverb deleted: "aujourd'hui" is in the small-word list, so deleting it counts as grammar
   r27 "son amie" -> "sa amie"                                card "son -> sa"                  [amie is feminine (from dictionary)]: a true fact behind a wrong change ("son" before a vowel is right); the model also swapped "amie" for another noun, which the screen put back
   r40 "de photographie" -> "de photographies"                card "photographie -> photographies"   singular noun made plural, nothing in the sentence calls for it
