@@ -22,6 +22,10 @@ test("fact checks follow the lexicon", () => {
   // A bare auxiliary as the value is read as an auxiliary claim.
   assert.equal(checkFact({ kind: "agreement", word: "appeler", value: "avoir" }).verdict, "correct");
   assert.equal(checkFact({ kind: "agreement", word: "arriver", value: "avoir" }).verdict, "wrong");
+  // A pronominal-only verb named by its bare infinitive still takes être ("elle s'est évanouie").
+  assert.equal(checkFact({ kind: "auxiliary", word: "évanouir", value: "être" }).verdict, "correct");
+  assert.equal(checkFact({ kind: "auxiliary", word: "méfier", value: "avoir" }).verdict, "wrong");
+  assert.equal(checkFact({ kind: "auxiliary", word: "débrouiller", value: "être" }).verdict, "correct");
 });
 
 test("gender and auxiliary claims are found in explanation text", () => {

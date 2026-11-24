@@ -39,6 +39,24 @@ const ETRE_OR_AVOIR = [
   'accourir',
 ];
 
+// Verbs used only in the pronominal form ("s'évanouir", "se méfier"), whose
+// passé composé always takes être. Lexique files them under the bare
+// infinitive, and a fact can name them that way ("évanouir: être"), so the
+// bare entry takes être too. Wiktionary gives them no other sense, or only a
+// rare, dated or literary transitive one (attarder, accroupir, réfugier,
+// soucier, moquer); "marrer" (to hoe) is another word. Applied to the verbs
+// the frequency cut selects; see PROVENANCE.md.
+const PRONOMINAL_ONLY = [
+  'accroupir', 'agenouiller', 'attarder', 'écrier', 'écrouler', 'efforcer',
+  'effondrer', 'emparer', 'enfuir', 'envoler', 'évader', 'évanouir', 'marrer',
+  'méfier', 'moquer', 'réfugier', 'soucier', 'souvenir', 'suicider',
+];
+
+// Verbs mostly used in the pronominal form (être) that also have a current
+// transitive use with avoir ("balader son chien", "débrouiller un fil",
+// "acharner les chiens"): either auxiliary can be right.
+const PRONOMINAL_OR_TRANSITIVE = ['acharner', 'balader', 'débrouiller'];
+
 // Past participles that Lexique files under another lemma ("plu" is listed
 // only under pleuvoir, "éclos" only as an adjective).
 const PARTICIPLE_OVERRIDES: Record<string, string> = {
@@ -354,8 +372,8 @@ function buildAdjectives(rows: Row[]) {
 function buildVerbs(rows: Row[]) {
   const verbRows = rows.filter((r) => (r.cgram === 'VER' || r.cgram === 'AUX') && isWord(r.lemme));
   const byLemma = groupBy(verbRows, (r) => r.lemme);
-  const etre = new Set(ETRE_ONLY);
-  const both = new Set(ETRE_OR_AVOIR);
+  const etre = new Set([...ETRE_ONLY, ...PRONOMINAL_ONLY]);
+  const both = new Set([...ETRE_OR_AVOIR, ...PRONOMINAL_OR_TRANSITIVE]);
 
   const ranked = [...byLemma.entries()].map(([lemma, lRows]) => {
     const ver = lRows.filter((r) => r.cgram === 'VER').map((r) => r.freqLem);
@@ -440,7 +458,7 @@ function buildVerbs(rows: Row[]) {
     if (derived.length) verb.derived = derived;
     verbs[lemma] = verb;
   }
-  const etreVerbs = [...ETRE_ONLY, ...ETRE_OR_AVOIR].filter((v) => v in verbs).sort((a, b) => a.localeCompare(b, 'fr'));
+  const etreVerbs = [...etre, ...both].filter((v) => v in verbs).sort((a, b) => a.localeCompare(b, 'fr'));
   return { verbs, etreVerbs, missing };
 }
 

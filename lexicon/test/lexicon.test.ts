@@ -149,6 +149,20 @@ test('verbs: reflexive use takes être', () => {
   assert.equal(conjugate('lever', 'passe_compose', 'il')?.form, 'a levé');
 });
 
+test('verbs: pronominal-only verbs take être under their bare infinitive', () => {
+  // Only ever used as "s'évanouir", "se méfier": a fact that names the bare infinitive is still about être.
+  for (const v of ['évanouir', 'méfier', 'souvenir', 'enfuir', 'moquer', 'envoler', 'efforcer', 'attarder']) {
+    assert.equal(auxiliaryOf(v), 'être', v);
+    assert.equal(isEtreVerb(v), true, v);
+  }
+  assert.equal(conjugate('évanouir', 'passe_compose', 'elle', { gender: 'f' })?.form, 'est évanouie');
+  // "balader son chien", "débrouiller un fil": the transitive use takes avoir, so either can be right.
+  for (const v of ['balader', 'débrouiller', 'acharner']) assert.equal(auxiliaryOf(v), 'both', v);
+  assert.equal(auxiliaryOf('se débrouiller'), 'être');
+  // A verb with an everyday non-reflexive use stays avoir.
+  assert.equal(auxiliaryOf('laver'), 'avoir');
+});
+
 test('verbs: avoir verbs are not être verbs', () => {
   for (const v of ['manger', 'faire', 'prendre', 'habiter', 'travailler']) {
     assert.equal(isEtreVerb(v), false, v);

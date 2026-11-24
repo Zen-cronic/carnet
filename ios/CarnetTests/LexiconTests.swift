@@ -31,6 +31,11 @@ struct LexiconTests {
     #expect(lex.auxiliary(of: "aller") == "être")
     #expect(lex.auxiliary(of: "manger") == "avoir")
     #expect(lex.auxiliary(of: "se lever") == "être")
+    // A verb used only in the pronominal form takes être under its bare infinitive too; débrouiller
+    // also has a transitive use with avoir ("débrouiller un fil").
+    #expect(lex.auxiliary(of: "évanouir") == "être")
+    #expect(lex.auxiliary(of: "méfier") == "être")
+    #expect(lex.auxiliary(of: "débrouiller") == "both")
   }
 
   @Test func conjugation() {

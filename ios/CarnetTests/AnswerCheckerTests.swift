@@ -47,6 +47,48 @@ struct AnswerCheckerTests {
     #expect(rule(fact("agreement", "boire", "être")) == .corrected("avoir"))
   }
 
+  /// A verb used only in the pronominal form takes être, even when the fact names its bare infinitive or
+  /// its participle ("méfier", "évanouie"). Débrouiller and balader also take avoir with an object
+  /// ("débrouiller un fil", "balader son chien"), so either auxiliary stands for them.
+  @Test func pronominalVerbsTakeEtreUnderTheirBareInfinitive() {
+    #expect(rule(fact("auxiliary", "méfier", "être")) == .confirmed)
+    #expect(rule(fact("auxiliary", "évanouie", "être")) == .confirmed)
+    #expect(rule(fact("auxiliary", "envoler", "avoir")) == .corrected("être"))
+    #expect(rule(fact("auxiliary", "débrouiller", "être")) == .confirmed)
+    #expect(rule(fact("auxiliary", "balader", "avoir")) == .confirmed)
+    #expect(rule(fact("agreement", "évanouir", "évanouie")) == .confirmed)
+    // A verb with an everyday non-reflexive use keeps avoir.
+    #expect(rule(fact("auxiliary", "laver", "être")) == .corrected("avoir"))
+  }
+
+  private func screen(_ input: String, corrected: String, _ mistakes: [Mistake]) -> CheckPresentation {
+    let (checked, report) = AnswerChecker.check(CheckResult(corrected: corrected, mistakes: mistakes), lexicon: lex)
+    return CheckPresentation(input: input, checked: checked, report: report, lexicon: lex)
+  }
+
+  private func cards(_ p: CheckPresentation) -> [String] { p.cards.map { "\($0.wrong) -> \($0.right)" } }
+
+  /// The fix to être on a pronominal verb stays on the screen with the model's fact checked; it is not
+  /// turned down as if the verb took avoir.
+  @Test func theFixToEtreOnAPronominalVerbStays() {
+    let p = screen("Je m'ai débrouillé seul.", corrected: "Je me suis débrouillé seul.", [
+      Mistake(span: "m'ai", type: "auxiliary", facts: [fact("auxiliary", "débrouiller", "être")], correction: "me suis", explanation: "Se débrouiller se conjugue avec être."),
+    ])
+    #expect(p.corrected == "Je me suis débrouillé seul.")
+    #expect(cards(p) == ["m'ai -> me suis"])
+    #expect(p.cards.first?.facts == [.init(text: "débrouiller takes être in the passé composé", status: .checked)])
+    #expect(p.cards.first?.explanation == "Se débrouiller se conjugue avec être.")
+    #expect(p.upheld.isEmpty)
+
+    let q = screen("Elle s'a évanouie dans le train.", corrected: "Elle s'est évanouie dans le train.", [
+      Mistake(span: "s'a", type: "auxiliary", facts: [fact("auxiliary", "évanouie", "être")], correction: "s'est", explanation: ""),
+    ])
+    #expect(q.corrected == "Elle s'est évanouie dans le train.")
+    #expect(cards(q) == ["s'a -> s'est"])
+    #expect(q.cards.first?.facts == [.init(text: "évanouie takes être in the passé composé", status: .checked)])
+    #expect(q.upheld.isEmpty)
+  }
+
   @Test func verbsThatTakeEitherAuxiliaryAreNeverCorrected() {
     for verb in ["monter", "descendre", "rentrer"] {
       #expect(rule(fact("auxiliary", verb, "avoir")) == .confirmed)

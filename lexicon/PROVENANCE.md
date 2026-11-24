@@ -57,9 +57,22 @@ The list is written by hand in `lexicon/scripts/build.ts`:
 
 - **être (25):** aller, venir, arriver, partir, repartir, entrer, rester, tomber, retomber, naître, renaître, mourir, devenir, redevenir, revenir, parvenir, intervenir, survenir, advenir, provenir, décéder, apparaître, réapparaître, éclore, échoir.
 - **both (13):** monter, remonter, descendre, redescendre, sortir, ressortir, rentrer, retourner, passer, repasser, demeurer, ressusciter, accourir. These take être when intransitive and avoir with a direct object (demeurer: avoir in the sense "to live somewhere"; accourir: either, same meaning).
+- **Pronominal only, être (19):** accroupir, agenouiller, attarder, écrier, écrouler, efforcer, effondrer, emparer, enfuir, envoler, évader, évanouir, marrer, méfier, moquer, réfugier, soucier, souvenir, suicider. These are used only as `s'évanouir`, `se méfier` and so on, so their passé composé always takes être. Lexique files them under the bare infinitive, and a model's fact can name them that way ("évanouir: être"), so the bare entry takes être too (until 2026-11-24 it said avoir, and the check turned down a right fix to être).
+- **Pronominal, or transitive with avoir (3):** acharner, balader, débrouiller. The pronominal use takes être (`se débrouiller`); the transitive one takes avoir (`balader son chien`, `débrouiller un fil`, `acharner les chiens`), so they are listed as both.
 - Every other verb is avoir. Reflexive use always takes être; the query code applies that rule (`se lever`, `s'appeler`).
 
-All 38 listed verbs are in Lexique and in the file's `etreVerbs`.
+All 60 listed verbs are in Lexique and in the file's `etreVerbs`. The pronominal lists apply only to verbs the frequency cut selects; they do not add verbs.
+
+### Pronominal verbs: how the list was chosen (2026-11-24)
+
+Every selected verb that standard grammars give as essentially pronominal was looked up in Wiktionary (kaikki.org per-word pages) and sorted by its senses:
+
+- **No sense outside the pronominal form:** agenouiller, écrier, écrouler, efforcer, effondrer, emparer, envoler, évader, évanouir, méfier, souvenir, suicider. Wiktionary has an untagged "to escape (somewhere)" for enfuir next to the pronominal "to flee"; French dictionaries give only `s'enfuir`, so it is listed with these.
+- **A transitive sense marked rare, dated or literary:** accroupir (rare), attarder (rare), réfugier (dated), soucier (dated), moquer (literary). Listed as être: learners meet the pronominal use.
+- **Another word with the same spelling:** marrer "to hoe" (from `marre`); `se marrer` takes être.
+- **A transitive sense with no such mark:** acharner ("on avait acharné les chiens"), balader ("to give someone the runaround"), débrouiller ("to disentangle threads"). Listed as both.
+
+Verbs with a common non-reflexive use stay avoir, even when the reflexive one is frequent (lever, laver, dépêcher, taire): their reflexive use takes être only when the fact gives the pronoun (`se lever`).
 
 ### Cross-check with Wiktionary (2026-11-16)
 
@@ -69,7 +82,7 @@ Compared with the categories "French verbs taking être as auxiliary" (43 pages)
 - **Wiktionary says both, kept as être:** apparaître, partir, repartir, tomber. Their avoir uses are archaic or colloquial (partir "to divide", repartir "to reply", transitive slang tomber); learners are taught and tested on être.
 - **Wiktionary says être, kept as both:** demeurer (avoir in the sense "to live somewhere").
 - **Not in either category, kept from standard grammars:** accourir (both), échoir and éclore (être).
-- **In a Wiktionary category, not in our list:** disparaître and paraître (Wiktionary: both). Kept as avoir, the form taught today; `est paru` (of a book) and `est disparu` (a state) are also correct, so graders should not mark them wrong. allumer (category "être") is a miscategorised pronominal use and stays avoir. The other category members (déguiser, marrer, paralyser, catholiciser, etc., and the spelling variants naitre, renaitre, apparaitre, paraitre) are not among the selected verbs.
+- **In a Wiktionary category, not in our list:** disparaître and paraître (Wiktionary: both). Kept as avoir, the form taught today; `est paru` (of a book) and `est disparu` (a state) are also correct, so graders should not mark them wrong. allumer (category "être") is a miscategorised pronominal use and stays avoir. The other category members (déguiser, marrer, paralyser, catholiciser, etc., and the spelling variants naitre, renaitre, apparaitre, paraitre) are not among the selected verbs. (marrer is selected since the list grew to 1,008, and listed as être since 2026-11-24: `se marrer`.)
 
 ## Noun genders: decisions and homographs
 
@@ -101,7 +114,7 @@ Against the kaikki.org per-word pages (Wiktionary conjugation and inflection tab
 
 - **Attested, not exhaustive.** Lexique is a corpus of film subtitles and books; a form that never occurs is not in it. Where no rule applies, the cell is `null` and the tools return "not found" rather than guess. 208 nouns have no plural (mostly mass nouns).
 - **One spelling per cell.** Verbs with two accepted spellings (payer: paie/paye; asseoir: assieds/assois) keep the more frequent one, sometimes mixing the two series across persons. Code that grades learner answers should accept either.
-- **Pronominal-only verbs** (s'évanouir, se souvenir, se méfier) are stored under the bare infinitive with auxiliary avoir; they always take être because they are always reflexive. The query code returns être when the reflexive pronoun is given.
+- **Pronominal verbs** are stored under the bare infinitive (`évanouir` for s'évanouir). Those used only in the pronominal form take être there too, and the three with a current transitive use take both (see "Auxiliaries and the être list"). A verb with a common non-reflexive use (lever, laver, dépêcher, taire) takes avoir under its bare infinitive, so its reflexive use reads as être only when the reflexive pronoun is given (`se lever`).
 - **Agreement with a preceding direct object** (avoir) and with reflexive indirect objects is not modelled; `agreement()` handles être agreement with the subject only.
 - **Gender of person nouns** follows the dictionaries, not current usage debates: `la ministre`, `la médecin` are accepted (`mf`), while `la cheffe`, `la professeure`, `l'autrice` are separate words.
 - **Corpus noise.** Lexique's subtitle corpus brings slang and some slurs into the frequent nouns; they are kept with correct grammar data because a learner may meet them, and are never suggested by the app.
