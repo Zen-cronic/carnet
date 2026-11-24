@@ -92,6 +92,10 @@ enum FactVerifier {
     // "école: féminin" filed as agreement is a gender claim.
     if statedGender(value) != nil { return gender(word: word, value: value, lexicon: lexicon) }
     let stated = stripPronouns(value).split(separator: " ").last.map(String.init) ?? ""
+    // An adjective is ruled on as one when the stated form is one of its forms, even when a verb's
+    // participle is spelt the same way: "parfait: parfaite" is the adjective, not the participle of
+    // parfaire, which takes avoir and would leave the agreement unchecked.
+    if let forms = lexicon.adjectiveForms(of: word), forms.contains(stated) { return .confirmed }
     if let verb = resolveVerb(word, lexicon: lexicon), let aux = lexicon.auxiliary(of: verb),
        let pp = lexicon.verbs[Lexicon.stripReflexive(verb).verb]?.pp {
       let agreed = lexicon.agreedForms(of: verb)

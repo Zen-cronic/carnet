@@ -49,7 +49,8 @@ enum HeardFacts {
         // the dictionary would "correct" a right infinitive to a person.
         if kind == "form", Lexicon.normalize(f.value) == word { return nil }
         if lexicon.verbs[Lexicon.stripReflexive(word).verb] == nil,
-           let infinitive = infinitiveForForm[word] {
+           let infinitive = infinitiveForForm[word],
+           !(kind == "agreement" && keepsOwnWord(word, value: f.value, verb: infinitive, lexicon: lexicon)) {
           f.word = infinitive
         } else {
           f.word = word
@@ -57,5 +58,14 @@ enum HeardFacts {
       }
       return f
     }
+  }
+
+  /// An adjective or a noun is the word of its own agreement fact ("contente: contente", "célèbre:
+  /// célèbres") even when a verb has the same spelling in a simple tense (contenter, célébrer); only a
+  /// stated participle of that verb ("arrive: arrivée") makes the fact the verb's.
+  static func keepsOwnWord(_ word: String, value: String, verb: String, lexicon: Lexicon) -> Bool {
+    guard lexicon.adjectiveForms(of: word) != nil || lexicon.lookupNoun(word) != nil else { return false }
+    let stated = Lexicon.normalize(value).split(whereSeparator: \.isWhitespace).last.map(String.init) ?? ""
+    return !lexicon.agreedForms(of: verb).contains(stated)
   }
 }

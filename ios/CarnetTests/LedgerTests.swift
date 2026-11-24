@@ -105,6 +105,23 @@ struct LedgerTests {
     #expect(classify("en retard", "à l'heure", "Le bus est à l'heure.").0 == .other)
   }
 
+  /// The participle of a verb that takes avoir agrees only with a direct object before it, so a word that
+  /// is also an adjective or a noun is filed as itself: "parfait" → "parfaite" is the adjective, not
+  /// parfaire, and "entreprise" → "entreprises" is a noun's plural, filed like any other noun's, not
+  /// under entreprendre. The participle of an être verb still files under its verb.
+  @Test func anAdjectiveOrNounIsNotFiledUnderAVerbThatTakesAvoir() {
+    func classify(_ wrong: String, _ right: String, _ corrected: String) -> (RuleKind, String) {
+      LedgerMapping.classify(wrong: wrong, right: right, facts: [], corrected: corrected)
+    }
+    #expect(classify("parfait", "parfaite", "Elle est parfaite.") == (.agreement, "parfait"))
+    #expect(classify("déçu", "déçue", "Elle est déçue.") == (.agreement, "déçu"))
+    #expect(classify("fatigué", "fatiguée", "Elle est fatiguée.") == (.agreement, "fatigué"))
+    #expect(classify("entreprise", "entreprises", "Les entreprises recrutent.") == (.other, "entreprises"))
+    #expect(classify("cité", "cités", "Les cités sont calmes.") == (.other, "cités"))
+    #expect(classify("ville", "villes", "Les villes sont calmes.") == (.other, "villes"))
+    #expect(classify("arrivé", "arrivée", "Elle est arrivée.") == (.agreement, "arriver"))
+  }
+
   @Test func aLaterNounDoesNotDecideAnArticleSwap() {
     // "la salle de bain" → "le salle de bain" is not a mistake about "bain".
     let (rule, lemma) = LedgerMapping.classify(wrong: "la", right: "le", facts: [], corrected: "Je range le salle de bain.")

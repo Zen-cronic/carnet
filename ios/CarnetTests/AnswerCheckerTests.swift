@@ -102,6 +102,40 @@ struct AnswerCheckerTests {
     #expect(!q.cards.flatMap(\.facts).contains { $0.text.contains("luire") }, "\(q.cards.map(\.facts))")
   }
 
+  /// An adjective is ruled on as one when the stated form is one of its forms, even when a verb that
+  /// takes avoir has a participle spelt the same way (parfait from parfaire, déçu from décevoir).
+  @Test func anAdjectiveIsRuledOnAsAnAdjective() {
+    #expect(rule(fact("agreement", "parfait", "parfaite")) == .confirmed)
+    #expect(rule(fact("agreement", "déçu", "déçues")) == .confirmed)
+    // A form that is not one of the adjective's is still ruled on as the participle.
+    #expect(rule(fact("agreement", "parfait", "parfaire")) == .contradicted)
+    // Named by its infinitive, the verb keeps the participle rule.
+    #expect(rule(fact("agreement", "décevoir", "déçues")) == .unverifiable)
+
+    let p = screen("Elle est parfait.", corrected: "Elle est parfaite.", [
+      Mistake(span: "parfait", type: "agreement", facts: [fact("agreement", "parfait", "parfaite")], correction: "parfaite", explanation: ""),
+    ])
+    #expect(cards(p) == ["parfait -> parfaite"])
+    #expect(p.cards.first?.facts == [.init(text: "parfait: parfaite", status: .checked)])
+  }
+
+  /// In a heard line, an adjective or a noun keeps its own word in an agreement fact even when a verb has
+  /// the same spelling in a simple tense ("contente", contenter; "célèbre", célébrer), so the agreement
+  /// is checked as the adjective's. A stated participle still makes the fact about the verb.
+  @Test func aHeardAdjectiveKeepsItsAgreementFact() {
+    let facts = HeardFacts.prepare([
+      fact("agreement", "contente", "contente"),
+      fact("agreement", "célèbre", "célèbres"),
+      fact("agreement", "arrive", "arrivée"),
+    ], lexicon: lex)
+    #expect(facts.map(\.word) == ["contente", "célèbre", "arriver"])
+
+    let e = LineExplanation(meaning: "m", points: [], facts: [fact("agreement", "contente", "contente")])
+    let (checked, report) = LineExplainer.check(e, line: "Elle est contente de sa journée.")
+    #expect(checked.facts.map(\.word) == ["contente"])
+    #expect(report.confirmed == 1)
+  }
+
   @Test func verbsThatTakeEitherAuxiliaryAreNeverCorrected() {
     for verb in ["monter", "descendre", "rentrer"] {
       #expect(rule(fact("auxiliary", verb, "avoir")) == .confirmed)

@@ -205,7 +205,17 @@ enum LedgerMapping {
     // Agreement or a verb form: a word swapped for another form of the same lemma.
     for old in w where !rs.contains(old) {
       for new in r where !ws.contains(new) {
-        let shared = lexicon.lemmas(of: old).intersection(lexicon.lemmas(of: new))
+        var shared = lexicon.lemmas(of: old).intersection(lexicon.lemmas(of: new))
+        // The participle of a verb that takes avoir agrees only with a direct object before it, so when
+        // the word is also an adjective or a noun, the change is that word's own: "parfait" → "parfaite"
+        // is the adjective, not parfaire, and "entreprise" → "entreprises" is a noun's plural, not
+        // entreprendre, left to the rules below like any other noun's.
+        let avoirParticiple = shared.filter { lexicon.auxiliary(of: $0) == "avoir" && lexicon.agreedForms(of: $0).contains(new) }
+        if !avoirParticiple.isEmpty, shared.contains(where: { lexicon.adjectives[$0] != nil || lexicon.nouns[$0] != nil }) {
+          shared.subtract(avoirParticiple)
+          guard let adjective = shared.sorted().first(where: { lexicon.adjectives[$0] != nil }) else { continue }
+          return (.agreement, adjective)
+        }
         guard let lemma = shared.sorted().first else { continue }
         if lexicon.isPastParticiple(new) || lexicon.adjectiveForms(of: new) != nil { return (.agreement, lemma) }
         if lexicon.auxiliary(of: lemma) != nil { return (.form, lemma) }
