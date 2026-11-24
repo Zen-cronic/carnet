@@ -14,7 +14,8 @@ enum CloudModelConfig {
   /// The weekly planner's first model.
   static let key = "hybrid_cloud_model"
   static let sceneModelKey = "scene_model"
-  /// The cloud model behind the everyday check on iPhones without Apple Intelligence (and the hybrid route).
+  /// The everyday check's cloud model: Gemini's half of the check on iPhones without Apple Intelligence
+  /// (and of the hybrid route), and the model "Check it in the cloud instead" asks.
   static let checkCloudModelKey = "check_cloud_model"
   /// The challenge review's order, `A`, `B` or `C` (`CallReviewer.Order`).
   static let reviewOrderKey = "review_order"
@@ -94,7 +95,7 @@ enum CloudModelConfig {
   static var plannerModel: String { validated(remote(key), default: defaultModel) }
   /// The model that writes the listening scenes first.
   static var sceneModel: String { validated(remote(sceneModelKey), default: defaultSceneModel) }
-  /// The cloud model of the everyday check's hybrid routes.
+  /// The everyday check's cloud model, on every route that asks the cloud (`SentenceChecker.cloudModel`).
   static var checkCloudModel: String { validated(remote(checkCloudModelKey), default: defaultCheckCloudModel) }
   /// The review's order. `CallReviewer.configuredOrder` can read this in place of its constant.
   static var reviewOrder: CallReviewer.Order { reviewOrder(remote(reviewOrderKey)) }

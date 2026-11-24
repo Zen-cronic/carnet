@@ -60,8 +60,9 @@ struct SentenceChecker {
     }
   }
 
-  /// Fast cloud model used as the fallback (and the primary for cloud-first features).
-  /// The weekly planner uses a larger model; this one should feel as quick as the phone.
+  /// The check's fast cloud model: the first model on the cloud-first route, the fallback on the hybrid
+  /// route, and the only model on the cloud-only route ("Check it in the cloud instead"). The weekly
+  /// planner uses a larger model; this one should feel as quick as the phone.
   /// From Remote Config (`check_cloud_model`); the default is `gemini-3.5-flash-lite`.
   static var cloudModelName: String { CloudModelConfig.checkCloudModel }
   static let onDeviceModelVersion = "apple-foundation-models-system-language-model"

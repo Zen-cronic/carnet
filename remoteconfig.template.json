@@ -12,7 +12,7 @@
     },
     "check_cloud_model": {
       "defaultValue": { "value": "gemini-3.5-flash-lite" },
-      "description": "Everyday check on iPhones without Apple Intelligence: the Gemini model in the HybridModel (Apple's on-device model is the other half).",
+      "description": "The everyday check's cloud model: the Gemini half of the HybridModel on iPhones without Apple Intelligence, and the model the \"Check it in the cloud instead\" button asks.",
       "valueType": "STRING"
     },
     "review_order": {

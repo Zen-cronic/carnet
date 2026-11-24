@@ -11,7 +11,8 @@ struct RecordCounts: Codable, Equatable, Sendable {
   var checks = 0
   /// Checks Apple's on-device model answered.
   var onDevice = 0
-  /// Checks Gemini answered in the cloud (iPhones without Apple Intelligence).
+  /// Checks Gemini answered in the cloud (iPhones without Apple Intelligence, and texts sent with
+  /// "Check it in the cloud instead").
   var inCloud = 0
   /// Checks with nothing flagged.
   var nothingFlagged = 0

@@ -433,8 +433,8 @@ struct CheckedAnswer: Equatable {
   let latency: Duration
   let toolCalls: [ToolCallRecord]
   let presentation: CheckPresentation
-  /// The cloud model the check's hybrid route asked (Remote Config `check_cloud_model`), named on the
-  /// source line when the answer came from the cloud.
+  /// The cloud model the check's cloud routes ask (Remote Config `check_cloud_model`). When the answer came
+  /// from the cloud, the source line names it and a card's challenge carries it (`WhyContext`).
   let cloudModel: String
 
   init(input: String, outcome: SentenceChecker.Outcome, cloudModel: String = SentenceChecker.cloudModelName) {
