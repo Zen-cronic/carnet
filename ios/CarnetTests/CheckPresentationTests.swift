@@ -1129,6 +1129,68 @@ struct CheckPresentationTests {
     #expect(present("Il ne travaille demain.", corrected: "Il ne travaille pas demain.").corrected == "Il ne travaille pas demain.")
   }
 
+  /// Words only added go with the punctuation around them, and the word that then opens the sentence
+  /// takes the learner's capital: no leading comma, no ",,", and no half-fixed sentence such as "J'ai 20."
+  @Test func takingOutAnAddedWordLeavesTheLearnersPunctuation() {
+    for (input, corrected, expected) in [
+      ("Je suis allé a la plage avec mes amis.", "Finalement, je suis allé à la plage avec mes amis.", "Je suis allé à la plage avec mes amis."),
+      ("Je pense que c'est un bon film.", "Je pense, honnêtement, que c'est un bon film.", "Je pense que c'est un bon film."),
+      ("Que tu fais ce soir ?", "Qu'est-ce que tu fais ce soir ?", "Que tu fais ce soir ?"),
+      ("Hier, je suis resté chez moi.", "Hier, finalement, je suis resté chez moi.", "Hier, je suis resté chez moi."),
+    ] {
+      let p = present(input, corrected: corrected)
+      #expect(p.corrected == expected, "\(input): \(p.corrected)")
+    }
+    // An age needs its "ans": the unit added right after the learner's bare number stays with the fix.
+    let age = present("Je suis 20.", corrected: "J'ai 20 ans.")
+    #expect(age.corrected == "J'ai 20 ans.", "\(age.corrected)")
+    #expect(age.cards.map { "\($0.wrong) -> \($0.right)" } == ["Je suis -> J'ai", " -> ans"])
+    // A number with its own noun is not bare, and the unit added there goes.
+    #expect(present("Elle a trois chats.", corrected: "Elle a trois ans chats.").corrected == "Elle a trois chats.")
+  }
+
+  /// A word added after a fix ("jouent ensemble", "payer l'addition") goes on its own, and the fix
+  /// beside it stays. A word added before a change can be what the change follows ("je mange" → "je
+  /// vais manger"), so that change still goes back with it.
+  @Test func aFixBesideAnAddedWordStays() {
+    let kids = present("Les enfants joue au parc.", corrected: "Les enfants jouent ensemble au parc.")
+    #expect(kids.corrected == "Les enfants jouent au parc.", "\(kids.corrected)")
+    #expect(kids.cards.map { "\($0.wrong) -> \($0.right)" } == ["joue -> jouent"])
+    let bill = present("Il est parti sans payé.", corrected: "Il est parti sans payer l'addition.")
+    #expect(bill.corrected == "Il est parti sans payer.", "\(bill.corrected)")
+    #expect(bill.cards.map { "\($0.wrong) -> \($0.right)" } == ["payé -> payer"])
+    let apple = present("Je mange une pomme.", corrected: "Je vais manger une pomme.")
+    #expect(apple.isClean, "\(apple.cards.map { "\($0.wrong) -> \($0.right)" })")
+    #expect(apple.corrected == "Je mange une pomme.")
+  }
+
+  /// "Aller" or "pouvoir" before a noun phrase, or "falloir" before a bare noun, needs a verb: the one
+  /// infinitive added there is a fix. A verb added where the learner's sentence already reads ("je veux
+  /// un thé", "je vais au cinéma", "je vais la voir", "il faut du temps") changes what was said.
+  @Test func aMissingInfinitiveIsAFix() {
+    for (input, corrected, right) in [
+      ("Je vais les courses demain.", "Je vais faire les courses demain.", "faire"),
+      ("Il faut attention.", "Il faut faire attention.", "faire"),
+      ("Tu peux la porte, s'il te plaît ?", "Tu peux fermer la porte, s'il te plaît ?", "fermer"),
+    ] {
+      let p = present(input, corrected: corrected)
+      #expect(p.corrected == corrected, "\(input): \(p.corrected)")
+      #expect(p.cards.map(\.right) == [right], "\(input)")
+    }
+    for (input, corrected) in [
+      ("Je veux un thé.", "Je veux boire un thé."),
+      ("Je vais au cinéma.", "Je vais aller au cinéma."),
+      ("Je vais la voir.", "Je vais aller la voir."),
+      ("Il faut du temps.", "Il faut prendre du temps."),
+      ("Je vais à la plage.", "Je vais aller à la plage."),
+      ("On va les voir au parc.", "On va aller les voir au parc."),
+    ] {
+      let p = present(input, corrected: corrected)
+      #expect(p.isClean, "\(input): \(p.cards.map { "\($0.wrong) -> \($0.right)" })")
+      #expect(p.corrected == input)
+    }
+  }
+
   /// "The" added before a number, and "en" rewritten with an article, change what the learner said.
   @Test func anArticleAddedBeforeANumberOrAfterEnGoesBack() {
     for (input, corrected) in [

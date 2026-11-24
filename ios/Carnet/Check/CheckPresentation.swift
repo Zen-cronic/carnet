@@ -767,7 +767,12 @@ struct CheckPresentation: Equatable {
         RewriteGuard.changesMeaning($0, inputTokens: inputTokens, correctedTokens: correctedTokens, lexicon: lexicon)
           || RewriteGuard.replacesStandardPreposition($0, inputTokens: inputTokens, correctedTokens: correctedTokens)
       }
-      let mixed = meaning.contains(true)
+      // A word only added after the other changes ("jouent ensemble", "payer l'addition") goes on its own
+      // and leaves them be. One added before another change may be what that change follows ("je mange"
+      // → "je vais manger"), so it makes the stretch mixed.
+      let mixed = pieces.indices.contains { k in
+        meaning[k] && (!pieces[k].old.isEmpty || pieces[(k + 1)...].contains { !$0.old.isEmpty })
+      }
       let keep = pieces.indices.map { k -> Bool in
         let piece = pieces[k]
         if meaning[k] { return false }
@@ -802,8 +807,8 @@ struct CheckPresentation: Equatable {
       }
       let right = Array(correctedTokens[hunk.new])
       if !right.isEmpty, text.isEmpty {
-        // Words the model only added go, with the space before them ("allé ét chez" → "allé chez").
-        edits.append((removal(of: hunk.new, in: correctedTokens, text: corrected), ""))
+        // Words the model only added go, with the punctuation around them ("allé ét chez" → "allé chez").
+        edits.append(removingAdded(hunk.new, at: hunk.old.lowerBound, in: correctedTokens, text: corrected, input: input, inputTokens: inputTokens))
       } else if let first = right.first, let last = right.last {
         edits.append((first.range.lowerBound ..< last.range.upperBound, text))
       } else if !text.isEmpty {
@@ -825,6 +830,27 @@ struct CheckPresentation: Equatable {
       }
     }
     return replacing(edits, in: corrected)
+  }
+
+  /// The edit that takes out words the model only added (`run` in `tokens`, at the learner's word index
+  /// `at`), with the space and punctuation around them: between two words the learner's own spacing
+  /// comes back ("pense, honnêtement, que" → "pense que"), and at the start the word that now opens the
+  /// sentence takes the learner's capital ("Finalement, je suis allé" → "Je suis allé"). At the end the
+  /// sentence keeps its final punctuation ("au restaurant italien." → "au restaurant.").
+  static func removingAdded(_ run: Range<Int>, at p: Int, in tokens: [Tokenizer.Token], text: String, input: String, inputTokens: [Tokenizer.Token]) -> (range: Range<String.Index>, with: String) {
+    let lower = run.lowerBound > 0 ? tokens[run.lowerBound - 1].range.upperBound : text.startIndex
+    guard run.upperBound < tokens.count, p < inputTokens.count else {
+      return (lower ..< tokens[run.upperBound - 1].range.upperBound, "")
+    }
+    let next = tokens[run.upperBound]
+    var upper = next.range.lowerBound
+    var with = String(input[(p > 0 ? inputTokens[p - 1].range.upperBound : input.startIndex) ..< inputTokens[p].range.lowerBound])
+    if run.lowerBound == 0, p == 0, next.key == inputTokens[0].key, let first = next.text.first, first.isLowercase,
+       inputTokens[0].text.first?.isUppercase == true {
+      upper = text.index(after: upper)
+      with += String(first).uppercased()
+    }
+    return (lower ..< upper, with)
   }
 
   /// `text` with each range replaced, keeping the spacing right around an elision ("une heure" → "l'heure").
@@ -1095,7 +1121,9 @@ enum RewriteGuard {
   /// - "the" added between "à" or "de" and a number ("à trois entreprises" → "aux trois entreprises");
   /// - "en" before a bare noun rewritten as "dans" or "sur" with an article ("en boîte" → "dans une boîte");
   /// - a word added where nothing was that is not a small grammar word, or that the dictionary doesn't
-  ///   know ("salle douze" → "salle numéro douze", "allé ét chez").
+  ///   know ("salle douze" → "salle numéro douze", "allé ét chez"). Two added words are grammar all the
+  ///   same: "ans" or "heures" right after the learner's bare number ("j'ai 20" → "j'ai 20 ans"), and
+  ///   the one infinitive a verb needs before the learner's noun (`addsMissingInfinitive`).
   /// Articles, prepositions, pronouns and the forms of avoir and être are otherwise grammar, so swapping
   /// them is a fix ("la" → "le", "a" → "est", "il à fini" → "il a fini"), and so is adding one where it
   /// was missing ("à école" → "à l'école", "ne mange" → "ne mange pas"). So is another form of the same
@@ -1104,7 +1132,11 @@ enum RewriteGuard {
   static func changesMeaning(_ piece: Piece, inputTokens: [Tokenizer.Token], correctedTokens: [Tokenizer.Token], lexicon: Lexicon) -> Bool {
     let w = inputTokens[piece.old].map(\.key)
     let r = correctedTokens[piece.new].map(\.key)
-    if w.isEmpty { return r.contains { !lexicon.knows($0) || !isGrammarWord($0, lexicon: lexicon) } }
+    if w.isEmpty {
+      if addsUnitAfterNumber(piece, inputTokens: inputTokens, correctedTokens: correctedTokens, lexicon: lexicon) { return false }
+      if addsMissingInfinitive(piece, inputTokens: inputTokens, correctedTokens: correctedTokens, lexicon: lexicon) { return false }
+      return r.contains { !lexicon.knows($0) || !isGrammarWord($0, lexicon: lexicon) }
+    }
     if r.isEmpty {
       if piece.old.contains(where: { dropsTimeArticle(at: $0, inputTokens: inputTokens) }) { return true }
       return piece.old.contains { i in
@@ -1163,6 +1195,43 @@ enum RewriteGuard {
           !Set(w).isDisjoint(with: articles.union(contractedArticles)) else { return false }
     let following = Array(correctedTokens[piece.new.upperBound...].prefix(3)).map(\.key)
     return DiffExplainer.explain(wrong: w, right: r, following: following, lexicon: lexicon) == nil
+  }
+
+  /// Whether a part adds "ans" or "heures" right after a bare number the learner wrote (no noun after
+  /// it): "j'ai 20" → "j'ai 20 ans", "il est 8" → "il est 8 heures". French needs the word there;
+  /// without it the rest of the fix ("je suis 20" → "j'ai 20") would be half a sentence.
+  static func addsUnitAfterNumber(_ piece: Piece, inputTokens: [Tokenizer.Token], correctedTokens: [Tokenizer.Token], lexicon: Lexicon) -> Bool {
+    let r = correctedTokens[piece.new].map(\.key)
+    let p = piece.old.lowerBound
+    guard piece.old.isEmpty, r.count == 1, ["an", "ans", "heure", "heures"].contains(r[0]), p > 0, isNumber(inputTokens[p - 1].key) else { return false }
+    guard p < inputTokens.count else { return true }
+    let next = inputTokens[p].key
+    return Lexicon.isClosedClass(next) || lexicon.lookupNoun(next) == nil
+  }
+
+  /// Whether a part adds the one infinitive a verb needs before the learner's noun: "je vais les
+  /// courses" → "je vais faire les courses", "il faut attention" → "il faut faire attention". It counts
+  /// only when the learner's words after it hold no infinitive, and either a form of aller or pouvoir
+  /// comes before it with a noun phrase after it and no place (à, au, aux, en, chez, dans, y) further
+  /// on, or a form of falloir comes before it with a noun after it and no determiner. "Je vais au
+  /// cinéma", "je vais la voir" and "il faut du temps" already read, so a verb added there is meaning.
+  static func addsMissingInfinitive(_ piece: Piece, inputTokens: [Tokenizer.Token], correctedTokens: [Tokenizer.Token], lexicon: Lexicon) -> Bool {
+    let r = correctedTokens[piece.new].map(\.key)
+    let p = piece.old.lowerBound
+    guard piece.old.isEmpty, r.count == 1, lexicon.verbs[r[0]] != nil, piece.new.lowerBound > 0, p < inputTokens.count else { return false }
+    let after = inputTokens[p...].map(\.key)
+    guard !after.contains(where: { lexicon.verbs[$0] != nil }) else { return false }
+    let verb = correctedTokens[piece.new.lowerBound - 1].key
+    func isFinite(_ infinitive: String) -> Bool {
+      lexicon.lemmas(of: verb).contains(infinitive) && !lexicon.tenses(of: verb, verb: infinitive).isEmpty
+    }
+    if isFinite("aller") || isFinite("pouvoir") {
+      return nounPhraseOpeners.contains(after[0]) && !after.contains { placeWords.contains($0) }
+    }
+    if isFinite("falloir") {
+      return inputTokens[p].text.first?.isLowercase == true && !Lexicon.isClosedClass(after[0]) && lexicon.lookupNoun(after[0]) != nil
+    }
+    return false
   }
 
   /// Whether a part puts "the" between a bare "à" or "de" and a number: "à trois entreprises" → "aux
@@ -1458,6 +1527,10 @@ enum RewriteGuard {
   /// "de" or "à" joined with an article: "du bureau" is "de le bureau".
   private static let contractedArticles: Set<String> = ["du", "au", "aux"]
   private static let possessives: Set<String> = ["mon", "ma", "mes", "ton", "ta", "tes", "son", "sa", "ses", "notre", "nos", "votre", "vos", "leur", "leurs"]
+  /// Words that open a noun phrase: articles, possessives and demonstratives ("au" and "aux" say where).
+  private static let nounPhraseOpeners: Set<String> = articles.union(["du"]).union(possessives).union(["ce", "cet", "cette", "ces"])
+  /// Words that say where: after "je vais" they make it a trip, not a missing verb.
+  private static let placeWords: Set<String> = ["à", "au", "aux", "en", "chez", "dans", "y"]
   /// Vehicles you sit on, and "pied": "à" is the standard preposition before them.
   private static let ridden: Set<String> = ["vélo", "pied", "cheval", "moto", "scooter", "trottinette"]
   private static let adverbs: Set<String> = ["très", "trop", "assez", "si", "plus", "moins", "aussi", "bien", "vraiment", "toujours", "encore", "déjà", "pas", "jamais", "tellement", "souvent", "parfois", "un", "peu"]
