@@ -49,7 +49,8 @@ struct FirebaseReferee: RefereeCalling {
 struct CallReviewer: Sendable {
   /// The newest cloud model, set by Remote Config (`review_model`); defaults to gemini-4-hydrogen.
   static var newest: String { CloudModelConfig.reviewModel }
-  static let fast = "gemini-3.5-flash-lite"
+  /// The fast cloud model, set by Remote Config (`fast_model`); defaults to gemini-3.5-flash-lite.
+  static var fast: String { CloudModelConfig.fastModel }
 
   /// Which models a review asks, in what order (eval/prereg/var-latency-2026-11-21.md).
   enum Order: String, CaseIterable, Sendable {

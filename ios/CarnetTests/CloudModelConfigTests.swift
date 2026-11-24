@@ -29,7 +29,9 @@ struct CloudModelConfigTests {
     #expect(d[CloudModelConfig.thinkingLevelKey] == CloudModelConfig.defaultThinkingLevel.rawValue)
     #expect(d[CloudModelConfig.tracesEnabledKey] == "true")
     #expect(d[AppCheckConfig.limitedUseKey] == "false")
-    #expect(d.count == 8)
+    #expect(d[CloudModelConfig.fastModelKey] == "gemini-3.5-flash-lite")
+    #expect(d[CloudModelConfig.ttsModelKey] == "gemini-3.8-flash-tts")
+    #expect(d.count == 10)
   }
 
   @Test func theTemplateInTheRepoMatchesTheInAppDefaults() throws {

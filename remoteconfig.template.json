@@ -25,6 +25,16 @@
       "description": "Challenge review: the newest model (first in A and B, the second opinion in C).",
       "valueType": "STRING"
     },
+    "fast_model": {
+      "defaultValue": { "value": "gemini-3.5-flash-lite" },
+      "description": "The fast cloud model: the Challenge review's first model (order C) and the fallback of the weekly plan and the listening scenes.",
+      "valueType": "STRING"
+    },
+    "tts_model": {
+      "defaultValue": { "value": "gemini-3.8-flash-tts" },
+      "description": "The speech model that voices the listening scenes (fr-CA).",
+      "valueType": "STRING"
+    },
     "hydrogen_thinking_level": {
       "defaultValue": { "value": "" },
       "description": "gemini-4-hydrogen thinking level: empty = the model's default (HIGH), or LOW or MEDIUM. MINIMAL is rejected by the model and ignored by the app.",

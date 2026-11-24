@@ -20,6 +20,11 @@ enum CloudModelConfig {
   static let reviewOrderKey = "review_order"
   /// The challenge review's newest model (C asks it for a second opinion; A and B ask it first).
   static let reviewModelKey = "review_model"
+  /// The fast model: the challenge review's first model (order C) and the fallback of the weekly plan and
+  /// the listening scenes.
+  static let fastModelKey = "fast_model"
+  /// The speech model that voices the listening scenes.
+  static let ttsModelKey = "tts_model"
   /// `gemini-4-hydrogen`'s thinking level: "" (the model's default, HIGH), `LOW` or `MEDIUM`.
   static let thinkingLevelKey = "hydrogen_thinking_level"
   /// Off stops the Performance Monitoring traces around AI calls (`AITrace`); nothing else changes.
@@ -28,7 +33,8 @@ enum CloudModelConfig {
   // In-app defaults
 
   static let defaultModel = "gemini-4-hydrogen"
-  static let fallbackModel = "gemini-3.5-flash-lite"
+  static let defaultFastModel = "gemini-3.5-flash-lite"
+  static let defaultTTSModel = "gemini-3.8-flash-tts"
   static let defaultSceneModel = "gemini-4-hydrogen"
   static let defaultCheckCloudModel = "gemini-3.5-flash-lite"
   static let defaultReviewModel = "gemini-4-hydrogen"
@@ -42,6 +48,8 @@ enum CloudModelConfig {
       checkCloudModelKey: defaultCheckCloudModel as NSObject,
       reviewOrderKey: CallReviewer.defaultOrder.rawValue as NSObject,
       reviewModelKey: defaultReviewModel as NSObject,
+      fastModelKey: defaultFastModel as NSObject,
+      ttsModelKey: defaultTTSModel as NSObject,
       thinkingLevelKey: defaultThinkingLevel.rawValue as NSObject,
       tracesEnabledKey: "true" as NSObject,
       // App Check limited-use tokens (`AppCheckConfig`), off until the TestFlight smoke passes with it on.
@@ -65,6 +73,7 @@ enum CloudModelConfig {
   /// One line for the log: every value the app is using now.
   static var summary: String {
     "planner \(plannerModel), scenes \(sceneModel), check \(checkCloudModel), review \(reviewOrder.rawValue)/\(reviewModel), "
+      + "fast \(fastModel), speech \(ttsModel), "
       + "hydrogen thinking \(hydrogenThinking.label), traces \(tracesEnabled ? "on" : "off"), "
       + "limited-use App Check tokens \(AppCheckConfig.limitedUse ? "on" : "off")"
   }
@@ -93,6 +102,13 @@ enum CloudModelConfig {
     #endif
     return validated(remote(reviewModelKey), default: defaultReviewModel)
   }
+  /// The fast model (Remote Config `fast_model`): the review's first model in order C, and the model the
+  /// plan and the scene writer fall back to.
+  static var fastModel: String { validated(remote(fastModelKey), default: defaultFastModel) }
+  /// The fallback of the plan and scene ladders: the fast model.
+  static var fallbackModel: String { fastModel }
+  /// The speech model (Remote Config `tts_model`).
+  static var ttsModel: String { validated(remote(ttsModelKey), default: defaultTTSModel) }
   /// The review plan for the configured order (the same `CallReviewer.Plan` the reviewer runs).
   static var reviewPlan: CallReviewer.Plan { CallReviewer.Plan(reviewOrder) }
   /// `gemini-4-hydrogen`'s thinking level. Debug builds can name one with `-hydrogenThinking LOW`.

@@ -35,7 +35,8 @@ struct FirebaseSceneWriter: SceneWriting {
 
 /// Gemini text-to-speech through Firebase AI Logic. Returns WAV (24 kHz, mono, 16-bit).
 struct FirebaseSpeechMaker: SpeechMaking {
-  static let model = "gemini-3.8-flash-tts"
+  /// Set by Remote Config (`tts_model`); defaults to gemini-3.8-flash-tts.
+  static var model: String { CloudModelConfig.ttsModel }
   var timeout: TimeInterval = 90
 
   func speak(_ text: String, voiceName: String, languageCode: String) async throws -> (data: Data, mimeType: String) {
