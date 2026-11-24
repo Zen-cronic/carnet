@@ -225,35 +225,106 @@ enum AnswerChecker {
   static func check(_ answer: CheckResult, lexicon: Lexicon = .shared) -> (checked: CheckResult, report: CheckReport) {
     var checked = answer
     var records: [FactCheckRecord] = []
+    let reflexive = reflexiveVerbs(in: answer.corrected, lexicon: lexicon)
     for (i, mistake) in answer.mistakes.enumerated() {
       var kept: [GrammarFact] = []
-      for fact in mistake.facts {
+      for original in mistake.facts {
+        // A claim about the auxiliary of a verb the sentence uses reflexively is ruled on as the
+        // reflexive verb; the fact is shown as the model wrote it.
+        let fact = reflexiveReading(of: original, verbs: reflexive, lexicon: lexicon)
         let ruling = FactVerifier.verify(fact, lexicon: lexicon)
         func record(_ status: FactCheckRecord.Status, index: Int?, dictionary: String? = nil) {
-          records.append(FactCheckRecord(mistake: i, factIndex: index, source: .fact, kind: fact.kind, word: fact.word, stated: fact.value, status: status, dictionary: dictionary))
+          records.append(FactCheckRecord(mistake: i, factIndex: index, source: .fact, kind: original.kind, word: original.word, stated: original.value, status: status, dictionary: dictionary))
         }
         switch ruling {
         case .confirmed:
           record(.confirmed, index: kept.count)
-          kept.append(fact)
+          kept.append(original)
         case let .corrected(value):
           record(.corrected, index: kept.count, dictionary: value)
-          var fixed = fact
+          var fixed = original
           fixed.value = value
           kept.append(fixed)
         case .contradicted:
           record(.dropped, index: nil)
         case .unverifiable:
           record(.unverified, index: kept.count)
-          kept.append(fact)
+          kept.append(original)
         }
       }
       checked.mistakes[i].facts = kept
-      let (text, claims) = checkExplanation(mistake.explanation, mistake: i, about: mistake, lexicon: lexicon)
+      let (text, claims) = checkExplanation(mistake.explanation, mistake: i, about: mistake, lexicon: lexicon, reflexive: reflexive)
       checked.mistakes[i].explanation = text
       records += claims
     }
     return (checked, CheckReport(records: records))
+  }
+
+  private static let auxiliaryForms: Set<String> = [
+    "ai", "as", "a", "avons", "avez", "ont", "avais", "avait", "avions", "aviez", "avaient",
+    "suis", "es", "est", "sommes", "êtes", "sont", "étais", "était", "étions", "étiez", "étaient",
+  ]
+  private static let betweenAuxiliaryAndParticiple: Set<String> = [
+    "pas", "jamais", "plus", "rien", "bien", "mal", "déjà", "encore", "toujours", "souvent", "vraiment", "enfin", "vite",
+  ]
+
+  /// The verbs the sentence uses reflexively in a compound tense: a reflexive pronoun that goes with its
+  /// subject ("je me", "tu t'", "nous nous", "vous vous", and any "se" or "s'"), "y" or "en" at most, a
+  /// form of avoir or être, and the verb's participle with at most two adverbs before it. "Il m'a vu"
+  /// has an object pronoun, not a reflexive one.
+  static func reflexiveVerbs(in sentence: String, lexicon: Lexicon) -> Set<String> {
+    let keys = Tokenizer.tokens(sentence).map(\.key)
+    func subject(before i: Int) -> String? {
+      var j = i - 1
+      while j >= 0, keys[j] == "ne" || keys[j] == "n'" { j -= 1 }
+      guard j >= 0 else { return nil }
+      return keys[j] == "j'" ? "je" : keys[j]
+    }
+    var out = Set<String>()
+    for i in keys.indices {
+      let reflexive: Bool
+      switch keys[i] {
+      case "se", "s'": reflexive = true
+      case "me", "m'": reflexive = subject(before: i) == "je"
+      case "te", "t'": reflexive = subject(before: i) == "tu"
+      case "nous", "vous": reflexive = subject(before: i) == keys[i]
+      default: reflexive = false
+      }
+      guard reflexive else { continue }
+      var a = i + 1
+      if a < keys.count, keys[a] == "y" || keys[a] == "en" { a += 1 }
+      guard a < keys.count, auxiliaryForms.contains(keys[a]) else { continue }
+      var p = a + 1
+      while p < keys.count, p <= a + 2, betweenAuxiliaryAndParticiple.contains(keys[p]) { p += 1 }
+      guard p < keys.count, let verb = lexicon.verb(forParticiple: keys[p]) else { continue }
+      out.insert(Lexicon.stripReflexive(verb).verb)
+    }
+    return out
+  }
+
+  /// The fact as the dictionary rules on it: an auxiliary claim that names the bare infinitive or the
+  /// participle of a verb in `verbs` is about that verb's reflexive use ("coucher: être" in "je me suis
+  /// couché" is about se coucher). Every other fact is ruled on as written.
+  static func reflexiveReading(of fact: GrammarFact, verbs: Set<String>, lexicon: Lexicon) -> GrammarFact {
+    guard !verbs.isEmpty else { return fact }
+    let kind = Lexicon.normalize(fact.kind)
+    let auxiliaryClaim = kind == "auxiliary" || ((kind == "agreement" || kind == "form") && ["être", "etre", "avoir"].contains(Lexicon.normalize(fact.value)))
+    let word = Lexicon.normalize(fact.word)
+    guard auxiliaryClaim, !Lexicon.stripReflexive(word).reflexive,
+          let verb = lexicon.verbs[word] != nil ? word : lexicon.verb(forParticiple: word), verbs.contains(verb) else { return fact }
+    var f = fact
+    f.word = reflexiveName(verb)
+    return f
+  }
+
+  /// Verbs in the dictionary whose h is aspirated, so "se" keeps its vowel before them.
+  private static let aspiratedH: Set<String> = ["haïr", "hanter", "hâter", "hausser", "heurter", "hisser", "hocher", "hurler"]
+
+  /// "se coucher", "s'habiller", "se hâter".
+  static func reflexiveName(_ verb: String) -> String {
+    let vowel = verb.first.map { "aeiouyàâäéèêëîïôöùûüœæ".contains($0) } == true
+    let muteH = verb.hasPrefix("h") && !aspiratedH.contains(verb)
+    return vowel || muteH ? "s'\(verb)" : "se \(verb)"
   }
 
   // Claims in free text: "le mot X est masculin", "X is feminine", "X se conjugue avec avoir", "X takes être",
@@ -271,7 +342,9 @@ enum AnswerChecker {
   /// Finds gender and auxiliary claims in the explanation and replaces a contradicted one with the dictionary's value.
   /// Only claims about a word the mistake is about (its span, correction or facts) are ruled on: in
   /// "parents is feminine, so the article is feminine" the second claim is about the article, not the noun "article".
-  static func checkExplanation(_ text: String, mistake: Int, about owner: Mistake, lexicon: Lexicon) -> (String, [FactCheckRecord]) {
+  /// An auxiliary claim about a reflexive verb ("se coucher se conjugue avec être", or a verb in
+  /// `reflexive`, the ones the sentence uses reflexively) is ruled on as that reflexive verb.
+  static func checkExplanation(_ text: String, mistake: Int, about owner: Mistake, lexicon: Lexicon, reflexive: Set<String> = []) -> (String, [FactCheckRecord]) {
     func words(_ s: String) -> Set<String> {
       var out = Set<String>()
       for w in Lexicon.normalize(s).split(whereSeparator: { !$0.isLetter && $0 != "-" }).map(String.init) {
@@ -309,8 +382,15 @@ enum AnswerChecker {
         consider("gender", word: word, stated: stated, valueRange: m.range(at: 2), ruling: FactVerifier.gender(word: word, value: stated, lexicon: lexicon), english: n == 1)
       }
     }
+    // Whether the text before a claimed verb ends with "se " or "s'" as a word of its own.
+    func endsWithReflexivePronoun(_ s: String) -> Bool {
+      ["se ", "s'"].contains { p in s.hasSuffix(p) && (s.dropLast(p.count).last.map { !$0.isLetter } ?? true) }
+    }
     for m in auxiliaryPattern.matches(in: matchable as String, range: full) {
-      let word = matchable.substring(with: m.range(at: 1))
+      let written = matchable.substring(with: m.range(at: 1))
+      let base = Lexicon.normalize(written)
+      let pronominal = endsWithReflexivePronoun(matchable.substring(to: m.range(at: 1).location).lowercased())
+      let word = pronominal || reflexive.contains(base) ? reflexiveName(base) : written
       let stated = matchable.substring(with: m.range(at: 2))
       consider("auxiliary", word: word, stated: stated, valueRange: m.range(at: 2), ruling: FactVerifier.auxiliary(word: word, value: stated, lexicon: lexicon), english: false)
     }

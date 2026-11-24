@@ -89,6 +89,42 @@ struct AnswerCheckerTests {
     #expect(q.upheld.isEmpty)
   }
 
+  /// A verb used reflexively in the sentence ("je me suis couché") takes être there, even when the fact
+  /// names its bare infinitive and the verb takes avoir on its own ("coucher un enfant").
+  @Test func aReflexiveUseTakesEtreWhenTheFactNamesTheBareInfinitive() {
+    let p = screen("Je m'ai couché tard.", corrected: "Je me suis couché tard.", [
+      Mistake(span: "m'ai", type: "auxiliary", facts: [fact("auxiliary", "coucher", "être")], correction: "me suis", explanation: "Se coucher se conjugue avec être."),
+    ])
+    #expect(p.corrected == "Je me suis couché tard.")
+    #expect(cards(p) == ["m'ai -> me suis"])
+    #expect(p.cards.first?.facts == [.init(text: "coucher takes être in the passé composé", status: .checked)])
+    #expect(p.cards.first?.explanation == "Se coucher se conjugue avec être.")
+    #expect(p.upheld.isEmpty)
+
+    // The other way, the model's avoir is corrected and the learner's right words stay.
+    let q = screen("Il s'est couché tard.", corrected: "Il s'a couché tard.", [
+      Mistake(span: "s'est", type: "auxiliary", facts: [fact("auxiliary", "coucher", "avoir")], correction: "s'a", explanation: ""),
+    ])
+    #expect(q.corrected == "Il s'est couché tard.")
+    #expect(q.isClean)
+    #expect(q.upheld.map(\.fact) == [.init(text: "coucher takes être in the passé composé", status: .corrected(modelSaid: "avoir"))])
+
+    // An object pronoun is not reflexive: "il m'a vu" keeps avoir.
+    let r = screen("Il m'a vu au parc.", corrected: "Il m'est vu au parc.", [
+      Mistake(span: "m'a", type: "auxiliary", facts: [fact("auxiliary", "voir", "être")], correction: "m'est", explanation: ""),
+    ])
+    #expect(r.corrected == "Il m'a vu au parc.")
+    #expect(r.isClean)
+
+    // In text alone, "se" before the verb makes the claim about the reflexive verb.
+    let owner = mistake([fact("auxiliary", "lever", "être")])
+    let (text, records) = AnswerChecker.checkExplanation("Se lever se conjugue avec être.", mistake: 0, about: owner, lexicon: lex)
+    #expect(text == "Se lever se conjugue avec être.")
+    #expect(records.map(\.status) == [.confirmed])
+    let (plain, _) = AnswerChecker.checkExplanation("Lever se conjugue avec être.", mistake: 0, about: owner, lexicon: lex)
+    #expect(plain == "Lever se conjugue avec avoir.")
+  }
+
   /// "lui" after "à" is the pronoun, not luire's participle: "à lui" never reads as avoir and a
   /// participle, and no fact about luire is put on a change next to it.
   @Test func pronounsAreNotReadAsParticiples() {
