@@ -34,8 +34,12 @@ The dictionary the on-device model must call for every grammar fact, and the ora
       "derived": ["subj:3", "subj:4"]
     }
   },
-  // Verbs conjugated with être in the passé composé (non-reflexive use).
-  // Any reflexive (pronominal) use also takes être; code applies that rule.
+  // The verbs, most frequent first. Code that must choose between two verbs
+  // sharing a form takes the more frequent one.
+  "verbOrder": ["être", "avoir", "..."],
+  // Verbs whose passé composé takes être under their bare infinitive: être verbs,
+  // verbs that take either auxiliary, and verbs used only in the pronominal form
+  // (évanouir for s'évanouir). Any other reflexive use also takes être; code applies that rule.
   "etreVerbs": ["aller", "arriver", "..."],
   // Noun entries Lexique tags more often as an adjective or determiner than as a noun.
   // Before a noun they are its adjective, so an article's gender comes from that noun.
