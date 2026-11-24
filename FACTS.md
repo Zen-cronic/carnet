@@ -31,8 +31,8 @@ Every number the README states, where its data lives, and how to recompute it. R
 | Claim | Source | Checked by |
 |---|---|---|
 | Every file the table cites exists, and one of them imports that row's Firebase module | README "Built with Firebase", `ios/Carnet/` | **CI** (`eval/test/sponsor-claims.test.ts`) |
-| Every Gemini model the README names is called in the app | README, `ios/Carnet/` | **CI** (same test) |
-| Every Remote Config key the README names is in the published template and read by the app | `remoteconfig.template.json`, `ios/Carnet/Setup/CloudModelConfig.swift` | **CI** (same test) |
+| Every Gemini model the README names is one of the app's default models | README, `ios/Carnet/Setup/CloudModelConfig.swift` | **CI** (same test) |
+| Every Remote Config key the README names is in the repo's template and declared by the app | `remoteconfig.template.json`, `ios/Carnet/Setup/CloudModelConfig.swift`, `ios/Carnet/Setup/AppCheckConfig.swift` | **CI** (same test) |
 
 ## Known limits
 
