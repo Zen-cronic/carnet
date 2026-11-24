@@ -218,9 +218,18 @@ struct FakeWriter: SceneWriting {
 
 struct FakeSpeech: SpeechMaking {
   let script: Script<Data>
-  func speak(_ text: String, voiceName: String, languageCode: String) async throws -> (data: Data, mimeType: String) {
-    (try await script.next(languageCode), "audio/wav")
+  /// Records the speech model each call asked for, when set.
+  var models: ModelLog? = nil
+  func speak(_ text: String, model: String, voiceName: String, languageCode: String) async throws -> (data: Data, mimeType: String) {
+    await models?.add(model)
+    return (try await script.next(languageCode), "audio/wav")
   }
+}
+
+/// The models a fake was asked for, in order.
+actor ModelLog {
+  private(set) var all: [String] = []
+  func add(_ model: String) { all.append(model) }
 }
 
 /// A short real WAV (a quiet tone) so compression runs for real.
@@ -271,6 +280,27 @@ struct ListeningBuildTests {
     #expect(pack.voice.languageCode == "fr-FR")
     #expect(pack.voice.usedLocaleFallback)
     #expect(pack.scenes[0].audio?.languageCode == "fr-FR")
+  }
+
+  @Test func everySceneIsVoicedByTheModelTheManifestNames() async throws {
+    let store = tempStore()
+    defer { try? FileManager.default.removeItem(at: store.root.deletingLastPathComponent()) }
+    let writer = Script<String>([.success(sampleDraftJSON)])
+    // fr-CA rejected, then fr-FR: two speech calls in one build.
+    let speech = Script<Data>([.failure(backendError(400, "Unsupported language code fr-CA")), .success(toneWAV())])
+    let models = ModelLog()
+    var b = PackBuilder(writer: FakeWriter(script: writer), speech: FakeSpeech(script: speech, models: models), store: store, clock: NoSleep())
+    // The model is read once, when the builder is made: the configured one, unless set.
+    #expect(b.speechModelName == CloudModelConfig.ttsModel)
+    b.speechModelName = "gemini-3.9-flash-tts"
+    let pack = try await b.build()
+    #expect(await models.all == ["gemini-3.9-flash-tts", "gemini-3.9-flash-tts"])
+    #expect(pack.voice.model == "gemini-3.9-flash-tts")
+    #expect(try store.load(id: pack.id).voice.model == "gemini-3.9-flash-tts")
+    // The speech call asks for the model it is given, never Remote Config again.
+    let cloud = try String(contentsOf: URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+      .appendingPathComponent("Carnet/Listening/PackCloud.swift"), encoding: .utf8)
+    #expect(!cloud.contains("Self.model"))
   }
 
   @Test func speechFailureKeepsTheSceneAsTranscriptOnly() async throws {

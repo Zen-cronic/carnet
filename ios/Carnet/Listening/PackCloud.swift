@@ -6,9 +6,9 @@ protocol SceneWriting: Sendable {
   func write(model: String, prompt: String) async throws -> (text: String, servedVersion: String?)
 }
 
-/// Turns one transcript into speech.
+/// Turns one transcript into speech with the named speech model.
 protocol SpeechMaking: Sendable {
-  func speak(_ text: String, voiceName: String, languageCode: String) async throws -> (data: Data, mimeType: String)
+  func speak(_ text: String, model: String, voiceName: String, languageCode: String) async throws -> (data: Data, mimeType: String)
 }
 
 /// Gemini in the cloud through Firebase AI Logic, with the pack's response schema.
@@ -35,14 +35,16 @@ struct FirebaseSceneWriter: SceneWriting {
 
 /// Gemini text-to-speech through Firebase AI Logic. Returns WAV (24 kHz, mono, 16-bit).
 struct FirebaseSpeechMaker: SpeechMaking {
-  /// Set by Remote Config (`tts_model`); defaults to gemini-3.8-flash-tts.
+  /// Set by Remote Config (`tts_model`); defaults to gemini-3.8-flash-tts. A pack reads it once
+  /// (`PackBuilder.speechModelName`) and passes it to every call, so all its scenes, and its manifest,
+  /// name the same model.
   static var model: String { CloudModelConfig.ttsModel }
   var timeout: TimeInterval = 90
 
-  func speak(_ text: String, voiceName: String, languageCode: String) async throws -> (data: Data, mimeType: String) {
+  func speak(_ text: String, model: String, voiceName: String, languageCode: String) async throws -> (data: Data, mimeType: String) {
     let ai = try await AppCheckConfig.cloudAI()
     let generativeModel = ai.generativeModel(
-      modelName: Self.model,
+      modelName: model,
       generationConfig: GenerationConfig(
         responseModalities: [.audio],
         speechConfig: SpeechConfig(voiceName: voiceName, languageCode: languageCode)
@@ -55,10 +57,10 @@ struct FirebaseSpeechMaker: SpeechMaking {
       guard let part = response.inlineDataParts.first(where: { $0.mimeType.lowercased().hasPrefix("audio") }) else {
         throw SpeechError.noAudio
       }
-      trace.answeredInCloud(model: Self.model, fallback: false)
+      trace.answeredInCloud(model: model, fallback: false)
       return (part.data, part.mimeType)
     } catch {
-      trace.failed(model: Self.model)
+      trace.failed(model: model)
       throw error
     }
   }

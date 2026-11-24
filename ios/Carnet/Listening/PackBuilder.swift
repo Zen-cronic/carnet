@@ -13,6 +13,8 @@ struct PackBuilder: Sendable {
 
   var writer: any SceneWriting = FirebaseSceneWriter()
   var speech: any SpeechMaking = FirebaseSpeechMaker()
+  /// The speech model, read once (Remote Config `tts_model`) when the builder is made. Every scene is
+  /// voiced with it and the manifest names it, so a value published mid-build can't split the pack.
   var speechModelName = FirebaseSpeechMaker.model
   var store: PackStore = .standard
   var ladder: ModelLadder = .sceneWriter
@@ -77,7 +79,7 @@ struct PackBuilder: Sendable {
         let start = ContinuousClock.now
         calls += 1
         do {
-          let answer = try await speech.speak(scenes[i].transcript, voiceName: voices[i], languageCode: language)
+          let answer = try await speech.speak(scenes[i].transcript, model: speechModelName, voiceName: voices[i], languageCode: language)
           let ms = start.millisecondsSince
           speechMs += ms
           let wav = AudioFiles.wavData(from: answer.data, mimeType: answer.mimeType)
