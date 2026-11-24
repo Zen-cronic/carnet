@@ -34,7 +34,8 @@ struct SentenceChecker {
     /// calls caught no more errors than this (dictionary tools) or fewer (past mistakes, which the model
     /// copied into its answers), and were slower (eval/results/2026-11-18-past-mistakes/).
     static let `default`: Tools = []
-    /// For a "show me why" path: the model looks each fact up before stating it. Slower; opt-in.
+    /// The dictionary tools: the model looks each fact up before stating it. Slower; kept for the eval
+    /// comparison (`tools_on`). "Why?" (`WhyExplainer`) runs without tools.
     static let explain: Tools = .dictionary
   }
 
@@ -132,7 +133,7 @@ struct SentenceChecker {
     self.tools = tools
   }
 
-  /// true = the dictionary tools (the "show me why" path, `Tools.explain`); false = no tools (`Tools.default`).
+  /// true = the dictionary tools (`Tools.explain`, for the eval comparison); false = no tools (`Tools.default`).
   init(route: Route, useTools: Bool) {
     self.init(route: route, tools: useTools ? .dictionary : [])
   }
