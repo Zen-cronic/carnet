@@ -127,13 +127,13 @@ struct SourceLine: View {
 
   private var text: String { Self.text(for: answer, prepared: prepared) }
 
-  /// "Fixed on this iPhone by Apple Foundation Models, checked against a French dictionary", or in the
+  /// "Fixed on this iPhone by Apple's on-device model, checked against a French dictionary", or in the
   /// cloud "Fixed in the cloud by gemini-3.5-flash-lite, …": every answer names the model that produced it.
   /// A prepared answer names no model: only the dictionary check on it ran.
   static func text(for answer: CheckedAnswer, prepared: Bool = false) -> String {
     if prepared { return "A prepared answer, checked against a French dictionary on this iPhone" }
     let p = answer.presentation
-    let place = answer.ranOnDevice ? "on this iPhone by Apple Foundation Models" : "in the cloud by \(answer.cloudModel)"
+    let place = answer.ranOnDevice ? "on this iPhone by Apple's on-device model" : "in the cloud by \(answer.cloudModel)"
     if p.isClean { return p.upheld.isEmpty ? "Checked \(place)" : "Checked \(place), then against a French dictionary" }
     if p.chip == .unchecked { return "Fixed \(place)" }
     return "Fixed \(place), checked against a French dictionary"

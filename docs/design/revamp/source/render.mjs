@@ -101,7 +101,7 @@ function writeScreen(d, t, dark) {
   <div style="display:flex;gap:10px;padding:4px 20px 12px;align-items:flex-start">
     <div style="flex:1">
       <div class="disp" style="font-size:31px;font-weight:${d.font.wTitle};line-height:1.05">1 thing to fix</div>
-      <div style="display:flex;gap:6px;margin-top:10px;font:500 13px/1.35 SysText;color:${t.ink}">${icon('phone', d.icon, t.ink, 16)}<span>Fixed on this iPhone by Apple Foundation Models, checked against a French dictionary</span></div>
+      <div style="display:flex;gap:6px;margin-top:10px;font:500 13px/1.35 SysText;color:${t.ink}">${icon('phone', d.icon, t.ink, 16)}<span>Fixed on this iPhone by Apple's on-device model, checked against a French dictionary</span></div>
     </div>
     <div style="width:78px;height:90px;flex:none">${M('spotted', t, dark)}</div>
   </div>

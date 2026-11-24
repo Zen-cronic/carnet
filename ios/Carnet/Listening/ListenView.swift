@@ -263,7 +263,7 @@ struct InferenceBadge: View {
   let modelVersion: String
   var factsChecked = false
   var body: some View {
-    let place = onDevice ? "Explained on this iPhone by Apple Foundation Models" : "Explained in the cloud by Gemini"
+    let place = onDevice ? "Explained on this iPhone by Apple's on-device model" : "Explained in the cloud by Gemini"
     Label(factsChecked ? "\(place), grammar facts checked against a French dictionary" : place, systemImage: onDevice ? "iphone" : "cloud")
       .font(.caption.weight(.semibold))
       .foregroundStyle(Theme.ink)

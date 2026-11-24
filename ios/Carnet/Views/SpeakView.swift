@@ -599,7 +599,7 @@ struct SpokenFeedback: View {
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityAddTraits(.isHeader)
         .accessibilityIdentifier("questionCount")
-      Label("Counted on this iPhone by code, not by the model", systemImage: "number")
+      Label("Counted by the app itself, not by the AI", systemImage: "number")
         .labelStyle(TightLabelStyle())
         .font(.footnote.weight(.semibold))
         .foregroundStyle(Theme.muted)

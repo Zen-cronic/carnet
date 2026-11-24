@@ -33,13 +33,13 @@ Each feature has a chosen Firebase AI Logic inference mode. Your own writing sta
 
 Why the everyday check doesn't use the `HybridModel` when Apple Intelligence is on: in firebase-ios-sdk 12.19.3 a `HybridModel` falls back to the cloud on any on-device error, so a learner's sentence could leave the phone without them knowing, and the app's own retry (one seeded retry after a decoding failure) would be replaced by a cloud call. Choosing the on-device model directly keeps the sentence on the phone and keeps the measured accuracy above unchanged.
 
-Every answer says in plain words where it ran and which model produced it ("Fixed on this iPhone by Apple Foundation Models, checked against a French dictionary", "Written by gemini-4-hydrogen, voiced by gemini-3.8-flash-tts", "Reviewed in the cloud by gemini-3.5-flash-lite, checked against a French dictionary").
+Every answer says in plain words where it ran and which model produced it ("Fixed on this iPhone by Apple's on-device model, checked against a French dictionary", "Written by gemini-4-hydrogen, voiced by gemini-3.8-flash-tts", "Reviewed in the cloud by gemini-3.5-flash-lite, checked against a French dictionary").
 
 ## Built with Firebase
 
 | Tag | Firebase product | What it does for the learner | Where in the code | Where to see it |
 |---|---|---|---|---|
-| firebase-ai-logic | Firebase AI Logic, Apple's on-device model | Checks each sentence you write or say, explains "Why?" and explains missed listening lines on the phone, offline and free | `ios/Carnet/AI/SentenceChecker.swift`, `ios/Carnet/Check/WhyExplainer.swift`, `ios/Carnet/Listening/LineExplainer.swift` | Write tab: "Fixed on this iPhone by Apple Foundation Models, checked against a French dictionary", with the signal off |
+| firebase-ai-logic | Firebase AI Logic, Apple's on-device model | Checks each sentence you write or say, explains "Why?" and explains missed listening lines on the phone, offline and free | `ios/Carnet/AI/SentenceChecker.swift`, `ios/Carnet/Check/WhyExplainer.swift`, `ios/Carnet/Listening/LineExplainer.swift` | Write tab: "Fixed on this iPhone by Apple's on-device model, checked against a French dictionary", with the signal off |
 | firebase-ai-logic | Firebase AI Logic `HybridModel` (Gemini first, Apple's model second) | The same check on iPhones without Apple Intelligence | `ios/Carnet/AI/SentenceChecker.swift` (route `cloudFirst`) | The source line names `gemini-3.5-flash-lite` |
 | gemini-4-hydrogen, gemini-3.5-flash-lite | Firebase AI Logic, Gemini in the cloud with response schemas and a fallback model | Plans your week from 30 days of mistakes, referees a correction you challenge, writes the weekly listening scenes | `ios/Carnet/Plan/WeeklyPlanner.swift`, `ios/Carnet/Check/CallReviewer.swift`, `ios/Carnet/Listening/PackCloud.swift` | "Planned in the cloud by …", the Challenge sheet, the pack page "Written by …" |
 | gemini-tts | Firebase AI Logic, `gemini-3.8-flash-tts` (`fr-CA`) | Voices the scenes in Canadian French; they play offline | `ios/Carnet/Listening/PackCloud.swift`, `ios/Carnet/Listening/PackBuilder.swift` | Listen tab |
@@ -58,7 +58,7 @@ The Listen tab holds a weekly pack of six short everyday Canadian scenes, like T
 1. **Online, once a week.** `gemini-4-hydrogen` writes the scenes as JSON through Firebase AI Logic (response schema): a transcript in spoken Canadian French, two or three exam-style questions and the key lines learners miss, with English glosses. On HTTP 500/503 or a timeout it is retried once, then `gemini-3.5-flash-lite` writes the pack; the screen says which model really wrote it.
 2. **Code reviews the draft.** Key lines that are not word for word in the transcript, questions with a bad answer index or repeated choices, and empty scenes are dropped and counted.
 3. **Voiced in `fr-CA`.** `gemini-3.8-flash-tts` speaks each scene (if `fr-CA` were rejected the pack falls back to `fr-FR` and says so). The WAV is compressed to AAC on the phone and saved with a `manifest.json` in Application Support.
-4. **Offline.** The phone plays the scene, grades the answers in code, and "Explain this line" runs on Apple's on-device model. Every grammar fact it states goes through the same dictionary checker as the writing check, and the badge says "Explained on this iPhone by Apple Foundation Models".
+4. **Offline.** The phone plays the scene, grades the answers in code, and "Explain this line" runs on Apple's on-device model. Every grammar fact it states goes through the same dictionary checker as the writing check, and the badge says "Explained on this iPhone by Apple's on-device model".
 
 One pack costs at most 3 text calls and 7 speech calls. The app ships four real packs (`ios/Carnet/Resources/ListeningSeed/`, 4.5 MB), so it has something to play before it is ever online. Screens: `docs/screens/listening/`.
 
