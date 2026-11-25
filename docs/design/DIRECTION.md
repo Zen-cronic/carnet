@@ -2,7 +2,7 @@
 
 Carnet looks like a French school notebook written in blue ink. Your writing sits on a white ruled page, each correction is struck and rewritten in blue ink, and a lime highlighter marks the one place the dictionary overruled the model. A small drop of blue ink holding a fountain pen reacts to each check.
 
-This is the blue-ink direction, picked on 2026-11-22 from three revamp directions (see `revamp/README.md`). It replaced the red-pen direction (grey desk, red #D7261E, yellow highlighter #FAC609, Gabarito); the captures under `screens/` and `../screens/` other than `../screens/revamp/` show that earlier look.
+This is the blue-ink direction, picked on 2026-11-22 from three alternative directions. It replaced the red-pen direction (grey desk, red #D7261E, yellow highlighter #FAC609, Gabarito); the captures under `screens/` and `../screens/` other than `../screens/revamp/` show that earlier look.
 
 ## The signature detail
 
@@ -73,7 +73,7 @@ Contrast (WCAG 2.x, computed). Light: ink on desk 16.9, ink on page 19.4, muted 
 
 ### Accepted exceptions
 
-Both were accepted on 2026-11-22 when the blue-ink build was reviewed against its references.
+Both were accepted on 2026-11-22 with the blue-ink build.
 
 - **Two meaning colours.** The house rule is one loud colour. Carnet keeps two because each one means one thing: blue marks what was wrong, lime marks where the dictionary overruled the model. Blue is kept off buttons, tabs and the margin so the two never compete for the same job.
 - **The iOS system tab bar.** The floating, translucent Write / Speak / Listen bar is Apple's own iOS 26 tab bar, kept as the system draws it. Every scroll view ends with `Theme.tabBarClearance` of room so its last item clears the bar.
@@ -126,7 +126,6 @@ Before drawing anything we looked at shipped iOS apps for language practice, wri
 - A mascot acting out an empty or offline state, which became the asleep mood for "model unavailable".
 - One character carried through every state of an app, never a different illustration per screen.
 - A neutral base, one saturated colour, heavy display type and pill buttons.
-- For the blue-ink revamp (2026-11-22), sampled from current consumer product sites: one loud colour used sparingly, a black pill button, a chartreuse accent kept for one meaning. Details in `revamp/README.md`.
 
 Patterns left out: sparkle icons for AI, dark glass panels, green "correct" colours, verified-seal badges, gamified streak chrome, and tilted badges.
 
