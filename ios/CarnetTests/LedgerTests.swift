@@ -138,6 +138,23 @@ struct LedgerTests {
     #expect(classify("vieille", "vieilles", "Les vieilles maisons.") == (.agreement, "vieux"))
   }
 
+  /// A verb's own present form is filed under the verb, even when the lexicon has an adjective or an
+  /// agreed participle spelt the same way: "tue" → "tues" is tuer (not the adjective "tu", taire's
+  /// participle), and "pue" → "pues" is puer (pouvoir's "pu" never agrees, so "pue" is not one of its forms).
+  @Test func aPresentFormIsNotFiledUnderASpellingTwin() {
+    func classify(_ wrong: String, _ right: String, _ corrected: String) -> (RuleKind, String) {
+      LedgerMapping.classify(wrong: wrong, right: right, facts: [], corrected: corrected)
+    }
+    #expect(classify("tue", "tues", "Tu tues le temps avant le cours.") == (.form, "tuer"))
+    #expect(classify("pue", "pues", "Tu pues après le match de foot.") == (.form, "puer"))
+    let lexicon = Lexicon.shared
+    #expect(lexicon.agreedForms(of: "pouvoir") == ["pu"])
+    #expect(lexicon.agreedForms(of: "être") == ["été"])
+    #expect(lexicon.verb(forParticiple: "pue") != "pouvoir")
+    // A participle that does agree keeps its four forms.
+    #expect(lexicon.agreedForms(of: "aller") == ["allé", "allée", "allés", "allées"])
+  }
+
   @Test func aLaterNounDoesNotDecideAnArticleSwap() {
     // "la salle de bain" → "le salle de bain" is not a mistake about "bain".
     let (rule, lemma) = LedgerMapping.classify(wrong: "la", right: "le", facts: [], corrected: "Je range le salle de bain.")

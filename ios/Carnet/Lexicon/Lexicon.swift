@@ -400,12 +400,17 @@ final class Lexicon: Sendable {
   /// Past participle agreement with the subject. With être it agrees (allé, allée, allés, allées);
   /// with avoir it does not agree with the subject.
   static func agree(participle pp: String, auxiliary: String, feminine: Bool, plural: Bool) -> String {
-    guard auxiliary != "avoir" else { return pp }
+    guard auxiliary != "avoir", !invariableParticiples.contains(pp) else { return pp }
     var form = pp
     if feminine { form += "e" }
     if plural, !(form.hasSuffix("s") || form.hasSuffix("x")) { form += "s" }
     return form
   }
+
+  /// Participles that never agree: their verbs take avoir and never have a direct object, so no "-e" or
+  /// "-s" form of them exists. Without this list "pu" (pouvoir) would give "pue" and "pues", which are
+  /// puer's présent, and "été" would give "étée".
+  static let invariableParticiples: Set<String> = ["été", "pu", "plu", "nui", "lui", "relui", "ri", "souri", "suffi"]
 
   /// All four agreed forms of a verb's past participle, for checking a stated form.
   func agreedForms(of verb: String) -> Set<String> {

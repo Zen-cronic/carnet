@@ -227,8 +227,10 @@ enum LedgerMapping {
     let verbs = shared.filter { lexicon.verbs[$0] != nil }
     let agreesWithEtre = verbs.filter { lexicon.auxiliary(of: $0) != "avoir" && lexicon.agreedForms(of: $0).contains(new) }
     if let verb = lexicon.mostFrequent(of: agreesWithEtre) { return (.agreement, verb) }
+    // A small grammar word is never the adjective meant, even when the lexicon has an adjective spelt
+    // like it ("tu, tue, tus, tues", taire's participle): "tue" → "tues" is tuer, not "tu".
     let adjectives = shared.filter { lemma in
-      guard let a = lexicon.adjectives[lemma] else { return false }
+      guard !Lexicon.isClosedClass(lemma), let a = lexicon.adjectives[lemma] else { return false }
       return [a.ms, a.fs, a.mp, a.fp].contains { $0.map(Lexicon.formKey) == new }
     }
     if let adjective = adjectives.min() { return (.agreement, adjective) }
