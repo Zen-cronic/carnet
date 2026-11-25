@@ -111,7 +111,7 @@ struct RecordView: View {
         .foregroundStyle(Theme.ink)
         .accessibilityAddTraits(.isHeader)
         .padding(.top, 6)
-      Text("A challenge asks a cloud model to referee one correction. Code decides, with a fact the dictionary confirms.")
+      Text("A challenge asks a cloud AI for a second opinion on one correction. The app decides, with a fact the dictionary confirms.")
         .font(.footnote)
         .foregroundStyle(Theme.muted)
         .fixedSize(horizontal: false, vertical: true)
@@ -177,12 +177,12 @@ struct MeasuredSection: View {
         title: "The sentence check",
         date: MeasuredResults.day(s.date),
         rows: [
-          ("Planted mistakes caught", "\(s.caught) of \(s.planted)"),
+          ("Test mistakes caught", "\(s.caught) of \(s.planted)"),
           ("Correct sentences marked wrong", "\(s.falseAlarmsShown) of \(s.correctSentences)"),
           ("Typical time per sentence", MeasuredResults.seconds(s.medianMs)),
           ("Sentences sent to the cloud", "\(s.cloudCalls)"),
         ],
-        how: "A test written down before it ran: \(s.sentences) everyday sentences with \(s.planted) planted mistakes (\(kinds)) and \(s.correctSentences) correct sentences. Every right answer in the test was confirmed in a published French dictionary (Lexique 3.83), not by our own judgement. Run on the current app in the iPhone Simulator.",
+        how: "A test written down before it ran: \(s.sentences) everyday sentences with \(s.planted) mistakes put in on purpose (\(kinds)) and \(s.correctSentences) correct sentences. Every right answer in the test was confirmed in a published French dictionary (Lexique 3.83), not by our own judgement. Run on the current app in the iPhone Simulator.",
         notes: [
           "On an iPhone 17 Pro (\(MeasuredResults.day(s.phoneDate))): \(s.phoneCaught) of \(s.planted) caught, \(s.phoneWrongFactsShown) wrong facts shown, \(MeasuredResults.seconds(s.phoneMedianMs)) per sentence.",
           "Missed: \(s.planted - s.caught) of \(s.planted). The model didn't flag them, and the dictionary only checks the fixes the model suggests.\(s.noAnswer > 0 ? " \(s.noAnswer) of the \(s.sentences) sentences got no usable answer and counts as missed." : "")",
@@ -216,8 +216,8 @@ struct MeasuredSection: View {
         how: "A made-up notebook of \(p.notebookMistakes) everyday mistakes, planned \(p.runs) times in the cloud. Code checked each plan before it was scored.",
         notes: [
           p.fallbackRuns == p.runs
-            ? "All \(p.runs) plans were written by the fallback model (\(p.models.joined(separator: ", "))): the newest model was busy or over its free daily limit."
-            : "\(p.fallbackRuns) of \(p.runs) plans were written by the fallback model.",
+            ? "All \(p.runs) plans were written by the backup model (\(p.models.joined(separator: ", "))): the newest model was busy or over its free daily limit."
+            : "\(p.fallbackRuns) of \(p.runs) plans were written by the backup model.",
         ]
       )
       .id("plan")
