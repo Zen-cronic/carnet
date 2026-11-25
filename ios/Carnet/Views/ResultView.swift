@@ -109,7 +109,7 @@ struct ResultView: View {
       .background(Theme.page, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
       .accessibilityIdentifier("details")
     }
-    .whyContext(answer)
+    .whyContext(answer, prepared: prepared)
   }
 
   /// Each word the model asked the dictionary about, once, in the order asked.

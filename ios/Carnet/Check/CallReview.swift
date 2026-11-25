@@ -352,6 +352,14 @@ enum ReviewCopy {
   static let waitingButton = "Waiting for signal"
   static let sheetTitle = "Challenge"
   static let callHeading = "The correction on this iPhone"
+  static let cloudCallHeading = "The correction made in the cloud"
+  static let preparedCallHeading = "The prepared correction"
+
+  /// The heading over the challenged change: who made it. A prepared example ("Try it") was made by no
+  /// model just now, and a cloud check's change wasn't made on this iPhone.
+  static func callHeading(_ context: WhyContext) -> String {
+    context.prepared ? preparedCallHeading : context.correctedBy == nil ? callHeading : cloudCallHeading
+  }
   static let reviewHeading = "The review"
   static let reviewing = "Reviewing this correction in the cloud…"
   static let waitingTitle = "Waiting for signal"

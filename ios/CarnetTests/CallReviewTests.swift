@@ -532,6 +532,11 @@ struct CallReviewTests {
     let card = try #require(cloud.presentation.cards.first)
     #expect(ReviewCall(card: card, context: WhyContext(cloud)).correctedBy == "gemini-3.5-flash-lite")
     #expect(ReviewCall(card: card, context: WhyContext(onDevice)).correctedBy == nil)
+    // The Challenge sheet's heading says who made the change: this iPhone (unchanged, filmed), the cloud,
+    // or nobody just now (Try it's prepared example).
+    #expect(ReviewCopy.callHeading(WhyContext(onDevice)) == "The correction on this iPhone")
+    #expect(ReviewCopy.callHeading(WhyContext(cloud)) == "The correction made in the cloud")
+    #expect(ReviewCopy.callHeading(WhyContext(onDevice, prepared: true)) == "The prepared correction")
   }
 
   @Test func aChangeTheCloudMadeIsNotRefereedFirstByTheModelThatMadeIt() async throws {

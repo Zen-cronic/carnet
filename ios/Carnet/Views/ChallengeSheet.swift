@@ -292,7 +292,7 @@ struct ChallengeSheet: View {
       ScrollView {
         VStack(alignment: .leading, spacing: 14) {
           HStack(alignment: .top, spacing: 12) {
-            CallLine(heading: ReviewCopy.callHeading, wrong: card.wrong, right: card.right, overturned: overturned, restored: restored)
+            CallLine(heading: ReviewCopy.callHeading(context), wrong: card.wrong, right: card.right, overturned: overturned, restored: restored)
             Spacer(minLength: 0)
             // The ink drop raises the highlighter when the review overturns the call.
             if overturned {

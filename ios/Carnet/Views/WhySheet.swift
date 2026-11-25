@@ -8,16 +8,19 @@ struct WhyContext: Equatable {
   /// The cloud model that made the corrections, or nil when Apple's on-device model made them. A card's
   /// challenge carries it (`ReviewCall.correctedBy`).
   let correctedBy: String?
+  /// A prepared answer ("Try it"): no model made these corrections just now.
+  let prepared: Bool
 
   /// The context of a finished check.
-  init(_ answer: CheckedAnswer) {
-    self.init(sentence: answer.input, corrected: answer.presentation.corrected, correctedBy: answer.ranOnDevice ? nil : answer.cloudModel)
+  init(_ answer: CheckedAnswer, prepared: Bool = false) {
+    self.init(sentence: answer.input, corrected: answer.presentation.corrected, correctedBy: answer.ranOnDevice ? nil : answer.cloudModel, prepared: prepared)
   }
 
-  init(sentence: String, corrected: String, correctedBy: String? = nil) {
+  init(sentence: String, corrected: String, correctedBy: String? = nil, prepared: Bool = false) {
     self.sentence = sentence
     self.corrected = corrected
     self.correctedBy = correctedBy
+    self.prepared = prepared
   }
 }
 
@@ -27,17 +30,18 @@ extension EnvironmentValues {
 
 extension View {
   /// Lets the mistake cards under this view offer "Why?" for the checked answer.
-  func whyContext(_ answer: CheckedAnswer) -> some View {
-    modifier(WhyContextModifier(answer: answer))
+  func whyContext(_ answer: CheckedAnswer, prepared: Bool = false) -> some View {
+    modifier(WhyContextModifier(answer: answer, prepared: prepared))
   }
 }
 
 private struct WhyContextModifier: ViewModifier {
   let answer: CheckedAnswer
+  let prepared: Bool
 
   func body(content: Content) -> some View {
     content
-      .environment(\.whyContext, WhyContext(answer))
+      .environment(\.whyContext, WhyContext(answer, prepared: prepared))
     #if DEBUG
       .onAppear { WhyDebug.checked(answer) }
       .task {
