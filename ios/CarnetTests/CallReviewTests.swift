@@ -556,6 +556,18 @@ struct CallReviewTests {
     let single = CallReviewer.Plan(.fastFirst, newest: fast)
     #expect(single.first(notBy: fast) == single)
 
+    // A challenge queued with no signal keeps who made the change while the app is open, so the queue's
+    // review still doesn't ask that model first.
+    let queuedCall = ReviewCall(sentence: "J'ai pris la bus.", corrected: "J'ai pris le bus.", wrong: "la", right: "le", correctedBy: fast)
+    #expect(StoredChallenge.fitted(queuedCall).correctedBy == fast)
+    #expect(StoredChallenge.fitted(ReviewCall(sentence: "a", corrected: "b", wrong: "a", right: "b")).correctedBy == nil)
+    // The trace's fallback flag compares with the model the review really asked first.
+    #expect(!CallReviewer.isFallback(answeredBy: "gemini-4-hydrogen", plan: c, call: queuedCall))
+    #expect(CallReviewer.isFallback(answeredBy: fast, plan: c, call: queuedCall))
+    let onDeviceCall = ReviewCall(sentence: "J'ai pris la bus.", corrected: "J'ai pris le bus.", wrong: "la", right: "le")
+    #expect(!CallReviewer.isFallback(answeredBy: fast, plan: c, call: onDeviceCall))
+    #expect(CallReviewer.isFallback(answeredBy: "gemini-4-hydrogen", plan: c, call: onDeviceCall))
+
     // A challenge of a change the cloud check made, with the app's plan.
     let call = ReviewCall(sentence: wrongCall.sentence, corrected: wrongCall.corrected, wrong: wrongCall.wrong, right: wrongCall.right, explanation: wrongCall.explanation, correctedBy: fast)
     let script = ModelScript(["gemini-4-hydrogen": [.json(Self.overturnJSON)], fast: [.json(Self.overturnJSON)]])

@@ -376,6 +376,8 @@ struct StoredChallenge: Codable, Equatable, Sendable, Identifiable {
   enum Limit {
     static let reasons = 1000
     static let explanation = 1000
+    /// The security rules' limit on a model name.
+    static let model = 60
   }
 
   /// A call with its text cut to the security rules' limits.
@@ -387,7 +389,10 @@ struct StoredChallenge: Codable, Equatable, Sendable, Identifiable {
       right: LedgerMapping.clip(call.right, LedgerEntry.Limit.short),
       reasons: LedgerMapping.clip(call.reasons.joined(separator: "\n"), Limit.reasons).split(separator: "\n").map(String.init),
       explanation: call.explanation.map { LedgerMapping.clip($0, Limit.explanation) },
-      at: call.at
+      at: call.at,
+      // Kept while the app is open, so a challenge queued with no signal still never asks the model that
+      // made the correction first. The notebook's copy in Firestore doesn't store it.
+      correctedBy: call.correctedBy.map { LedgerMapping.clip($0, Limit.model) }
     )
   }
 }

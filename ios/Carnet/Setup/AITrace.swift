@@ -157,11 +157,18 @@ extension CallReviewer {
     let trace = AITrace.start(.review, route: .cloudOnly)
     do {
       let result = try await review(call)
-      trace.answeredInCloud(model: result.model, fallback: result.model != plan.ladder.primary, metrics: ["attempts": result.attempts.count])
+      trace.answeredInCloud(model: result.model, fallback: Self.isFallback(answeredBy: result.model, plan: plan, call: call), metrics: ["attempts": result.attempts.count])
       return result
     } catch {
       trace.failed(model: (error as? LadderError)?.lastModel, metrics: ["attempts": (error as? LadderError)?.attempts.count ?? 0])
       throw error
     }
+  }
+
+  /// Whether a model other than the first one asked answered. The first model is the plan's after
+  /// `first(notBy:)`: for a correction the cloud made, the review never asks that model first, so its
+  /// ladder's primary is not always the first model asked.
+  static func isFallback(answeredBy model: String, plan: Plan, call: ReviewCall) -> Bool {
+    model != plan.first(notBy: call.correctedBy).ladder.primary
   }
 }
