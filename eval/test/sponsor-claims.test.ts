@@ -208,7 +208,7 @@ test("negative control: an App Check claim without a date, or rows that disagree
   assert.throws(() => appCheckStatus(tag("Enforcement is not on yet") + security("**Built, not enforced yet.** x", "**Enforced (2026-11-25)** y")), /disagree/);
 });
 
-test("the 30-day clean-up of anonymous accounts is stated where the learner and the judge read", () => {
+test("the 30-day clean-up of anonymous accounts is stated in the README and in onboarding", () => {
   const known = readme.slice(readme.indexOf("## What we'll tell you before you find it"));
   assert.ok(known.includes("**Your notebook starts again empty 30 days after Carnet made your anonymous account**"));
   assert.ok(readme.includes("**Anonymous accounts are deleted 30 days after they were created**"), "What's stored says it");

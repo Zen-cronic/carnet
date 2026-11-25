@@ -27,7 +27,7 @@ HTTP 429 share of hydrogen calls: 100% (inconclusive at 50% or more). Scored wit
 
 - **Whether hydrogen accepts LOW and MEDIUM is still untested.** Every hydrogen call was refused by the quota check in 0.1 to 0.6 s, before the request's settings were looked at by the model.
 - **The fallback path holds at every level.** All 9 plans were written by `gemini-3.5-flash-lite` after hydrogen's 429, each in 2.9 to 4.2 s, and every plan passed the plan check: only rules from the notebook, 0 wrong grammar facts shown, every count matching the notebook. The thinking setting is sent only to hydrogen, so flash-lite's requests were identical at all three levels.
-- **The daily cap is the bigger constraint.** At 20 hydrogen requests a day for the whole project, hydrogen can write at most a handful of plans a day for everyone using the app, judges included. The app already treats hydrogen as best-effort: the plan and scene ladders fall back to flash-lite, and the Challenge review asks flash-lite first (order C, decided this morning). Nothing here argues for moving the review back to hydrogen first (order A or B).
+- **The daily cap is the bigger constraint.** At 20 hydrogen requests a day for the whole project, hydrogen can write at most a handful of plans a day for everyone using the app. The app already treats hydrogen as best-effort: the plan and scene ladders fall back to flash-lite, and the Challenge review asks flash-lite first (order C, decided this morning). Nothing here argues for moving the review back to hydrogen first (order A or B).
 
 ## Repeat allowed by the pre-registration
 
