@@ -79,6 +79,7 @@ main#chat-pane[role=tabpanel]
 - A check inside the chat reuses the result component at a smaller size (headline 22, mascot 44).
 - Mode buttons are chips. The selected one takes the blue fill.
 - The message form is sticky at the bottom of the panel on a 10 px band of desk, so it stays in reach while the log scrolls.
+- Speak can be turned off with one flag: set `data-speak="off"` on the side panel's `<body>` in `sidepanel.html`. That hides the mic button and the voice note, and nothing else changes.
 - The mic button shows a microphone icon (`public/icons/mic.svg`, drawn with a CSS mask in the current text colour) and turns to the blue fill while recording (`aria-pressed="true"`).
 
 ## Motion

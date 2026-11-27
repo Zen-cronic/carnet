@@ -81,6 +81,13 @@ body.popup { width: 380px; min-height: 440px; }
 body.panel { min-width: 300px; }
 body.panel main, body.panel .panel-tabs { max-width: 640px; }
 
+/* An element with the hidden attribute stays hidden even when a rule below gives it a display value */
+[hidden] { display: none !important; }
+
+/* Speak can be turned off with one flag: <body class="panel" data-speak="off"> in sidepanel.html hides the
+   mic button and its note, and the message box keeps Send alone. */
+body[data-speak="off"] #chat-mic, body[data-speak="off"] #chat-voice-note { display: none !important; }
+
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
