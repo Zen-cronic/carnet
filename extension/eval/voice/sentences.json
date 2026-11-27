@@ -1,0 +1,25 @@
+{
+  "about": "20 everyday French sentences for the voice-input test: school, work, shopping, friends and going out. Short and medium lengths. Five keep a learner's mistake on purpose (\"mistake\" names it); a good transcript writes the mistake down as it was said.",
+  "sentences": [
+    { "id": "s01", "topic": "going out", "text": "Je vais au cinéma avec mes amis ce soir." },
+    { "id": "s02", "topic": "friends", "text": "On se retrouve devant le café à huit heures ?" },
+    { "id": "s03", "topic": "school", "text": "J'ai oublié mon cahier de maths à la maison." },
+    { "id": "s04", "topic": "school", "text": "Le professeur nous a donné beaucoup de devoirs pour lundi." },
+    { "id": "s05", "topic": "shopping", "text": "Je cherche un pull bleu en taille moyenne." },
+    { "id": "s06", "topic": "shopping", "text": "Combien coûte ce sac, s'il vous plaît ?" },
+    { "id": "s07", "topic": "work", "text": "Ma réunion commence à neuf heures et demie." },
+    { "id": "s08", "topic": "work", "text": "Mon collègue m'a aidé à finir le rapport hier." },
+    { "id": "s09", "topic": "friends", "text": "Tu veux manger une pizza après le match ?" },
+    { "id": "s10", "topic": "shopping", "text": "Nous avons acheté du pain et du fromage au marché." },
+    { "id": "s11", "topic": "work", "text": "Elle travaille dans un magasin de vêtements le samedi." },
+    { "id": "s12", "topic": "school", "text": "Je suis allé à la bibliothèque pour réviser mon examen." },
+    { "id": "s13", "topic": "going out", "text": "Tu as vu le nouveau film dont tout le monde parle ?" },
+    { "id": "s14", "topic": "work", "text": "Le bus était en retard, alors je suis arrivé au bureau à dix heures." },
+    { "id": "s15", "topic": "friends", "text": "Merci, à demain !" },
+    { "id": "s16", "topic": "friends", "text": "Mes amis et moi avons regardé la match à la télévision.", "mistake": "la match" },
+    { "id": "s17", "topic": "going out", "text": "J'ai allé au restaurant samedi avec ma copine.", "mistake": "j'ai allé" },
+    { "id": "s18", "topic": "shopping", "text": "Je veux acheter un robe pour la fête.", "mistake": "un robe" },
+    { "id": "s19", "topic": "going out", "text": "Nous allons à la plage demain si il fait beau.", "mistake": "si il" },
+    { "id": "s20", "topic": "work", "text": "Il faut que je vais au bureau tôt demain.", "mistake": "que je vais" }
+  ]
+}
