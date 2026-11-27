@@ -2,6 +2,7 @@
 // never treated as markup.
 import type { Run } from "../gate/check-presentation.ts";
 import type { AvailabilityView, CardView, FactView, Mark, ResultView, UpheldView } from "./view.ts";
+import { mascot, type Mood } from "./mascot.ts";
 
 export function esc(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -58,7 +59,7 @@ function renderCard(c: CardView): string {
 }
 
 function renderUpheld(u: UpheldView): string {
-  return `<article class="card upheld-card" aria-label="${esc(`${u.words} stays; the change to ${u.rejected} was turned down.`)}">`
+  return `<article class="card upheld-card" aria-label="${esc(`${u.words} stays. The change to ${u.rejected} was turned down.`)}">`
     + `<h3>Your words were right</h3>`
     + `<p class="change"><b class="kept-words">${esc(u.words)}</b> <s class="withdrawn">${esc(u.rejected || "remove")}</s></p>`
     + `<p class="fact-text on-highlighter">${esc(u.fact)}</p>`
@@ -66,12 +67,20 @@ function renderUpheld(u: UpheldView): string {
     + `</article>`;
 }
 
+/** The drop's mood for a result, as on the iPhone: pen raised at a mistake, highlighter up when the
+ * dictionary overruled the model, a smile when nothing was flagged. */
+export function resultMood(v: ResultView): Mood {
+  const overruled = v.upheld.length > 0 || v.cards.some((c) => c.facts.some((f) => f.corrected));
+  if (overruled) return "highlighting";
+  return v.cards.length > 0 ? "spotted" : "happy";
+}
+
 export function renderResult(v: ResultView): string {
   const page = [`<p class="sentence" aria-label="${esc(spokenRuns(v.runs))}">${renderRuns(v.runs)}</p>`];
   if (v.note) page.push(`<p class="note">${esc(v.note)}</p>`);
   if (v.corrected !== null) page.push(`<div class="corrected"><p class="small-label ink">Corrected</p><p class="corrected-text">${esc(v.corrected)}</p></div>`);
   return `<section class="result" aria-live="polite">`
-    + `<h2 class="headline">${esc(v.headline)}</h2>`
+    + `<div class="result-head"><h2 class="headline">${esc(v.headline)}</h2>${mascot(resultMood(v), 64)}</div>`
     + `<p class="source">${DEVICE}<span>${esc(v.source)}</span></p>`
     + `<div class="page">${page.join("")}</div>`
     + v.cards.map(renderCard).join("")
@@ -85,9 +94,10 @@ export function renderAvailability(a: AvailabilityView): string {
     ? `<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"${a.progress === null ? "" : ` aria-valuenow="${a.progress}"`}><span style="width:${a.progress ?? 8}%"></span></div>`
     : "";
   const button = a.action ? `<button type="button" class="primary" data-action="download">${esc(a.action)}</button>` : "";
-  return `<section class="availability state-${a.state}"><h2>${esc(a.title)}</h2><p>${esc(a.body)}</p>${bar}${button}</section>`;
+  const drop = a.state === "unavailable" || a.state === "no-api" ? mascot("asleep", 56) : "";
+  return `<section class="availability state-${a.state}">${drop}<div class="availability-text"><h2>${esc(a.title)}</h2><p>${esc(a.body)}</p>${bar}${button}</div></section>`;
 }
 
 export function renderError(message: string): string {
-  return `<section class="error" role="alert"><p>${esc(message)}</p></section>`;
+  return `<section class="error" role="alert">${mascot("failed", 44)}<p>${esc(message)}</p></section>`;
 }

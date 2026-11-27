@@ -9,10 +9,10 @@
     <header class="bar">
       <img src="/icons/icon-48.png" alt="" width="24" height="24" />
       <span class="wordmark">Carnet</span>
-      <span class="where">On this computer</span>
+      <p class="where"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3" width="11" height="7.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1 13h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Runs on this computer</span></p>
     </header>
     <nav class="panel-tabs" role="tablist" aria-label="Carnet">
-      <button type="button" role="tab" id="tab-check" class="panel-tab is-active" aria-selected="true" aria-controls="check-pane">Check a sentence</button>
+      <button type="button" role="tab" id="tab-check" class="panel-tab is-active" aria-selected="true" aria-controls="check-pane">Check French</button>
       <button type="button" role="tab" id="tab-chat" class="panel-tab" aria-selected="false" aria-controls="chat-pane">Talk about this page</button>
     </nav>
     <main id="check-pane" role="tabpanel" aria-labelledby="tab-check">
@@ -29,11 +29,11 @@
         </div>
       </form>
       <div id="out"></div>
-      <p class="foot">Right-click French on any page and choose Check with Carnet.</p>
+      <p class="foot">Or right-click French on any page and choose <b>Check with Carnet</b>.</p>
     </main>
     <main id="chat-pane" role="tabpanel" aria-labelledby="tab-chat" hidden>
       <h1>Talk about this page</h1>
-      <p class="lede">Ask about the page's French, get quizzed on it, or practise talking about it. Chrome's built-in model answers on this computer. The French you write or say is checked against the dictionary.</p>
+      <p class="lede">Ask about this page, get quizzed on it, or practise talking about it in French. Chrome's built-in model answers on this computer, and the French you write or say gets the dictionary check.</p>
       <div id="chat-status" hidden></div>
       <div id="chat-page"></div>
       <div class="actions chat-actions">
@@ -47,10 +47,10 @@
         <textarea id="chat-input" rows="2" lang="fr" spellcheck="false" placeholder="Ask about the page, or write in French."></textarea>
         <div class="actions">
           <button type="submit" id="chat-send" class="primary" disabled>Send</button>
-          <button type="button" id="chat-mic" class="secondary" disabled>Speak</button>
+          <button type="button" id="chat-mic" class="secondary mic" disabled>Speak</button>
         </div>
-        <p id="chat-voice-note" class="muted chat-voice-note" hidden></p>
       </form>
+      <p id="chat-voice-note" class="muted chat-voice-note" hidden></p>
       <p class="foot">Chat replies come from Chrome's on-device model and are not checked by the dictionary. Only your own French gets the dictionary cards.</p>
     </main>
     <script type="module" src="/src/sidepanel.ts"></script>

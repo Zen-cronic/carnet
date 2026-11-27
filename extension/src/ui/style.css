@@ -1,9 +1,16 @@
-/* Carnet's blue-ink notebook (docs/design/DIRECTION.md): a grey desk, white ruled pages, blue only for what
-   was wrong, lime only where the dictionary overruled the model. */
+/* Carnet's blue-ink notebook, the same look as the iPhone app (docs/design/DIRECTION.md): a grey desk, white
+   pages with a margin line, blue ink only for what was wrong, the lime highlighter only where the dictionary
+   overruled the model. Component spec: extension/DESIGN.md. */
 @font-face {
   font-family: "Schibsted Grotesk";
   src: url("/fonts/SchibstedGrotesk-Variable.ttf") format("truetype");
   font-weight: 400 900;
+  font-display: block;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("/fonts/AtkinsonHyperlegibleNext-Variable.ttf") format("truetype");
+  font-weight: 200 800;
   font-display: block;
 }
 
@@ -19,8 +26,18 @@
   --action: #0d0d0d;
   --on-action: #ffffff;
   --disabled: #dedede;
+  --outline: rgba(13, 13, 13, 0.6);
   --margin: rgba(13, 13, 13, 0.3);
-  --display: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --pressed: #e2e2e2;
+  --drop: #1a4bdb;
+  --drop-line: #111111;
+
+  --display: "Schibsted Grotesk", ui-sans-serif, sans-serif;
+  --text: "Atkinson Hyperlegible Next", ui-sans-serif, sans-serif;
+
+  /* Type scale (px): 12 small label, 13 meta, 15 body, 17 change, 19 input, 21 sentence and fact, 26 title, 30 headline */
+  --radius-page: 10px;
+  --gutter: 16px;
   color-scheme: light dark;
 }
 
@@ -35,7 +52,11 @@
     --action: #f4f4f4;
     --on-action: #0d0d0d;
     --disabled: #383838;
+    --outline: rgba(244, 244, 244, 0.6);
     --margin: rgba(244, 244, 244, 0.3);
+    --pressed: #333333;
+    --drop: #2f62f0;
+    --drop-line: #f2f2f2;
   }
 }
 
@@ -45,88 +66,133 @@ html, body {
   margin: 0;
   background: var(--desk);
   color: var(--ink);
-  font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  font: 400 15px/1.45 var(--text);
 }
 
-body.popup { width: 400px; min-height: 480px; }
+/* The popup is a fixed column; the side panel follows Chrome's panel width (about 320 to 600 px). */
+html:has(body.popup) { overflow-x: hidden; scrollbar-width: thin; }
+body.popup { width: 380px; min-height: 440px; }
 body.panel { min-width: 300px; }
+body.panel main, body.panel .panel-tabs { max-width: 640px; }
 
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
 
-/* Header */
+/* Header: wordmark, and where checks run as a plain label (only buttons get outlines) */
 .bar {
   display: flex; align-items: center; gap: 8px;
-  padding: 12px 16px; border-bottom: 1px solid var(--ruling);
+  padding: 12px var(--gutter); border-bottom: 1px solid var(--ruling);
+  background: var(--desk);
 }
 .bar img { border-radius: 6px; }
 .wordmark { font-family: var(--display); font-weight: 900; font-size: 22px; letter-spacing: -0.01em; }
 .where {
-  margin-left: auto; font-weight: 600; font-size: 13px;
-  border: 1.5px solid var(--muted); border-radius: 999px; padding: 3px 10px;
+  margin: 0 0 0 auto; display: flex; align-items: center; gap: 6px;
+  font: 700 13px/1.2 var(--text); color: var(--ink); white-space: nowrap;
 }
+.where svg { width: 16px; height: 16px; flex: none; }
 
-main { padding: 14px 16px 18px; }
+/* Check and Talk tabs in the side panel: a segmented control under the header */
+.panel-tabs {
+  display: flex; gap: 4px; margin: 12px var(--gutter) 0; padding: 4px;
+  background: var(--page); border-radius: 999px;
+}
+.panel-tab {
+  flex: 1 1 auto; border: 0; background: transparent; color: var(--muted);
+  font: 700 14px/1.15 var(--text); padding: 8px 10px; border-radius: 999px; min-height: 38px;
+}
+.panel-tab.is-active { background: var(--action); color: var(--on-action); }
+.panel-tab:not(.is-active):hover { color: var(--ink); background: var(--pressed); }
+
+main { padding: 14px var(--gutter) 20px; }
 
 h1 {
-  font-family: var(--display); font-weight: 900; font-size: 30px; line-height: 1.05;
+  font-family: var(--display); font-weight: 900; font-size: 26px; line-height: 1.05;
   letter-spacing: -0.015em; margin: 4px 0 6px;
 }
 .lede { color: var(--muted); margin: 0 0 14px; }
 
-/* The input page, with the notebook's margin line */
+/* Pages: the notebook's white sheets */
 .page-input, .page, .card, .availability, .error, .details {
-  background: var(--page); border-radius: 10px;
+  background: var(--page); border-radius: var(--radius-page);
 }
-.page-input { padding: 12px 14px 14px 26px; position: relative; }
+/* The input page, with the margin line set in from the left edge */
+.page-input { padding: 12px 14px 14px 30px; position: relative; }
 .page-input::before, .page::before {
-  content: ""; position: absolute; left: 14px; top: 0; bottom: 0; width: 1.5px; background: var(--margin);
+  content: ""; position: absolute; left: 16px; top: 0; bottom: 0; width: 1.5px; background: var(--margin);
 }
 textarea {
   width: 100%; resize: vertical; border: 0; outline: none; background: transparent; color: var(--ink);
-  font: 500 19px/1.35 var(--display); padding: 2px 0;
+  font: 500 19px/1.35 var(--display); padding: 2px 0; min-height: 3.4em;
 }
-textarea::placeholder { color: var(--muted); }
-.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+textarea::placeholder { color: var(--muted); font-weight: 450; }
+.page-input:focus-within { box-shadow: inset 0 0 0 2px var(--ink); }
+/* A pill that starts a left-aligned row sits a little past the text edge, so it reads as aligned; the
+   negative margin is on the row so wrapped pills line up too */
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0 -4px; }
 
-button {
-  font: 600 15px system-ui, -apple-system, sans-serif; border-radius: 999px; padding: 10px 18px; cursor: pointer;
-}
+/* Buttons: ink fill for the one main action, an outline for the rest */
+button { font: 700 15px/1.2 var(--text); border-radius: 999px; padding: 11px 18px; cursor: pointer; min-height: 44px; }
 button.primary { background: var(--action); color: var(--on-action); border: 0; flex: 1 1 auto; }
+button.primary:hover:not(:disabled) { background: color-mix(in srgb, var(--action) 86%, var(--desk)); }
 button.primary:disabled { background: var(--disabled); color: var(--muted); cursor: default; }
-button.secondary { background: transparent; color: var(--ink); border: 1.5px solid var(--muted); }
-button:focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
-#open-panel { margin-top: 14px; width: 100%; }
+button.secondary { background: transparent; color: var(--ink); border: 1.5px solid var(--outline); }
+button.secondary:hover { background: var(--pressed); }
+button:focus-visible, .tab:focus-visible, summary:focus-visible, textarea:focus-visible {
+  outline: 2.5px solid var(--ink); outline-offset: 2px;
+}
 
-.origin { color: var(--muted); font-weight: 600; font-size: 13px; margin: 0 0 8px; }
-.foot { color: var(--muted); font-size: 13px; margin: 14px 0 0; }
+.popup-foot { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--ruling); }
+#open-panel { width: 100%; }
+.origin { display: flex; gap: 6px; align-items: center; color: var(--muted); font-weight: 700; font-size: 13px; margin: 0 0 8px; }
+.foot { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
+.foot b { color: var(--ink); font-weight: 700; }
 
 /* Model states */
-.availability { padding: 14px 16px; margin: 0 0 12px; }
-.availability h2 { font-family: var(--display); font-weight: 850; font-size: 18px; margin: 0 0 4px; }
+.availability { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; margin: 0 0 12px; }
+.availability .mascot { flex: none; margin-top: 2px; }
+.availability-text { flex: 1 1 auto; min-width: 0; }
+.availability h2 { font-family: var(--display); font-weight: 850; font-size: 18px; line-height: 1.15; margin: 0 0 4px; }
 .availability p { margin: 0 0 10px; color: var(--muted); }
-.availability button { width: 100%; }
+.availability p:last-child { margin-bottom: 0; }
+.availability button { width: 100%; margin-top: 2px; }
 .progress { height: 8px; background: var(--ruling); border-radius: 999px; overflow: hidden; margin: 6px 0 2px; }
-.progress span { display: block; height: 100%; background: var(--ink); transition: width 0.3s; }
+.progress span { display: block; height: 100%; background: var(--ink); border-radius: 999px; transition: width 0.3s ease-out; }
 
-.error { padding: 12px 16px; margin-top: 12px; font-weight: 600; }
+/* A check that didn't finish: the drop has spilled its ink, the Check button is the retry */
+.error { display: flex; gap: 12px; align-items: center; padding: 12px 16px; margin-top: 12px; font-weight: 700; }
+.error .mascot { flex: none; }
 .error p { margin: 0; }
-.checking { color: var(--muted); font-weight: 600; margin: 14px 2px 0; }
+
+/* The model is running: the drop thinks */
+.checking {
+  display: flex; align-items: center; gap: 10px; color: var(--muted); font-weight: 700; margin: 14px 0 0;
+}
+.checking::before {
+  content: ""; flex: none; width: 44px; height: 44px;
+  background: url("/mascot/thinking-light.svg") center / contain no-repeat;
+}
+@media (prefers-color-scheme: dark) {
+  .checking::before { background-image: url("/mascot/thinking-dark.svg"); }
+}
 
 /* The result */
-.result { margin-top: 16px; display: grid; gap: 12px; }
+.result { margin-top: 18px; display: grid; gap: 12px; }
+.result-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.result-head .mascot { flex: none; margin: -6px -4px -4px 0; }
 .headline {
-  font-family: var(--display); font-weight: 900; font-size: 30px; line-height: 1.05; letter-spacing: -0.015em; margin: 0;
+  font-family: var(--display); font-weight: 900; font-size: 30px; line-height: 1.05; letter-spacing: -0.015em; margin: 0 0 4px;
 }
 .source {
   display: flex; gap: 6px; align-items: flex-start; margin: -4px 0 0;
-  color: var(--muted); font-weight: 600; font-size: 13px;
+  color: var(--muted); font-weight: 700; font-size: 13px;
 }
-.source svg, .fact-label svg { width: 15px; height: 15px; flex: none; margin-top: 2px; }
-.page { position: relative; padding: 14px 16px 14px 28px; }
+.source svg, .fact-label svg, .origin svg { width: 15px; height: 15px; flex: none; margin-top: 2px; }
+
+.page { position: relative; padding: 14px 16px 14px 32px; }
 .sentence {
-  font: 560 21px/1.45 var(--display); margin: 0;
+  font: 560 21px/1.45 var(--display); margin: 0; overflow-wrap: anywhere;
   background-image: linear-gradient(transparent calc(100% - 1px), var(--ruling) 0);
   background-size: 100% 1.45em;
 }
@@ -139,6 +205,7 @@ mark.kept { background: var(--highlighter); color: var(--on-highlighter); border
 .small-label.ink { font-family: var(--display); font-weight: 800; font-size: 14px; color: var(--ink); }
 .corrected-text { margin: 0; font-weight: 500; font-size: 16px; user-select: text; }
 
+/* One card per change: the rule is the largest text, the dictionary's verdict sits under it */
 .card { padding: 14px 16px; display: grid; gap: 10px; }
 .change { margin: 0; font: 600 17px var(--display); }
 .change s.wrong { color: var(--muted); text-decoration-color: var(--pen); text-decoration-thickness: 2px; }
@@ -157,39 +224,81 @@ mark.kept { background: var(--highlighter); color: var(--on-highlighter); border
 .upheld-card .kept-words { font-weight: 850; }
 .upheld-card s.withdrawn { color: var(--muted); text-decoration-color: var(--ink); }
 
-.details { padding: 10px 16px; font-size: 13px; color: var(--muted); }
-.details summary { color: var(--ink); font-weight: 600; font-size: 14px; cursor: pointer; }
-.details p { margin: 6px 0 0; }
+.details { padding: 0 16px; font-size: 13px; color: var(--muted); }
+.details summary { color: var(--ink); font-weight: 700; font-size: 14px; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.details p { margin: 0 0 8px; }
+
+/* Page chat (side panel). The learner's French sits on a notebook page; the model's replies sit on the desk
+   under the line that says where they came from and that the dictionary didn't check them. */
+.chat-page { padding: 12px 16px; margin: 0 0 12px; display: grid; gap: 2px; }
+.chat-page p { margin: 0; }
+.chat-page .small-label { display: flex; gap: 6px; align-items: center; }
+.chat-page-title { font: 800 18px/1.25 var(--display); overflow-wrap: anywhere; }
+.chat-page .muted { font-size: 13px; margin-top: 4px; }
+.chat-actions { margin-bottom: 12px; align-items: center; }
+.chat-actions button { padding: 8px 14px; font-size: 14px; min-height: 40px; }
+.chat-screen { font-size: 13px; font-weight: 700; color: var(--ink); display: inline-flex; gap: 6px; align-items: center; min-height: 40px; }
+.chat-screen input { accent-color: var(--action); width: 16px; height: 16px; margin: 0; }
+.chat-modes { margin-bottom: 14px; }
+.chat-mode { padding: 8px 14px; font-size: 14px; min-height: 40px; border-width: 1px; }
+.chat-mode.is-active, .chat-mode[aria-pressed="true"] { background: var(--action); color: var(--on-action); border-color: var(--action); }
+.chat-log { display: grid; gap: 14px; margin: 4px 0 14px; }
+.chat-log:empty { display: none; }
+.chat-msg p { margin: 0; }
+.chat-user {
+  position: relative; background: var(--page); border-radius: var(--radius-page);
+  padding: 10px 16px 10px 32px; font: 560 18px/1.4 var(--display); overflow-wrap: anywhere;
+}
+.chat-user::before { content: ""; position: absolute; left: 16px; top: 0; bottom: 0; width: 1.5px; background: var(--margin); }
+.chat-user .chat-meta { font-family: var(--text); font-weight: 700; }
+.chat-reply { display: grid; gap: 6px; background: transparent; padding: 0 2px; }
+.chat-reply .chat-meta { order: -1; display: flex; gap: 6px; align-items: flex-start; font-weight: 700; margin: 0 !important; }
+.chat-reply .chat-meta::before {
+  content: ""; flex: none; width: 14px; height: 14px; margin-top: 1px; background: currentColor;
+  -webkit-mask: url("/icons/device.svg") center / contain no-repeat; mask: url("/icons/device.svg") center / contain no-repeat;
+}
+.chat-reply-text { font-size: 16px; line-height: 1.5; white-space: pre-wrap; }
+.chat-meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.chat-read { justify-self: start; padding: 6px 14px; font-size: 13px; min-height: 36px; margin-left: -4px; border-width: 1px; }
+.chat-check { display: grid; gap: 6px; }
+.chat-check > .chat-meta { font-weight: 700; margin: 0; }
+.chat-check .result { margin-top: 0; gap: 8px; }
+.chat-check .headline { font-size: 20px; }
+.chat-check .result-head .mascot { width: 44px; height: 44px; }
+.chat-check .sentence { font-size: 17px; }
+.chat-check .fact-text { font-size: 17px; }
+.chat-thinking .checking { margin: 0; }
+.chat-note .muted { font-size: 13px; }
+
+/* The message box stays in reach at the bottom of the panel, on a band of desk */
+.chat-form {
+  position: sticky; bottom: 10px; z-index: 1;
+  box-shadow: 0 0 0 10px var(--desk);
+}
+.chat-form textarea { font-size: 17px; min-height: 2.8em; max-height: 9em; }
+.chat-form .actions { align-items: center; }
+button.mic { display: inline-flex; align-items: center; gap: 6px; }
+button.mic::before {
+  content: ""; width: 18px; height: 18px; flex: none; background: currentColor;
+  -webkit-mask: url("/icons/mic.svg") center / contain no-repeat; mask: url("/icons/mic.svg") center / contain no-repeat;
+}
+button.mic[aria-pressed="true"] { background: var(--action); color: var(--on-action); border-color: var(--action); }
+.chat-voice-note { font-size: 12px; margin: 14px 0 0; }
+.popup-more button { flex: 1 1 auto; }
+.mic-page main { max-width: 520px; margin: 0 auto; }
+.mic-page #allow { margin-left: -4px; }
+
+/* Motion: the result settles in, the drop's thinking dots rise and its pen taps. No zoom, no stagger. */
+.result, .chat-msg { animation: settle 0.2s ease-out; }
+@keyframes settle { from { opacity: 0; } to { opacity: 1; } }
+.mood-thinking .think-dots circle { animation: rise 1.2s ease-in-out infinite; }
+.mood-thinking .think-dots circle:nth-child(2) { animation-delay: 0.2s; }
+.mood-thinking .think-dots circle:nth-child(3) { animation-delay: 0.4s; }
+@keyframes rise { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+.mood-thinking .pen-tap { animation: tap 0.6s ease-in-out infinite; }
+@keyframes tap { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(2px); } }
 
 @media (prefers-reduced-motion: reduce) {
   .progress span { transition: none; }
+  .result, .chat-msg, .mood-thinking .think-dots circle, .mood-thinking .pen-tap { animation: none; }
 }
-
-/* Side panel switch and page chat (structure only; the look follows the rest of the panel) */
-.panel-tabs { display: flex; gap: 6px; padding: 10px 16px 0; }
-.panel-tab { flex: 1; background: transparent; color: var(--muted); border: 1.5px solid var(--ruling); padding: 8px 10px; font-size: 14px; }
-.panel-tab.is-active { color: var(--ink); border-color: var(--ink); }
-.popup-more { margin-top: 14px; }
-.popup-more button { flex: 1 1 auto; }
-.chat-page { padding: 12px 16px; margin-bottom: 10px; }
-.chat-page p { margin: 0 0 4px; }
-.chat-page-title { font: 800 18px/1.25 var(--display); }
-.chat-actions, .chat-modes { margin: 0 0 10px; align-items: center; }
-.chat-screen { font-size: 13px; color: var(--muted); display: inline-flex; gap: 6px; align-items: center; }
-.chat-mode { padding: 7px 12px; font-size: 14px; }
-.chat-mode.is-active { border-color: var(--ink); background: var(--page); }
-.chat-log { display: grid; gap: 10px; margin: 6px 0 12px; }
-.chat-msg p { margin: 0; }
-.chat-user { justify-self: end; max-width: 88%; background: var(--page); border: 1.5px solid var(--ruling); border-radius: 12px; padding: 8px 12px; font: 500 16px/1.4 var(--display); }
-.chat-reply { padding: 12px 14px; gap: 6px; }
-.chat-reply-text { font-size: 15px; white-space: pre-wrap; }
-.chat-meta { font-size: 12px; color: var(--muted); margin-top: 4px !important; }
-.chat-read { justify-self: start; padding: 5px 12px; font-size: 13px; }
-.chat-check .result { margin-top: 4px; }
-.chat-form textarea { font-size: 17px; }
-.chat-voice-note { font-size: 12px; margin: 8px 0 0; }
-.mic-page main { max-width: 520px; margin: 0 auto; }
-.chat-check .result { gap: 8px; }
-.chat-check .headline { font-size: 20px; }
-.chat-check .sentence { font-size: 17px; }
-.chat-check .fact-text { font-size: 17px; }

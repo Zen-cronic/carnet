@@ -9,13 +9,12 @@
     <header class="bar">
       <img src="/icons/icon-48.png" alt="" width="24" height="24" />
       <span class="wordmark">Carnet</span>
-      <span class="where">On this computer</span>
+      <p class="where"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3" width="11" height="7.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1 13h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Runs on this computer</span></p>
     </header>
     <main>
       <h1>Check your French</h1>
       <p class="lede">Noun gender, verb forms and être or avoir, checked on this computer against a French dictionary.</p>
       <div id="model-status" hidden></div>
-      
       <form id="check-form" class="page-input">
         <label for="sentence" class="visually-hidden">Your French</label>
         <textarea id="sentence" rows="3" lang="fr" spellcheck="false" placeholder="Type or paste a sentence in French."></textarea>
@@ -25,8 +24,13 @@
         </div>
       </form>
       <div id="out"></div>
-      <div class="actions popup-more"><button type="button" id="talk-page" class="primary">Talk about this page</button><button type="button" id="open-panel" class="secondary">Open in the side panel</button></div>
-      <p class="foot">Right-click French on any page and choose Check with Carnet.</p>
+      <div class="popup-foot">
+        <div class="actions popup-more">
+          <button type="button" id="talk-page" class="secondary">Talk about this page</button>
+          <button type="button" id="open-panel" class="secondary">Open the side panel</button>
+        </div>
+        <p class="foot">Or right-click French on any page and choose <b>Check with Carnet</b>.</p>
+      </div>
     </main>
     <script type="module" src="/src/popup.ts"></script>
   </body>

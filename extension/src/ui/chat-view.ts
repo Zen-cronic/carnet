@@ -17,7 +17,7 @@ export function renderPageHeader(page: PageContext | null, error: string | null,
       + `<p class="muted">Click the Carnet icon in the toolbar and choose Talk about this page, or right-click a page and choose Talk about this page with Carnet (shortcut Alt+Shift+C).</p></div>`;
   }
   const what = page.source === "selection" ? "The text you selected" : "The main text of the page";
-  const left = page.dropped > 0 ? ` The model reads the first ${page.text.length.toLocaleString("en")} characters; ${page.dropped.toLocaleString("en")} more are left out.` : "";
+  const left = page.dropped > 0 ? ` The model reads the first ${page.text.length.toLocaleString("en")} characters. ${page.dropped.toLocaleString("en")} more are left out.` : "";
   const screen = withImage ? " It also sees a picture of what's on screen." : "";
   const notFrench = page.french ? "" : `<p class="muted">This page doesn't look French. Carnet is for French, but you can still ask about it.</p>`;
   return `<div class="chat-page card">`
