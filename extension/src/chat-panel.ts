@@ -55,28 +55,35 @@ export function mountChat(onShow: () => void) {
     if (!t || busy || !chat) return;
     const plan = planTurn(t, mode);
     busy = true;
-    messages.push({ kind: "user", text: t, spoken });
+    // The chat this turn belongs to. If a new page arrives while the model works, this turn's results stay
+    // with the old chat and are not shown in the new one.
+    const log = messages;
+    const current = () => log === messages;
+    log.push({ kind: "user", text: t, spoken });
     try {
       if (plan.check) {
-        messages.push({ kind: "thinking", text: "Checking your French on this computer…" });
+        log.push({ kind: "thinking", text: "Checking your French on this computer…" });
         draw();
         const r = await checkSentence(t);
-        messages.pop();
-        messages.push(r.ok
+        if (!current()) return;
+        log.pop();
+        log.push(r.ok
           ? { kind: "check", html: renderResult(resultView(r.presentation, r.ms / 1000, r.retried)) }
           : { kind: "note", text: `The check didn't finish: ${errorMessage(r.error)}` });
       }
-      messages.push({ kind: "thinking", text: "Gemini Nano is reading the page on this computer…" });
+      log.push({ kind: "thinking", text: "Gemini Nano is reading the page on this computer…" });
       draw();
       // The screen picture goes with the first turn only; the chat keeps it in its history.
-      const firstTurn = !messages.some((m) => m.kind === "reply");
+      const firstTurn = !log.some((m) => m.kind === "reply");
       const reply = await chat.send(t, firstTurn && handoff?.image ? handoff.image : undefined);
-      messages.pop();
+      if (!current()) return;
+      log.pop();
       if (reply.inferenceSource !== "on_device") throw new Error("not available");
-      messages.push({ kind: "reply", text: reply.text, seconds: reply.ms / 1000, withImage: firstTurn && !!handoff?.image });
+      log.push({ kind: "reply", text: reply.text, seconds: reply.ms / 1000, withImage: firstTurn && !!handoff?.image });
     } catch (e) {
-      if (messages.at(-1)?.kind === "thinking") messages.pop();
-      messages.push({ kind: "note", text: chatErrorMessage(e instanceof Error ? `${e.name}: ${e.message}` : String(e)) });
+      if (!current()) return;
+      if (log.at(-1)?.kind === "thinking") log.pop();
+      log.push({ kind: "note", text: chatErrorMessage(e instanceof Error ? `${e.name}: ${e.message}` : String(e)) });
     } finally {
       busy = false;
       draw();
@@ -84,6 +91,8 @@ export function mountChat(onShow: () => void) {
   }
 
   function load(h: PageHandoff) {
+    // The same hand-off can arrive twice (the storage event and the start-up read); load it once.
+    if (handoff && h.tabId === handoff.tabId && h.at === handoff.at) return;
     handoff = h;
     mode = "ask";
     messages = [];
