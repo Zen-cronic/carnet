@@ -133,7 +133,7 @@ textarea {
   font: 500 19px/1.35 var(--display); padding: 2px 0; min-height: 3.4em;
 }
 textarea::placeholder { color: var(--muted); font-weight: 450; }
-.page-input:focus-within { box-shadow: inset 0 0 0 2px var(--ink); }
+.page-input:has(textarea:focus) { box-shadow: inset 0 0 0 2px var(--ink); }
 /* A pill that starts a left-aligned row sits a little past the text edge, so it reads as aligned; the
    negative margin is on the row so wrapped pills line up too */
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0 -4px; }
@@ -145,7 +145,7 @@ button.primary:hover:not(:disabled) { background: var(--fill-hover); }
 button.primary:disabled { background: var(--disabled); color: var(--muted); cursor: default; }
 button.secondary { background: transparent; color: var(--ink); border: 1.5px solid var(--outline); }
 button.secondary:hover { background: var(--pressed); }
-button:focus-visible, .tab:focus-visible, summary:focus-visible, textarea:focus-visible {
+button:focus-visible, summary:focus-visible, input:focus-visible {
   outline: 2.5px solid var(--ink); outline-offset: 2px;
 }
 
