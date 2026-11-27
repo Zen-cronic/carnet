@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { mainText, pageContext, trimToBudget, looksFrench, hostOf, PAGE_BUDGET, type Block, type RawPage } from "../src/page/extract.ts";
-import { planTurn, chatInstructions, cleanReply, REPLY_LABEL, CHECK_LABEL, MODES } from "../src/chat/route.ts";
+import { planTurn, chatInstructions, cleanReply, stripEmoji, asksAboutPage, chipStarter, voiceNote, REPLY_LABEL, CHECK_LABEL, MODES } from "../src/chat/route.ts";
 import { chatCreateOptions } from "../src/chat/session.ts";
 import { cleanTranscript, localFrenchVoice, AUDIO_OPTIONS } from "../src/chat/voice.ts";
 import { readError, isHandoff } from "../src/page/read.ts";
@@ -78,13 +78,38 @@ test("French is told from English questions", () => {
   assert.ok(!looksFrench(""));
 });
 
-test("the learner's French goes through the check; English questions don't", () => {
-  assert.deepEqual(planTurn("Je suis allé au stade avec la bus.", "ask"), { check: true, chat: true });
-  assert.deepEqual(planTurn("What does peloton mean?", "ask"), { check: false, chat: true });
-  assert.deepEqual(planTurn("Oui, à Lyon.", "talk"), { check: true, chat: true }, "practice turns are checked even when short");
-  assert.deepEqual(planTurn("   ", "ask"), { check: false, chat: false });
-  assert.deepEqual(planTurn("I don't know, can you give me a hint?", "quiz"), { check: false, chat: true }, "English in a quiz is a question, not practice");
+test("the learner's French goes through the check; questions to the assistant don't", () => {
+  // Ask about it: the learner asks questions, nothing is checked.
+  assert.deepEqual(planTurn("Je suis allé au stade avec la bus.", "ask"), { check: false, chat: true });
+  assert.deepEqual(planTurn("De quoi parle cette page ?", "ask"), { check: false, chat: true });
+  // Talk in French and Quiz me: practice is checked, even short.
+  assert.deepEqual(planTurn("Je suis allé au stade avec la bus.", "talk"), { check: true, chat: true });
+  assert.deepEqual(planTurn("Oui, à Lyon.", "talk"), { check: true, chat: true });
   assert.deepEqual(planTurn("Le Tour passe par Lyon.", "quiz"), { check: true, chat: true });
+  assert.deepEqual(planTurn("Et toi, tu aimes le vélo ?", "talk"), { check: true, chat: true }, "a practice question is still practice");
+  // Questions about the page, and English, are not checked in any mode.
+  assert.deepEqual(planTurn("De quoi parle cette page ?", "talk"), { check: false, chat: true });
+  assert.deepEqual(planTurn("Que veut dire « peloton » ?", "quiz"), { check: false, chat: true });
+  assert.deepEqual(planTurn("Pourquoi l'article dit que le vélo coûte moins cher ?", "talk"), { check: false, chat: true });
+  assert.deepEqual(planTurn("I don't know, can you give me a hint?", "quiz"), { check: false, chat: true });
+  assert.deepEqual(planTurn("   ", "talk"), { check: false, chat: false });
+});
+
+test("a question about the page is told from a practice sentence", () => {
+  assert.ok(asksAboutPage("De quoi parle cette page ?"));
+  assert.ok(asksAboutPage("De quoi ça parle ?"));
+  assert.ok(asksAboutPage("Que signifie ce mot ?"));
+  assert.ok(asksAboutPage("What does this sentence mean?"));
+  assert.ok(!asksAboutPage("De quoi parle cette page."), "no question mark, not a question");
+  assert.ok(!asksAboutPage("Tu vas au travail à vélo ?"));
+});
+
+test("each mode button sends a plain starter, which is never checked", () => {
+  assert.deepEqual(MODES.map((m) => m.starter), ["Explain this page simply", "Quiz me on this page", "Let's talk about this page in French"]);
+  for (const m of MODES) {
+    assert.equal(chipStarter(m.id), m.starter);
+    assert.equal(planTurn(m.starter, m.id).check, false, m.id);
+  }
 });
 
 test("the chat's instructions are grounded in the page text and short", () => {
@@ -97,6 +122,7 @@ test("the chat's instructions are grounded in the page text and short", () => {
   }
   assert.match(chatInstructions(c, "talk"), /Do not correct their grammar: the app checks it separately/);
   assert.match(chatInstructions(c, "quiz"), /one short question at a time/);
+  assert.match(chatInstructions(c, "ask"), /no emoji/);
 });
 
 test("chat replies are labelled as not checked by the dictionary; the learner's French as checked", () => {
@@ -104,7 +130,8 @@ test("chat replies are labelled as not checked by the dictionary; the learner's 
   const reply = renderMessage({ kind: "reply", text: "« Peloton » veut dire <le groupe>.", seconds: 3.24, withImage: false }, 0);
   assert.ok(reply.includes(esc(REPLY_LABEL)));
   assert.ok(reply.includes("&lt;le groupe&gt;"), "model text is escaped");
-  assert.ok(reply.includes("3.2 s"));
+  assert.ok(!/\d\.\d s/.test(reply), "no timing under a chat reply");
+  assert.equal(CHECK_LABEL, "Your French, checked against the dictionary");
   assert.ok(renderMessage({ kind: "check", html: "<section></section>" }, 1).includes(esc(CHECK_LABEL)));
   assert.match(renderMessage({ kind: "user", text: "Bonjour", spoken: true }, 2), /Said aloud, written down on this computer and checked by you/);
 });
@@ -149,8 +176,21 @@ test("a page Carnet may not read says how to let it", () => {
   assert.ok(!isHandoff({ at: 1 }));
 });
 
-test("cleanReply drops role prefixes and wrapping quotes", () => {
+test("cleanReply drops role prefixes, wrapping quotes and emoji", () => {
   assert.equal(cleanReply('Assistant: "Le peloton, c\'est le groupe."'), "Le peloton, c'est le groupe.");
+  assert.equal(cleanReply("Super 🎉 ! Tu vas au travail à vélo 🚲 ?"), "Super ! Tu vas au travail à vélo ?");
+  assert.equal(stripEmoji("Bravo 👏🏽, c'est « juste » 😊."), "Bravo, c'est « juste ».");
+  assert.equal(stripEmoji("👨‍👩‍👧 Les cyclistes ❤️ le vélo."), "Les cyclistes le vélo.");
+  assert.equal(stripEmoji("L'été, à 8 h : 25 °C."), "L'été, à 8 h : 25 °C.", "letters, digits and French spacing stay");
+});
+
+test("the voice note never shows a voice's raw name", () => {
+  const n = voiceNote("model-audio", "x", true);
+  assert.equal(n, "Speak writes your French down on this computer. Check the words before you send them. Read aloud with a French voice on this computer.");
+  assert.match(voiceNote("none", "Voice input is off.", false), /^Voice input is off\. Read aloud needs a French voice installed on this computer\.$/);
+  const src = readFileSync(new URL("../src/chat-panel.ts", import.meta.url), "utf8");
+  assert.ok(!/(?:local|voice|Voice)\w*\)?\.name\b/.test(src), "the panel doesn't print a voice name");
+  assert.ok(!src.includes("Now: "), "no mode note in the chat");
 });
 
 test("the manifest asks for activeTab, never for all sites", () => {

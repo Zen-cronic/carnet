@@ -3,7 +3,7 @@ import { ai } from "./firebase.ts";
 import { modelState } from "./model/check.ts";
 import { checkSentence } from "./model/shared.ts";
 import { createPageChat, type PageChat } from "./chat/session.ts";
-import { planTurn, MODES, type ChatMode } from "./chat/route.ts";
+import { planTurn, chipStarter, voiceNote, type ChatMode } from "./chat/route.ts";
 import { voiceRoute, startRecording, transcribeWithModel, recognizeLocally, readAloud, localFrenchVoice, voicesReady, type VoiceRoute } from "./chat/voice.ts";
 import { PAGE_KEY, SCREEN_SETTING, isHandoff, readAndHandOff, type PageHandoff } from "./page/read.ts";
 import { availabilityView, errorMessage, resultView } from "./ui/view.ts";
@@ -107,11 +107,12 @@ export function mountChat(onShow: () => void) {
   el.modes.addEventListener("click", (e) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-mode]");
     if (!b || busy) return;
-    mode = b.dataset.mode as ChatMode;
-    messages.push({ kind: "note", text: `Now: ${MODES.find((m) => m.id === mode)!.label}.` });
-    freshChat();
-    const starter = MODES.find((m) => m.id === mode)!.starter;
-    if (starter) void run(starter); else draw();
+    const next = b.dataset.mode as ChatMode;
+    // A new mode starts a new chat with that mode's instructions; the pressed button shows the mode.
+    if (next !== mode) { mode = next; freshChat(); }
+    // With an empty message box the button works like a suggestion chip and sends its starter now.
+    if (!el.input.value.trim()) void run(chipStarter(mode));
+    else { draw(); el.input.focus(); }
   });
   el.log.addEventListener("click", (e) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-read]");
@@ -196,9 +197,7 @@ export function mountChat(onShow: () => void) {
     el.status.hidden = !v;
     voice = await voiceRoute();
     micState = voice.route === "none" ? "off" : "idle";
-    const local = localFrenchVoice(await voicesReady());
-    el.voiceNote.textContent = (voice.route === "none" ? voice.detail : `Voice: ${voice.detail}, on this computer. You check the words before they are sent to the chat.`)
-      + (local ? ` Read aloud: ${local.name}, a voice on this computer.` : " Read aloud needs a French voice installed on this computer.");
+    el.voiceNote.textContent = voiceNote(voice.route, voice.detail, !!localFrenchVoice(await voicesReady()));
     el.voiceNote.hidden = false;
     el.screen.checked = (await chrome.storage.local.get(SCREEN_SETTING))[SCREEN_SETTING] === true;
     const waiting = (await chrome.storage.session.get(PAGE_KEY))[PAGE_KEY];
