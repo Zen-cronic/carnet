@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Carnet</title>
+  </head>
+  <body class="popup">
+    <header class="bar">
+      <img src="/icons/icon-48.png" alt="" width="24" height="24" />
+      <span class="wordmark">Carnet</span>
+      <span class="where">On this computer</span>
+    </header>
+    <main>
+      <h1>Check your French</h1>
+      <p class="lede">Noun gender, verb forms and être or avoir, checked on this computer against a French dictionary.</p>
+      <div id="model-status" hidden></div>
+      
+      <form id="check-form" class="page-input">
+        <label for="sentence" class="visually-hidden">Your French</label>
+        <textarea id="sentence" rows="3" lang="fr" spellcheck="false" placeholder="Type or paste a sentence in French."></textarea>
+        <div class="actions">
+          <button type="submit" id="check" class="primary" disabled>Check</button>
+          <button type="button" id="example" class="secondary">Try an example sentence</button>
+        </div>
+      </form>
+      <div id="out"></div>
+      <button type="button" id="open-panel" class="secondary">Open in the side panel</button>
+      <p class="foot">Right-click French on any page and choose Check with Carnet.</p>
+    </main>
+    <script type="module" src="/src/popup.ts"></script>
+  </body>
+</html>

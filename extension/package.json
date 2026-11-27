@@ -1,0 +1,26 @@
+{
+  "name": "carnet-chrome-extension",
+  "private": true,
+  "description": "Carnet in Chrome: French sentences checked by Chrome's built-in model through Firebase AI Logic (on this computer only), then by the same French dictionary gate as the iPhone app.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc --noEmit && vite build && node scripts/check-bundle.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\"",
+    "oracle": "node oracle/build-corpus.ts && node oracle/run-oracle.ts",
+    "score:chrome": "node scripts/score-chrome.ts",
+    "package": "node scripts/package.ts"
+  },
+  "dependencies": {
+    "firebase": "13.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  }
+}

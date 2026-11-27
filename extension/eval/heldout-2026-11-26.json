@@ -1,0 +1,325 @@
+{
+ "source": "80 correct everyday French sentences (school, work, shopping, friends, going out), written on 2026-11-26 before the Chrome run below and not changed after it. None appears in any earlier test set.",
+ "sentences": [
+  {
+   "id": "o01",
+   "text": "Je me lève tous les jours à sept heures."
+  },
+  {
+   "id": "o02",
+   "text": "Le train de huit heures était complet ce matin."
+  },
+  {
+   "id": "o03",
+   "text": "Nous avons mangé une pizza après le cours de yoga."
+  },
+  {
+   "id": "o04",
+   "text": "Elle cherche un appartement près de son travail."
+  },
+  {
+   "id": "o05",
+   "text": "Les étudiants ont rendu leurs rapports vendredi."
+  },
+  {
+   "id": "o06",
+   "text": "J'ai perdu mes clés dans le métro."
+  },
+  {
+   "id": "o07",
+   "text": "Tu veux venir au musée avec nous dimanche ?"
+  },
+  {
+   "id": "o08",
+   "text": "Le magasin ferme à vingt heures le samedi."
+  },
+  {
+   "id": "o09",
+   "text": "Mon amie Léa travaille dans une librairie."
+  },
+  {
+   "id": "o10",
+   "text": "Ils sont allés voir un match de foot hier soir."
+  },
+  {
+   "id": "o11",
+   "text": "Je dois finir ce dossier avant midi."
+  },
+  {
+   "id": "o12",
+   "text": "La bibliothèque est fermée pendant les vacances."
+  },
+  {
+   "id": "o13",
+   "text": "On a commandé deux cafés et un croissant."
+  },
+  {
+   "id": "o14",
+   "text": "Elle s'est inscrite à un cours de danse."
+  },
+  {
+   "id": "o15",
+   "text": "Nous partons en week-end à la montagne."
+  },
+  {
+   "id": "o16",
+   "text": "Mon colocataire fait la vaisselle tous les soirs."
+  },
+  {
+   "id": "o17",
+   "text": "J'ai acheté une veste noire au centre commercial."
+  },
+  {
+   "id": "o18",
+   "text": "Le serveur nous a apporté l'addition."
+  },
+  {
+   "id": "o19",
+   "text": "Il faut que je passe à la banque cet après-midi."
+  },
+  {
+   "id": "o20",
+   "text": "Les places pour la pièce de théâtre sont déjà réservées."
+  },
+  {
+   "id": "o21",
+   "text": "Je n'aime pas attendre le bus sous la pluie."
+  },
+  {
+   "id": "o22",
+   "text": "Mes voisins organisent une fête samedi prochain."
+  },
+  {
+   "id": "o23",
+   "text": "Elle a réussi son examen de conduite du premier coup."
+  },
+  {
+   "id": "o24",
+   "text": "Nous avons visité une exposition de photos."
+  },
+  {
+   "id": "o25",
+   "text": "Le directeur a annulé la réunion de lundi."
+  },
+  {
+   "id": "o26",
+   "text": "Tu as regardé la série dont je t'ai parlé ?"
+  },
+  {
+   "id": "o27",
+   "text": "J'écoute des podcasts dans la voiture."
+  },
+  {
+   "id": "o28",
+   "text": "Les élèves jouent dans la cour pendant la récréation."
+  },
+  {
+   "id": "o29",
+   "text": "Mon ordinateur est tombé en panne hier."
+  },
+  {
+   "id": "o30",
+   "text": "Elle prend toujours un thé vert le matin."
+  },
+  {
+   "id": "o31",
+   "text": "Nous nous sommes retrouvés devant la gare."
+  },
+  {
+   "id": "o32",
+   "text": "J'ai oublié d'envoyer le dossier à ma collègue."
+  },
+  {
+   "id": "o33",
+   "text": "Ce restaurant sert de très bons plats végétariens."
+  },
+  {
+   "id": "o34",
+   "text": "Ils ont loué des vélos pour la journée."
+  },
+  {
+   "id": "o35",
+   "text": "La pharmacie se trouve en face de la poste."
+  },
+  {
+   "id": "o36",
+   "text": "Je suis arrivée en retard à cause des travaux."
+  },
+  {
+   "id": "o37",
+   "text": "Nous allons au cinéma ce soir."
+  },
+  {
+   "id": "o38",
+   "text": "Mon patron m'a proposé une augmentation."
+  },
+  {
+   "id": "o39",
+   "text": "Elle range ses livres sur l'étagère."
+  },
+  {
+   "id": "o40",
+   "text": "Le cours de chimie commence à neuf heures et demie."
+  },
+  {
+   "id": "o41",
+   "text": "Tu pourrais fermer la fenêtre, s'il te plaît ?"
+  },
+  {
+   "id": "o42",
+   "text": "J'ai payé mes courses avec ma carte."
+  },
+  {
+   "id": "o43",
+   "text": "Les magasins sont bondés avant les fêtes."
+  },
+  {
+   "id": "o44",
+   "text": "Il a passé l'après-midi à réviser ses notes."
+  },
+  {
+   "id": "o45",
+   "text": "Nous prenons le petit-déjeuner sur la terrasse."
+  },
+  {
+   "id": "o46",
+   "text": "Elle porte une robe bleue ce soir."
+  },
+  {
+   "id": "o47",
+   "text": "Je vais à la salle de sport trois fois par semaine."
+  },
+  {
+   "id": "o48",
+   "text": "Le livreur a laissé le colis devant la porte."
+  },
+  {
+   "id": "o49",
+   "text": "Mes amis m'ont offert un livre pour mon anniversaire."
+  },
+  {
+   "id": "o50",
+   "text": "On attend la réponse de l'entreprise depuis une semaine."
+  },
+  {
+   "id": "o51",
+   "text": "Il pleuvait quand nous sommes sortis du bureau."
+  },
+  {
+   "id": "o52",
+   "text": "J'ai rencontré une amie de Paul à la soirée."
+  },
+  {
+   "id": "o53",
+   "text": "Le musée est gratuit le premier dimanche du mois."
+  },
+  {
+   "id": "o54",
+   "text": "Elle a préparé une salade pour le pique-nique."
+  },
+  {
+   "id": "o55",
+   "text": "Nous avons raté le dernier métro."
+  },
+  {
+   "id": "o56",
+   "text": "Ton téléphone sonne depuis cinq minutes."
+  },
+  {
+   "id": "o57",
+   "text": "Je préfère travailler à la maison le vendredi."
+  },
+  {
+   "id": "o58",
+   "text": "Les étudiants attendent les résultats avec impatience."
+  },
+  {
+   "id": "o59",
+   "text": "Il s'est trompé de salle ce matin."
+  },
+  {
+   "id": "o60",
+   "text": "On a fait une promenade le long du canal."
+  },
+  {
+   "id": "o61",
+   "text": "La boulangerie du coin vend un excellent pain."
+  },
+  {
+   "id": "o62",
+   "text": "J'ai réservé une table pour quatre personnes."
+  },
+  {
+   "id": "o63",
+   "text": "Elles sont parties en vacances sans leur téléphone."
+  },
+  {
+   "id": "o64",
+   "text": "Le concert a été annulé à cause de la tempête."
+  },
+  {
+   "id": "o65",
+   "text": "Je cherche un cadeau pour mon collègue."
+  },
+  {
+   "id": "o66",
+   "text": "Nous devons rendre le projet avant jeudi."
+  },
+  {
+   "id": "o67",
+   "text": "Elle a appris l'espagnol pendant son échange."
+  },
+  {
+   "id": "o68",
+   "text": "Le bus était plein, alors j'ai marché."
+  },
+  {
+   "id": "o69",
+   "text": "Tu as pensé à acheter du lait ?"
+  },
+  {
+   "id": "o70",
+   "text": "Mon équipe a gagné le tournoi de basket."
+  },
+  {
+   "id": "o71",
+   "text": "J'ai enfin trouvé un stage pour l'été."
+  },
+  {
+   "id": "o72",
+   "text": "Ils discutent du match pendant la pause café."
+  },
+  {
+   "id": "o73",
+   "text": "Le vendeur m'a conseillé un modèle moins cher."
+  },
+  {
+   "id": "o74",
+   "text": "Nous irons à la piscine s'il fait beau."
+  },
+  {
+   "id": "o75",
+   "text": "Elle a mis son manteau parce qu'il faisait froid."
+  },
+  {
+   "id": "o76",
+   "text": "Je n'ai rien compris au cours de statistiques."
+  },
+  {
+   "id": "o77",
+   "text": "Le café ouvre à six heures en semaine."
+  },
+  {
+   "id": "o78",
+   "text": "Nous nous sommes bien amusés au karaoké."
+  },
+  {
+   "id": "o79",
+   "text": "J'ai laissé un message à la secrétaire."
+  },
+  {
+   "id": "o80",
+   "text": "Les soldes commencent la semaine prochaine."
+  }
+ ]
+}

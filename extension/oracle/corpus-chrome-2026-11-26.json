@@ -1,0 +1,2442 @@
+[
+ {
+  "source": "chrome-2026-11-26",
+  "id": "killtest:s01",
+  "input": "Hier, j'ai allé voir la problème avec mon propriétaire.",
+  "raw": {
+   "corrected": "Hier, je suis allé voir le problème avec mon propriétaire.",
+   "mistakes": [
+    {
+     "span": "ai allé",
+     "type": "conjugation",
+     "correction": "suis allé",
+     "explanation": "The auxiliary verb 'être' is used with the verb 'aller' in the passé composé.",
+     "facts": [
+      {
+       "kind": "auxiliary",
+       "word": "avoir",
+       "value": "être",
+       "tense": "passé composé",
+       "person": 1
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "killtest:s02",
+  "input": "Ma sœur est née en 1998 et elle a resté à Toronto.",
+  "raw": {
+   "corrected": "Ma sœur est née en 1998 et elle est restée à Toronto.",
+   "mistakes": [
+    {
+     "span": "a resté",
+     "type": "auxiliary",
+     "correction": "est restée",
+     "explanation": "The auxiliary verb 'avoir' is required for the passé composé.",
+     "facts": [
+      {
+       "kind": "auxiliary",
+       "word": "avoir",
+       "value": "avoir",
+       "tense": "passé composé",
+       "person": 3
+      }
+     ]
+    },
+    {
+     "span": "a",
+     "type": "conjugation",
+     "correction": "est",
+     "explanation": "The auxiliary verb 'être' is required for the passé composé with 'rester'.",
+     "facts": [
+      {
+       "kind": "form",
+       "word": "rester",
+       "value": "être",
+       "tense": "passé composé",
+       "person": 3
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "killtest:s03",
+  "input": "Je cherche une appartement près du métro.",
+  "raw": {
+   "corrected": "Je cherche un appartement près du métro.",
+   "mistakes": [
+    {
+     "span": "une appartement",
+     "type": "gender",
+     "correction": "un",
+     "explanation": "The noun 'appartement' is masculine, so we need the masculine indefinite article 'un'.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "appartement",
+       "value": "masculin",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "killtest:s04",
+  "input": "Nous allons à la plage chaque été.",
+  "raw": {
+   "corrected": "Nous allons à la plage chaque été.",
+   "mistakes": []
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "killtest:s05",
+  "input": "Les enfants sont allé au musée avec leur école.",
+  "raw": {
+   "corrected": "Les enfants sont allés au musée avec leur école.",
+   "mistakes": [
+    {
+     "span": "allé",
+     "type": "agreement",
+     "correction": "allés",
+     "explanation": "The past participle must agree in gender and number with the subject.",
+     "facts": [
+      {
+       "kind": "agreement",
+       "word": "enfants",
+       "value": "masculin pluriel",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "killtest:s06",
+  "input": "Demain, je prenderai le voiture pour aller au travail.",
+  "raw": {
+   "corrected": "Demain, je prendrai la voiture pour aller au travail.",
+   "mistakes": [
+    {
+     "span": "le voiture",
+     "type": "gender",
+     "correction": "la voiture",
+     "explanation": "The noun 'voiture' is feminine, so it needs the feminine definite article 'la'.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "voiture",
+       "value": "féminin",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "killtest:s07",
+  "input": "Si j'avais plus de temps, je lirai plus de livres.",
+  "raw": {
+   "corrected": "Si j'avais plus de temps, je lirais plus de livres.",
+   "mistakes": [
+    {
+     "span": "lirai",
+     "type": "conjugation",
+     "correction": "lerais",
+     "explanation": "The future conditional form of lier is needed here to maintain the conditional tense.",
+     "facts": [
+      {
+       "kind": "form",
+       "word": "lire",
+       "value": "futur simple de lire à la première personne du singulier (je lis)",
+       "tense": "futur simple",
+       "person": 1
+      }
+     ]
+    },
+    {
+     "span": "plus de",
+     "type": "agreement",
+     "correction": "plus de",
+     "explanation": "The adjective 'plus' should agree with the noun 'livres'.",
+     "facts": [
+      {
+       "kind": "agreement",
+       "word": "livres",
+       "value": "masculin pluriel",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "killtest:s08",
+  "input": "Elle est tombé dans la rue et nous avons appelé un ambulance.",
+  "raw": {
+   "corrected": "Elle est tombée dans la rue et nous avons appelé une ambulance.",
+   "mistakes": [
+    {
+     "span": "tombé",
+     "type": "conjugation",
+     "correction": "tombée",
+     "explanation": "The past participle ",
+     "facts": [
+      {
+       "kind": "form",
+       "word": "tomber",
+       "value": "passé composé",
+       "tense": "passé composé",
+       "person": 3
+      }
+     ]
+    },
+    {
+     "span": "un",
+     "type": "agreement",
+     "correction": "une",
+     "explanation": "The noun ",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "ambulance",
+       "value": "féminin",
+       "tense": "passé composé",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "killtest:s09",
+  "input": "Il faut que tu fais tes devoirs avant le dîner.",
+  "raw": {
+   "corrected": "Il faut que tu fasses tes devoirs avant le dîner.",
+   "mistakes": [
+    {
+     "span": "fais",
+     "type": "conjugation",
+     "correction": "fasses",
+     "explanation": "The conditional present form of 'faire' is required after 'faut que' to express obligation.",
+     "facts": [
+      {
+       "kind": "form",
+       "word": "faire",
+       "value": "fasses",
+       "tense": "conditionnel présent",
+       "person": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "killtest:s10",
+  "input": "Mon frère a venu au Canada en 2019 et il a trouvé une travail.",
+  "raw": {
+   "corrected": "Mon frère est venu au Canada en 2019 et il a trouvé un travail.",
+   "mistakes": [
+    {
+     "span": "a",
+     "type": "auxiliary",
+     "correction": "est",
+     "explanation": "The verb 'venir' takes 'être' as an auxiliary verb in the passé composé.",
+     "facts": [
+      {
+       "kind": "auxiliary",
+       "word": "avoir",
+       "value": "être",
+       "tense": "passé composé",
+       "person": 0
+      }
+     ]
+    },
+    {
+     "span": "une",
+     "type": "gender",
+     "correction": "un",
+     "explanation": "The noun 'travail' is masculine, so the article must be 'un'.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "travail",
+       "value": "masculin",
+       "tense": "passé composé",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "killtest:s11",
+  "input": "J'ai acheté une ordinateur et un chaise pour mon bureau.",
+  "raw": {
+   "corrected": "J'ai acheté un ordinateur et une chaise pour mon bureau.",
+   "mistakes": [
+    {
+     "span": "une ordinateur",
+     "type": "gender",
+     "correction": "un",
+     "explanation": "The noun 'ordinateur' is masculine, so we need to use the masculine article 'un'.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "ordinateur",
+       "value": "masculin",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    },
+    {
+     "span": "un chaise",
+     "type": "gender",
+     "correction": "une",
+     "explanation": "The noun 'chaise' is feminine, so we need to use the feminine article 'une'.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "chaise",
+       "value": "féminin",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "killtest:s12",
+  "input": "Vous faisez beaucoup de bruit et vous disez des choses bizarres.",
+  "raw": {
+   "corrected": "Vous faites beaucoup de bruit et vous dites des choses bizarres.",
+   "mistakes": [
+    {
+     "span": "faisez",
+     "type": "conjugation",
+     "correction": "faites",
+     "explanation": "The verb 'faire' uses 'avoir' as the auxiliary verb in the passé composé with 'vous'.",
+     "facts": [
+      {
+       "kind": "auxiliary",
+       "word": "faire",
+       "value": "avoir",
+       "tense": "passé composé",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "killtest:s13",
+  "input": "Nous sommes partis tôt et nous sommes arrivés à l'heure.",
+  "raw": {
+   "corrected": "Nous sommes partis tôt et nous sommes arrivés à l'heure.",
+   "mistakes": []
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "killtest:s14",
+  "input": "Mes grands-parents ont né en Italie.",
+  "raw": {
+   "corrected": "Mes grands-parents sont nés en Italie.",
+   "mistakes": [
+    {
+     "span": "ont né",
+     "type": "auxiliary",
+     "correction": "sont nés",
+     "explanation": "The verb *être* is used as the auxiliary verb in the *passé composé* for *grands-parents*.",
+     "facts": [
+      {
+       "kind": "auxiliary",
+       "word": "avoir",
+       "value": "être",
+       "tense": "passé composé",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "killtest:s15",
+  "input": "Hier soir, nous avons regardé une film à la maison.",
+  "raw": {
+   "corrected": "Hier soir, nous avons regardé un film à la maison.",
+   "mistakes": [
+    {
+     "span": "une film",
+     "type": "gender",
+     "correction": "un",
+     "explanation": "The film is masculine, so the article should be 'un'.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "film",
+       "value": "masculin",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "killtest:s16",
+  "input": "Elles sont sorti avec des amis et elles ont mangé une pizza.",
+  "raw": {
+   "corrected": "Elles sont sorties avec des amis et elles ont mangé une pizza.",
+   "mistakes": [
+    {
+     "span": "sorti",
+     "type": "conjugation",
+     "correction": "sorties",
+     "explanation": "The past participle of 'sortir' needs to agree in gender and number with the subject 'Elles'.",
+     "facts": [
+      {
+       "kind": "form",
+       "word": "être",
+       "value": "sorties",
+       "tense": "passé composé",
+       "person": 3
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "killtest:s17",
+  "input": "Je veux que vous venez à mon fête samedi.",
+  "raw": {
+   "corrected": "Je veux que vous veniez à ma fête samedi.",
+   "mistakes": [
+    {
+     "span": "mon",
+     "type": "gender",
+     "correction": "ma",
+     "explanation": "The possessive adjective 'mon' must agree in gender with the noun it modifies ('fête'). Since 'fête' is feminine, we use 'ma'.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "fête",
+       "value": "féminin",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "killtest:s18",
+  "input": "L'été dernier, je suis resté à Montréal avec ma famille.",
+  "raw": {
+   "corrected": "L'été dernier, je suis resté à Montréal avec ma famille.",
+   "mistakes": []
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "killtest:s19",
+  "input": "Je pense que tu as pris la bus ce matin.",
+  "raw": {
+   "corrected": "Je pense que tu as pris le bus ce matin.",
+   "mistakes": [
+    {
+     "span": "la",
+     "type": "gender",
+     "correction": "le",
+     "explanation": "The French word 'bus' is masculine, so we need to use the masculine definite article 'le'.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "bus",
+       "value": "masculin",
+       "tense": "present",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "killtest:s20",
+  "input": "Quand j'étais petite, je vais à l'école à pied avec mon sœur.",
+  "raw": {
+   "corrected": "Quand j'étais petite, je suis allée à l'école à pied avec mon sœur.",
+   "mistakes": [
+    {
+     "span": "vais",
+     "type": "conjugation",
+     "correction": "suis allée",
+     "explanation": "The verb *aller* is conjugated using *être* in the *passé composé*, and the past participle *allée* agrees in gender with the subject (feminine in this case).",
+     "facts": [
+      {
+       "kind": "auxiliary",
+       "word": "avoir",
+       "value": "être",
+       "tense": "imparfait",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o01",
+  "input": "Je me lève tous les jours à sept heures.",
+  "raw": {
+   "corrected": "Je me lève tous les jours à sept heures.",
+   "mistakes": []
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o02",
+  "input": "Le train de huit heures était complet ce matin.",
+  "raw": {
+   "corrected": "Le train de huit heures était complet ce matin.",
+   "mistakes": [
+    {
+     "span": "de huit",
+     "type": "gender",
+     "correction": "huit",
+     "explanation": "The preposition 'de' is unnecessary after the time, and the ordinal number should be written as a regular number.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "train",
+       "value": "masculin",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o03",
+  "input": "Nous avons mangé une pizza après le cours de yoga.",
+  "raw": {
+   "corrected": "Nous avons mangé une pizza après le cours de yoga.",
+   "mistakes": [
+    {
+     "span": "une",
+     "type": "agreement",
+     "correction": "une",
+     "explanation": "The noun 'pizza' is feminine, so the article should be 'une'.",
+     "facts": [
+      {
+       "kind": "agreement",
+       "word": "pizza",
+       "value": "féminin",
+       "tense": "present",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o04",
+  "input": "Elle cherche un appartement près de son travail.",
+  "raw": {
+   "corrected": "Elle cherche un appartement près de son travail.",
+   "mistakes": [
+    {
+     "span": "travail",
+     "type": "gender",
+     "correction": "travail",
+     "explanation": "The noun 'travail' is masculine, so it needs the masculine possessive article.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "travail",
+       "value": "masculin",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o05",
+  "input": "Les étudiants ont rendu leurs rapports vendredi.",
+  "raw": {
+   "corrected": "Les étudiants ont rendu leurs rapports vendredi.",
+   "mistakes": [
+    {
+     "span": "leurs",
+     "type": "agreement",
+     "correction": "leurs",
+     "explanation": "The possessive pronoun \"leurs\" agrees in number and gender with the noun it modifies, \"rapports\" (plural, masculine).",
+     "facts": [
+      {
+       "kind": "agreement",
+       "word": "rapports",
+       "value": "masculin pluriel",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o06",
+  "input": "J'ai perdu mes clés dans le métro.",
+  "raw": {
+   "corrected": "J'ai perdu mes clés dans le métro.",
+   "mistakes": []
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o07",
+  "input": "Tu veux venir au musée avec nous dimanche ?",
+  "raw": {
+   "corrected": "Tu veux venir au musée avec nous dimanche ?",
+   "mistakes": [
+    {
+     "span": "nous",
+     "type": "gender",
+     "correction": "nous",
+     "explanation": "The possessive pronoun 'nous' is grammatically correct as is.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "nous",
+       "value": "masculin",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o08",
+  "input": "Le magasin ferme à vingt heures le samedi.",
+  "raw": {
+   "corrected": "Le magasin ferme à vingt heures le samedi.",
+   "mistakes": [
+    {
+     "span": "à vingt heures",
+     "type": "other",
+     "correction": "à 20h",
+     "explanation": "In French, it's more natural to write the time as 20h instead of 'à vingt heures'.",
+     "facts": [
+      {
+       "kind": "form",
+       "word": "vingt heures",
+       "value": "vingt heures",
+       "tense": "",
+       "person": 0
+      },
+      {
+       "kind": "form",
+       "word": "vingt heures",
+       "value": "20h",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o09",
+  "input": "Mon amie Léa travaille dans une librairie.",
+  "raw": {
+   "corrected": "Mon amie Léa travaille dans cette librairie.",
+   "mistakes": [
+    {
+     "span": "une",
+     "type": "gender",
+     "correction": "cette",
+     "explanation": "The article 'une' should be 'cette' because 'librairie' is feminine and refers to a specific library.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "librairie",
+       "value": "féminin",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    },
+    {
+     "span": "une",
+     "type": "gender",
+     "correction": "cette",
+     "explanation": "The article 'une' should be 'cette' because 'librairie' is feminine and refers to a specific library.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "librairie",
+       "value": "féminin",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o10",
+  "input": "Ils sont allés voir un match de foot hier soir.",
+  "raw": {
+   "corrected": "Ils sont allés voir un match de foot hier soir.",
+   "mistakes": [
+    {
+     "span": "match",
+     "type": "gender",
+     "correction": "match",
+     "explanation": "Noun 'match' is masculine, so the article should be masculine.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "match",
+       "value": "masculin",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o11",
+  "input": "Je dois finir ce dossier avant midi.",
+  "raw": {
+   "corrected": "Je dois finir ce dossier avant midi.",
+   "mistakes": [
+    {
+     "span": "ce",
+     "type": "gender",
+     "correction": "ce",
+     "explanation": "The article 'ce' is already correct for a masculine noun.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "dossier",
+       "value": "masculin",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o12",
+  "input": "La bibliothèque est fermée pendant les vacances.",
+  "raw": {
+   "corrected": "La bibliothèque est fermée pendant les vacances.",
+   "mistakes": [
+    {
+     "span": "est",
+     "type": "conjugation",
+     "correction": "est",
+     "explanation": "The verb \"être\" is not conjugated in this form.",
+     "facts": [
+      {
+       "kind": "form",
+       "word": "être",
+       "value": "être",
+       "tense": "present",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o13",
+  "input": "On a commandé deux cafés et un croissant.",
+  "raw": {
+   "corrected": "On a commandé deux cafés et un croissant.",
+   "mistakes": []
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o14",
+  "input": "Elle s'est inscrite à un cours de danse.",
+  "raw": {
+   "corrected": "Elle s'est inscrite à un cours de danse.",
+   "mistakes": [
+    {
+     "span": "à",
+     "type": "other",
+     "correction": "à",
+     "explanation": "The preposition 'à' is correct in this context.",
+     "facts": [
+      {
+       "kind": "auxiliary",
+       "word": "à",
+       "value": "à",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o15",
+  "input": "Nous partons en week-end à la montagne.",
+  "raw": {
+   "corrected": "Nous partons en week-end à la montagne.",
+   "mistakes": [
+    {
+     "span": "en",
+     "type": "gender",
+     "correction": "en",
+     "explanation": "'Montagne' is a feminine noun, so the preposition 'en' needs to agree in gender.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "montagne",
+       "value": "féminin",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o16",
+  "input": "Mon colocataire fait la vaisselle tous les soirs.",
+  "raw": {
+   "corrected": "Mon colocataire fait toujours la vaisselle tous les soirs.",
+   "mistakes": [
+    {
+     "span": "tous les soirs",
+     "type": "agreement",
+     "correction": "toujours",
+     "explanation": "The adverb 'toujours' correctly modifies the verb 'fait'.",
+     "facts": [
+      {
+       "kind": "agreement",
+       "word": "soirs",
+       "value": "masculin pluriel",
+       "tense": "present",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o17",
+  "input": "J'ai acheté une veste noire au centre commercial.",
+  "raw": {
+   "corrected": "J'ai acheté une veste noire au centre commercial.",
+   "mistakes": [
+    {
+     "span": "une",
+     "type": "gender",
+     "correction": "un",
+     "explanation": "The noun 'veste' is feminine, so it needs the feminine article 'une'. ",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "veste",
+       "value": "féminin",
+       "tense": "--",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o18",
+  "input": "Le serveur nous a apporté l'addition.",
+  "raw": {
+   "corrected": "Le serveur nous a apporté l'addition.",
+   "mistakes": []
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o19",
+  "input": "Il faut que je passe à la banque cet après-midi.",
+  "raw": {
+   "corrected": "Il faut que je passe à la banque cet après-midi.",
+   "mistakes": [
+    {
+     "span": "passe",
+     "type": "conjugation",
+     "correction": "passe",
+     "explanation": "The verb 'passer' is conjugated in the present tense, third person singular, which is 'passe'.",
+     "facts": [
+      {
+       "kind": "form",
+       "word": "passer",
+       "value": "passer à la troisième personne du singulier du présent de l'indicatif",
+       "tense": "présent",
+       "person": 3
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o20",
+  "input": "Les places pour la pièce de théâtre sont déjà réservées.",
+  "raw": {
+   "corrected": "Les places pour la pièce de théâtre sont déjà réservées.",
+   "mistakes": [
+    {
+     "span": "sont",
+     "type": "conjugation",
+     "correction": "sont",
+     "explanation": "The verb 'être' needs to agree in number and person with the subject 'les places'.",
+     "facts": [
+      {
+       "kind": "auxiliary",
+       "word": "être",
+       "value": "être",
+       "tense": "present",
+       "person": 0
+      },
+      {
+       "kind": "form",
+       "word": "être",
+       "value": "sont",
+       "tense": "present",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o21",
+  "input": "Je n'aime pas attendre le bus sous la pluie.",
+  "raw": {
+   "corrected": "Je n'aime pas attendre le bus sous la pluie.",
+   "mistakes": [
+    {
+     "span": "le",
+     "type": "gender",
+     "correction": "la",
+     "explanation": "The article 'bus' is masculine, so the feminine article 'la' is required.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "bus",
+       "value": "masculin",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o22",
+  "input": "Mes voisins organisent une fête samedi prochain.",
+  "raw": {
+   "corrected": "Mes voisins organisent une fête samedi prochain.",
+   "mistakes": [
+    {
+     "span": "une",
+     "type": "gender",
+     "correction": "un",
+     "explanation": "The noun 'voisins' is masculine, so the article should be 'un'.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "voisins",
+       "value": "masculin",
+       "tense": "",
+       "person": 3
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o23",
+  "input": "Elle a réussi son examen de conduite du premier coup.",
+  "raw": {
+   "corrected": "Elle a réussi son examen de conduite du premier coup.",
+   "mistakes": [
+    {
+     "span": "son",
+     "type": "gender",
+     "correction": "sa",
+     "explanation": "The possessive adjective 'réussi' must agree in gender with the noun it modifies, 'examen'.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "examen",
+       "value": "féminin",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o24",
+  "input": "Nous avons visité une exposition de photos.",
+  "raw": {
+   "corrected": "Nous avons visité une exposition de photographies.",
+   "mistakes": [
+    {
+     "span": "photos",
+     "type": "agreement",
+     "correction": "photographies",
+     "explanation": "The noun 'exposition' is feminine, so the past participle 'photographie' must agree in gender and number.",
+     "facts": [
+      {
+       "kind": "agreement",
+       "word": "exposition",
+       "value": "féminin",
+       "tense": "present",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o25",
+  "input": "Le directeur a annulé la réunion de lundi.",
+  "raw": {
+   "corrected": "Le directeur a annulé la réunion de lundi.",
+   "mistakes": [
+    {
+     "span": "de lundi",
+     "type": "other",
+     "correction": "de lundi.",
+     "explanation": "The preposition 'de' is not needed after the verb 'annuler' when followed by a date.",
+     "facts": [
+      {
+       "kind": "auxiliary",
+       "word": "a",
+       "value": "avoir",
+       "tense": "passé composé",
+       "person": 3
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o26",
+  "input": "Tu as regardé la série dont je t'ai parlé ?",
+  "raw": {
+   "corrected": "Tu as regardé la série dont je t'ai parlé ?",
+   "mistakes": [
+    {
+     "span": "dont",
+     "type": "other",
+     "correction": "de",
+     "explanation": "The preposition 'de' is needed to correctly express possession in this context.",
+     "facts": [
+      {
+       "kind": "auxiliary",
+       "word": "dont",
+       "value": "avoir",
+       "tense": "présent",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o27",
+  "input": "J'écoute des podcasts dans la voiture.",
+  "raw": {
+   "corrected": "J'écoute des podcasts dans ma voiture.",
+   "mistakes": [
+    {
+     "span": "la",
+     "type": "gender",
+     "correction": "ma",
+     "explanation": "The possessive adjective *ma* agrees in gender with *voiture*, which is feminine.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "voiture",
+       "value": "féminin",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o28",
+  "input": "Les élèves jouent dans la cour pendant la récréation.",
+  "raw": {
+   "corrected": "Les élèves jouent dans la cour pendant la récréation.",
+   "mistakes": []
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o29",
+  "input": "Mon ordinateur est tombé en panne hier.",
+  "raw": {
+   "corrected": "Mon ordinateur est tombé en panne hier.",
+   "mistakes": [
+    {
+     "span": "est",
+     "type": "auxiliary",
+     "correction": "a",
+     "explanation": "The verb 'être' is the correct auxiliary for the passé composé of 'tomber'.",
+     "facts": [
+      {
+       "kind": "auxiliary",
+       "word": "être",
+       "value": "être",
+       "tense": "passé composé",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o30",
+  "input": "Elle prend toujours un thé vert le matin.",
+  "raw": {
+   "corrected": "Elle prend toujours du thé vert le matin.",
+   "mistakes": [
+    {
+     "span": "un",
+     "type": "gender",
+     "correction": "du",
+     "explanation": "The article 'thé' is feminine singular, so we need to use 'du' instead of 'un'.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "thé",
+       "value": "féminin",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o31",
+  "input": "Nous nous sommes retrouvés devant la gare.",
+  "raw": {
+   "corrected": "Nous nous sommes retrouvés devant la gare.",
+   "mistakes": [
+    {
+     "span": "nous",
+     "type": "agreement",
+     "correction": "Nous nous sommes retrouvés devant la gare.",
+     "explanation": "The reflexive verb 'se retrouver' is always used with the auxiliary verb 'être'. The past participle 'retrouvé' agrees in gender with 'nous'.",
+     "facts": [
+      {
+       "kind": "agreement",
+       "word": "nous",
+       "value": "masculin",
+       "tense": "past participle",
+       "person": 4
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o32",
+  "input": "J'ai oublié d'envoyer le dossier à ma collègue.",
+  "raw": {
+   "corrected": "J'ai oublié d'envoyer le dossier à ma collègue.",
+   "mistakes": [
+    {
+     "span": "ma",
+     "type": "agreement",
+     "correction": "mon",
+     "explanation": "Possessives agree in gender with the noun they modify.",
+     "facts": [
+      {
+       "kind": "agreement",
+       "word": "collègue",
+       "value": "féminin",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    },
+    {
+     "span": "le",
+     "type": "gender",
+     "correction": "la",
+     "explanation": "Articles agree in gender with the noun they modify.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "dossier",
+       "value": "masculin",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o33",
+  "input": "Ce restaurant sert de très bons plats végétariens.",
+  "raw": {
+   "corrected": "Ce restaurant sert de très bons plats végétariens.",
+   "mistakes": []
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o34",
+  "input": "Ils ont loué des vélos pour la journée.",
+  "raw": {
+   "corrected": "Ils ont loué des vélos pour la journée.",
+   "mistakes": []
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o35",
+  "input": "La pharmacie se trouve en face de la poste.",
+  "raw": {
+   "corrected": "La pharmacie se trouve en face de la poste.",
+   "mistakes": []
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o36",
+  "input": "Je suis arrivée en retard à cause des travaux.",
+  "raw": {
+   "corrected": "Je suis arrivée en retard à cause des travaux.",
+   "mistakes": [
+    {
+     "span": "arrivée",
+     "type": "agreement",
+     "correction": "arrivée",
+     "explanation": "The past participle 'arrivée' agrees with the subject 'je'. ",
+     "facts": [
+      {
+       "kind": "agreement",
+       "word": "arrivée",
+       "value": "Agreement between subject ('je') and past participle ('arrivée'). The past participle agrees in gender and number with the subject when used with 'être'.",
+       "tense": "passé composé",
+       "person": 1
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o37",
+  "input": "Nous allons au cinéma ce soir.",
+  "raw": {
+   "corrected": "Nous allons au cinéma ce soir.",
+   "mistakes": [
+    {
+     "span": "aller",
+     "type": "conjugation",
+     "correction": "aller",
+     "explanation": "The verb 'aller' is conjugated in the present tense, 1st person singular, using 'être'.",
+     "facts": [
+      {
+       "kind": "auxiliary",
+       "word": "avoir",
+       "value": "avoir",
+       "tense": "present",
+       "person": 0
+      },
+      {
+       "kind": "form",
+       "word": "aller",
+       "value": "aller",
+       "tense": "present",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o38",
+  "input": "Mon patron m'a proposé une augmentation.",
+  "raw": {
+   "corrected": "Mon patron m'a proposé une augmentation.",
+   "mistakes": [
+    {
+     "span": "une",
+     "type": "gender",
+     "correction": "une",
+     "explanation": "Augmentation is a feminine noun, so it needs the feminine article.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "augmentation",
+       "value": "féminin",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o39",
+  "input": "Elle range ses livres sur l'étagère.",
+  "raw": {
+   "corrected": "Elle range ses livres sur l'étagère.",
+   "mistakes": []
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o40",
+  "input": "Le cours de chimie commence à neuf heures et demie.",
+  "raw": {
+   "corrected": "Le cours de chimie commence à neuf heures et demie.",
+   "mistakes": []
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o41",
+  "input": "Tu pourrais fermer la fenêtre, s'il te plaît ?",
+  "raw": {
+   "corrected": "Tu pourrais fermer la fenêtre, s'il te plaît ?",
+   "mistakes": [
+    {
+     "span": "s'il te plaît",
+     "type": "other",
+     "correction": "s'il te plaît",
+     "explanation": "The phrase 's'il te plaît' is already correct and doesn't need correction.",
+     "facts": [
+      {
+       "kind": "auxiliary",
+       "word": "s'il",
+       "value": "none",
+       "tense": "-",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o42",
+  "input": "J'ai payé mes courses avec ma carte.",
+  "raw": {
+   "corrected": "J'ai payé mes courses avec ma carte.",
+   "mistakes": [
+    {
+     "span": "ma",
+     "type": "agreement",
+     "correction": "ma",
+     "explanation": "Possessive adjectives must agree in gender and number with the noun they modify.",
+     "facts": [
+      {
+       "kind": "agreement",
+       "word": "carte",
+       "value": "féminin",
+       "tense": "-",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o43",
+  "input": "Les magasins sont bondés avant les fêtes.",
+  "raw": {
+   "corrected": "Les magasins sont bondés avant les fêtes.",
+   "mistakes": []
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o44",
+  "input": "Il a passé l'après-midi à réviser ses notes.",
+  "raw": {
+   "corrected": "Il a passé l'après-midi à réviser ses notes.",
+   "mistakes": [
+    {
+     "span": "ses",
+     "type": "agreement",
+     "correction": "ses",
+     "explanation": "The possessive pronoun 'ses' agrees in gender with the noun 'notes'.",
+     "facts": [
+      {
+       "kind": "agreement",
+       "word": "notes",
+       "value": "féminin",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o45",
+  "input": "Nous prenons le petit-déjeuner sur la terrasse.",
+  "raw": {
+   "corrected": "Nous prenons le petit-déjeuner sur la terrasse.",
+   "mistakes": []
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o46",
+  "input": "Elle porte une robe bleue ce soir.",
+  "raw": {
+   "corrected": "Elle porte une robe bleue ce soir.",
+   "mistakes": [
+    {
+     "span": "une",
+     "type": "gender",
+     "correction": "une",
+     "explanation": "The noun 'robe' is feminine, so it requires the feminine article 'une'.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "robe",
+       "value": "féminin",
+       "tense": "-",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o47",
+  "input": "Je vais à la salle de sport trois fois par semaine.",
+  "raw": {
+   "corrected": "Je vais à la salle de sport trois fois par semaine.",
+   "mistakes": [
+    {
+     "span": "à la",
+     "type": "other",
+     "correction": "à la salle",
+     "explanation": "The preposition 'à' agrees in gender with the noun it modifies, 'salle'.",
+     "facts": [
+      {
+       "kind": "agreement",
+       "word": "salle",
+       "value": "féminin",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o48",
+  "input": "Le livreur a laissé le colis devant la porte.",
+  "raw": {
+   "corrected": "Le livreur a laissé le colis devant la porte.",
+   "mistakes": []
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o49",
+  "input": "Mes amis m'ont offert un livre pour mon anniversaire.",
+  "raw": {
+   "corrected": "Mes amis m'ont offert un livre pour mon anniversaire.",
+   "mistakes": [
+    {
+     "span": "un",
+     "type": "gender",
+     "correction": "une",
+     "explanation": "The noun 'livre' is feminine, so the article must be 'une'.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "livre",
+       "value": "féminin",
+       "tense": "-",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o50",
+  "input": "On attend la réponse de l'entreprise depuis une semaine.",
+  "raw": {
+   "corrected": "On attend la réponse de l'entreprise depuis une semaine.",
+   "mistakes": [
+    {
+     "span": "l'entreprise",
+     "type": "gender",
+     "correction": "l'entreprise",
+     "explanation": "The noun 'entreprise' is feminine, so it needs the feminine article 'l'.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "entreprise",
+       "value": "féminin",
+       "tense": "-",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o51",
+  "input": "Il pleuvait quand nous sommes sortis du bureau.",
+  "raw": {
+   "corrected": "Il pleuvait quand nous sommes sortis du bureau.",
+   "mistakes": [
+    {
+     "span": "sortis",
+     "type": "agreement",
+     "correction": "sortis",
+     "explanation": "The past participle 'sorti' must agree in gender and number with the subject 'nous'.",
+     "facts": [
+      {
+       "kind": "agreement",
+       "word": "sortis",
+       "value": "nous",
+       "tense": "imparfait",
+       "person": 4
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o52",
+  "input": "J'ai rencontré une amie de Paul à la soirée.",
+  "raw": {
+   "corrected": "J'ai rencontrée une amie de Paul à la soirée.",
+   "mistakes": [
+    {
+     "span": "rencontré",
+     "type": "agreement",
+     "correction": "rencontrée",
+     "explanation": "The past participle must agree in gender with the subject.",
+     "facts": [
+      {
+       "kind": "agreement",
+       "word": "amie",
+       "value": "féminin",
+       "tense": "passé composé",
+       "person": 0
+      }
+     ]
+    },
+    {
+     "span": "rencontrée",
+     "type": "auxiliary",
+     "correction": "rencontrée",
+     "explanation": "To use 'avoir' as auxiliary verb with 'rencontrer', the past participle must agree with the subject.",
+     "facts": [
+      {
+       "kind": "auxiliary",
+       "word": "avoir",
+       "value": "avoir",
+       "tense": "passé composé",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o53",
+  "input": "Le musée est gratuit le premier dimanche du mois.",
+  "raw": {
+   "corrected": "Le musée est gratuit le premier dimanche du mois.",
+   "mistakes": []
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o54",
+  "input": "Elle a préparé une salade pour le pique-nique.",
+  "raw": {
+   "corrected": "Elle a préparé une salade pour le pique-nique.",
+   "mistakes": [
+    {
+     "span": "une",
+     "type": "gender",
+     "correction": "une",
+     "explanation": "The article 'une' is feminine singular to agree with 'salade'.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "salade",
+       "value": "féminin",
+       "tense": "-",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o55",
+  "input": "Nous avons raté le dernier métro.",
+  "raw": {
+   "corrected": "Nous avons raté le dernier métro.",
+   "mistakes": [
+    {
+     "span": "avons",
+     "type": "auxiliary",
+     "correction": "avons",
+     "explanation": "The auxiliary verb 'avoir' is correctly used in the passé composé.",
+     "facts": [
+      {
+       "kind": "auxiliary",
+       "word": "avoir",
+       "value": "avoir",
+       "tense": "passé composé",
+       "person": 0
+      }
+     ]
+    },
+    {
+     "span": "raté",
+     "type": "agreement",
+     "correction": "raté",
+     "explanation": "The past participle 'raté' agrees with the subject 'nous'.",
+     "facts": [
+      {
+       "kind": "agreement",
+       "word": "nous",
+       "value": "nous",
+       "tense": "passé composé",
+       "person": 4
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o56",
+  "input": "Ton téléphone sonne depuis cinq minutes.",
+  "raw": {
+   "corrected": "Ton téléphone sonne depuis cinq minutes.",
+   "mistakes": [
+    {
+     "span": "depuis",
+     "type": "other",
+     "correction": "depuis",
+     "explanation": "The phrase 'depuis' is already correct and doesn't need correction.",
+     "facts": [
+      {
+       "kind": "auxiliary",
+       "word": "depuis",
+       "value": "avoir",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    },
+    {
+     "span": "cinq minutes",
+     "type": "agreement",
+     "correction": "cinq minutes",
+     "explanation": "The noun 'minutes' is feminine, and the preposition 'depuis' requires that the following word agrees in gender.",
+     "facts": [
+      {
+       "kind": "agreement",
+       "word": "minutes",
+       "value": "féminin",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o57",
+  "input": "Je préfère travailler à la maison le vendredi.",
+  "raw": {
+   "corrected": "Je préfère travailler à la maison le vendredi.",
+   "mistakes": [
+    {
+     "span": "à la",
+     "type": "agreement",
+     "correction": "à",
+     "explanation": "The preposition 'à' agrees in gender with the noun it modifies when referring to a place.",
+     "facts": [
+      {
+       "kind": "agreement",
+       "word": "maison",
+       "value": "féminin",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o58",
+  "input": "Les étudiants attendent les résultats avec impatience.",
+  "raw": {
+   "corrected": "Les étudiants attendent avec impatience les résultats.",
+   "mistakes": [
+    {
+     "span": "les résultats",
+     "type": "agreement",
+     "correction": "avec impatience",
+     "explanation": "The verb 'attendre' is intransitive and doesn't take a direct object. 'Avec impatience' is the correct phrasing.",
+     "facts": [
+      {
+       "kind": "agreement",
+       "word": "résultats",
+       "value": "féminin",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o59",
+  "input": "Il s'est trompé de salle ce matin.",
+  "raw": {
+   "corrected": "Il s'est trompé de salle ce matin.",
+   "mistakes": []
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o60",
+  "input": "On a fait une promenade le long du canal.",
+  "raw": {
+   "corrected": "On a fait une promenade le long du canal.",
+   "mistakes": [
+    {
+     "span": "a",
+     "type": "auxiliary",
+     "correction": "une",
+     "explanation": "The article 'une' should precede 'promenade' because it is feminine and singular.",
+     "facts": [
+      {
+       "kind": "auxiliary",
+       "word": "avoir",
+       "value": "avoir",
+       "tense": "passé composé",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o61",
+  "input": "La boulangerie du coin vend un excellent pain.",
+  "raw": {
+   "corrected": "La boulangerie du coin vend un excellent pain.",
+   "mistakes": [
+    {
+     "span": "vend",
+     "type": "conjugation",
+     "correction": "vend",
+     "explanation": "The verb 'vendre' needs to be conjugated in the present tense with 'avoir' as auxiliary.",
+     "facts": [
+      {
+       "kind": "auxiliary",
+       "word": "avoir",
+       "value": "avoir",
+       "tense": "present",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o62",
+  "input": "J'ai réservé une table pour quatre personnes.",
+  "raw": {
+   "corrected": "J'ai réservé une table pour quatre personnes.",
+   "mistakes": [
+    {
+     "span": "quatre personnes",
+     "type": "agreement",
+     "correction": "quatre personnes",
+     "explanation": "The noun 'table' is singular, so the noun 'personnes' must be plural to be grammatically correct.",
+     "facts": [
+      {
+       "kind": "agreement",
+       "word": "personnes",
+       "value": "plural, agreeing with 'table",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    },
+    {
+     "span": "quatre",
+     "type": "agreement",
+     "correction": "quatre personnes",
+     "explanation": "The word 'quatre' must agree in number with the plural noun 'personnes'.",
+     "facts": [
+      {
+       "kind": "agreement",
+       "word": "quatre",
+       "value": "must agree with the noun 'personnes', which is plural",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o63",
+  "input": "Elles sont parties en vacances sans leur téléphone.",
+  "raw": {
+   "corrected": "Elles sont parties en vacances sans leurs téléphones.",
+   "mistakes": [
+    {
+     "span": "leur téléphone",
+     "type": "gender",
+     "correction": "leurs téléphones",
+     "explanation": "The possessive pronoun must agree in gender and number with the noun it modifies (téléphone is masculine plural, so it should be plural possessive pronoun, 'leurs'.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "téléphone",
+       "value": "féminin",
+       "tense": "-",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o64",
+  "input": "Le concert a été annulé à cause de la tempête.",
+  "raw": {
+   "corrected": "Le concert a été annulé à cause de la tempête.",
+   "mistakes": [
+    {
+     "span": "a été annulé",
+     "type": "auxiliary",
+     "correction": "a été annulé",
+     "explanation": "The verb 'annuler' uses 'avoir' as an auxiliary in the passé composé.",
+     "facts": [
+      {
+       "kind": "auxiliary",
+       "word": "avoir",
+       "value": "avoir",
+       "tense": "passé composé",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o65",
+  "input": "Je cherche un cadeau pour mon collègue.",
+  "raw": {
+   "corrected": "Je cherche un cadeau pour mon collègue.",
+   "mistakes": [
+    {
+     "span": "un",
+     "type": "gender",
+     "correction": "une",
+     "explanation": "The noun 'collègue' is masculine, so the article must be 'un'. However, the possessive adjective 'mon' agrees with the feminine noun 'collègue'.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "collègue",
+       "value": "masculin",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o66",
+  "input": "Nous devons rendre le projet avant jeudi.",
+  "raw": {
+   "corrected": "Nous devons rendre le projet avant jeudi.",
+   "mistakes": [
+    {
+     "span": "avant jeudi",
+     "type": "other",
+     "correction": "avant le jeudi",
+     "explanation": "Adverbs of time are typically followed by 'le' when referring to a specific day.",
+     "facts": [
+      {
+       "kind": "form",
+       "word": "jeudi",
+       "value": "jeudi",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    },
+    {
+     "span": "le projet",
+     "type": "gender",
+     "correction": "le projet",
+     "explanation": "The noun 'projet' is masculine, so we need to use 'le'.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "projet",
+       "value": "masculin",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o67",
+  "input": "Elle a appris l'espagnol pendant son échange.",
+  "raw": {
+   "corrected": "Elle a appris l'espagnol pendant son échange universitaire.",
+   "mistakes": [
+    {
+     "span": "échange",
+     "type": "other",
+     "correction": "universitaire",
+     "explanation": "Adding 'universitaire' clarifies the type of exchange, making sentence more precise.",
+     "facts": [
+      {
+       "kind": "form",
+       "word": "échange",
+       "value": "universitaire",
+       "tense": "",
+       "person": 0
+      },
+      {
+       "kind": "auxiliary",
+       "word": "a",
+       "value": "avoir",
+       "tense": "passé composé",
+       "person": 0
+      }
+     ]
+    },
+    {
+     "span": "son échange",
+     "type": "other",
+     "correction": "son échange universitaire",
+     "explanation": "Adding 'universitaire' clarifies the type of exchange, making sentence more precise.",
+     "facts": [
+      {
+       "kind": "form",
+       "word": "son",
+       "value": "universitaire",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o68",
+  "input": "Le bus était plein, alors j'ai marché.",
+  "raw": {
+   "corrected": "Le bus était plein, alors j'ai marché.",
+   "mistakes": []
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o69",
+  "input": "Tu as pensé à acheter du lait ?",
+  "raw": {
+   "corrected": "Tu as pensé à acheter du lait ?",
+   "mistakes": [
+    {
+     "span": "à",
+     "type": "other",
+     "correction": "à",
+     "explanation": "The preposition 'à' is correctly used with 'avoir' in the passé composé.",
+     "facts": [
+      {
+       "kind": "auxiliary",
+       "word": "à",
+       "value": "avoir",
+       "tense": "present",
+       "person": 0
+      }
+     ]
+    },
+    {
+     "span": "du",
+     "type": "agreement",
+     "correction": "dé",
+     "explanation": "The partitive article 'du' must be changed to 'dé' before a masculine singular noun.",
+     "facts": [
+      {
+       "kind": "agreement",
+       "word": "lait",
+       "value": "masculin",
+       "tense": "present",
+       "person": 0
+      }
+     ]
+    },
+    {
+     "span": "lait",
+     "type": "gender",
+     "correction": "dé",
+     "explanation": "The article must agree in gender with the noun it modifies.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "lait",
+       "value": "masculin",
+       "tense": "present",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o70",
+  "input": "Mon équipe a gagné le tournoi de basket.",
+  "raw": {
+   "corrected": "Mon équipe a remporté le tournoi de basket",
+   "mistakes": [
+    {
+     "span": "gagné",
+     "type": "conjugation",
+     "correction": "remporté",
+     "explanation": "The verb 'gagner' (to win) uses 'avoir' as the auxiliary in the passé composé, and the past participle is 'remporté'.",
+     "facts": [
+      {
+       "kind": "auxiliary",
+       "word": "avoir",
+       "value": "avoir",
+       "tense": "passé composé",
+       "person": 0
+      },
+      {
+       "kind": "form",
+       "word": "gagné",
+       "value": "remporté",
+       "tense": "passé composé",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o71",
+  "input": "J'ai enfin trouvé un stage pour l'été.",
+  "raw": {
+   "corrected": "J'ai enfin trouvé un stage pour l'été.",
+   "mistakes": [
+    {
+     "span": "un",
+     "type": "gender",
+     "correction": "une",
+     "explanation": "The noun 'stage' is feminine, so it requires the feminine article 'une'.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "stage",
+       "value": "féminin",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o72",
+  "input": "Ils discutent du match pendant la pause café.",
+  "raw": {
+   "corrected": "Ils discutent du match pendant la pause café.",
+   "mistakes": []
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o73",
+  "input": "Le vendeur m'a conseillé un modèle moins cher.",
+  "raw": {
+   "corrected": "Le vendeur m'a conseillé un modèle moins cher.",
+   "mistakes": [
+    {
+     "span": "moins cher",
+     "type": "agreement",
+     "correction": "moins cher",
+     "explanation": "The adjective 'cher' must agree in gender with the noun it modifies ('modèle'). Since 'modèle' is feminine, the adjective must also be feminine.",
+     "facts": [
+      {
+       "kind": "agreement",
+       "word": "modèle",
+       "value": "féminin",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o74",
+  "input": "Nous irons à la piscine s'il fait beau.",
+  "raw": {
+   "corrected": "Nous irons à la piscine s'il fait beau.",
+   "mistakes": [
+    {
+     "span": "irons",
+     "type": "conjugation",
+     "correction": "allons",
+     "explanation": "The verb ",
+     "facts": [
+      {
+       "kind": "auxiliary",
+       "word": "aller",
+       "value": "être",
+       "tense": "futur",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o75",
+  "input": "Elle a mis son manteau parce qu'il faisait froid.",
+  "raw": {
+   "corrected": "Elle a mis son manteau parce qu'il faisait froid.",
+   "mistakes": [
+    {
+     "span": "il",
+     "type": "gender",
+     "correction": "elle",
+     "explanation": "The pronoun 'il' should be 'elle' because it refers to 'froid' which is feminine.",
+     "facts": [
+      {
+       "kind": "gender",
+       "word": "il",
+       "value": "féminin",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o76",
+  "input": "Je n'ai rien compris au cours de statistiques.",
+  "raw": {
+   "corrected": "Je n'ai rien compris au cours de statistiques.",
+   "mistakes": [
+    {
+     "span": "au",
+     "type": "other",
+     "correction": "à",
+     "explanation": "The preposition 'à' is required after 'comprendre' when expressing the subject of a clause.",
+     "facts": [
+      {
+       "kind": "auxiliary",
+       "word": "au",
+       "value": "à",
+       "tense": "",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o77",
+  "input": "Le café ouvre à six heures en semaine.",
+  "raw": {
+   "corrected": "Le café ouvre à six heures chaque jour.",
+   "mistakes": [
+    {
+     "span": "en semaine",
+     "type": "other",
+     "correction": "chaque jour",
+     "explanation": "'Chaque jour' is more natural than 'en semaine' when referring to every day of the week.",
+     "facts": [
+      {
+       "kind": "form",
+       "word": "semaine",
+       "value": "chaque jour",
+       "tense": "-",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o78",
+  "input": "Nous nous sommes bien amusés au karaoké.",
+  "raw": {
+   "corrected": "Nous nous sommes bien amusés au karaoké.",
+   "mistakes": [
+    {
+     "span": "Nous",
+     "type": "auxiliary",
+     "correction": "Nous",
+     "explanation": "The auxiliary verb 'être' is correctly used in the passé composé with 'nous'.",
+     "facts": [
+      {
+       "kind": "auxiliary",
+       "word": "être",
+       "value": "être",
+       "tense": "passé composé",
+       "person": 4
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o79",
+  "input": "J'ai laissé un message à la secrétaire.",
+  "raw": {
+   "corrected": "J'ai laissé un message à la secrétaire.",
+   "mistakes": [
+    {
+     "span": "à",
+     "type": "other",
+     "correction": "à",
+     "explanation": "The preposition 'à' is correct in this context.",
+     "facts": [
+      {
+       "kind": "auxiliary",
+       "word": "avoir",
+       "value": "à",
+       "tense": "passé composé",
+       "person": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "source": "chrome-2026-11-26",
+  "id": "heldout:o80",
+  "input": "Les soldes commencent la semaine prochaine.",
+  "raw": {
+   "corrected": "Les soldes commencent la semaine prochaine.",
+   "mistakes": [
+    {
+     "span": "commencent",
+     "type": "conjugation",
+     "correction": "commencent",
+     "explanation": "The verb 'commencer' (to begin) needs to agree with the plural subject 'les soldes' (the sales).",
+     "facts": [
+      {
+       "kind": "form",
+       "word": "commencer",
+       "value": "commencent",
+       "tense": "présent",
+       "person": 3
+      }
+     ]
+    }
+   ]
+  }
+ }
+]
