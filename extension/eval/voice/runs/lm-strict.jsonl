@@ -1,0 +1,160 @@
+{"option":"lm-strict","clip":"clean-thomas-s01","sentence":"s01","voice":"Thomas","condition":"clean","heard":"Je vais au cinéma avec mes amis ce soir.","ms":578}
+{"option":"lm-strict","clip":"clean-thomas-s02","sentence":"s02","voice":"Thomas","condition":"clean","heard":"On se retrouve devant le café à huit heures ?","ms":584}
+{"option":"lm-strict","clip":"clean-thomas-s03","sentence":"s03","voice":"Thomas","condition":"clean","heard":"J'ai oublié mon cahier de maths à la maison.","ms":628}
+{"option":"lm-strict","clip":"clean-thomas-s04","sentence":"s04","voice":"Thomas","condition":"clean","heard":"Le professeur nous a donné beaucoup de devoirs pour lundi.","ms":592}
+{"option":"lm-strict","clip":"clean-thomas-s05","sentence":"s05","voice":"Thomas","condition":"clean","heard":"Je cherche un pull bleu en taille moyenne.","ms":534}
+{"option":"lm-strict","clip":"clean-thomas-s06","sentence":"s06","voice":"Thomas","condition":"clean","heard":"Combien coûte ce sac, s'il vous plaît ?","ms":593}
+{"option":"lm-strict","clip":"clean-thomas-s07","sentence":"s07","voice":"Thomas","condition":"clean","heard":"Mariée union commence à 9h30.","ms":568}
+{"option":"lm-strict","clip":"clean-thomas-s08","sentence":"s08","voice":"Thomas","condition":"clean","heard":"Mon collègue m'a aidé à finir le rapport hier.","ms":633}
+{"option":"lm-strict","clip":"clean-thomas-s09","sentence":"s09","voice":"Thomas","condition":"clean","heard":"Tu veux manger une pizza après le match ?","ms":534}
+{"option":"lm-strict","clip":"clean-thomas-s10","sentence":"s10","voice":"Thomas","condition":"clean","heard":"Nous avons acheté du pain et du fromage au marché.","ms":588}
+{"option":"lm-strict","clip":"clean-thomas-s11","sentence":"s11","voice":"Thomas","condition":"clean","heard":"Elle travaille dans un magasin de vêtements le samedi.","ms":591}
+{"option":"lm-strict","clip":"clean-thomas-s12","sentence":"s12","voice":"Thomas","condition":"clean","heard":"Je suis allé à la bibliothéque pour réviser mon examen.","ms":660}
+{"option":"lm-strict","clip":"clean-thomas-s13","sentence":"s13","voice":"Thomas","condition":"clean","heard":"Tu as vu le nouveau film dont tout le monde parle ?","ms":643}
+{"option":"lm-strict","clip":"clean-thomas-s14","sentence":"s14","voice":"Thomas","condition":"clean","heard":"Le bus était en retard, alors je suis arrivé au bureau à 10h.","ms":766}
+{"option":"lm-strict","clip":"clean-thomas-s15","sentence":"s15","voice":"Thomas","condition":"clean","heard":"Merci, à demain.","ms":464}
+{"option":"lm-strict","clip":"clean-thomas-s16","sentence":"s16","voice":"Thomas","condition":"clean","heard":"Mes amis et moi avons regardé la match à la télévision.","ms":636}
+{"option":"lm-strict","clip":"clean-thomas-s17","sentence":"s17","voice":"Thomas","condition":"clean","heard":"J'ai allé au restaurant samedi avec ma copine.","ms":593}
+{"option":"lm-strict","clip":"clean-thomas-s18","sentence":"s18","voice":"Thomas","condition":"clean","heard":"Je veux acheter un robe pour la fête.","ms":538}
+{"option":"lm-strict","clip":"clean-thomas-s19","sentence":"s19","voice":"Thomas","condition":"clean","heard":"Nous allons à la plage de demain si il fait beau.","ms":612}
+{"option":"lm-strict","clip":"clean-thomas-s20","sentence":"s20","voice":"Thomas","condition":"clean","heard":"Il faut que je vaille au bureau tôt demain.","ms":638}
+{"option":"lm-strict","clip":"clean-jacques-s01","sentence":"s01","voice":"Jacques","condition":"clean","heard":"Je vais au cinéma avec mes amis soir.","ms":609}
+{"option":"lm-strict","clip":"clean-jacques-s02","sentence":"s02","voice":"Jacques","condition":"clean","heard":"On se retrouve devant le café à 1h","ms":660}
+{"option":"lm-strict","clip":"clean-jacques-s03","sentence":"s03","voice":"Jacques","condition":"clean","heard":"J'ai oublié mon clé devant la maison.","ms":637}
+{"option":"lm-strict","clip":"clean-jacques-s04","sentence":"s04","voice":"Jacques","condition":"clean","heard":"Le professeur nous a donné beaucoup de devoirs, quoi.","ms":684}
+{"option":"lm-strict","clip":"clean-jacques-s05","sentence":"s05","voice":"Jacques","condition":"clean","heard":"Je cherche un pull bleu en taille moyenne.","ms":609}
+{"option":"lm-strict","clip":"clean-jacques-s06","sentence":"s06","voice":"Jacques","condition":"clean","heard":"Pouvez-vous euh, ce sac, s'il vous plaît.","ms":746}
+{"option":"lm-strict","clip":"clean-jacques-s07","sentence":"s07","voice":"Jacques","condition":"clean","heard":"Voilà une nouvelle commande d'heure et d'amis.","ms":698}
+{"option":"lm-strict","clip":"clean-jacques-s08","sentence":"s08","voice":"Jacques","condition":"clean","heard":"Mon collègue va aider à filmer la poire.","ms":726}
+{"option":"lm-strict","clip":"clean-jacques-s09","sentence":"s09","voice":"Jacques","condition":"clean","heard":"C'est Madame pizza après le match.","ms":611}
+{"option":"lm-strict","clip":"clean-jacques-s10","sentence":"s10","voice":"Jacques","condition":"clean","heard":"Nous avons acheté du pain et de fromage au marché.","ms":663}
+{"option":"lm-strict","clip":"clean-jacques-s11","sentence":"s11","voice":"Jacques","condition":"clean","heard":"Elle travaille dans la boutique de vêtements le samedi.","ms":731}
+{"option":"lm-strict","clip":"clean-jacques-s12","sentence":"s12","voice":"Jacques","condition":"clean","heard":"Je suis allé à la bibliothèque pour réviser mon examen.","ms":786}
+{"option":"lm-strict","clip":"clean-jacques-s13","sentence":"s13","voice":"Jacques","condition":"clean","heard":"Tu as vu le nouveau film de Tom Cruise ?","ms":639}
+{"option":"lm-strict","clip":"clean-jacques-s14","sentence":"s14","voice":"Jacques","condition":"clean","heard":"Le bus était en retard, alors je suis arrivé au bureau à 10h.","ms":834}
+{"option":"lm-strict","clip":"clean-jacques-s15","sentence":"s15","voice":"Jacques","condition":"clean","heard":"Bien, à demain.","ms":585}
+{"option":"lm-strict","clip":"clean-jacques-s16","sentence":"s16","voice":"Jacques","condition":"clean","heard":"Beau soir, on va regarder la match à la télévision.","ms":850}
+{"option":"lm-strict","clip":"clean-jacques-s17","sentence":"s17","voice":"Jacques","condition":"clean","heard":"Je l'ai eu restaurant samedi avec ma copine.","ms":854}
+{"option":"lm-strict","clip":"clean-jacques-s18","sentence":"s18","voice":"Jacques","condition":"clean","heard":"Je vous assure encore la fête.","ms":559}
+{"option":"lm-strict","clip":"clean-jacques-s19","sentence":"s19","voice":"Jacques","condition":"clean","heard":"Nous allons à la place de la mairie, c'est beau.","ms":658}
+{"option":"lm-strict","clip":"clean-jacques-s20","sentence":"s20","voice":"Jacques","condition":"clean","heard":"L'info est disponible au téléphone.","ms":524}
+{"option":"lm-strict","clip":"clean-flo-s01","sentence":"s01","voice":"Flo (French (France))","condition":"clean","heard":"Je vais au cinéma avec mes amis soir.","ms":539}
+{"option":"lm-strict","clip":"clean-flo-s02","sentence":"s02","voice":"Flo (French (France))","condition":"clean","heard":"Nous retrouvons devant le café à l'heure.","ms":596}
+{"option":"lm-strict","clip":"clean-flo-s03","sentence":"s03","voice":"Flo (French (France))","condition":"clean","heard":"J'ai oublié où qu'il doit aller à la maison.","ms":621}
+{"option":"lm-strict","clip":"clean-flo-s04","sentence":"s04","voice":"Flo (French (France))","condition":"clean","heard":"Le professeur nous a donné beaucoup de devoirs pour la vie.","ms":607}
+{"option":"lm-strict","clip":"clean-flo-s05","sentence":"s05","voice":"Flo (French (France))","condition":"clean","heard":"Je cherche un pull bleu taille moyenne.","ms":507}
+{"option":"lm-strict","clip":"clean-flo-s06","sentence":"s06","voice":"Flo (French (France))","condition":"clean","heard":"Je voudrais ce sac, s'il vous plaît.","ms":573}
+{"option":"lm-strict","clip":"clean-flo-s07","sentence":"s07","voice":"Flo (French (France))","condition":"clean","heard":"Bonjour, vous comment ça va aujourd'hui ?","ms":695}
+{"option":"lm-strict","clip":"clean-flo-s08","sentence":"s08","voice":"Flo (French (France))","condition":"clean","heard":"Mon collègue a été à la réunion rapport hier.","ms":969}
+{"option":"lm-strict","clip":"clean-flo-s09","sentence":"s09","voice":"Flo (French (France))","condition":"clean","heard":"C'est vous voulez pizza après le match ?","ms":764}
+{"option":"lm-strict","clip":"clean-flo-s10","sentence":"s10","voice":"Flo (French (France))","condition":"clean","heard":"Nous avons acheté du pain et du fromage au marché.","ms":800}
+{"option":"lm-strict","clip":"clean-flo-s11","sentence":"s11","voice":"Flo (French (France))","condition":"clean","heard":"Elle va visiter un magasin de vêtements samedi.","ms":764}
+{"option":"lm-strict","clip":"clean-flo-s12","sentence":"s12","voice":"Flo (French (France))","condition":"clean","heard":"Je suis allé à la bibliothèque pour réviser mon examen.","ms":983}
+{"option":"lm-strict","clip":"clean-flo-s13","sentence":"s13","voice":"Flo (French (France))","condition":"clean","heard":"Tu as vu le nouveau film de Tom Cruise ?","ms":749}
+{"option":"lm-strict","clip":"clean-flo-s14","sentence":"s14","voice":"Flo (French (France))","condition":"clean","heard":"Le bruit était en retard, alors je suis arrivé au bureau à 10 heures.","ms":821}
+{"option":"lm-strict","clip":"clean-flo-s15","sentence":"s15","voice":"Flo (French (France))","condition":"clean","heard":"Merci, à demain.","ms":485}
+{"option":"lm-strict","clip":"clean-flo-s16","sentence":"s16","voice":"Flo (French (France))","condition":"clean","heard":"Nous allons regarder la match à la télévision.","ms":571}
+{"option":"lm-strict","clip":"clean-flo-s17","sentence":"s17","voice":"Flo (French (France))","condition":"clean","heard":"J'ai allé au restaurant samedi avec mes copines.","ms":597}
+{"option":"lm-strict","clip":"clean-flo-s18","sentence":"s18","voice":"Flo (French (France))","condition":"clean","heard":"Je vais acheter un rôti la fête.","ms":529}
+{"option":"lm-strict","clip":"clean-flo-s19","sentence":"s19","voice":"Flo (French (France))","condition":"clean","heard":"Nous allons à la plage demain, c'est un prébeau.","ms":618}
+{"option":"lm-strict","clip":"clean-flo-s20","sentence":"s20","voice":"Flo (French (France))","condition":"clean","heard":"Info que je vais vous donner aujourd'hui.","ms":540}
+{"option":"lm-strict","clip":"clean-amelie-s01","sentence":"s01","voice":"Amélie","condition":"clean","heard":"Je vais au cinéma avec mes amis ce soir.","ms":553}
+{"option":"lm-strict","clip":"clean-amelie-s02","sentence":"s02","voice":"Amélie","condition":"clean","heard":"On se retrouve devant le café à l'heure ?","ms":562}
+{"option":"lm-strict","clip":"clean-amelie-s03","sentence":"s03","voice":"Amélie","condition":"clean","heard":"J'ai oublié m'en caillé de ma à la maison.","ms":622}
+{"option":"lm-strict","clip":"clean-amelie-s04","sentence":"s04","voice":"Amélie","condition":"clean","heard":"Le professeur nous a donné beaucoup de devoirs pour lundi.","ms":580}
+{"option":"lm-strict","clip":"clean-amelie-s05","sentence":"s05","voice":"Amélie","condition":"clean","heard":"Je cherche un pull bleu en taille moyenne.","ms":520}
+{"option":"lm-strict","clip":"clean-amelie-s06","sentence":"s06","voice":"Amélie","condition":"clean","heard":"Combien coûte ce sac, s'il vous plaît ?","ms":568}
+{"option":"lm-strict","clip":"clean-amelie-s07","sentence":"s07","voice":"Amélie","condition":"clean","heard":"Marie, réunion commence à 9h30.","ms":556}
+{"option":"lm-strict","clip":"clean-amelie-s08","sentence":"s08","voice":"Amélie","condition":"clean","heard":"Mon collègue m'a aidé à finir le rapport hier.","ms":700}
+{"option":"lm-strict","clip":"clean-amelie-s09","sentence":"s09","voice":"Amélie","condition":"clean","heard":"Si vous manger une pizza après le match ?","ms":564}
+{"option":"lm-strict","clip":"clean-amelie-s10","sentence":"s10","voice":"Amélie","condition":"clean","heard":"Nous avons acheté du pain et du fromage au marché.","ms":606}
+{"option":"lm-strict","clip":"clean-amelie-s11","sentence":"s11","voice":"Amélie","condition":"clean","heard":"Elle travaille dans un magasin de vêtements le samedi.","ms":564}
+{"option":"lm-strict","clip":"clean-amelie-s12","sentence":"s12","voice":"Amélie","condition":"clean","heard":"Je suis allé à la bibliothèque pour réviser mon examen.","ms":604}
+{"option":"lm-strict","clip":"clean-amelie-s13","sentence":"s13","voice":"Amélie","condition":"clean","heard":"Tu as vu le nouveau film dont tout le monde parle ?","ms":573}
+{"option":"lm-strict","clip":"clean-amelie-s14","sentence":"s14","voice":"Amélie","condition":"clean","heard":"Le bus était en retard, alors je suis arrivé au bureau à 10h.","ms":678}
+{"option":"lm-strict","clip":"clean-amelie-s15","sentence":"s15","voice":"Amélie","condition":"clean","heard":"Merci, à demain.","ms":454}
+{"option":"lm-strict","clip":"clean-amelie-s16","sentence":"s16","voice":"Amélie","condition":"clean","heard":"Mes amis et moi avons regardé la match à la télévision.","ms":609}
+{"option":"lm-strict","clip":"clean-amelie-s17","sentence":"s17","voice":"Amélie","condition":"clean","heard":"J'ai allé au restaurant samedi avec ma copine.","ms":575}
+{"option":"lm-strict","clip":"clean-amelie-s18","sentence":"s18","voice":"Amélie","condition":"clean","heard":"Je veux acheter un robe pour la fête.","ms":519}
+{"option":"lm-strict","clip":"clean-amelie-s19","sentence":"s19","voice":"Amélie","condition":"clean","heard":"Nous allons à la plage demain si il fait beau.","ms":552}
+{"option":"lm-strict","clip":"clean-amelie-s20","sentence":"s20","voice":"Amélie","condition":"clean","heard":"Il faut que je vais au bureau de demain.","ms":541}
+{"option":"lm-strict","clip":"noise-eddy-s01","sentence":"s01","voice":"Eddy (French (France))","condition":"noise","heard":"Je vais au cinéma avec mes amis ce soir.","ms":548}
+{"option":"lm-strict","clip":"noise-eddy-s02","sentence":"s02","voice":"Eddy (French (France))","condition":"noise","heard":"On se retrouve demain à café à 1h.","ms":567}
+{"option":"lm-strict","clip":"noise-eddy-s03","sentence":"s03","voice":"Eddy (French (France))","condition":"noise","heard":"Je vous envoyais maintenant à la maison.","ms":525}
+{"option":"lm-strict","clip":"noise-eddy-s04","sentence":"s04","voice":"Eddy (French (France))","condition":"noise","heard":"Le professeur nous attendait beaucoup de devoirs pour l'année.","ms":626}
+{"option":"lm-strict","clip":"noise-eddy-s05","sentence":"s05","voice":"Eddy (French (France))","condition":"noise","heard":"Je cherche une bleu en taïwanais.","ms":567}
+{"option":"lm-strict","clip":"noise-eddy-s06","sentence":"s06","voice":"Eddy (French (France))","condition":"noise","heard":"On dirait courte sac, s'il vous plaît.","ms":604}
+{"option":"lm-strict","clip":"noise-eddy-s07","sentence":"s07","voice":"Eddy (French (France))","condition":"noise","heard":"Voilà les nouvelles, comment ça va, euh, dominique ?","ms":613}
+{"option":"lm-strict","clip":"noise-eddy-s08","sentence":"s08","voice":"Eddy (French (France))","condition":"noise","heard":"Mon collègue avait des idées prévues pour hier.","ms":619}
+{"option":"lm-strict","clip":"noise-eddy-s09","sentence":"s09","voice":"Eddy (French (France))","condition":"noise","heard":"C'est un meilleur pizza pour le match.","ms":570}
+{"option":"lm-strict","clip":"noise-eddy-s10","sentence":"s10","voice":"Eddy (French (France))","condition":"noise","heard":"Nous avons acheté du pain et du fromage au marché.","ms":633}
+{"option":"lm-strict","clip":"noise-eddy-s11","sentence":"s11","voice":"Eddy (French (France))","condition":"noise","heard":"Elle va aller dans un magasin de vêtements le samedi.","ms":591}
+{"option":"lm-strict","clip":"noise-eddy-s12","sentence":"s12","voice":"Eddy (French (France))","condition":"noise","heard":"Je suis allé à la bibliothèque pour réviser mon examen.","ms":613}
+{"option":"lm-strict","clip":"noise-eddy-s13","sentence":"s13","voice":"Eddy (French (France))","condition":"noise","heard":"Il y a eu le nouveau film de tout le monde, Paul ?","ms":614}
+{"option":"lm-strict","clip":"noise-eddy-s14","sentence":"s14","voice":"Eddy (French (France))","condition":"noise","heard":"Le bus était en retard, alors je suis arrivé au bureau à 10h.","ms":708}
+{"option":"lm-strict","clip":"noise-eddy-s15","sentence":"s15","voice":"Eddy (French (France))","condition":"noise","heard":"Merci à demain.","ms":445}
+{"option":"lm-strict","clip":"noise-eddy-s16","sentence":"s16","voice":"Eddy (French (France))","condition":"noise","heard":"Ben oui, moi, j'aurais regardé la match à la télé, mais...","ms":705}
+{"option":"lm-strict","clip":"noise-eddy-s17","sentence":"s17","voice":"Eddy (French (France))","condition":"noise","heard":"Je suis allé au restaurant samedi avec ma copine.","ms":589}
+{"option":"lm-strict","clip":"noise-eddy-s18","sentence":"s18","voice":"Eddy (French (France))","condition":"noise","heard":"Je vous assure encore la vérité.","ms":509}
+{"option":"lm-strict","clip":"noise-eddy-s19","sentence":"s19","voice":"Eddy (French (France))","condition":"noise","heard":"Nous allons à la place de Marseille, c'est un peu.","ms":625}
+{"option":"lm-strict","clip":"noise-eddy-s20","sentence":"s20","voice":"Eddy (French (France))","condition":"noise","heard":"Il faut que je vais au bureau demain.","ms":528}
+{"option":"lm-strict","clip":"noise-sandy-s01","sentence":"s01","voice":"Sandy (French (France))","condition":"noise","heard":"Je vais aussi les mâles et je viens juste à ce soir.","ms":605}
+{"option":"lm-strict","clip":"noise-sandy-s02","sentence":"s02","voice":"Sandy (French (France))","condition":"noise","heard":"Bonjour, tout le monde, la clé à rire.","ms":593}
+{"option":"lm-strict","clip":"noise-sandy-s03","sentence":"s03","voice":"Sandy (French (France))","condition":"noise","heard":"J'ai eu moins que yesterday à la beso.","ms":602}
+{"option":"lm-strict","clip":"noise-sandy-s04","sentence":"s04","voice":"Sandy (French (France))","condition":"noise","heard":"Le professeur nous a donné beaucoup de devoirs pour l'année.","ms":762}
+{"option":"lm-strict","clip":"noise-sandy-s05","sentence":"s05","voice":"Sandy (French (France))","condition":"noise","heard":"Je suis en 21h01, 21h01.","ms":704}
+{"option":"lm-strict","clip":"noise-sandy-s06","sentence":"s06","voice":"Sandy (French (France))","condition":"noise","heard":"Bonjour, tout le monde, c'est moi,","ms":713}
+{"option":"lm-strict","clip":"noise-sandy-s07","sentence":"s07","voice":"Sandy (French (France))","condition":"noise","heard":"Voilà l'info qui vont se débarrasser de moi.","ms":663}
+{"option":"lm-strict","clip":"noise-sandy-s08","sentence":"s08","voice":"Sandy (French (France))","condition":"noise","heard":"Mon connecté à l'idée, il y a eu là, quoi, il y a.","ms":716}
+{"option":"lm-strict","clip":"noise-sandy-s09","sentence":"s09","voice":"Sandy (French (France))","condition":"noise","heard":"C'est une merveille, c'est un match.","ms":584}
+{"option":"lm-strict","clip":"noise-sandy-s10","sentence":"s10","voice":"Sandy (French (France))","condition":"noise","heard":"Je m'en ai rien filé parce que j'aurais marché.","ms":644}
+{"option":"lm-strict","clip":"noise-sandy-s11","sentence":"s11","voice":"Sandy (French (France))","condition":"noise","heard":"Enfin, voilà comment on va faire pour le shopping.","ms":570}
+{"option":"lm-strict","clip":"noise-sandy-s12","sentence":"s12","voice":"Sandy (French (France))","condition":"noise","heard":"Je suis allé à la réunion et mes mieux c'est que je voudrais jamais.","ms":687}
+{"option":"lm-strict","clip":"noise-sandy-s13","sentence":"s13","voice":"Sandy (French (France))","condition":"noise","heard":"la ville de Moscou, c'est un endroit charmant","ms":581}
+{"option":"lm-strict","clip":"noise-sandy-s14","sentence":"s14","voice":"Sandy (French (France))","condition":"noise","heard":"Le musée était ouvert, alors je suis arrivée un peu en avance.","ms":636}
+{"option":"lm-strict","clip":"noise-sandy-s15","sentence":"s15","voice":"Sandy (French (France))","condition":"noise","heard":"Merci Madame.","ms":426}
+{"option":"lm-strict","clip":"noise-sandy-s16","sentence":"s16","voice":"Sandy (French (France))","condition":"noise","heard":"Mes amis, voilà, vous regarder la match à la télé, les gens.","ms":736}
+{"option":"lm-strict","clip":"noise-sandy-s17","sentence":"s17","voice":"Sandy (French (France))","condition":"noise","heard":"J'ai envie d'aller au cinéma avec ma copine.","ms":1049}
+{"option":"lm-strict","clip":"noise-sandy-s18","sentence":"s18","voice":"Sandy (French (France))","condition":"noise","heard":"Je me suis éloigné pour la peine.","ms":665}
+{"option":"lm-strict","clip":"noise-sandy-s19","sentence":"s19","voice":"Sandy (French (France))","condition":"noise","heard":"Nous allons à la danse dans le café.","ms":667}
+{"option":"lm-strict","clip":"noise-sandy-s20","sentence":"s20","voice":"Sandy (French (France))","condition":"noise","heard":"Inférer des objets autour de moi.","ms":634}
+{"option":"lm-strict","clip":"lowbit-shelley-s01","sentence":"s01","voice":"Shelley (French (France))","condition":"lowbit","heard":"Je vais aussi dîner avec mes amis ce soir.","ms":889}
+{"option":"lm-strict","clip":"lowbit-shelley-s02","sentence":"s02","voice":"Shelley (French (France))","condition":"lowbit","heard":"On se retrouve devant le café à 1h.","ms":722}
+{"option":"lm-strict","clip":"lowbit-shelley-s03","sentence":"s03","voice":"Shelley (French (France))","condition":"lowbit","heard":"Je me suis moi payé de mort à la maison.","ms":631}
+{"option":"lm-strict","clip":"lowbit-shelley-s04","sentence":"s04","voice":"Shelley (French (France))","condition":"lowbit","heard":"Le professeur nous a donné beaucoup de devoirs pour l'année.","ms":620}
+{"option":"lm-strict","clip":"lowbit-shelley-s05","sentence":"s05","voice":"Shelley (French (France))","condition":"lowbit","heard":"Je cherche un bleu en taille маленькая.","ms":521}
+{"option":"lm-strict","clip":"lowbit-shelley-s06","sentence":"s06","voice":"Shelley (French (France))","condition":"lowbit","heard":"Bonjour, euh, vous savez, s'il vous plaît.","ms":595}
+{"option":"lm-strict","clip":"lowbit-shelley-s07","sentence":"s07","voice":"Shelley (French (France))","condition":"lowbit","heard":"Voilà, il faut commencer à devorer et dormir.","ms":569}
+{"option":"lm-strict","clip":"lowbit-shelley-s08","sentence":"s08","voice":"Shelley (French (France))","condition":"lowbit","heard":"Mon collègue a dit à son père hier.","ms":571}
+{"option":"lm-strict","clip":"lowbit-shelley-s09","sentence":"s09","voice":"Shelley (French (France))","condition":"lowbit","heard":"C'est ma pizza après le match.","ms":519}
+{"option":"lm-strict","clip":"lowbit-shelley-s10","sentence":"s10","voice":"Shelley (French (France))","condition":"lowbit","heard":"Nous avons acheté du pain et du fromage au marché.","ms":565}
+{"option":"lm-strict","clip":"lowbit-shelley-s11","sentence":"s11","voice":"Shelley (French (France))","condition":"lowbit","heard":"Elle va à des magasins de vêtements samedi.","ms":546}
+{"option":"lm-strict","clip":"lowbit-shelley-s12","sentence":"s12","voice":"Shelley (French (France))","condition":"lowbit","heard":"Je suis allé à la bibliothèque pour réviser mon examen.","ms":602}
+{"option":"lm-strict","clip":"lowbit-shelley-s13","sentence":"s13","voice":"Shelley (French (France))","condition":"lowbit","heard":"Tu as vu le nouveau film de Tom Cruise ?","ms":538}
+{"option":"lm-strict","clip":"lowbit-shelley-s14","sentence":"s14","voice":"Shelley (French (France))","condition":"lowbit","heard":"Le bus était en retard, alors je suis arrivé au bureau à 10h30.","ms":808}
+{"option":"lm-strict","clip":"lowbit-shelley-s15","sentence":"s15","voice":"Shelley (French (France))","condition":"lowbit","heard":"Merci, à demain.","ms":510}
+{"option":"lm-strict","clip":"lowbit-shelley-s16","sentence":"s16","voice":"Shelley (French (France))","condition":"lowbit","heard":"Mes amis, voilà, vous regardez la vache à la télévision.","ms":704}
+{"option":"lm-strict","clip":"lowbit-shelley-s17","sentence":"s17","voice":"Shelley (French (France))","condition":"lowbit","heard":"Je suis allé au restaurant samedi avec ma copine.","ms":659}
+{"option":"lm-strict","clip":"lowbit-shelley-s18","sentence":"s18","voice":"Shelley (French (France))","condition":"lowbit","heard":"Je veux acheter un quoi la fête.","ms":633}
+{"option":"lm-strict","clip":"lowbit-shelley-s19","sentence":"s19","voice":"Shelley (French (France))","condition":"lowbit","heard":"Nous allons à la plage demain s'il fait beau.","ms":712}
+{"option":"lm-strict","clip":"lowbit-shelley-s20","sentence":"s20","voice":"Shelley (French (France))","condition":"lowbit","heard":"Il faut que je vais au bureau demain.","ms":635}
+{"option":"lm-strict","clip":"lowbit-rocko-s01","sentence":"s01","voice":"Rocko (French (France))","condition":"lowbit","heard":"Le vieux cinéma de mes amis, c'est vraiment...","ms":711}
+{"option":"lm-strict","clip":"lowbit-rocko-s02","sentence":"s02","voice":"Rocko (French (France))","condition":"lowbit","heard":"Vous vous retrouvez devant le café à 8h ?","ms":753}
+{"option":"lm-strict","clip":"lowbit-rocko-s03","sentence":"s03","voice":"Rocko (French (France))","condition":"lowbit","heard":"Je l'oublierai et maintenant à la maison.","ms":690}
+{"option":"lm-strict","clip":"lowbit-rocko-s04","sentence":"s04","voice":"Rocko (French (France))","condition":"lowbit","heard":"Le professeur nous a donné beaucoup de devoirs, combien de ?","ms":725}
+{"option":"lm-strict","clip":"lowbit-rocko-s05","sentence":"s05","voice":"Rocko (French (France))","condition":"lowbit","heard":"Le chercheur de bleu en témoigne.","ms":584}
+{"option":"lm-strict","clip":"lowbit-rocko-s06","sentence":"s06","voice":"Rocko (French (France))","condition":"lowbit","heard":"Pourriez-vous s'il vous plaît ?","ms":622}
+{"option":"lm-strict","clip":"lowbit-rocko-s07","sentence":"s07","voice":"Rocko (French (France))","condition":"lowbit","heard":"Bah, elle recommence à me parler à moi.","ms":614}
+{"option":"lm-strict","clip":"lowbit-rocko-s08","sentence":"s08","voice":"Rocko (French (France))","condition":"lowbit","heard":"Mon collègue a des idées folles hier.","ms":627}
+{"option":"lm-strict","clip":"lowbit-rocko-s09","sentence":"s09","voice":"Rocko (French (France))","condition":"lowbit","heard":"C'est vraiment bizarre, tu as vu le match ?","ms":637}
+{"option":"lm-strict","clip":"lowbit-rocko-s10","sentence":"s10","voice":"Rocko (French (France))","condition":"lowbit","heard":"Nous avons acheté du pain et du fromage au marché.","ms":624}
+{"option":"lm-strict","clip":"lowbit-rocko-s11","sentence":"s11","voice":"Rocko (French (France))","condition":"lowbit","heard":"Je crois vailler dans un magasin de vêtements le samedi.","ms":636}
+{"option":"lm-strict","clip":"lowbit-rocko-s12","sentence":"s12","voice":"Rocko (French (France))","condition":"lowbit","heard":"Je suis allé à la bibliothèque pour réviser mon examen.","ms":632}
+{"option":"lm-strict","clip":"lowbit-rocko-s13","sentence":"s13","voice":"Rocko (French (France))","condition":"lowbit","heard":"La ville nouveau film de tout le monde.","ms":542}
+{"option":"lm-strict","clip":"lowbit-rocko-s14","sentence":"s14","voice":"Rocko (French (France))","condition":"lowbit","heard":"Le bus était en retard, alors je suis arrivé au bureau à 10h.","ms":714}
+{"option":"lm-strict","clip":"lowbit-rocko-s15","sentence":"s15","voice":"Rocko (French (France))","condition":"lowbit","heard":"Merci, euh, demain.","ms":487}
+{"option":"lm-strict","clip":"lowbit-rocko-s16","sentence":"s16","voice":"Rocko (French (France))","condition":"lowbit","heard":"Besamme je vais voir regarder le match à la télévision.","ms":599}
+{"option":"lm-strict","clip":"lowbit-rocko-s17","sentence":"s17","voice":"Rocko (French (France))","condition":"lowbit","heard":"Je suis allée au restaurant samedi avec ma copine.","ms":603}
+{"option":"lm-strict","clip":"lowbit-rocko-s18","sentence":"s18","voice":"Rocko (French (France))","condition":"lowbit","heard":"Je veux acheter un appareil.","ms":495}
+{"option":"lm-strict","clip":"lowbit-rocko-s19","sentence":"s19","voice":"Rocko (French (France))","condition":"lowbit","heard":"Nous allons à la plage demain si il fait beau.","ms":752}
+{"option":"lm-strict","clip":"lowbit-rocko-s20","sentence":"s20","voice":"Rocko (French (France))","condition":"lowbit","heard":"il faut que je vais au docteur maintenant.","ms":541}

@@ -1,0 +1,10 @@
+{"option":"sr-warm","clip":"clean-jacques-s06","sentence":"s06","voice":"Jacques","condition":"clean","heard":"s'il vous plaît","ms":830,"confidence":1}
+{"option":"sr-warm","clip":"clean-jacques-s09","sentence":"s09","voice":"Jacques","condition":"clean","heard":"après le match","ms":829,"confidence":1}
+{"option":"sr-warm","clip":"clean-jacques-s13","sentence":"s13","voice":"Jacques","condition":"clean","heard":"le nouveau film dans tout le monde parle","ms":828,"confidence":1}
+{"option":"sr-warm","clip":"clean-flo-s09","sentence":"s09","voice":"Flo (French (France))","condition":"clean","heard":"après le match","ms":826,"confidence":1}
+{"option":"sr-warm","clip":"noise-sandy-s05","sentence":"s05","voice":"Sandy (French (France))","condition":"noise","heard":"je","ms":5830,"confidence":null}
+{"option":"sr-warm","clip":"noise-sandy-s07","sentence":"s07","voice":"Sandy (French (France))","condition":"noise","heard":"ma","ms":5829,"confidence":null}
+{"option":"sr-warm","clip":"noise-sandy-s08","sentence":"s08","voice":"Sandy (French (France))","condition":"noise","heard":"","ms":825,"confidence":null}
+{"option":"sr-warm","clip":"noise-sandy-s16","sentence":"s16","voice":"Sandy (French (France))","condition":"noise","heard":"mais","ms":5836,"confidence":null}
+{"option":"sr-warm","clip":"noise-sandy-s18","sentence":"s18","voice":"Sandy (French (France))","condition":"noise","heard":"je","ms":5834,"confidence":null}
+{"option":"sr-warm","clip":"lowbit-rocko-s13","sentence":"s13","voice":"Rocko (French (France))","condition":"lowbit","heard":"","ms":831,"confidence":null}

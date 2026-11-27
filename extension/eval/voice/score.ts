@@ -15,9 +15,12 @@ export interface ClipResult {
   /** Time from the end of the speech to the transcript, in ms. */
   ms: number;
   error?: string;
-  /** For two-pass options: how much the two transcripts agreed (0 to 1). */
+  /** For two-pass options: the second transcript, and how much the two agreed (0 to 1). */
+  second?: string;
   agreement?: number;
   flagged?: boolean;
+  /** For speech recognition: the lowest confidence Chrome gave a final result (0 to 1). */
+  confidence?: number | null;
 }
 
 export interface Summary {

@@ -1,0 +1,5 @@
+{"option":"sr-rest","clip":"clean-jacques-s06","sentence":"s06","voice":"Jacques","condition":"clean","heard":"s'il vous plaît","ms":830,"confidence":1}
+{"option":"sr-rest","clip":"clean-jacques-s09","sentence":"s09","voice":"Jacques","condition":"clean","heard":"le match","ms":827,"confidence":1}
+{"option":"sr-rest","clip":"clean-jacques-s13","sentence":"s13","voice":"Jacques","condition":"clean","heard":"","ms":827,"confidence":null}
+{"option":"sr-rest","clip":"clean-flo-s09","sentence":"s09","voice":"Flo (French (France))","condition":"clean","heard":"le match","ms":831,"confidence":1}
+{"option":"sr-rest","clip":"noise-sandy-s05","sentence":"s05","voice":"Sandy (French (France))","condition":"noise","heard":"","ms":826,"confidence":null}
