@@ -57,6 +57,10 @@ export function checkRow(row: string[]): void {
   const swift = paths.filter((p) => p.endsWith(".swift"));
   const imports = (p: string) => readFileSync(p, "utf8").split("\n").some((l) => l.trim() === `import ${module}`);
   assert.ok(swift.some(imports), `${row[0]}: none of ${swift.join(", ")} imports ${module}`);
+  // A TypeScript file cited for Firebase AI Logic (the Chrome extension) must import the Web SDK's firebase/ai.
+  for (const p of paths.filter((x) => x.endsWith(".ts"))) {
+    if (module === "FirebaseAILogic") assert.ok(/from "firebase\/ai"/.test(readFileSync(p, "utf8")), `${row[0]}: ${p} does not import firebase/ai`);
+  }
 }
 
 /** Every Gemini model the markdown names in backticks. */
