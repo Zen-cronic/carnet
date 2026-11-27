@@ -1,160 +1,160 @@
-{"option":"lm-fewshot","clip":"clean-thomas-s01","sentence":"s01","voice":"Thomas","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-thomas-s02","sentence":"s02","voice":"Thomas","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-thomas-s03","sentence":"s03","voice":"Thomas","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-thomas-s04","sentence":"s04","voice":"Thomas","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-thomas-s05","sentence":"s05","voice":"Thomas","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-thomas-s06","sentence":"s06","voice":"Thomas","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-thomas-s07","sentence":"s07","voice":"Thomas","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-thomas-s08","sentence":"s08","voice":"Thomas","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-thomas-s09","sentence":"s09","voice":"Thomas","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-thomas-s10","sentence":"s10","voice":"Thomas","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-thomas-s11","sentence":"s11","voice":"Thomas","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-thomas-s12","sentence":"s12","voice":"Thomas","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-thomas-s13","sentence":"s13","voice":"Thomas","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-thomas-s14","sentence":"s14","voice":"Thomas","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-thomas-s15","sentence":"s15","voice":"Thomas","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-thomas-s16","sentence":"s16","voice":"Thomas","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-thomas-s17","sentence":"s17","voice":"Thomas","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-thomas-s18","sentence":"s18","voice":"Thomas","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-thomas-s19","sentence":"s19","voice":"Thomas","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-thomas-s20","sentence":"s20","voice":"Thomas","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-jacques-s01","sentence":"s01","voice":"Jacques","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-jacques-s02","sentence":"s02","voice":"Jacques","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-jacques-s03","sentence":"s03","voice":"Jacques","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-jacques-s04","sentence":"s04","voice":"Jacques","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-jacques-s05","sentence":"s05","voice":"Jacques","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-jacques-s06","sentence":"s06","voice":"Jacques","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-jacques-s07","sentence":"s07","voice":"Jacques","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-jacques-s08","sentence":"s08","voice":"Jacques","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-jacques-s09","sentence":"s09","voice":"Jacques","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-jacques-s10","sentence":"s10","voice":"Jacques","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-jacques-s11","sentence":"s11","voice":"Jacques","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-jacques-s12","sentence":"s12","voice":"Jacques","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-jacques-s13","sentence":"s13","voice":"Jacques","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-jacques-s14","sentence":"s14","voice":"Jacques","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-jacques-s15","sentence":"s15","voice":"Jacques","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-jacques-s16","sentence":"s16","voice":"Jacques","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-jacques-s17","sentence":"s17","voice":"Jacques","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-jacques-s18","sentence":"s18","voice":"Jacques","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-jacques-s19","sentence":"s19","voice":"Jacques","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-jacques-s20","sentence":"s20","voice":"Jacques","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-flo-s01","sentence":"s01","voice":"Flo (French (France))","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-flo-s02","sentence":"s02","voice":"Flo (French (France))","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-flo-s03","sentence":"s03","voice":"Flo (French (France))","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-flo-s04","sentence":"s04","voice":"Flo (French (France))","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-flo-s05","sentence":"s05","voice":"Flo (French (France))","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-flo-s06","sentence":"s06","voice":"Flo (French (France))","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-flo-s07","sentence":"s07","voice":"Flo (French (France))","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-flo-s08","sentence":"s08","voice":"Flo (French (France))","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-flo-s09","sentence":"s09","voice":"Flo (French (France))","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-flo-s10","sentence":"s10","voice":"Flo (French (France))","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-flo-s11","sentence":"s11","voice":"Flo (French (France))","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-flo-s12","sentence":"s12","voice":"Flo (French (France))","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-flo-s13","sentence":"s13","voice":"Flo (French (France))","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-flo-s14","sentence":"s14","voice":"Flo (French (France))","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-flo-s15","sentence":"s15","voice":"Flo (French (France))","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-flo-s16","sentence":"s16","voice":"Flo (French (France))","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-flo-s17","sentence":"s17","voice":"Flo (French (France))","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-flo-s18","sentence":"s18","voice":"Flo (French (France))","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-flo-s19","sentence":"s19","voice":"Flo (French (France))","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-flo-s20","sentence":"s20","voice":"Flo (French (France))","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-amelie-s01","sentence":"s01","voice":"Amélie","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-amelie-s02","sentence":"s02","voice":"Amélie","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-amelie-s03","sentence":"s03","voice":"Amélie","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-amelie-s04","sentence":"s04","voice":"Amélie","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-amelie-s05","sentence":"s05","voice":"Amélie","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-amelie-s06","sentence":"s06","voice":"Amélie","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-amelie-s07","sentence":"s07","voice":"Amélie","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-amelie-s08","sentence":"s08","voice":"Amélie","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-amelie-s09","sentence":"s09","voice":"Amélie","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-amelie-s10","sentence":"s10","voice":"Amélie","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-amelie-s11","sentence":"s11","voice":"Amélie","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-amelie-s12","sentence":"s12","voice":"Amélie","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-amelie-s13","sentence":"s13","voice":"Amélie","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-amelie-s14","sentence":"s14","voice":"Amélie","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-amelie-s15","sentence":"s15","voice":"Amélie","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-amelie-s16","sentence":"s16","voice":"Amélie","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-amelie-s17","sentence":"s17","voice":"Amélie","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-amelie-s18","sentence":"s18","voice":"Amélie","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-amelie-s19","sentence":"s19","voice":"Amélie","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"clean-amelie-s20","sentence":"s20","voice":"Amélie","condition":"clean","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-eddy-s01","sentence":"s01","voice":"Eddy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-eddy-s02","sentence":"s02","voice":"Eddy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-eddy-s03","sentence":"s03","voice":"Eddy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-eddy-s04","sentence":"s04","voice":"Eddy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-eddy-s05","sentence":"s05","voice":"Eddy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-eddy-s06","sentence":"s06","voice":"Eddy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-eddy-s07","sentence":"s07","voice":"Eddy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-eddy-s08","sentence":"s08","voice":"Eddy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-eddy-s09","sentence":"s09","voice":"Eddy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-eddy-s10","sentence":"s10","voice":"Eddy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-eddy-s11","sentence":"s11","voice":"Eddy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-eddy-s12","sentence":"s12","voice":"Eddy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-eddy-s13","sentence":"s13","voice":"Eddy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-eddy-s14","sentence":"s14","voice":"Eddy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-eddy-s15","sentence":"s15","voice":"Eddy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-eddy-s16","sentence":"s16","voice":"Eddy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-eddy-s17","sentence":"s17","voice":"Eddy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-eddy-s18","sentence":"s18","voice":"Eddy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-eddy-s19","sentence":"s19","voice":"Eddy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-eddy-s20","sentence":"s20","voice":"Eddy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-sandy-s01","sentence":"s01","voice":"Sandy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-sandy-s02","sentence":"s02","voice":"Sandy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-sandy-s03","sentence":"s03","voice":"Sandy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-sandy-s04","sentence":"s04","voice":"Sandy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-sandy-s05","sentence":"s05","voice":"Sandy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-sandy-s06","sentence":"s06","voice":"Sandy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-sandy-s07","sentence":"s07","voice":"Sandy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-sandy-s08","sentence":"s08","voice":"Sandy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-sandy-s09","sentence":"s09","voice":"Sandy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-sandy-s10","sentence":"s10","voice":"Sandy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-sandy-s11","sentence":"s11","voice":"Sandy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-sandy-s12","sentence":"s12","voice":"Sandy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-sandy-s13","sentence":"s13","voice":"Sandy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-sandy-s14","sentence":"s14","voice":"Sandy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-sandy-s15","sentence":"s15","voice":"Sandy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-sandy-s16","sentence":"s16","voice":"Sandy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-sandy-s17","sentence":"s17","voice":"Sandy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-sandy-s18","sentence":"s18","voice":"Sandy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-sandy-s19","sentence":"s19","voice":"Sandy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"noise-sandy-s20","sentence":"s20","voice":"Sandy (French (France))","condition":"noise","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-shelley-s01","sentence":"s01","voice":"Shelley (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-shelley-s02","sentence":"s02","voice":"Shelley (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-shelley-s03","sentence":"s03","voice":"Shelley (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-shelley-s04","sentence":"s04","voice":"Shelley (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-shelley-s05","sentence":"s05","voice":"Shelley (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-shelley-s06","sentence":"s06","voice":"Shelley (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-shelley-s07","sentence":"s07","voice":"Shelley (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-shelley-s08","sentence":"s08","voice":"Shelley (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-shelley-s09","sentence":"s09","voice":"Shelley (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-shelley-s10","sentence":"s10","voice":"Shelley (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-shelley-s11","sentence":"s11","voice":"Shelley (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-shelley-s12","sentence":"s12","voice":"Shelley (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-shelley-s13","sentence":"s13","voice":"Shelley (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-shelley-s14","sentence":"s14","voice":"Shelley (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-shelley-s15","sentence":"s15","voice":"Shelley (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-shelley-s16","sentence":"s16","voice":"Shelley (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-shelley-s17","sentence":"s17","voice":"Shelley (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-shelley-s18","sentence":"s18","voice":"Shelley (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-shelley-s19","sentence":"s19","voice":"Shelley (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-shelley-s20","sentence":"s20","voice":"Shelley (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-rocko-s01","sentence":"s01","voice":"Rocko (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-rocko-s02","sentence":"s02","voice":"Rocko (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-rocko-s03","sentence":"s03","voice":"Rocko (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-rocko-s04","sentence":"s04","voice":"Rocko (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-rocko-s05","sentence":"s05","voice":"Rocko (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-rocko-s06","sentence":"s06","voice":"Rocko (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-rocko-s07","sentence":"s07","voice":"Rocko (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-rocko-s08","sentence":"s08","voice":"Rocko (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-rocko-s09","sentence":"s09","voice":"Rocko (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-rocko-s10","sentence":"s10","voice":"Rocko (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-rocko-s11","sentence":"s11","voice":"Rocko (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-rocko-s12","sentence":"s12","voice":"Rocko (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-rocko-s13","sentence":"s13","voice":"Rocko (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-rocko-s14","sentence":"s14","voice":"Rocko (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-rocko-s15","sentence":"s15","voice":"Rocko (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-rocko-s16","sentence":"s16","voice":"Rocko (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-rocko-s17","sentence":"s17","voice":"Rocko (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-rocko-s18","sentence":"s18","voice":"Rocko (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-rocko-s19","sentence":"s19","voice":"Rocko (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
-{"option":"lm-fewshot","clip":"lowbit-rocko-s20","sentence":"s20","voice":"Rocko (French (France))","condition":"lowbit","heard":"","ms":0,"error":"TypeError: Failed to fetch"}
+{"option":"lm-fewshot","clip":"clean-thomas-s01","sentence":"s01","voice":"Thomas","condition":"clean","heard":"Je vais au cinéma avec mes amis ce soir.","ms":13109}
+{"option":"lm-fewshot","clip":"clean-thomas-s02","sentence":"s02","voice":"Thomas","condition":"clean","heard":"On se retrouve devant le café à 8h.","ms":1031}
+{"option":"lm-fewshot","clip":"clean-thomas-s03","sentence":"s03","voice":"Thomas","condition":"clean","heard":"J'ai oublié mon cahier de maths à la maison.","ms":1055}
+{"option":"lm-fewshot","clip":"clean-thomas-s04","sentence":"s04","voice":"Thomas","condition":"clean","heard":"Le professeur nous a donné beaucoup de devoirs pour lundi.","ms":1060}
+{"option":"lm-fewshot","clip":"clean-thomas-s05","sentence":"s05","voice":"Thomas","condition":"clean","heard":"Je cherche un pull bleu en taille moyenne.","ms":997}
+{"option":"lm-fewshot","clip":"clean-thomas-s06","sentence":"s06","voice":"Thomas","condition":"clean","heard":"Combien coûte ce sac, s'il vous plaît ?","ms":1061}
+{"option":"lm-fewshot","clip":"clean-thomas-s07","sentence":"s07","voice":"Thomas","condition":"clean","heard":"Ma réunion commence à 9h30.","ms":1002}
+{"option":"lm-fewshot","clip":"clean-thomas-s08","sentence":"s08","voice":"Thomas","condition":"clean","heard":"Mon collègue m'a aidé à finir le rapport hier.","ms":1108}
+{"option":"lm-fewshot","clip":"clean-thomas-s09","sentence":"s09","voice":"Thomas","condition":"clean","heard":"Je veux manger une pizza après le match.","ms":1002}
+{"option":"lm-fewshot","clip":"clean-thomas-s10","sentence":"s10","voice":"Thomas","condition":"clean","heard":"Nous avons acheté du pain et du fromage au marché.","ms":1047}
+{"option":"lm-fewshot","clip":"clean-thomas-s11","sentence":"s11","voice":"Thomas","condition":"clean","heard":"Elle travaille dans un magasin de vêtements le samedi.","ms":1029}
+{"option":"lm-fewshot","clip":"clean-thomas-s12","sentence":"s12","voice":"Thomas","condition":"clean","heard":"Je suis allé à la bibliothèque pour réviser mon examen.","ms":1066}
+{"option":"lm-fewshot","clip":"clean-thomas-s13","sentence":"s13","voice":"Thomas","condition":"clean","heard":"Tu as vu le nouveau film dont tout le monde parle ?","ms":1085}
+{"option":"lm-fewshot","clip":"clean-thomas-s14","sentence":"s14","voice":"Thomas","condition":"clean","heard":"Le bus était en retard, alors je suis arrivé au bureau à 10h.","ms":1163}
+{"option":"lm-fewshot","clip":"clean-thomas-s15","sentence":"s15","voice":"Thomas","condition":"clean","heard":"Merci, à demain.","ms":913}
+{"option":"lm-fewshot","clip":"clean-thomas-s16","sentence":"s16","voice":"Thomas","condition":"clean","heard":"Mes amis et moi avons regardé le match à la télévision.","ms":1079}
+{"option":"lm-fewshot","clip":"clean-thomas-s17","sentence":"s17","voice":"Thomas","condition":"clean","heard":"J'ai allé au restaurant samedi avec ma copine.","ms":1038}
+{"option":"lm-fewshot","clip":"clean-thomas-s18","sentence":"s18","voice":"Thomas","condition":"clean","heard":"Je veux acheter un rôti pour la fête.","ms":1007}
+{"option":"lm-fewshot","clip":"clean-thomas-s19","sentence":"s19","voice":"Thomas","condition":"clean","heard":"Nous allons à la plage demain si il fait beau.","ms":1027}
+{"option":"lm-fewshot","clip":"clean-thomas-s20","sentence":"s20","voice":"Thomas","condition":"clean","heard":"Il faut que je vais au bureau tôt demain.","ms":999}
+{"option":"lm-fewshot","clip":"clean-jacques-s01","sentence":"s01","voice":"Jacques","condition":"clean","heard":"Je vais au cinéma avec mes amis ce soir.","ms":993}
+{"option":"lm-fewshot","clip":"clean-jacques-s02","sentence":"s02","voice":"Jacques","condition":"clean","heard":"On se retrouve devant le café à 8h.","ms":1008}
+{"option":"lm-fewshot","clip":"clean-jacques-s03","sentence":"s03","voice":"Jacques","condition":"clean","heard":"J'oublie où qu'il doit aller à la maison.","ms":1060}
+{"option":"lm-fewshot","clip":"clean-jacques-s04","sentence":"s04","voice":"Jacques","condition":"clean","heard":"Le professeur nous a donné beaucoup de devoirs pour lundi.","ms":1038}
+{"option":"lm-fewshot","clip":"clean-jacques-s05","sentence":"s05","voice":"Jacques","condition":"clean","heard":"Je cherche un bleu en taille moyenne.","ms":961}
+{"option":"lm-fewshot","clip":"clean-jacques-s06","sentence":"s06","voice":"Jacques","condition":"clean","heard":"Pourriez-vous ce sac, s'il vous plaît ?","ms":1054}
+{"option":"lm-fewshot","clip":"clean-jacques-s07","sentence":"s07","voice":"Jacques","condition":"clean","heard":"Voilà, j'ai l'habitude de dormir.","ms":1025}
+{"option":"lm-fewshot","clip":"clean-jacques-s08","sentence":"s08","voice":"Jacques","condition":"clean","heard":"Mon collègue va déjeuner aujourd'hui.","ms":1017}
+{"option":"lm-fewshot","clip":"clean-jacques-s09","sentence":"s09","voice":"Jacques","condition":"clean","heard":"Tu m'as envie d'un pizza après le match.","ms":1050}
+{"option":"lm-fewshot","clip":"clean-jacques-s10","sentence":"s10","voice":"Jacques","condition":"clean","heard":"Nous avons acheté du pain et du fromage au marché.","ms":1018}
+{"option":"lm-fewshot","clip":"clean-jacques-s11","sentence":"s11","voice":"Jacques","condition":"clean","heard":"Elle travaille dans un magasin de vêtements le samedi.","ms":1007}
+{"option":"lm-fewshot","clip":"clean-jacques-s12","sentence":"s12","voice":"Jacques","condition":"clean","heard":"Je suis allé à la bibliothèque pour réviser mon examen.","ms":1055}
+{"option":"lm-fewshot","clip":"clean-jacques-s13","sentence":"s13","voice":"Jacques","condition":"clean","heard":"C'est un nouveau film de tout le monde ?","ms":1012}
+{"option":"lm-fewshot","clip":"clean-jacques-s14","sentence":"s14","voice":"Jacques","condition":"clean","heard":"Le bus était en retard, alors je suis arrivé au bureau à 10h.","ms":1143}
+{"option":"lm-fewshot","clip":"clean-jacques-s15","sentence":"s15","voice":"Jacques","condition":"clean","heard":"Merci, à demain.","ms":911}
+{"option":"lm-fewshot","clip":"clean-jacques-s16","sentence":"s16","voice":"Jacques","condition":"clean","heard":"Mes amis vont regarder la match à la télévision.","ms":1017}
+{"option":"lm-fewshot","clip":"clean-jacques-s17","sentence":"s17","voice":"Jacques","condition":"clean","heard":"J'ai allé au restaurant samedi avec ma copine.","ms":1038}
+{"option":"lm-fewshot","clip":"clean-jacques-s18","sentence":"s18","voice":"Jacques","condition":"clean","heard":"Je veux acheter un repas à la fête.","ms":986}
+{"option":"lm-fewshot","clip":"clean-jacques-s19","sentence":"s19","voice":"Jacques","condition":"clean","heard":"Nous allons à la plage demain si le temps est beau.","ms":1025}
+{"option":"lm-fewshot","clip":"clean-jacques-s20","sentence":"s20","voice":"Jacques","condition":"clean","heard":"Il faut que je vais au bureau demain.","ms":978}
+{"option":"lm-fewshot","clip":"clean-flo-s01","sentence":"s01","voice":"Flo (French (France))","condition":"clean","heard":"Je vais au cinéma avec mes amis ce soir.","ms":994}
+{"option":"lm-fewshot","clip":"clean-flo-s02","sentence":"s02","voice":"Flo (French (France))","condition":"clean","heard":"On se retrouve devant le café à 10h.","ms":1029}
+{"option":"lm-fewshot","clip":"clean-flo-s03","sentence":"s03","voice":"Flo (French (France))","condition":"clean","heard":"J'ai oublié ma clé à la maison.","ms":999}
+{"option":"lm-fewshot","clip":"clean-flo-s04","sentence":"s04","voice":"Flo (French (France))","condition":"clean","heard":"Le professeur nous a donné beaucoup de devoirs pour la semaine.","ms":1059}
+{"option":"lm-fewshot","clip":"clean-flo-s05","sentence":"s05","voice":"Flo (French (France))","condition":"clean","heard":"Je cherche un bleu taille moyenne.","ms":945}
+{"option":"lm-fewshot","clip":"clean-flo-s06","sentence":"s06","voice":"Flo (French (France))","condition":"clean","heard":"Pouvez-vous me dire ça, s'il vous plaît?","ms":1074}
+{"option":"lm-fewshot","clip":"clean-flo-s07","sentence":"s07","voice":"Flo (French (France))","condition":"clean","heard":"Moi aussi, comment ça va, mon ami ?","ms":1022}
+{"option":"lm-fewshot","clip":"clean-flo-s08","sentence":"s08","voice":"Flo (French (France))","condition":"clean","heard":"Mon collègue est allé à la frontière.","ms":1012}
+{"option":"lm-fewshot","clip":"clean-flo-s09","sentence":"s09","voice":"Flo (French (France))","condition":"clean","heard":"Tu veux manger une pizza après le match ?","ms":982}
+{"option":"lm-fewshot","clip":"clean-flo-s10","sentence":"s10","voice":"Flo (French (France))","condition":"clean","heard":"Nous avons acheté du pain et du fromage au marché.","ms":1024}
+{"option":"lm-fewshot","clip":"clean-flo-s11","sentence":"s11","voice":"Flo (French (France))","condition":"clean","heard":"Elle travaille dans un magasin le samedi.","ms":973}
+{"option":"lm-fewshot","clip":"clean-flo-s12","sentence":"s12","voice":"Flo (French (France))","condition":"clean","heard":"Je suis allé à la bibliothèque pour réviser mon examen.","ms":1057}
+{"option":"lm-fewshot","clip":"clean-flo-s13","sentence":"s13","voice":"Flo (French (France))","condition":"clean","heard":"Tu as vu le nouveau film de Tom Cruise ?","ms":1003}
+{"option":"lm-fewshot","clip":"clean-flo-s14","sentence":"s14","voice":"Flo (French (France))","condition":"clean","heard":"Le bus était en retard, alors je suis arrivé au bureau à 10h.","ms":1151}
+{"option":"lm-fewshot","clip":"clean-flo-s15","sentence":"s15","voice":"Flo (French (France))","condition":"clean","heard":"Merci, pardon.","ms":902}
+{"option":"lm-fewshot","clip":"clean-flo-s16","sentence":"s16","voice":"Flo (French (France))","condition":"clean","heard":"Mes amis vont regarder la match à la télévision.","ms":1009}
+{"option":"lm-fewshot","clip":"clean-flo-s17","sentence":"s17","voice":"Flo (French (France))","condition":"clean","heard":"J'ai allé au restaurant samedi avec ma copine.","ms":1040}
+{"option":"lm-fewshot","clip":"clean-flo-s18","sentence":"s18","voice":"Flo (French (France))","condition":"clean","heard":"Je veux acheter un pull pour moi.","ms":962}
+{"option":"lm-fewshot","clip":"clean-flo-s19","sentence":"s19","voice":"Flo (French (France))","condition":"clean","heard":"Nous allons à la plage demain s'il fait beau.","ms":1028}
+{"option":"lm-fewshot","clip":"clean-flo-s20","sentence":"s20","voice":"Flo (French (France))","condition":"clean","heard":"Info que je vais au bureau tôt demain.","ms":979}
+{"option":"lm-fewshot","clip":"clean-amelie-s01","sentence":"s01","voice":"Amélie","condition":"clean","heard":"Je vais au cinéma avec mes amis ce soir.","ms":1008}
+{"option":"lm-fewshot","clip":"clean-amelie-s02","sentence":"s02","voice":"Amélie","condition":"clean","heard":"On se retrouve devant le café à l'heure ?","ms":1011}
+{"option":"lm-fewshot","clip":"clean-amelie-s03","sentence":"s03","voice":"Amélie","condition":"clean","heard":"J'ai oublié mon cahier de maths à la maison.","ms":1045}
+{"option":"lm-fewshot","clip":"clean-amelie-s04","sentence":"s04","voice":"Amélie","condition":"clean","heard":"Le professeur nous a donné beaucoup de devoirs pour lundi.","ms":1040}
+{"option":"lm-fewshot","clip":"clean-amelie-s05","sentence":"s05","voice":"Amélie","condition":"clean","heard":"Je cherche un pull bleu taille moyenne.","ms":961}
+{"option":"lm-fewshot","clip":"clean-amelie-s06","sentence":"s06","voice":"Amélie","condition":"clean","heard":"Combien coûte ce sac, s'il vous plaît ?","ms":1033}
+{"option":"lm-fewshot","clip":"clean-amelie-s07","sentence":"s07","voice":"Amélie","condition":"clean","heard":"Réunion commence à 9h30.","ms":998}
+{"option":"lm-fewshot","clip":"clean-amelie-s08","sentence":"s08","voice":"Amélie","condition":"clean","heard":"Mon collègue m'a aidé à finir le rapport hier.","ms":1085}
+{"option":"lm-fewshot","clip":"clean-amelie-s09","sentence":"s09","voice":"Amélie","condition":"clean","heard":"Suis-vous manger une pizza après le match ?","ms":1016}
+{"option":"lm-fewshot","clip":"clean-amelie-s10","sentence":"s10","voice":"Amélie","condition":"clean","heard":"Nous avons acheté du pain et du fromage au marché.","ms":1026}
+{"option":"lm-fewshot","clip":"clean-amelie-s11","sentence":"s11","voice":"Amélie","condition":"clean","heard":"Elle travaille dans un magasin de vêtements le samedi.","ms":1009}
+{"option":"lm-fewshot","clip":"clean-amelie-s12","sentence":"s12","voice":"Amélie","condition":"clean","heard":"Je suis allé à la bibliothèque pour réviser mon examen.","ms":1060}
+{"option":"lm-fewshot","clip":"clean-amelie-s13","sentence":"s13","voice":"Amélie","condition":"clean","heard":"Tu as vu le nouveau film dont tout le monde parle ?","ms":1041}
+{"option":"lm-fewshot","clip":"clean-amelie-s14","sentence":"s14","voice":"Amélie","condition":"clean","heard":"Le bus était en retard, alors je suis arrivé au bureau à 10h.","ms":1151}
+{"option":"lm-fewshot","clip":"clean-amelie-s15","sentence":"s15","voice":"Amélie","condition":"clean","heard":"Merci, à demain.","ms":913}
+{"option":"lm-fewshot","clip":"clean-amelie-s16","sentence":"s16","voice":"Amélie","condition":"clean","heard":"Mes amis et moi avons regardé le match à la télévision.","ms":1058}
+{"option":"lm-fewshot","clip":"clean-amelie-s17","sentence":"s17","voice":"Amélie","condition":"clean","heard":"J'ai allé au restaurant samedi avec ma copine.","ms":1041}
+{"option":"lm-fewshot","clip":"clean-amelie-s18","sentence":"s18","voice":"Amélie","condition":"clean","heard":"Je veux acheter un robe pour la fête.","ms":984}
+{"option":"lm-fewshot","clip":"clean-amelie-s19","sentence":"s19","voice":"Amélie","condition":"clean","heard":"Nous allons à la plage demain si il fait beau.","ms":1011}
+{"option":"lm-fewshot","clip":"clean-amelie-s20","sentence":"s20","voice":"Amélie","condition":"clean","heard":"Il faut que je vais au bureau demain.","ms":980}
+{"option":"lm-fewshot","clip":"noise-eddy-s01","sentence":"s01","voice":"Eddy (French (France))","condition":"noise","heard":"Je vais au cinéma avec mes amis ce soir.","ms":998}
+{"option":"lm-fewshot","clip":"noise-eddy-s02","sentence":"s02","voice":"Eddy (French (France))","condition":"noise","heard":"On se retrouve devant le café à 8h.","ms":1019}
+{"option":"lm-fewshot","clip":"noise-eddy-s03","sentence":"s03","voice":"Eddy (French (France))","condition":"noise","heard":"Je vais au café devant la maison.","ms":966}
+{"option":"lm-fewshot","clip":"noise-eddy-s04","sentence":"s04","voice":"Eddy (French (France))","condition":"noise","heard":"Le professeur nous donne beaucoup de devoir pour la semaine.","ms":1032}
+{"option":"lm-fewshot","clip":"noise-eddy-s05","sentence":"s05","voice":"Eddy (French (France))","condition":"noise","heard":"Je cherche une bleue taille moyenne.","ms":953}
+{"option":"lm-fewshot","clip":"noise-eddy-s06","sentence":"s06","voice":"Eddy (French (France))","condition":"noise","heard":"Pourriez-vous me faire ce sac, s'il vous plaît ?","ms":1083}
+{"option":"lm-fewshot","clip":"noise-eddy-s07","sentence":"s07","voice":"Eddy (French (France))","condition":"noise","heard":"Voilà, ils viennent comment ça va avec mon amis.","ms":1016}
+{"option":"lm-fewshot","clip":"noise-eddy-s08","sentence":"s08","voice":"Eddy (French (France))","condition":"noise","heard":"Mon collègue m’a donné un rapport hier.","ms":1035}
+{"option":"lm-fewshot","clip":"noise-eddy-s09","sentence":"s09","voice":"Eddy (French (France))","condition":"noise","heard":"Tu veux manger du pizza après le match ?","ms":981}
+{"option":"lm-fewshot","clip":"noise-eddy-s10","sentence":"s10","voice":"Eddy (French (France))","condition":"noise","heard":"Nous avons acheté du pain et du fromage au marché.","ms":1025}
+{"option":"lm-fewshot","clip":"noise-eddy-s11","sentence":"s11","voice":"Eddy (French (France))","condition":"noise","heard":"Elle travaille dans un magasin de vêtements le samedi.","ms":1006}
+{"option":"lm-fewshot","clip":"noise-eddy-s12","sentence":"s12","voice":"Eddy (French (France))","condition":"noise","heard":"Je suis allé à la bibliothèque pour réviser mon examen.","ms":1061}
+{"option":"lm-fewshot","clip":"noise-eddy-s13","sentence":"s13","voice":"Eddy (French (France))","condition":"noise","heard":"J'ai donné un nouveau livre à tout le monde.","ms":1034}
+{"option":"lm-fewshot","clip":"noise-eddy-s14","sentence":"s14","voice":"Eddy (French (France))","condition":"noise","heard":"Le bus était en retard, alors je suis arrivé au bureau à 10h.","ms":1150}
+{"option":"lm-fewshot","clip":"noise-eddy-s15","sentence":"s15","voice":"Eddy (French (France))","condition":"noise","heard":"Merci, à demain.","ms":914}
+{"option":"lm-fewshot","clip":"noise-eddy-s16","sentence":"s16","voice":"Eddy (French (France))","condition":"noise","heard":"Mes amis regardaient la vache à la télévisión.","ms":1050}
+{"option":"lm-fewshot","clip":"noise-eddy-s17","sentence":"s17","voice":"Eddy (French (France))","condition":"noise","heard":"J'allais au restaurant samedi avec ma copine.","ms":1046}
+{"option":"lm-fewshot","clip":"noise-eddy-s18","sentence":"s18","voice":"Eddy (French (France))","condition":"noise","heard":"Je vais acheter un repas.","ms":930}
+{"option":"lm-fewshot","clip":"noise-eddy-s19","sentence":"s19","voice":"Eddy (French (France))","condition":"noise","heard":"Nous allons à la place de marché enfin.","ms":987}
+{"option":"lm-fewshot","clip":"noise-eddy-s20","sentence":"s20","voice":"Eddy (French (France))","condition":"noise","heard":"Il faut que je vais au bureau demain.","ms":980}
+{"option":"lm-fewshot","clip":"noise-sandy-s01","sentence":"s01","voice":"Sandy (French (France))","condition":"noise","heard":"Je vais au cinéma avec mes amis ce soir.","ms":998}
+{"option":"lm-fewshot","clip":"noise-sandy-s02","sentence":"s02","voice":"Sandy (French (France))","condition":"noise","heard":"J'ai tout le monde à faire à l'école.","ms":1048}
+{"option":"lm-fewshot","clip":"noise-sandy-s03","sentence":"s03","voice":"Sandy (French (France))","condition":"noise","heard":"J'ai oublié mon carnet de notes à la maison.","ms":1044}
+{"option":"lm-fewshot","clip":"noise-sandy-s04","sentence":"s04","voice":"Sandy (French (France))","condition":"noise","heard":"Le professeur nous a donné beaucoup de devoirs pour la semaine.","ms":1058}
+{"option":"lm-fewshot","clip":"noise-sandy-s05","sentence":"s05","voice":"Sandy (French (France))","condition":"noise","heard":"Je suis un petit moyen.","ms":935}
+{"option":"lm-fewshot","clip":"noise-sandy-s06","sentence":"s06","voice":"Sandy (French (France))","condition":"noise","heard":"Où il faut chercher, s'il vous plaît ?","ms":1038}
+{"option":"lm-fewshot","clip":"noise-sandy-s07","sentence":"s07","voice":"Sandy (French (France))","condition":"noise","heard":"Ma famille veut comment ça va avec mon amis.","ms":1004}
+{"option":"lm-fewshot","clip":"noise-sandy-s08","sentence":"s08","voice":"Sandy (French (France))","condition":"noise","heard":"Mon enfant il a fait bien pour la voiture.","ms":1019}
+{"option":"lm-fewshot","clip":"noise-sandy-s09","sentence":"s09","voice":"Sandy (French (France))","condition":"noise","heard":"Il me m'a dit qu'il allait faire le match.","ms":1071}
+{"option":"lm-fewshot","clip":"noise-sandy-s10","sentence":"s10","voice":"Sandy (French (France))","condition":"noise","heard":"Nous avons acheté du pain et du fromage.","ms":990}
+{"option":"lm-fewshot","clip":"noise-sandy-s11","sentence":"s11","voice":"Sandy (French (France))","condition":"noise","heard":"Elle ne se voit pas dans un mois de temps au mois de février.","ms":1103}
+{"option":"lm-fewshot","clip":"noise-sandy-s12","sentence":"s12","voice":"Sandy (French (France))","condition":"noise","heard":"Je suis arrivé à la minute équipée avec mes chaussures de sport.","ms":1071}
+{"option":"lm-fewshot","clip":"noise-sandy-s13","sentence":"s13","voice":"Sandy (French (France))","condition":"noise","heard":"Il y avait le moniteur de mon bébé.","ms":1007}
+{"option":"lm-fewshot","clip":"noise-sandy-s14","sentence":"s14","voice":"Sandy (French (France))","condition":"noise","heard":"Le musée était ouvert, alors je suis allé au musée un peu tard.","ms":1110}
+{"option":"lm-fewshot","clip":"noise-sandy-s15","sentence":"s15","voice":"Sandy (French (France))","condition":"noise","heard":"Merci, à tout à l'heure.","ms":980}
+{"option":"lm-fewshot","clip":"noise-sandy-s16","sentence":"s16","voice":"Sandy (French (France))","condition":"noise","heard":"Mon ami voulait regarder la match à la télévision.","ms":1007}
+{"option":"lm-fewshot","clip":"noise-sandy-s17","sentence":"s17","voice":"Sandy (French (France))","condition":"noise","heard":"Mon ami est toujours derrière avec mes copains.","ms":1008}
+{"option":"lm-fewshot","clip":"noise-sandy-s18","sentence":"s18","voice":"Sandy (French (France))","condition":"noise","heard":"Je voudrais un croissant, s'il vous plaît.","ms":1035}
+{"option":"lm-fewshot","clip":"noise-sandy-s19","sentence":"s19","voice":"Sandy (French (France))","condition":"noise","heard":"Nous allons à la maison de bébé pour le dîner.","ms":1032}
+{"option":"lm-fewshot","clip":"noise-sandy-s20","sentence":"s20","voice":"Sandy (French (France))","condition":"noise","heard":"Il faut que je vais au bureau demain.","ms":978}
+{"option":"lm-fewshot","clip":"lowbit-shelley-s01","sentence":"s01","voice":"Shelley (French (France))","condition":"lowbit","heard":"Je vais au cinéma avec mes amis ce soir.","ms":996}
+{"option":"lm-fewshot","clip":"lowbit-shelley-s02","sentence":"s02","voice":"Shelley (French (France))","condition":"lowbit","heard":"On se retrouve devant le café à midi.","ms":978}
+{"option":"lm-fewshot","clip":"lowbit-shelley-s03","sentence":"s03","voice":"Shelley (French (France))","condition":"lowbit","heard":"J'ai mis mon clé devant la maison.","ms":994}
+{"option":"lm-fewshot","clip":"lowbit-shelley-s04","sentence":"s04","voice":"Shelley (French (France))","condition":"lowbit","heard":"Le professeur nous a donné beaucoup de devoirs pour la semaine.","ms":1059}
+{"option":"lm-fewshot","clip":"lowbit-shelley-s05","sentence":"s05","voice":"Shelley (French (France))","condition":"lowbit","heard":"Je cherche un pull bleu en taille moyenne.","ms":979}
+{"option":"lm-fewshot","clip":"lowbit-shelley-s06","sentence":"s06","voice":"Shelley (French (France))","condition":"lowbit","heard":"Combien coûte ce sac, s'il vous plaît ?","ms":1030}
+{"option":"lm-fewshot","clip":"lowbit-shelley-s07","sentence":"s07","voice":"Shelley (French (France))","condition":"lowbit","heard":"Ma réunion commence à donner des idées.","ms":963}
+{"option":"lm-fewshot","clip":"lowbit-shelley-s08","sentence":"s08","voice":"Shelley (French (France))","condition":"lowbit","heard":"Mon collègue était vidéo le rapport hier.","ms":1009}
+{"option":"lm-fewshot","clip":"lowbit-shelley-s09","sentence":"s09","voice":"Shelley (French (France))","condition":"lowbit","heard":"Tu veux manger une pizza après le match ?","ms":979}
+{"option":"lm-fewshot","clip":"lowbit-shelley-s10","sentence":"s10","voice":"Shelley (French (France))","condition":"lowbit","heard":"Nous avons acheté du pain et de fromage au marché.","ms":1025}
+{"option":"lm-fewshot","clip":"lowbit-shelley-s11","sentence":"s11","voice":"Shelley (French (France))","condition":"lowbit","heard":"Elle travaille dans un magasin de vêtements le samedi.","ms":1008}
+{"option":"lm-fewshot","clip":"lowbit-shelley-s12","sentence":"s12","voice":"Shelley (French (France))","condition":"lowbit","heard":"Je suis allé à la bibliothèque pour étudier mon examen.","ms":1033}
+{"option":"lm-fewshot","clip":"lowbit-shelley-s13","sentence":"s13","voice":"Shelley (French (France))","condition":"lowbit","heard":"Tu as vu le nouveau film de Tom Cruise ?","ms":993}
+{"option":"lm-fewshot","clip":"lowbit-shelley-s14","sentence":"s14","voice":"Shelley (French (France))","condition":"lowbit","heard":"Le bus était en retard, alors je suis arrivé au bureau à 10h.","ms":1147}
+{"option":"lm-fewshot","clip":"lowbit-shelley-s15","sentence":"s15","voice":"Shelley (French (France))","condition":"lowbit","heard":"Merci, à demain.","ms":913}
+{"option":"lm-fewshot","clip":"lowbit-shelley-s16","sentence":"s16","voice":"Shelley (French (France))","condition":"lowbit","heard":"Mes amis vont regarder la match à la télévision.","ms":1011}
+{"option":"lm-fewshot","clip":"lowbit-shelley-s17","sentence":"s17","voice":"Shelley (French (France))","condition":"lowbit","heard":"J'allais au restaurant samedi avec ma copine.","ms":1038}
+{"option":"lm-fewshot","clip":"lowbit-shelley-s18","sentence":"s18","voice":"Shelley (French (France))","condition":"lowbit","heard":"Je veux acheter un paquet de cigarettes.","ms":968}
+{"option":"lm-fewshot","clip":"lowbit-shelley-s19","sentence":"s19","voice":"Shelley (French (France))","condition":"lowbit","heard":"Nous allons à la plage demain s'il fait beau.","ms":1023}
+{"option":"lm-fewshot","clip":"lowbit-shelley-s20","sentence":"s20","voice":"Shelley (French (France))","condition":"lowbit","heard":"Il faut que je vais au bureau demain.","ms":973}
+{"option":"lm-fewshot","clip":"lowbit-rocko-s01","sentence":"s01","voice":"Rocko (French (France))","condition":"lowbit","heard":"Je vais au cinéma avec mes amis ce soir.","ms":990}
+{"option":"lm-fewshot","clip":"lowbit-rocko-s02","sentence":"s02","voice":"Rocko (French (France))","condition":"lowbit","heard":"On se retrouve devant le café à 8h.","ms":1005}
+{"option":"lm-fewshot","clip":"lowbit-rocko-s03","sentence":"s03","voice":"Rocko (French (France))","condition":"lowbit","heard":"Je vais me coucher maintenant à la maison.","ms":984}
+{"option":"lm-fewshot","clip":"lowbit-rocko-s04","sentence":"s04","voice":"Rocko (French (France))","condition":"lowbit","heard":"Le professeur nous a donné beaucoup de devoirs pour lundi.","ms":1035}
+{"option":"lm-fewshot","clip":"lowbit-rocko-s05","sentence":"s05","voice":"Rocko (French (France))","condition":"lowbit","heard":"Je cherche un peu de beurre à la mayonnaise.","ms":999}
+{"option":"lm-fewshot","clip":"lowbit-rocko-s06","sentence":"s06","voice":"Rocko (French (France))","condition":"lowbit","heard":"Pouvez-vous crier ça, s'il vous plaît ?","ms":1057}
+{"option":"lm-fewshot","clip":"lowbit-rocko-s07","sentence":"s07","voice":"Rocko (French (France))","condition":"lowbit","heard":"Bonne nuit, comment ça va, mon ami ?","ms":1010}
+{"option":"lm-fewshot","clip":"lowbit-rocko-s08","sentence":"s08","voice":"Rocko (French (France))","condition":"lowbit","heard":"Mon collègue va à la réunion à Paris.","ms":1016}
+{"option":"lm-fewshot","clip":"lowbit-rocko-s09","sentence":"s09","voice":"Rocko (French (France))","condition":"lowbit","heard":"Je vais manger une pizza après le match.","ms":973}
+{"option":"lm-fewshot","clip":"lowbit-rocko-s10","sentence":"s10","voice":"Rocko (French (France))","condition":"lowbit","heard":"Nous avons acheté du pain et du fromage au marché.","ms":1014}
+{"option":"lm-fewshot","clip":"lowbit-rocko-s11","sentence":"s11","voice":"Rocko (French (France))","condition":"lowbit","heard":"Je vais dans un magasin de vêtements le samedi.","ms":1003}
+{"option":"lm-fewshot","clip":"lowbit-rocko-s12","sentence":"s12","voice":"Rocko (French (France))","condition":"lowbit","heard":"Je suis allé à la bibliothèque pour réviser mon examen.","ms":1051}
+{"option":"lm-fewshot","clip":"lowbit-rocko-s13","sentence":"s13","voice":"Rocko (French (France))","condition":"lowbit","heard":"La nouvelle voiture de mon père.","ms":951}
+{"option":"lm-fewshot","clip":"lowbit-rocko-s14","sentence":"s14","voice":"Rocko (French (France))","condition":"lowbit","heard":"Le bus était en retard, alors je suis arrivé au bureau à 10h.","ms":1141}
+{"option":"lm-fewshot","clip":"lowbit-rocko-s15","sentence":"s15","voice":"Rocko (French (France))","condition":"lowbit","heard":"Merci, à demain.","ms":908}
+{"option":"lm-fewshot","clip":"lowbit-rocko-s16","sentence":"s16","voice":"Rocko (French (France))","condition":"lowbit","heard":"Mes amis ont regardé la match à la télévision.","ms":1019}
+{"option":"lm-fewshot","clip":"lowbit-rocko-s17","sentence":"s17","voice":"Rocko (French (France))","condition":"lowbit","heard":"J'ai allé au restaurant samedi avec mes copines.","ms":1034}
+{"option":"lm-fewshot","clip":"lowbit-rocko-s18","sentence":"s18","voice":"Rocko (French (France))","condition":"lowbit","heard":"Je veux acheter un bon paquet.","ms":939}
+{"option":"lm-fewshot","clip":"lowbit-rocko-s19","sentence":"s19","voice":"Rocko (French (France))","condition":"lowbit","heard":"Nous allons à la plage demain si le temps","ms":973}
+{"option":"lm-fewshot","clip":"lowbit-rocko-s20","sentence":"s20","voice":"Rocko (French (France))","condition":"lowbit","heard":"Il faut que je vais au bureau tôt demain.","ms":990}

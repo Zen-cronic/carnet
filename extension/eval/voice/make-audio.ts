@@ -1,5 +1,5 @@
 // Makes the voice test's audio on this Mac with the system voices (`say`) and ffmpeg. Nothing is
-// downloaded or uploaded. Usage: node eval/voice/make-audio.ts
+// downloaded or uploaded. Usage: node eval/voice/make-audio.ts [--set supplementary]
 // Out: eval/voice/out/audio/<clip>.wav (16 kHz mono) and .webm (Opus, as Chrome's MediaRecorder makes),
 // plus eval/voice/out/manifest.json. Every clip has half a second of quiet before the speech and most of a
 // second after, like pressing Speak, talking, then pressing Stop.
@@ -22,12 +22,21 @@ export const CONDITIONS = [
   { condition: "lowbit", voices: ["Shelley (French (France))", "Rocko (French (France))"] },
 ] as const;
 
+/** Added after the first runs (README, "Supplementary set"): the two natural-sounding voices, Thomas and
+ * Amélie, with the same noise and low bitrate. The voices above other than these two are formant voices,
+ * which sound robotic. */
+export const SUPPLEMENTARY = [
+  { condition: "noise", voices: ["Thomas", "Amélie"] },
+  { condition: "lowbit", voices: ["Thomas", "Amélie"] },
+] as const;
+const supplementary = process.argv.includes("--set") && process.argv[process.argv.indexOf("--set") + 1] === "supplementary";
+
 const slug = (v: string) => v.replace(/\s*\(French \((France|Canada)\)\)/, "").toLowerCase().normalize("NFD").replace(/[^a-z]/g, "");
 const ff = (...args: string[]) => execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", ...args]);
 const pad = "adelay=500|500,apad=pad_dur=0.8";
 
 const manifest: { clip: string; sentence: string; voice: string; condition: string; wav: string; webm: string; seconds: number }[] = [];
-for (const { condition, voices } of CONDITIONS) {
+for (const { condition, voices } of supplementary ? SUPPLEMENTARY : CONDITIONS) {
   for (const voice of voices) {
     for (const s of sentences) {
       const clip = `${condition}-${slug(voice)}-${s.id}`;
@@ -57,5 +66,5 @@ for (const { condition, voices } of CONDITIONS) {
     }
   }
 }
-writeFileSync(resolve(here, "out", "manifest.json"), JSON.stringify(manifest, null, 1));
+writeFileSync(resolve(here, "out", supplementary ? "manifest-supplementary.json" : "manifest.json"), JSON.stringify(manifest, null, 1));
 console.log(`${manifest.length} clips in ${out}`);

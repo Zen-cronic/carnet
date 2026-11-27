@@ -4,7 +4,7 @@
 // same place the side panel runs. Chrome's internet is cut off for the whole run (every request goes to a
 // proxy that doesn't exist; only 127.0.0.1, where the clips are served, is reachable), so an option that
 // works here works without the network.
-// Usage: CARNET_CHROME_PROFILE=<dir> node eval/voice/run-chrome.ts [--conditions clean,noise] [--limit N] <option> [<option> …]
+// Usage: CARNET_CHROME_PROFILE=<dir> node eval/voice/run-chrome.ts [--set supplementary] [--conditions clean,noise] [--clips a,b] [--limit N] <option> [<option> …]
 // Options are in OPTIONS below. Out: eval/voice/runs/<option>.jsonl, one line per clip (see score.ts).
 import { spawn, execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync, appendFileSync, existsSync } from "node:fs";
@@ -12,7 +12,7 @@ import { createServer } from "node:http";
 import { resolve, extname } from "node:path";
 import { tmpdir } from "node:os";
 import { agreement } from "../../src/chat/words.ts";
-import { AUDIO_OPTIONS, TRANSCRIBE_PROMPT } from "../../src/chat/voice.ts";
+import { AUDIO_OPTIONS, TRANSCRIBE_PROMPT, recognizeLocally, joinResults, endSentence, cleanTranscript } from "../../src/chat/voice.ts";
 
 /** For the lm-strict options: a session that only transcribes, French audio in and the French words out. */
 const STRICT_OPTIONS = {
@@ -28,6 +28,7 @@ const args = process.argv.slice(2);
 const flag = (name: string) => { const i = args.indexOf(name); if (i < 0) return undefined; const v = args[i + 1]; args.splice(i, 2); return v; };
 const conditions = flag("--conditions")?.split(",");
 const only = flag("--clips")?.split(",");
+const set = flag("--set") ?? "main";
 const limit = Number(flag("--limit") ?? Infinity);
 const options = args;
 /** Two transcripts that agree on less than this share of words are flagged as unclear. */
@@ -39,12 +40,15 @@ if (!profileSrc || !options.length) {
 }
 
 type Clip = { clip: string; sentence: string; voice: string; condition: string; wav: string; webm: string; seconds: number };
-const manifest = (JSON.parse(readFileSync(resolve(here, "out", "manifest.json"), "utf8")) as Clip[])
+const manifest = (JSON.parse(readFileSync(resolve(here, "out", set === "main" ? "manifest.json" : `manifest-${set}.json`), "utf8")) as Clip[])
   .filter((c) => (!conditions || conditions.includes(c.condition)) && (!only || only.includes(c.clip)));
 
 // The page side: every option takes a clip's URLs and returns { heard, ms } or { error }.
 // ms runs from the moment the speech has ended (Stop pressed, recording in hand) to the transcript.
 const PAGE = String.raw`
+// The extension's own code for the sr-product option, as it ships (src/chat/voice.ts).
+const sr = () => globalThis.SpeechRecognition ?? globalThis.webkitSpeechRecognition;
+${[cleanTranscript, joinResults, endSentence, recognizeLocally].map(String).join("\n")}
 const OPT = ${JSON.stringify({ AUDIO_OPTIONS, TRANSCRIBE_PROMPT, STRICT_PROMPT, STRICT_OPTIONS })};
 const get = async (url) => (await fetch(url)).arrayBuffer();
 const clean = (t) => t.replace(/^\s*(?:transcription|transcript)\s*:\s*/i, "").replace(/^["«»\s]+|["«»\s]+$/g, "").replace(/\s+/g, " ").trim();
@@ -107,6 +111,25 @@ const OPTIONS = {
   // Chrome's speech recognition with processLocally: the clip is played into it as a live microphone
   // track would be, then stopped when the clip ends (Stop pressed).
   "sr-local": (c) => srRun(c, {}),
+  // The extension's recognizeLocally, as the side panel calls it: listening to a microphone track, Stop
+  // pressed when the clip ends, the transcript as it lands in the message box.
+  "sr-product": async (c) => {
+    const ab = await get(c.wav);
+    const ctx = new AudioContext();
+    const buf = await ctx.decodeAudioData(ab.slice(0));
+    const dest = ctx.createMediaStreamDestination();
+    const src = ctx.createBufferSource(); src.buffer = buf; src.connect(dest);
+    const r = recognizeLocally(dest.stream.getAudioTracks()[0]);
+    await new Promise((res) => setTimeout(res, 300));
+    src.start();
+    await new Promise((res) => { src.onended = res; });
+    const tEnd = performance.now();
+    r.stop();
+    const heard = await Promise.race([r.result, new Promise((_, no) => setTimeout(() => no(new Error("no end after 20 s")), 20000))]);
+    const ms = performance.now() - tEnd;
+    ctx.close();
+    return { heard, ms };
+  },
   "sr-local-interim": (c) => srRun(c, { interim: true }),
   // After the clip ends, keep listening until Chrome has been quiet for 800 ms (at most 4 s), then stop; the
   // text is every result Chrome holds at the end, final or not.
@@ -243,7 +266,7 @@ const evaluate = async (sessionId: string, expression: string, userGesture = fal
 };
 
 // A run on some of the clips (--clips, --limit) is a diagnostic and goes in runs/diagnostics/, out of the tables.
-const runs = resolve(here, "runs", only || Number.isFinite(limit) ? "diagnostics" : ".");
+const runs = resolve(here, "runs", only || Number.isFinite(limit) ? "diagnostics" : set === "main" ? "." : set);
 mkdirSync(runs, { recursive: true });
 try {
   await send("Target.setAutoAttach", { autoAttach: true, waitForDebuggerOnStart: false, flatten: true });
