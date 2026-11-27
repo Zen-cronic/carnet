@@ -31,12 +31,24 @@ export function renderModes(active: ChatMode): string {
   return MODES.map((m) => `<button type="button" class="secondary chat-mode${m.id === active ? " is-active" : ""}" data-mode="${m.id}" aria-pressed="${m.id === active}">${esc(m.label)}</button>`).join("");
 }
 
+/**
+ * French puts a space before ? ! ; : » and after «. Turns an ordinary space there into a no-break one, so a
+ * "?" never wraps onto a line of its own: a narrow no-break space (U+202F) before ? ! ;, a no-break space
+ * (U+00A0) before : and » and after «. For display only: the text sent to the check and the gate is unchanged.
+ */
+export function frenchSpacing(text: string): string {
+  return text
+    .replace(/ +(?=[?!;])/g, "\u202F")
+    .replace(/ +(?=[:»])/g, "\u00A0")
+    .replace(/« +/g, "«\u00A0");
+}
+
 export function renderMessage(m: ChatMessage, index: number): string {
   switch (m.kind) {
     case "user":
-      return `<div class="chat-msg chat-user"><p>${esc(m.text)}</p>${m.spoken ? `<p class="chat-meta">Said aloud, written down on this computer and checked by you</p>` : ""}</div>`;
+      return `<div class="chat-msg chat-user"><p>${esc(frenchSpacing(m.text))}</p>${m.spoken ? `<p class="chat-meta">Said aloud, written down on this computer and checked by you</p>` : ""}</div>`;
     case "reply":
-      return `<div class="chat-msg chat-reply card"><p class="chat-reply-text">${esc(m.text)}</p>`
+      return `<div class="chat-msg chat-reply card"><p class="chat-reply-text">${esc(frenchSpacing(m.text))}</p>`
         + `<p class="chat-meta">${esc(REPLY_LABEL)}${m.withImage ? ", with the screen picture" : ""}</p>`
         + `<button type="button" class="secondary chat-read" data-read="${index}">Read aloud</button></div>`;
     case "check":

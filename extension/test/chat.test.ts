@@ -8,7 +8,7 @@ import { planTurn, chatInstructions, cleanReply, stripEmoji, asksAboutPage, chip
 import { chatCreateOptions } from "../src/chat/session.ts";
 import { cleanTranscript, localFrenchVoice, AUDIO_OPTIONS } from "../src/chat/voice.ts";
 import { readError, isHandoff } from "../src/page/read.ts";
-import { renderMessage, renderPageHeader, renderModes, unchangedCount } from "../src/ui/chat-view.ts";
+import { renderMessage, renderPageHeader, renderModes, frenchSpacing, unchangedCount } from "../src/ui/chat-view.ts";
 import { esc } from "../src/ui/render.ts";
 
 const b = (tag: string, text: string, o: Partial<Block> = {}): Block => ({ tag, text, linkDensity: 0, boilerplate: false, main: true, ...o });
@@ -134,6 +134,26 @@ test("chat replies are labelled as not checked by the dictionary; the learner's 
   assert.equal(CHECK_LABEL, "Your French, checked against the dictionary");
   assert.ok(renderMessage({ kind: "check", html: "<section></section>" }, 1).includes(esc(CHECK_LABEL)));
   assert.match(renderMessage({ kind: "user", text: "Bonjour", spoken: true }, 2), /Said aloud, written down on this computer and checked by you/);
+});
+
+test("a ? ! ; : or » never wraps onto a line of its own in a chat reply or the learner's message", () => {
+  const NNBSP = "\u202F", NBSP = "\u00A0";
+  assert.equal(frenchSpacing("Tu vas au travail à vélo ?"), `Tu vas au travail à vélo${NNBSP}?`);
+  assert.equal(frenchSpacing("Super ! Et toi ; tu marches ?"), `Super${NNBSP}! Et toi${NNBSP}; tu marches${NNBSP}?`);
+  assert.equal(frenchSpacing("Il dit : « On part à huit heures »."), `Il dit${NBSP}: «${NBSP}On part à huit heures${NBSP}».`);
+  assert.equal(frenchSpacing("Pourquoi  ?"), `Pourquoi${NNBSP}?`, "several spaces become one");
+  assert.equal(frenchSpacing("Déjà fini?"), "Déjà fini?", "no space, nothing added");
+  assert.equal(frenchSpacing("Bonjour\n? Oui"), "Bonjour\n? Oui", "a line break is left alone");
+  assert.equal(frenchSpacing("Je vais au travail à vélo, mais la casque est lourd."), "Je vais au travail à vélo, mais la casque est lourd.");
+  const reply = renderMessage({ kind: "reply", text: "Le casque est lourd ? Pourquoi ?", seconds: 1, withImage: false }, 0);
+  assert.ok(reply.includes(`lourd${NNBSP}? Pourquoi${NNBSP}?`));
+  assert.ok(renderMessage({ kind: "user", text: "On mange où ce soir ?", spoken: false }, 1).includes(`soir${NNBSP}?`));
+});
+
+test("the spacing is for display only: what the learner typed goes to the check unchanged", () => {
+  const src = readFileSync(new URL("../src/chat-panel.ts", import.meta.url), "utf8");
+  assert.ok(!src.includes("frenchSpacing"), "the panel never respaces text before checkSentence or the chat model");
+  assert.match(src, /checkSentence\(t\)/);
 });
 
 test("the chat log redraws only new messages, so it never blanks or fades at a new turn", () => {
