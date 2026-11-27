@@ -8,7 +8,7 @@ import { voiceRoute, startRecording, transcribeWithModel, recognizeLocally, read
 import { PAGE_KEY, SCREEN_SETTING, isHandoff, readAndHandOff, type PageHandoff } from "./page/read.ts";
 import { availabilityView, errorMessage, resultView } from "./ui/view.ts";
 import { renderAvailability, renderResult } from "./ui/render.ts";
-import { micLabel, renderMessages, renderModes, renderPageHeader, type ChatMessage } from "./ui/chat-view.ts";
+import { micLabel, patchLog, renderModes, renderPageHeader, type ChatMessage } from "./ui/chat-view.ts";
 
 /** Plain words for a chat turn that didn't finish. */
 export function chatErrorMessage(error: string): string {
@@ -38,7 +38,7 @@ export function mountChat(onShow: () => void) {
   const draw = () => {
     el.page.innerHTML = renderPageHeader(handoff?.context ?? null, handoff?.error ?? null, !!handoff?.image);
     el.modes.innerHTML = handoff?.context ? renderModes(mode) : "";
-    el.log.innerHTML = renderMessages(messages);
+    patchLog(el.log, messages);
     el.send.disabled = busy || !ready || !handoff?.context;
     el.mic.disabled = busy || !ready || !handoff?.context || micState === "off" || micState === "transcribing";
     el.mic.textContent = micLabel(micState);

@@ -8,7 +8,7 @@ import { planTurn, chatInstructions, cleanReply, stripEmoji, asksAboutPage, chip
 import { chatCreateOptions } from "../src/chat/session.ts";
 import { cleanTranscript, localFrenchVoice, AUDIO_OPTIONS } from "../src/chat/voice.ts";
 import { readError, isHandoff } from "../src/page/read.ts";
-import { renderMessage, renderPageHeader, renderModes } from "../src/ui/chat-view.ts";
+import { renderMessage, renderPageHeader, renderModes, unchangedCount } from "../src/ui/chat-view.ts";
 import { esc } from "../src/ui/render.ts";
 
 const b = (tag: string, text: string, o: Partial<Block> = {}): Block => ({ tag, text, linkDensity: 0, boilerplate: false, main: true, ...o });
@@ -134,6 +134,22 @@ test("chat replies are labelled as not checked by the dictionary; the learner's 
   assert.equal(CHECK_LABEL, "Your French, checked against the dictionary");
   assert.ok(renderMessage({ kind: "check", html: "<section></section>" }, 1).includes(esc(CHECK_LABEL)));
   assert.match(renderMessage({ kind: "user", text: "Bonjour", spoken: true }, 2), /Said aloud, written down on this computer and checked by you/);
+});
+
+test("the chat log redraws only new messages, so it never blanks or fades at a new turn", () => {
+  const user = renderMessage({ kind: "user", text: "Je vais au travail à vélo.", spoken: false }, 0);
+  const thinking = renderMessage({ kind: "thinking", text: "Checking your French on this computer…" }, 1);
+  const check = renderMessage({ kind: "check", html: "<section></section>" }, 1);
+  assert.equal(unchangedCount([], [user, thinking]), 0);
+  assert.equal(unchangedCount([user, thinking], [user, check]), 1, "the thinking line is swapped for the card, the message stays");
+  assert.equal(unchangedCount([user, check], [user, check]), 2);
+  assert.equal(unchangedCount([user, check], []), 0);
+  const panel = readFileSync(new URL("../src/chat-panel.ts", import.meta.url), "utf8");
+  assert.ok(!/el\.log\.innerHTML\s*=/.test(panel), "the panel never rewrites the whole log");
+  const css = readFileSync(new URL("../src/ui/style.css", import.meta.url), "utf8");
+  assert.ok(!/\.chat-msg\s*[,{]/.test(css.replace(/\/\*[\s\S]*?\*\//g, "")), "only .chat-msg.is-new animates");
+  const reduced = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
+  assert.match(reduced, /\.chat-msg\.is-new[^{]*{\s*animation: none/, "reduce motion still turns the fade off");
 });
 
 test("the page header says what was read and what was left out", () => {

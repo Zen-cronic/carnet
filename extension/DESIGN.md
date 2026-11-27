@@ -85,7 +85,7 @@ main#chat-pane[role=tabpanel]
 
 ## Motion
 
-- A result or chat message fades in over 0.2 s, ease-out. No zoom, no slide, no stagger.
+- A result or chat message fades in over 0.2 s, ease-out. No zoom, no slide, no stagger. In the chat only the message just added fades (`.chat-msg.is-new`, removed when the fade ends); messages already shown are never redrawn, so the log never blanks or dims at a new turn.
 - The thinking mascot's dots rise in turn (1.2 s loop) and its pen taps (0.6 s).
 - The download progress bar eases its width over 0.3 s.
 - `prefers-reduced-motion: reduce` turns every one of these off.

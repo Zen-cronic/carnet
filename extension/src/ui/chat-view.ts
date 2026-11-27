@@ -52,6 +52,37 @@ export function renderMessages(list: ChatMessage[]): string {
   return list.map(renderMessage).join("");
 }
 
+/** How many messages at the top of the log are already shown as they are now; only the rest is redrawn. */
+export function unchangedCount(shown: readonly string[], next: readonly string[]): number {
+  let n = 0;
+  while (n < shown.length && n < next.length && shown[n] === next[n]) n++;
+  return n;
+}
+
+const shownHtml = new WeakMap<Element, string>();
+
+/**
+ * Brings the log up to date without redrawing it: messages already shown stay as they are, and only new or
+ * changed ones are added. A new message carries "is-new" until its fade ends, so a message fades in once and
+ * the log is never blank or faded while the next turn arrives.
+ */
+export function patchLog(log: HTMLElement, list: ChatMessage[]): void {
+  const next = list.map(renderMessage);
+  const nodes = [...log.children];
+  const keep = unchangedCount(nodes.map((n) => shownHtml.get(n) ?? ""), next);
+  for (const n of nodes.slice(keep)) n.remove();
+  for (const html of next.slice(keep)) {
+    const t = document.createElement("template");
+    t.innerHTML = html;
+    const node = t.content.firstElementChild;
+    if (!node) continue;
+    node.classList.add("is-new");
+    node.addEventListener("animationend", (e) => { if (e.target === node) node.classList.remove("is-new"); });
+    shownHtml.set(node, html);
+    log.append(node);
+  }
+}
+
 export function micLabel(state: "idle" | "recording" | "transcribing" | "off"): string {
   return { idle: "Speak", recording: "Stop", transcribing: "Writing it down…", off: "Voice off" }[state];
 }
