@@ -88,8 +88,10 @@ export function chipStarter(mode: ChatMode): string {
 }
 
 /** The line under the message box about voice: what it uses, in plain words, never a voice's raw name. */
-export function voiceNote(route: "model-audio" | "local-recognition" | "none", detail: string, localVoice: boolean): string {
-  const input = route === "none" ? detail : "Speak writes your French down on this computer. Check the words before you send them.";
+export function voiceNote(route: "local-recognition" | "get-recognition" | "model-audio" | "none", detail: string, localVoice: boolean): string {
+  const input = route === "none" ? detail
+    : route === "get-recognition" ? "To speak, Chrome first downloads its French speech recognition once from Google (about 230 MB). Then your voice is turned into text on this computer."
+    : "Speak writes your French down on this computer. Check the words before you send them.";
   const output = localVoice ? " Read aloud with a French voice on this computer." : " Read aloud needs a French voice installed on this computer.";
   return input + output;
 }

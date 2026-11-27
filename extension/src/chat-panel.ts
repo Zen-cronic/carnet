@@ -4,11 +4,11 @@ import { modelState } from "./model/check.ts";
 import { checkSentence } from "./model/shared.ts";
 import { createPageChat, type PageChat } from "./chat/session.ts";
 import { planTurn, chipStarter, voiceNote, type ChatMode } from "./chat/route.ts";
-import { voiceRoute, startRecording, transcribeWithModel, recognizeLocally, readAloud, localFrenchVoice, voicesReady, type VoiceRoute } from "./chat/voice.ts";
+import { voiceRoute, getFrenchSpeech, startRecording, transcribeWithModel, recognizeLocally, readAloud, localFrenchVoice, voicesReady, type VoiceRoute } from "./chat/voice.ts";
 import { PAGE_KEY, SCREEN_SETTING, isHandoff, readAndHandOff, type PageHandoff } from "./page/read.ts";
 import { availabilityView, errorMessage, resultView } from "./ui/view.ts";
 import { renderAvailability, renderResult } from "./ui/render.ts";
-import { micLabel, patchLog, renderModes, renderPageHeader, type ChatMessage } from "./ui/chat-view.ts";
+import { micLabel, patchLog, type MicState, renderModes, renderPageHeader, type ChatMessage } from "./ui/chat-view.ts";
 
 /** Plain words for a chat turn that didn't finish. */
 export function chatErrorMessage(error: string): string {
@@ -30,8 +30,9 @@ export function mountChat(onShow: () => void) {
   let busy = false;
   let ready = false;
   let voice: { route: VoiceRoute; detail: string } = { route: "none", detail: "" };
-  let micState: "idle" | "recording" | "transcribing" | "off" = "off";
-  let stopRecording: (() => Promise<string>) | null = null;
+  let micState: MicState = "off";
+  let localVoice = false;
+  let stopRecording: (() => Promise<{ text: string; unclear: boolean }>) | null = null;
   /** The last transcript put in the box: a message sent unchanged from it is marked as said aloud. */
   let spokenDraft: string | null = null;
 
@@ -39,8 +40,9 @@ export function mountChat(onShow: () => void) {
     el.page.innerHTML = renderPageHeader(handoff?.context ?? null, handoff?.error ?? null, !!handoff?.image);
     el.modes.innerHTML = handoff?.context ? renderModes(mode) : "";
     patchLog(el.log, messages);
-    el.send.disabled = busy || !ready || !handoff?.context;
-    el.mic.disabled = busy || !ready || !handoff?.context || micState === "off" || micState === "transcribing";
+    el.send.disabled = busy || !ready || !handoff?.context || micState === "recording";
+    el.mic.disabled = busy || !ready || !handoff?.context || micState === "off" || micState === "transcribing" || micState === "getting";
+    el.input.readOnly = micState === "recording";
     el.mic.textContent = micLabel(micState);
     el.mic.setAttribute("aria-pressed", String(micState === "recording"));
     el.log.lastElementChild?.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -104,6 +106,8 @@ export function mountChat(onShow: () => void) {
 
   el.form.addEventListener("submit", (e) => {
     e.preventDefault();
+    // While Speak is listening the box holds words still coming in; Stop first, check, then send.
+    if (micState === "recording") return;
     const t = el.input.value;
     const spoken = spokenDraft !== null && t.trim() === spokenDraft;
     spokenDraft = null;
@@ -149,14 +153,34 @@ export function mountChat(onShow: () => void) {
     draw();
   });
 
-  // Voice: on-device only. A first use opens a tab that asks for the microphone (Chrome can't ask from the
-  // side panel); after that the side panel records directly.
+  /** Sets Speak and its note from the voice route. */
+  const showVoice = () => {
+    micState = voice.route === "none" ? "off" : voice.route === "get-recognition" ? "get" : "idle";
+    el.voiceNote.textContent = voiceNote(voice.route, voice.detail, localVoice);
+    el.voiceNote.hidden = false;
+  };
+
+  // Voice: on-device only. Chrome's French speech recognition is downloaded once, on a click. A first use
+  // opens a tab that asks for the microphone (Chrome can't ask from the side panel); after that the side
+  // panel listens directly.
   el.mic.addEventListener("click", async () => {
+    if (micState === "get") {
+      micState = "getting";
+      draw();
+      const ok = await getFrenchSpeech().catch(() => false);
+      voice = await voiceRoute();
+      showVoice();
+      messages.push({ kind: "note", text: ok
+        ? "French speech is ready. Press Speak and talk; your words are written down on this computer."
+        : "Chrome couldn't download its French speech recognition. Check the internet connection, then try again." });
+      draw();
+      return;
+    }
     if (micState === "recording" && stopRecording) {
       micState = "transcribing";
       draw();
       try {
-        const text = await stopRecording();
+        const { text, unclear } = await stopRecording();
         stopRecording = null;
         micState = "idle";
         if (text) {
@@ -164,7 +188,9 @@ export function mountChat(onShow: () => void) {
           spokenDraft = text;
           el.input.value = text;
           el.input.focus();
-          messages.push({ kind: "note", text: "Here is what Carnet heard. Correct it if needed, then press Send." });
+          messages.push({ kind: "note", text: unclear
+            ? "Carnet didn't catch that clearly. Check the words in the box, correct them, then press Send."
+            : "Here is what Carnet heard. Correct it if needed, then press Send." });
         } else messages.push({ kind: "note", text: "Carnet didn't catch any words. Try again a little closer to the microphone." });
         draw();
       } catch (e) {
@@ -187,8 +213,20 @@ export function mountChat(onShow: () => void) {
         const rec = await startRecording();
         stopRecording = async () => transcribeWithModel(await rec.stop());
       } else if (voice.route === "local-recognition") {
-        const r = recognizeLocally();
-        stopRecording = async () => { r.stop(); return r.result; };
+        // The words show in the message box as Chrome hears them; the box is read-only until Stop.
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const before = el.input.value;
+        const r = recognizeLocally(stream.getAudioTracks()[0], (words) => { el.input.value = words; });
+        stopRecording = async () => {
+          r.stop();
+          try {
+            const text = await r.result;
+            if (!text) el.input.value = before;
+            return { text, unclear: false };
+          } finally {
+            stream.getTracks().forEach((t) => t.stop());
+          }
+        };
       }
       micState = "recording";
     } catch (e) {
@@ -205,9 +243,8 @@ export function mountChat(onShow: () => void) {
     el.status.innerHTML = v ? renderAvailability(v) : "";
     el.status.hidden = !v;
     voice = await voiceRoute();
-    micState = voice.route === "none" ? "off" : "idle";
-    el.voiceNote.textContent = voiceNote(voice.route, voice.detail, !!localFrenchVoice(await voicesReady()));
-    el.voiceNote.hidden = false;
+    localVoice = !!localFrenchVoice(await voicesReady());
+    showVoice();
     el.screen.checked = (await chrome.storage.local.get(SCREEN_SETTING))[SCREEN_SETTING] === true;
     const waiting = (await chrome.storage.session.get(PAGE_KEY))[PAGE_KEY];
     if (isHandoff(waiting)) load(waiting); else draw();

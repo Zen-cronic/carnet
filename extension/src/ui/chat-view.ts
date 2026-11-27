@@ -95,6 +95,8 @@ export function patchLog(log: HTMLElement, list: ChatMessage[]): void {
   }
 }
 
-export function micLabel(state: "idle" | "recording" | "transcribing" | "off"): string {
-  return { idle: "Speak", recording: "Stop", transcribing: "Writing it down…", off: "Voice off" }[state];
+export type MicState = "idle" | "recording" | "transcribing" | "off" | "get" | "getting";
+
+export function micLabel(state: MicState): string {
+  return { idle: "Speak", recording: "Stop", transcribing: "Writing it down…", off: "Voice off", get: "Download French speech", getting: "Downloading…" }[state];
 }
