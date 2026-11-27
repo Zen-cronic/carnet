@@ -25,6 +25,20 @@ A **grammar fact** is one of four claims a model makes about a word: a noun's ge
 |---|---|---|---|
 | No live "Your words were right" card on 120 correct everyday sentences | 120 = 75 on the iPhone + 45 on the Simulator, 0 changes turned down | 75: `eval/results/2026-11-22-iphone/hunt.json`; 45: `eval/results/2026-11-21-try-it/hunt-round1.json` (25) and `eval/results/2026-11-21-try-it/hunt-round2.json` (20) | **`npm test`** |
 
+## In Chrome (the extension)
+
+One run on 2026-11-26: Chrome 158 on a MacBook, Chrome's built-in model through Firebase AI Logic (`ONLY_ON_DEVICE`), the prompt and checker the extension ships. The 20 accuracy-test sentences above plus 80 correct everyday sentences written before the run (`extension/eval/heldout-2026-11-26.json`). Scored by `extension/scripts/score-chrome.ts` with carnet's own scorer (`eval/scripts/lib.ts`).
+
+| Claim | Number | Source | Checked by |
+|---|---|---|---|
+| Correct held-out sentences that got a card | 5 of 80 | `extension/eval/runs/chrome-2026-11-26.jsonl` | **`npm test`** (`eval/test/chrome-claims.test.ts`) |
+| Wrong grammar facts shown | 0 (the model stated 4 on its own) | same run | **`npm test`** |
+| Planted errors caught | 23 of 25 | same run | **`npm test`** |
+| False alarms on the 3 correct accuracy-test sentences | 0 | same run | **`npm test`** |
+| Answered on the device | 100 of 100 | same run | **`npm test`** |
+| Median time per sentence | 2.6 s | same run | **`npm test`** |
+| The TypeScript checker gives the Swift checker's screens | 1,737 of 1,737 recorded answers, and 100 of 100 answers of this run | `extension/oracle/` | `npm test` in `extension/` (replay); `npm run oracle` in `extension/` rebuilds the Swift side |
+
 ## Measured choices
 
 | Claim | Number | Source | Checked by |

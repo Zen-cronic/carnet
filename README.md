@@ -10,7 +10,9 @@ Carnet is for learners preparing for the French exams used in Canada and France:
 
 Carnet checks your French on the phone with Apple's on-device model through Firebase AI Logic. In this README a **grammar fact** is one of four claims a model makes about a word: a noun's gender, whether a verb takes être or avoir in the passé composé, a conjugated verb form, or a past participle's agreement. Each grammar fact the model lists with a correction is looked up in code in a French dictionary bundled in the app (built from Lexique 3.83) before you see it: corrected or removed when the dictionary disagrees, and marked "Not checked. This word isn't in the dictionary." when the word isn't in it. In the model's own explanation sentences, only gender and être-or-avoir claims about the words being changed are looked up; the rest of the explanation is shown as the model wrote it. Jobs the phone can't do, like reading a month of your mistakes, refereeing a correction you challenge or voicing Canadian French, go to Gemini in the cloud through Firebase AI Logic.
 
-![How Carnet checks your French: Apple Foundation Models checks the sentence on the iPhone, a French dictionary in the app confirms, corrects or removes the gender and verb facts it states before the screen shows it, and the Challenge review, the weekly plan and the listening packs run in the cloud through Firebase AI Logic](docs/architecture.png)
+The same check also runs in Chrome, as an extension, on Chrome's built-in model and with the same dictionary checker ([In Chrome](#in-chrome)).
+
+![How Carnet checks your French: Apple Foundation Models checks the sentence on the iPhone, a French dictionary in the app confirms, corrects or removes the gender and verb facts it states before the screen shows it, and the Challenge review, the weekly plan and the listening packs run in the cloud through Firebase AI Logic; in Chrome, the same check and dictionary gate run on Gemini Nano on the computer](docs/architecture.png)
 
 Every number in this README, its data and how to recompute it: [FACTS.md](FACTS.md). The headline above is recomputed from the recorded iPhone run by `npm test`.
 
@@ -22,6 +24,7 @@ Each feature has a chosen Firebase AI Logic inference mode. Your own writing sta
 |---|---|---|---|---|
 | Check one sentence | **ONLY_ON_DEVICE** when Apple Intelligence is on: the app runs Apple's on-device model alone (`.systemModel()`), with no tool calls, then the dictionary checker | Apple Foundation Models | Small and frequent; works offline, costs nothing, and the learner's writing stays on the phone. If Apple's model can't answer a text (an incomplete answer even after a retry, a declined text, a text too long for it), a button offers to check that text in the cloud with the model below; nothing is sent without the tap, and the cloud check has no fallback to the phone | `ios/Carnet/AI/SentenceChecker.swift`, route chosen in `ios/Carnet/Views/CheckView.swift` |
 | Check one sentence, on an iPhone without Apple Intelligence | **PREFER_IN_CLOUD**: a `HybridModel` asks Gemini first, and Apple's model second if it becomes ready | `gemini-3.5-flash-lite` (Remote Config `check_cloud_model`) | Apple's model isn't there, so the cloud does the check; the screen says so | same files, route `cloudFirst` |
+| Check one sentence, in Chrome (the extension) | **ONLY_ON_DEVICE** through the Firebase AI Logic Web SDK, then the same dictionary checker, ported to TypeScript. No cloud route: if Chrome's model can't run, nothing is checked and the panel says so | Gemini Nano, Chrome's built-in model | Free, and the sentence stays on the computer. A learner reading French on a web page checks it where they read it | `extension/src/model/check.ts`, `extension/src/gate/` |
 | "Why?" on one change | **ONLY_ON_DEVICE**, with no tool calls, then the dictionary checker rules on the gender and être-or-avoir facts the explanation states; a wrong gender or auxiliary is shown corrected on the highlighter | Apple Foundation Models | Works offline and answers in about 2 s. Measured: with the dictionary tools it was 3 times slower and the dictionary never got to correct the model on screen | `ios/Carnet/Check/WhyExplainer.swift` |
 | Hear a spoken TCF task-2 question | On the device, outside Firebase AI Logic: Apple's `SpeechTranscriber` (`fr-CA`) | Apple speech model | Picked by a measurement whose plan was written down before it ran (`eval/prereg/speaking-2026-11-21.md`); the voice is never recorded to a file or sent anywhere | `ios/Carnet/Speaking/SpeechEngine.swift` |
 | Count questions, question forms, tu or vous, pace and pauses | No model: code | none | Numbers a learner can trust should not come from a model | `ios/Carnet/Speaking/QuestionMeasures.swift` |
@@ -41,7 +44,7 @@ Every answer says in plain words where it ran and which model produced it ("Fixe
 
 | Tag | Firebase product | What it does for the learner | Where in the code | Where to see it |
 |---|---|---|---|---|
-| firebase-ai-logic | Firebase AI Logic, Apple's on-device model | Checks each sentence you write or say, explains "Why?" and explains missed listening lines on the phone, offline and free | `ios/Carnet/AI/SentenceChecker.swift`, `ios/Carnet/Check/WhyExplainer.swift`, `ios/Carnet/Listening/LineExplainer.swift` | Write tab: "Fixed on this iPhone by Apple's on-device model, checked against a French dictionary", with the signal off |
+| firebase-ai-logic | Firebase AI Logic, Apple's on-device model; in Chrome, the Web SDK with Chrome's built-in model (`ONLY_ON_DEVICE`) | Checks each sentence you write or say, explains "Why?" and explains missed listening lines on the phone, offline and free. In Chrome, checks a sentence you type or select on a page, on the computer | `ios/Carnet/AI/SentenceChecker.swift`, `ios/Carnet/Check/WhyExplainer.swift`, `ios/Carnet/Listening/LineExplainer.swift`, `extension/src/model/check.ts` | Write tab: "Fixed on this iPhone by Apple's on-device model, checked against a French dictionary", with the signal off. In Chrome: "Fixed on this computer by Gemini Nano in Chrome, checked against a French dictionary" |
 | firebase-ai-logic | Firebase AI Logic `HybridModel` (Gemini first, Apple's model second) | The same check on iPhones without Apple Intelligence | `ios/Carnet/AI/SentenceChecker.swift` (route `cloudFirst`) | The source line names `gemini-3.5-flash-lite` |
 | gemini-4-hydrogen, gemini-3.5-flash-lite | Firebase AI Logic, Gemini in the cloud with response schemas and a fallback model | Plans your week from 30 days of mistakes, referees a correction you challenge, writes the weekly listening scenes. Hydrogen is asked first for plans and scenes and wrote the shipped packs; flash-lite reviews challenges and answers whenever hydrogen is unavailable, which on the free tier is most of the time (see "What we'll tell you") | `ios/Carnet/Plan/WeeklyPlanner.swift`, `ios/Carnet/Check/CallReviewer.swift`, `ios/Carnet/Listening/PackCloud.swift` | "Planned in the cloud by …", the Challenge sheet, the pack page "Written by …" |
 | gemini-tts | Firebase AI Logic, `gemini-3.8-flash-tts` (`fr-CA`) | Voices the scenes in Canadian French; they play offline | `ios/Carnet/Listening/PackCloud.swift`, `ios/Carnet/Listening/PackBuilder.swift` | Listen tab |
@@ -52,6 +55,25 @@ Every answer says in plain words where it ran and which model produced it ("Fixe
 | firebase-performance-monitoring | Firebase Performance Monitoring custom trace `hybrid_inference` on every AI call, tagged `feature`, `inference_source` (on_device, in_cloud, failed), `model`, `route`, `fallback` | Shows on-device and cloud latency per feature side by side; Firebase AI monitoring sees only the cloud calls | `ios/Carnet/Setup/AITrace.swift` | Firebase console, Performance, Custom traces |
 
 Not used, on purpose: Analytics and Crashlytics (nothing a learner sees would change), Cloud Storage and Hosting (no files to store, no web app). Cloud Functions and every model that needs the Blaze plan are out: the project runs on the free Spark plan with billing off.
+
+## In Chrome
+
+Carnet's sentence check also runs as a Chrome extension (`extension/`). Type or paste a French sentence in the toolbar popup, or select French on any web page, right-click and choose **Check with Carnet**: the side panel opens with the result. Chrome's built-in model, Gemini Nano, corrects the sentence on your computer through Firebase AI Logic (`InferenceMode.ONLY_ON_DEVICE`), and the iPhone's dictionary checker, ported to TypeScript, decides what you see. The cards read as they do on the iPhone: your words struck through with the fix beside them, the rule, and what the dictionary found ("Matches the French dictionary", "Corrected by dictionary. The model said …", "Your words were right").
+
+- **On this computer only.** The extension has no cloud fallback and nothing you type is sent anywhere. If Chrome's model can't run, the extension says so and checks nothing. If Chrome hasn't downloaded the model yet, the extension offers a download button and shows its progress (Chrome downloads Gemini Nano from Google once).
+- **What it needs:** desktop Chrome 138 or later, with its built-in model, on a computer that meets Chrome's requirements for it (Windows, macOS or Linux, with enough memory and free disk space). We tested it on Chrome 158 on a MacBook.
+- **No App Check in the extension.** App Check's web provider loads a reCAPTCHA script from Google, and a Manifest V3 extension may not run code from the network. The on-device route never asks App Check for a token (only cloud requests do), and the extension makes no cloud request. The build is checked for remote code before it is packaged (`extension/scripts/check-bundle.ts`).
+- **The same checker, byte for byte.** On all 1,737 recorded model answers, the TypeScript port gives the same checked answer, dictionary report and screen as the iPhone's Swift code. `npm run oracle` in `extension/` compiles the Swift checker from `ios/Carnet/` and compares; `npm test` replays the comparison.
+
+**Chrome's numbers, measured on their own** (one run on 2026-11-26, Chrome 158 on a MacBook, the prompt and checker the extension ships; answers in `extension/eval/runs/chrome-2026-11-26.jsonl`, recomputed by `npm test`): On 80 correct sentences it hadn't seen, 5 got a card it shouldn't have (the iPhone gate's bar was 2); 0 wrong facts shown; 23 of 25 planted mistakes caught; all on the device; median 2.6 s.
+
+**Install** (no Chrome Web Store listing):
+
+1. Download `carnet-chrome-extension-<version>.zip` from this repository's [Releases](https://github.com/Zen-cronic/carnet/releases) and unzip it.
+2. Open `chrome://extensions`, turn on **Developer mode** (top right), click **Load unpacked** and pick the unzipped folder.
+3. Pin Carnet from the puzzle-piece menu, click it, type a sentence and press **Check**. Or select French on a page, right-click, **Check with Carnet**.
+
+To build it yourself: in `extension/`, `npm install`, copy `src/firebase-config.example.ts` to `src/firebase-config.local.ts` with your Firebase web app's config, then `npm run build` and load `extension/dist`.
 
 ## Listening: made in the cloud, played offline
 
@@ -129,6 +151,7 @@ The order above was chosen by a test of three orders on the same 10 cases, its p
 | Folder | What is in it |
 |---|---|
 | `ios/` | The SwiftUI app (firebase-ios-sdk 12.19.3, `FirebaseAILogic`) |
+| `extension/` | The Chrome extension: popup, side panel and right-click check, the dictionary checker ported to TypeScript, its tests and the comparison with the Swift checker |
 | `web/` | Two capability checks for Chrome's on-device model and Gemini speech (Firebase AI Logic Web SDK); not an app |
 | `lexicon/` | Build scripts, tests and the generated offline French dictionary |
 | `eval/` | The test sentences, gold labels and the scorer behind the headline number |
@@ -196,6 +219,8 @@ npm run eval:check-gold     # confirm every gold fact against the lexicon
 npm run eval:score -- eval/results/simulator-2026-11-16/b-verb-table-tool.json
 ```
 
+**Chrome extension** (Node 22.18 or later): see [In Chrome](#in-chrome). In `extension/`: `npm test` (the checker's tests, the card and model-state tests, and the comparison with the Swift checker), `npm run typecheck`, `npm run build`, `npm run oracle` (macOS with Xcode: rebuilds the Swift side of the comparison).
+
 **Web**: see `web/README.md`.
 
 ## Security
@@ -215,7 +240,7 @@ Mapped to Firebase AI Logic's security checklist and production checklist. Only 
 | Monitoring | **Done in code**: a Performance Monitoring trace on every AI call, on-device and cloud (`ios/Carnet/Setup/AITrace.swift`). Firebase AI monitoring (console) for the cloud half is not turned on yet |
 | Server prompt templates, template-only mode | Not used. Template-only mode would block the check's cloud model and the speech calls, which have no template |
 | Budget alerts and spend caps | Not needed: the project is on the Spark plan with billing off, so nothing can be charged |
-| What goes to a model | Your sentences go to Apple's on-device model only (on iPhones with Apple Intelligence), unless that model can't answer one and you tap "Check it in the cloud instead", which sends that one text to Gemini. Only "Plan my week" sends a code-built summary of the notebook to Gemini; a challenge sends the one sentence and change. See "What's stored" |
+| What goes to a model | Your sentences go to Apple's on-device model only (on iPhones with Apple Intelligence), unless that model can't answer one and you tap "Check it in the cloud instead", which sends that one text to Gemini. Only "Plan my week" sends a code-built summary of the notebook to Gemini; a challenge sends the one sentence and change. In Chrome, the extension sends nothing: the sentence goes to Chrome's built-in model on the computer. See "What's stored" |
 
 ## Why firebase-ios-sdk 12.19.3
 
@@ -243,4 +268,6 @@ Carnet pins firebase-ios-sdk 12.19.3 because it is the last release where Fireba
 - Firebase's 30-day clean-up deletes the anonymous account, not its Firestore documents. Once the account is gone they can't be read (the rules allow only the owner), but they stay in the database until a clean-up job removes them. Spark has no Cloud Functions, so that job isn't there yet.
 - In the weekly plan, the practice sentences are written by the model. They are exercises, not facts: code leaves out a sentence that pairs a noun with an article of the other gender, uses the focus verb with the other auxiliary, or mentions family, illness or death, but it does not check every word of a sentence.
 - The on-device model sometimes "fixes" words that were right. The check screen puts your own words back, in code, where a change is no grammar fix: a word the dictionary doesn't know written over one it does, a change of meaning (words dropped or swapped, a negation taken out as in *ne marche plus* → *marche toujours*, an adverb swapped for its opposite, a possessive put for an article as in *un ami* → *mon ami* or *du bureau* → *de mon bureau*, the article of a day or time of day deleted as in *le jeudi* → *jeudi*), a phrase only moved to another place in the sentence (it goes back where you wrote it, and is never written twice; a colour or nationality moved from before its noun to after it stays moved, because that is French word order: *une rouge voiture* → *une voiture rouge*), an accent dropped from a correct past participle (*je suis rentré* → *rentre*), *à vélo* or *à pied* turned into *en*, and an agreement moved away from a form that already agreed (`RewriteGuard` in `ios/Carnet/Check/CheckPresentation.swift`, each rule with tests). A gender fact backs an article change only when it names the noun that article goes with, and an article change whose only fact named another noun is left out. A card quotes the model's listed change only when the corrected sentence made that change in that place; otherwise it shows the change itself. Changes outside these rules still reach the screen: another preposition or determiner swapped with no grammar reason is shown as a fix, an article deleted before an ordinary noun is shown as a fix, and a moved phrase is recognized only when its words come back unchanged.
+- In Chrome, the checker still lets some changes to correct words through. The 5 cards on correct sentences in the run above: *une librairie* → *cette librairie*, an added *toujours*, *un thé* → *du thé*, *j'ai rencontré une amie* → *rencontrée* (which is wrong French), and *leur téléphone* → *leurs téléphones*. The iPhone's Swift checker shows the same five cards for these answers, so the gaps are in the checker, not in the port.
+- The extension has only the sentence check. "Why?", Challenge, the notebook, listening, speaking and the weekly plan are iPhone only.
 - The rule on a notebook entry is decided in code from the change and the dictionary. A change the dictionary can't explain is filed under "Other fixes" by its words, so two different wordings of the same slip can be two entries.

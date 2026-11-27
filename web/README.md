@@ -1,6 +1,6 @@
 # Carnet web
 
-Two capability checks for Chrome, written while choosing platforms. They are not an app, and Carnet ships on iOS only. Vite + TypeScript, no framework. All model calls go through Firebase AI Logic (`firebase/ai`), with App Check on.
+Two capability checks for Chrome, written while choosing platforms. They are not an app. Carnet in Chrome is the extension in `../extension/`. Vite + TypeScript, no framework. All model calls go through Firebase AI Logic (`firebase/ai`), with App Check on.
 
 ## Set up
 

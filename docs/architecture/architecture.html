@@ -47,6 +47,9 @@
   .lane.cloud { padding-left: 4.8rem; }
   .lane-title { display: flex; align-items: center; gap: 1.2rem; font: 800 2.4rem/1 var(--display); }
   .lane-title small { font: 600 1.6rem/1 var(--text); color: var(--muted); }
+  .lane-title .also { margin-left: auto; display: inline-flex; align-items: center; gap: .8rem; font: 600 1.6rem/1 var(--text); color: var(--ink);
+                      border: .2rem solid var(--ink); border-radius: 99rem; padding: .6rem 1.4rem; }
+  .lane-title .also .i { width: 2.2rem; height: 2.2rem; }
 
   .grid-device { display: grid; grid-template-columns: 1fr 1.05fr 1.15fr 1.2fr; grid-template-rows: repeat(3, 1fr);
                  column-gap: 4.2rem; row-gap: 1.4rem; min-height: 0; }
@@ -112,6 +115,7 @@
       <div class="lane-title">
         <svg class="i" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 5h3"/></svg>
         On your iPhone <small>works in airplane mode</small>
+        <span class="also"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20"/></svg>Also in Chrome: the same check and dictionary gate on Gemini Nano, on the computer only</span>
       </div>
       <div class="grid-device">
         <!-- Column 1: what goes in -->
@@ -219,8 +223,8 @@
   </div>
 
   <footer>
-    <span>Apple's on-device model and Gemini both run through Firebase AI Logic (firebase-ios-sdk 12.19.3).</span>
-    <span>Carnet for iOS</span>
+    <span>Apple's on-device model, Chrome's built-in model and Gemini all run through Firebase AI Logic (firebase-ios-sdk 12.19.3; the Firebase JS SDK 13.4.0 in Chrome).</span>
+    <span>Carnet for iOS and Chrome</span>
   </footer>
 
   <svg class="wires" id="wires" aria-hidden="true"></svg>
