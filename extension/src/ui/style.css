@@ -31,6 +31,10 @@
   --pressed: #e2e2e2;
   --drop: #1a4bdb;
   --drop-line: #111111;
+  /* Blue ink as a surface with white text: the header band, the main button, the active tab, the "fixes found" banner */
+  --fill: #1a4bdb;
+  --on-fill: #ffffff;
+  --fill-hover: #143ab0;
 
   --display: "Schibsted Grotesk", ui-sans-serif, sans-serif;
   --text: "Atkinson Hyperlegible Next", ui-sans-serif, sans-serif;
@@ -57,6 +61,8 @@
     --pressed: #333333;
     --drop: #2f62f0;
     --drop-line: #f2f2f2;
+    --fill: #2f62f0;
+    --fill-hover: #2552d6;
   }
 }
 
@@ -79,17 +85,17 @@ body.panel main, body.panel .panel-tabs { max-width: 640px; }
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
 
-/* Header: wordmark, and where checks run as a plain label (only buttons get outlines) */
+/* Header: a band of blue ink with the wordmark, and where checks run as a plain label (only buttons get outlines) */
 .bar {
   display: flex; align-items: center; gap: 8px;
-  padding: 12px var(--gutter); border-bottom: 1px solid var(--ruling);
-  background: var(--desk);
+  padding: 12px var(--gutter);
+  background: var(--fill); color: var(--on-fill);
 }
 .bar img { border-radius: 6px; }
 .wordmark { font-family: var(--display); font-weight: 900; font-size: 22px; letter-spacing: -0.01em; }
 .where {
   margin: 0 0 0 auto; display: flex; align-items: center; gap: 6px;
-  font: 700 13px/1.2 var(--text); color: var(--ink); white-space: nowrap;
+  font: 700 13px/1.2 var(--text); color: var(--on-fill); white-space: nowrap;
 }
 .where svg { width: 16px; height: 16px; flex: none; }
 
@@ -102,7 +108,7 @@ body.panel main, body.panel .panel-tabs { max-width: 640px; }
   flex: 1 1 auto; border: 0; background: transparent; color: var(--muted);
   font: 700 14px/1.15 var(--text); padding: 8px 10px; border-radius: 999px; min-height: 38px;
 }
-.panel-tab.is-active { background: var(--action); color: var(--on-action); }
+.panel-tab.is-active { background: var(--fill); color: var(--on-fill); }
 .panel-tab:not(.is-active):hover { color: var(--ink); background: var(--pressed); }
 
 main { padding: 14px var(--gutter) 20px; }
@@ -132,10 +138,10 @@ textarea::placeholder { color: var(--muted); font-weight: 450; }
    negative margin is on the row so wrapped pills line up too */
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0 -4px; }
 
-/* Buttons: ink fill for the one main action, an outline for the rest */
+/* Buttons: the blue fill for the one main action, an ink outline for the rest */
 button { font: 700 15px/1.2 var(--text); border-radius: 999px; padding: 11px 18px; cursor: pointer; min-height: 44px; }
-button.primary { background: var(--action); color: var(--on-action); border: 0; flex: 1 1 auto; }
-button.primary:hover:not(:disabled) { background: color-mix(in srgb, var(--action) 86%, var(--desk)); }
+button.primary { background: var(--fill); color: var(--on-fill); border: 0; flex: 1 1 auto; }
+button.primary:hover:not(:disabled) { background: var(--fill-hover); }
 button.primary:disabled { background: var(--disabled); color: var(--muted); cursor: default; }
 button.secondary { background: transparent; color: var(--ink); border: 1.5px solid var(--outline); }
 button.secondary:hover { background: var(--pressed); }
@@ -158,7 +164,7 @@ button:focus-visible, .tab:focus-visible, summary:focus-visible, textarea:focus-
 .availability p:last-child { margin-bottom: 0; }
 .availability button { width: 100%; margin-top: 2px; }
 .progress { height: 8px; background: var(--ruling); border-radius: 999px; overflow: hidden; margin: 6px 0 2px; }
-.progress span { display: block; height: 100%; background: var(--ink); border-radius: 999px; transition: width 0.3s ease-out; }
+.progress span { display: block; height: 100%; background: var(--fill); border-radius: 999px; transition: width 0.3s ease-out; }
 
 /* A check that didn't finish: the drop has spilled its ink, the Check button is the retry */
 .error { display: flex; gap: 12px; align-items: center; padding: 12px 16px; margin-top: 12px; font-weight: 700; }
@@ -190,6 +196,20 @@ button:focus-visible, .tab:focus-visible, summary:focus-visible, textarea:focus-
 }
 .source svg, .fact-label svg, .origin svg { width: 15px; height: 15px; flex: none; margin-top: 2px; }
 
+/* The outcome as a banner, for a check in the popup or the Check tab: blue ink when there is something to fix,
+   the lime highlighter when there is nothing to fix. The mascot gets a white outline and "!" on the blue. */
+#out > .result > .result-head {
+  background: var(--fill); color: var(--on-fill); border-radius: var(--radius-page) var(--radius-page) 0 0;
+  padding: 16px 16px 2px; --drop-line: #ffffff; --pen: #ffffff;
+}
+#out > .result > .source {
+  background: var(--fill); color: var(--on-fill); margin-top: -12px;
+  padding: 6px 16px 14px; border-radius: 0 0 var(--radius-page) var(--radius-page);
+}
+#out > .result:not(:has(.mistake-card)) > .result-head,
+#out > .result:not(:has(.mistake-card)) > .source {
+  background: var(--highlighter); color: var(--on-highlighter); --drop-line: #111111;
+}
 .page { position: relative; padding: 14px 16px 14px 32px; }
 .sentence {
   font: 560 21px/1.45 var(--display); margin: 0; overflow-wrap: anywhere;
@@ -241,7 +261,7 @@ mark.kept { background: var(--highlighter); color: var(--on-highlighter); border
 .chat-screen input { accent-color: var(--action); width: 16px; height: 16px; margin: 0; }
 .chat-modes { margin-bottom: 14px; }
 .chat-mode { padding: 8px 14px; font-size: 14px; min-height: 40px; border-width: 1px; }
-.chat-mode.is-active, .chat-mode[aria-pressed="true"] { background: var(--action); color: var(--on-action); border-color: var(--action); }
+.chat-mode.is-active, .chat-mode[aria-pressed="true"] { background: var(--fill); color: var(--on-fill); border-color: var(--fill); }
 .chat-log { display: grid; gap: 14px; margin: 4px 0 14px; }
 .chat-log:empty { display: none; }
 .chat-msg p { margin: 0; }
@@ -282,7 +302,7 @@ button.mic::before {
   content: ""; width: 18px; height: 18px; flex: none; background: currentColor;
   -webkit-mask: url("/icons/mic.svg") center / contain no-repeat; mask: url("/icons/mic.svg") center / contain no-repeat;
 }
-button.mic[aria-pressed="true"] { background: var(--action); color: var(--on-action); border-color: var(--action); }
+button.mic[aria-pressed="true"] { background: var(--fill); color: var(--on-fill); border-color: var(--fill); }
 .chat-voice-note { font-size: 12px; margin: 14px 0 0; }
 .popup-more button { flex: 1 1 auto; }
 .mic-page main { max-width: 520px; margin: 0 auto; }
