@@ -1,0 +1,8 @@
+{
+  "allow": [
+    { "rule": "arrow-glyph", "file": "src/gate", "match": "»", "reason": "French quotation marks (guillemets) in the gate's text parsing, not arrows on links or buttons" },
+    { "rule": "arrow-glyph", "file": "src/chat/voice.ts", "match": "»", "reason": "French quotation marks (guillemets) stripped from a transcript, not an arrow" },
+    { "rule": "arrow-glyph", "file": "src/page/extract.ts", "match": "»", "reason": "French closing quotation mark used to find a sentence end, not an arrow" },
+    { "rule": "arrow-glyph", "file": "test", "match": "»", "reason": "French quotation marks in test sentences, not arrows" }
+  ]
+}
