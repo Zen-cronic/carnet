@@ -94,7 +94,8 @@ export function renderAvailability(a: AvailabilityView): string {
     ? `<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"${a.progress === null ? "" : ` aria-valuenow="${a.progress}"`}><span style="width:${a.progress ?? 8}%"></span></div>`
     : "";
   const button = a.action ? `<button type="button" class="primary" data-action="download">${esc(a.action)}</button>` : "";
-  const drop = a.state === "unavailable" || a.state === "no-api" ? mascot("asleep", 56) : "";
+  const mood = a.state === "unavailable" || a.state === "no-api" ? "asleep" : a.state === "downloading" ? "thinking" : "idle";
+  const drop = mascot(mood, 56);
   return `<section class="availability state-${a.state}">${drop}<div class="availability-text"><h2>${esc(a.title)}</h2><p>${esc(a.body)}</p>${bar}${button}</div></section>`;
 }
 

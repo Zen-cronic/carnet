@@ -14,9 +14,9 @@ Neutral base, blue ink as the loud colour, lime as the second colour. The hex va
 | `--muted` | #5C5C5C | #A8A8A8 | secondary text |
 | `--ruling` | #E2E2E2 | #333333 | rules under the quoted sentence, dividers |
 | `--pen` | #1A4BDB | #4F8BFF | blue ink: struck words, fixes, the "!" by the mascot |
-| `--fill` | #1A4BDB | #2F62F0 | blue surfaces with white text: header band, main buttons, the active tab and mode, the "fixes found" banner |
-| `--highlighter` | #CFF24A | #CFF24A | lime: the dictionary's overrules, the "nothing to fix" banner |
-| `--action` / `--on-action` | ink / white | light / ink | outlined and disabled controls keep the neutral ink |
+| `--fill` | #1A4BDB | #2F62F0 | blue surfaces with white text: the header band, the main button, the "fixes found" banner, the download bar, the mic while it records |
+| `--highlighter` | #CFF24A | #CFF24A | lime: the dictionary's overrules, the "nothing to fix" banner, the disc behind each dictionary tick |
+| `--action` / `--on-action` | ink / white | light / ink | the selected tab and the selected chat mode |
 | `--drop` / `--drop-line` | #1A4BDB / #111111 | #2F62F0 / #F2F2F2 | the mascot's body and outline |
 
 Contrast (WCAG 2.x, computed): white on the blue fill 6.8 (dark 5.1), ink on lime 15.2, blue ink on the page 6.8 (dark 5.1), muted on the page 6.7 (dark 6.9), the blue fill against the desk 5.9 (dark 3.7, a 3:1 component edge). Focus rings are ink, 2.5 px, 2 px off the control, so they read on the desk, the page and the blue fill.
@@ -32,7 +32,7 @@ No purple, no gradients used as decoration, no glow or blur. Blue and lime each 
 ## Layout
 
 - **Popup:** 380 px wide. Header band, "Check your French" with a one-line description, the input page, the result, then "Talk about this page" and "Open the side panel" side by side, and the right-click hint.
-- **Side panel:** follows Chrome's panel width, checked at 320 and 600 px. Content stops growing at 640 px. Header band, then the two tabs ("Check French", "Talk about this page") as a segmented control.
+- **Side panel:** follows Chrome's panel width, checked at 320 and 600 px. Content stops growing at 640 px. Header band, then the two tabs ("Check French", "Talk about this page") as a segmented control. The selected tab is ink, so blue stays for the main action and the outcome.
 - Gutters 16 px. Pages have a 10 px radius and no shadow.
 - Pill buttons that start a left-aligned row sit 4 px past the text edge (set on the row, so wrapped pills line up too).
 
@@ -41,14 +41,15 @@ No purple, no gradients used as decoration, no glow or blur. Blue and lime each 
 | Component | Markup | Notes |
 |---|---|---|
 | Header | `header.bar` > `img`, `.wordmark`, `p.where` (laptop icon + "Runs on this computer") | The status is a plain label with an icon, never an outlined pill: only buttons get outlines |
-| Tabs | `nav.panel-tabs[role=tablist]` > `button.panel-tab[role=tab]`, `.is-active` + `aria-selected` | Active tab is the blue fill |
-| Input page | `form.page-input` > `textarea`, `.actions` | Margin line 16 px in from the left edge. The page outlines in ink while focused |
-| Buttons | `button.primary` (blue fill, one per view), `button.secondary` (ink outline at 60%) | 44 px tall at least. Disabled: grey fill, muted text |
-| Model state | `section.availability.state-<state>` > mascot (asleep, when the model can't run), `.availability-text` > `h2`, `p`, `.progress[role=progressbar]`, `button[data-action=download]` | Progress fill is the blue fill |
+| Tabs | `nav.panel-tabs[role=tablist]` > `button.panel-tab[role=tab]`, `.is-active` + `aria-selected` | Active tab is ink |
+| Input page | `form.page-input` > `textarea`, `.actions` | Margin line 16 px in from the left edge. No resize grip: the text box grows with its text. The page takes a thin outline while the text box has focus |
+| Buttons | `button.primary` (blue fill, one per view), `button.secondary` (ink outline at 60%) | 44 px tall at least. Disabled: grey fill, muted text. Buttons in an `.actions` row share the row evenly and go full width when they wrap |
+| Model state | `section.availability.state-<state>` > mascot (idle before the download, thinking while it downloads, asleep when the model can't run), `.availability-text` > `h2`, `p`, `.progress[role=progressbar]`, `button[data-action=download]` | Progress fill is the blue fill |
 | Checking | `p.checking` | The thinking mascot is drawn before it (`public/mascot/thinking-*.svg`) |
 | Error | `section.error[role=alert]` > mascot (failed), `p` | The Check button is the retry |
+| Details | `details.details` > `summary` | "Show" or "Hide" on the right says it opens |
 | Result | `section.result[aria-live=polite]` > `.result-head` (`h2.headline` + mascot), `p.source`, `.page` (`p.sentence` with `s.wrong`, `b.right`, `mark.kept`; `.corrected`), `article.card.mistake-card`, `article.card.upheld-card`, `details.details` | The headline and source line sit on a banner: blue when there is something to fix, lime when there is nothing to fix |
-| Fact | `.fact` (`.is-corrected`, `.is-removed`) > `p.fact-text`, `p.fact-label.mark-<mark>` | The rule is the largest text on the card. A dictionary correction puts the rule on the highlighter |
+| Fact | `.fact` (`.is-corrected`, `.is-removed`) > `p.fact-text`, `p.fact-label.mark-<mark>` | The rule is the largest text on the card. A dictionary tick sits on a lime disc. A dictionary correction puts the rule on the highlighter |
 
 ### Mascot
 
@@ -76,9 +77,9 @@ main#chat-pane[role=tabpanel]
 ```
 
 - The learner's own French is a notebook page with the margin line, like the check's input. The model's replies sit on the desk, not on a page, with their source label moved above the text and a laptop icon, so a reply never looks like checked French.
-- A check inside the chat reuses the result component at a smaller size (headline 22, mascot 44).
-- Mode buttons are chips. The selected one takes the blue fill.
-- The message form is sticky at the bottom of the panel on a 10 px band of desk, so it stays in reach while the log scrolls.
+- A check inside the chat reuses the result component at a smaller size (headline 20, mascot 44), without the banner. When there is nothing to fix it shows only the headline, the source line and the note, since the learner's sentence is just above it.
+- Mode buttons are chips. The selected one is ink.
+- The message form is sticky at the bottom of the panel on a 10 px band of desk, so it stays in reach while the log scrolls. A 190 px scroll padding keeps the newest message clear of it.
 - Speak can be turned off with one flag: set `data-speak="off"` on the side panel's `<body>` in `sidepanel.html`. That hides the mic button and the voice note, and nothing else changes.
 - The mic button shows a microphone icon (`public/icons/mic.svg`, drawn with a CSS mask in the current text colour) and turns to the blue fill while recording (`aria-pressed="true"`).
 
