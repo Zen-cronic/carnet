@@ -4,7 +4,7 @@ import { modelState } from "./model/check.ts";
 import { checkSentence } from "./model/shared.ts";
 import { createPageChat, type PageChat } from "./chat/session.ts";
 import { planTurn, MODES, type ChatMode } from "./chat/route.ts";
-import { voiceRoute, startRecording, transcribeWithModel, recognizeLocally, readAloud, localFrenchVoice, type VoiceRoute } from "./chat/voice.ts";
+import { voiceRoute, startRecording, transcribeWithModel, recognizeLocally, readAloud, localFrenchVoice, voicesReady, type VoiceRoute } from "./chat/voice.ts";
 import { PAGE_KEY, SCREEN_SETTING, isHandoff, readAndHandOff, type PageHandoff } from "./page/read.ts";
 import { availabilityView, errorMessage, resultView } from "./ui/view.ts";
 import { renderAvailability, renderResult } from "./ui/render.ts";
@@ -32,6 +32,8 @@ export function mountChat(onShow: () => void) {
   let voice: { route: VoiceRoute; detail: string } = { route: "none", detail: "" };
   let micState: "idle" | "recording" | "transcribing" | "off" = "off";
   let stopRecording: (() => Promise<string>) | null = null;
+  /** The last transcript put in the box: a message sent unchanged from it is marked as said aloud. */
+  let spokenDraft: string | null = null;
 
   const draw = () => {
     el.page.innerHTML = renderPageHeader(handoff?.context ?? null, handoff?.error ?? null, !!handoff?.image);
@@ -47,8 +49,6 @@ export function mountChat(onShow: () => void) {
   const freshChat = () => {
     chat = handoff?.context ? createPageChat(ai, handoff.context, mode, !!handoff.image) : null;
   };
-
-  const say = (text: string, spoken: boolean) => run(text, spoken);
 
   async function run(text: string, spoken = false) {
     const t = text.trim();
@@ -96,8 +96,10 @@ export function mountChat(onShow: () => void) {
   el.form.addEventListener("submit", (e) => {
     e.preventDefault();
     const t = el.input.value;
+    const spoken = spokenDraft !== null && t.trim() === spokenDraft;
+    spokenDraft = null;
     el.input.value = "";
-    void run(t);
+    void run(t, spoken);
   });
   el.input.addEventListener("keydown", (e) => {
     if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); el.form.requestSubmit(); }
@@ -147,8 +149,14 @@ export function mountChat(onShow: () => void) {
         const text = await stopRecording();
         stopRecording = null;
         micState = "idle";
-        if (text) await say(text, true);
-        else { messages.push({ kind: "note", text: "Carnet didn't catch any words. Try again a little closer to the microphone." }); draw(); }
+        if (text) {
+          // The transcript is rough: the learner corrects it in the box, then sends it.
+          spokenDraft = text;
+          el.input.value = text;
+          el.input.focus();
+          messages.push({ kind: "note", text: "Here is what Carnet heard. Correct it if needed, then press Send." });
+        } else messages.push({ kind: "note", text: "Carnet didn't catch any words. Try again a little closer to the microphone." });
+        draw();
       } catch (e) {
         stopRecording = null;
         micState = "idle";
@@ -188,7 +196,9 @@ export function mountChat(onShow: () => void) {
     el.status.hidden = !v;
     voice = await voiceRoute();
     micState = voice.route === "none" ? "off" : "idle";
-    el.voiceNote.textContent = voice.route === "none" ? voice.detail : `Voice: ${voice.detail}. Nothing is sent anywhere.${localFrenchVoice() ? "" : " Read aloud needs a French voice installed on this computer."}`;
+    const local = localFrenchVoice(await voicesReady());
+    el.voiceNote.textContent = (voice.route === "none" ? voice.detail : `Voice: ${voice.detail}, on this computer. You check the words before they are sent to the chat.`)
+      + (local ? ` Read aloud: ${local.name}, a voice on this computer.` : " Read aloud needs a French voice installed on this computer.");
     el.voiceNote.hidden = false;
     el.screen.checked = (await chrome.storage.local.get(SCREEN_SETTING))[SCREEN_SETTING] === true;
     const waiting = (await chrome.storage.session.get(PAGE_KEY))[PAGE_KEY];

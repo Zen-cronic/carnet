@@ -34,7 +34,7 @@ export function renderModes(active: ChatMode): string {
 export function renderMessage(m: ChatMessage, index: number): string {
   switch (m.kind) {
     case "user":
-      return `<div class="chat-msg chat-user"><p>${esc(m.text)}</p>${m.spoken ? `<p class="chat-meta">Said aloud, written down on this computer</p>` : ""}</div>`;
+      return `<div class="chat-msg chat-user"><p>${esc(m.text)}</p>${m.spoken ? `<p class="chat-meta">Said aloud, written down on this computer and checked by you</p>` : ""}</div>`;
     case "reply":
       return `<div class="chat-msg chat-reply card"><p class="chat-reply-text">${esc(m.text)}</p>`
         + `<p class="chat-meta">${esc(REPLY_LABEL)}. ${esc(`${m.seconds.toFixed(1)} s`)}${m.withImage ? ", with the screen picture" : ""}</p>`

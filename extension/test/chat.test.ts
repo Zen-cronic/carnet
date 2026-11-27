@@ -106,7 +106,7 @@ test("chat replies are labelled as not checked by the dictionary; the learner's 
   assert.ok(reply.includes("&lt;le groupe&gt;"), "model text is escaped");
   assert.ok(reply.includes("3.2 s"));
   assert.ok(renderMessage({ kind: "check", html: "<section></section>" }, 1).includes(esc(CHECK_LABEL)));
-  assert.match(renderMessage({ kind: "user", text: "Bonjour", spoken: true }, 2), /Said aloud, written down on this computer/);
+  assert.match(renderMessage({ kind: "user", text: "Bonjour", spoken: true }, 2), /Said aloud, written down on this computer and checked by you/);
 });
 
 test("the page header says what was read and what was left out", () => {

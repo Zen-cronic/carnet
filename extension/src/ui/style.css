@@ -189,3 +189,7 @@ mark.kept { background: var(--highlighter); color: var(--on-highlighter); border
 .chat-form textarea { font-size: 17px; }
 .chat-voice-note { font-size: 12px; margin: 8px 0 0; }
 .mic-page main { max-width: 520px; margin: 0 auto; }
+.chat-check .result { gap: 8px; }
+.chat-check .headline { font-size: 20px; }
+.chat-check .sentence { font-size: 17px; }
+.chat-check .fact-text { font-size: 17px; }

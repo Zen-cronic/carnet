@@ -2,6 +2,8 @@
 // In: the learner's speech is recorded in the side panel and transcribed by Chrome's built-in model through
 // the Prompt API directly (audio input). Firebase AI Logic 13.4.0's on-device path takes only text and
 // images, so this one step skips it; the transcript then goes through the same chat and check as typed text.
+// Chrome 158's model writes French speech down only roughly, so the transcript goes into the message box for
+// the learner to correct before sending; it is never sent on its own.
 // If Chrome's model can't take audio, Chrome's speech recognition is used only when it can run on the
 // device (processLocally). Audio is never sent to a cloud speech service: with neither, voice input is off.
 // Out: "Read aloud" uses speechSynthesis with a French voice installed on the computer (localService).
@@ -75,7 +77,7 @@ export async function transcribeWithModel(blob: Blob): Promise<string> {
   const session = await model.create(AUDIO_OPTIONS);
   try {
     const audio = await toAudioBuffer(blob);
-    const text = await session.prompt([{ role: "user", content: [{ type: "text", value: TRANSCRIBE_PROMPT }, { type: "audio", value: audio }] }]);
+    const text = await session.prompt([{ role: "user", content: [{ type: "audio", value: audio }, { type: "text", value: TRANSCRIBE_PROMPT }] }]);
     return cleanTranscript(text);
   } finally {
     session.destroy();
@@ -110,6 +112,20 @@ export function cleanTranscript(text: string): string {
 export function localFrenchVoice(voices: SpeechSynthesisVoice[] = speechSynthesis.getVoices()): SpeechSynthesisVoice | null {
   const fr = voices.filter((v) => v.lang.toLowerCase().startsWith("fr") && v.localService);
   return fr.find((v) => v.lang === "fr-FR") ?? fr[0] ?? null;
+}
+
+/** Chrome fills its voice list a moment after the page loads. */
+/** Chrome fills its voice list a moment after the page loads, network voices first, so wait (up to `ms`)
+ * until the computer's own voices are in it. */
+export function voicesReady(ms = 3000): Promise<SpeechSynthesisVoice[]> {
+  const local = () => speechSynthesis.getVoices().some((v) => v.localService);
+  if (local()) return Promise.resolve(speechSynthesis.getVoices());
+  return new Promise((resolve) => {
+    const done = () => { speechSynthesis.removeEventListener("voiceschanged", check); resolve(speechSynthesis.getVoices()); };
+    const check = () => { if (local()) done(); };
+    speechSynthesis.addEventListener("voiceschanged", check);
+    setTimeout(done, ms);
+  });
 }
 
 export function readAloud(text: string): boolean {
