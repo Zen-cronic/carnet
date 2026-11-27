@@ -210,7 +210,7 @@ button:focus-visible, summary:focus-visible, input:focus-visible {
    the lime highlighter when there is nothing to fix. The mascot gets a white outline and "!" on the blue. */
 #out > .result > .result-head {
   background: var(--fill); color: var(--on-fill); border-radius: var(--radius-page) var(--radius-page) 0 0;
-  padding: 16px 16px 2px; --drop-line: #ffffff; --pen: #ffffff;
+  padding: 16px 16px 2px; --drop: #4f8bff; --drop-line: #ffffff; --pen: #ffffff;
 }
 #out > .result > .source {
   background: var(--fill); color: var(--on-fill); margin-top: -12px;
@@ -274,7 +274,7 @@ mark.kept { background: var(--highlighter); color: var(--on-highlighter); border
 .chat-screen { font-size: 13px; font-weight: 700; color: var(--ink); display: inline-flex; gap: 6px; align-items: center; min-height: 40px; }
 .chat-screen input { accent-color: var(--action); width: 16px; height: 16px; margin: 0; }
 .chat-modes { margin-bottom: 14px; }
-.chat-mode { padding: 8px 14px; font-size: 14px; min-height: 40px; border-width: 1px; }
+.chat-mode { padding: 8px 12px; font-size: 13px; min-height: 40px; border-width: 1px; }
 .chat-mode.is-active, .chat-mode[aria-pressed="true"] { background: var(--action); color: var(--on-action); border-color: var(--action); }
 .chat-log { display: grid; gap: 14px; margin: 4px 0 14px; }
 .chat-log:empty { display: none; }
@@ -311,10 +311,17 @@ mark.kept { background: var(--highlighter); color: var(--on-highlighter); border
    room for it, so the newest reply is never under the box. */
 html:has(#chat-pane:not([hidden])) { scroll-padding-bottom: 190px; }
 .chat-form {
-  position: sticky; bottom: 10px; z-index: 1;
-  box-shadow: 0 0 0 10px var(--desk);
+  position: sticky; bottom: 0; z-index: 1;
+  margin: 0 calc(-1 * var(--gutter)); padding: 10px var(--gutter) 12px;
+  background: var(--desk); border-top: 1px solid var(--ruling); border-radius: 0;
 }
-.chat-form textarea { font-size: 17px; min-height: 1.4em; max-height: 9em; }
+.chat-form::before { display: none; }
+.chat-form:has(textarea:focus) { box-shadow: none; }
+.chat-form textarea {
+  font-size: 17px; min-height: 1.4em; max-height: 9em;
+  background: var(--page); border-radius: var(--radius-page); padding: 10px 14px;
+}
+.chat-form:has(textarea:focus) textarea { box-shadow: inset 0 0 0 1.5px var(--outline); }
 .chat-form .actions { align-items: center; }
 button.mic { display: inline-flex; align-items: center; gap: 6px; }
 button.mic::before {
@@ -323,7 +330,7 @@ button.mic::before {
 }
 button.mic[aria-pressed="true"] { background: var(--fill); color: var(--on-fill); border-color: var(--fill); }
 .chat-voice-note { font-size: 12px; margin: 14px 0 0; }
-.popup-more button { flex: 1 1 auto; }
+.popup-more button { flex: 1 1 0; font-size: 14px; padding: 10px 12px; }
 .mic-page main { max-width: 520px; margin: 0 auto; }
 .mic-page #allow { margin-left: -4px; }
 

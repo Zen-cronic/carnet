@@ -31,7 +31,7 @@ No purple, no gradients used as decoration, no glow or blur. Blue and lime each 
 
 ## Layout
 
-- **Popup:** 380 px wide. Header band, "Check your French" with a one-line description, the input page, the result, then "Talk about this page" and "Open the side panel" side by side, and the right-click hint.
+- **Popup:** 380 px wide. Header band, "Check your French" with a one-line description, the input page, the result, then "Talk about this page" and "Open the side panel" side by side at equal width, and the right-click hint.
 - **Side panel:** follows Chrome's panel width, checked at 320 and 600 px. Content stops growing at 640 px. Header band, then the two tabs ("Check French", "Talk about this page") as a segmented control. The selected tab is ink, so blue stays for the main action and the outcome.
 - Gutters 16 px. Pages have a 10 px radius and no shadow.
 - Pill buttons that start a left-aligned row sit 4 px past the text edge (set on the row, so wrapped pills line up too).
@@ -53,7 +53,7 @@ No purple, no gradients used as decoration, no glow or blur. Blue and lime each 
 
 ### Mascot
 
-`src/ui/mascot.ts` draws the app's ink drop as inline SVG (`mascot(mood, size)`, always `aria-hidden`). Moods: `idle`, `happy` (nothing flagged), `spotted` (fixes found, blue "!"), `highlighting` (the dictionary overruled the model: it holds up the lime highlighter), `thinking` (dots rise, pen taps), `asleep` (the model can't run), `failed` (ink spilled). `resultMood()` in `render.ts` picks the mood from the result. Under `prefers-reduced-motion` the thinking dots and pen stay still.
+`src/ui/mascot.ts` draws the app's ink drop as inline SVG (`mascot(mood, size)`, always `aria-hidden`). Moods: `idle`, `happy` (nothing flagged), `spotted` (fixes found, blue "!"), `highlighting` (the dictionary overruled the model: it holds up the lime highlighter), `thinking` (dots rise, pen taps), `asleep` (the model can't run), `failed` (ink spilled). `resultMood()` in `render.ts` picks the mood from the result. On the blue banner the drop is a lighter blue (#4F8BFF) with a white outline and a white "!". Under `prefers-reduced-motion` the thinking dots and pen stay still.
 
 ## Page chat
 
@@ -79,7 +79,7 @@ main#chat-pane[role=tabpanel]
 - The learner's own French is a notebook page with the margin line, like the check's input. The model's replies sit on the desk, not on a page, with their source label moved above the text and a laptop icon, so a reply never looks like checked French.
 - A check inside the chat reuses the result component at a smaller size (headline 20, mascot 44), without the banner. When there is nothing to fix it shows only the headline, the source line and the note, since the learner's sentence is just above it.
 - Mode buttons are chips. The selected one is ink.
-- The message form is sticky at the bottom of the panel on a 10 px band of desk, so it stays in reach while the log scrolls. A 190 px scroll padding keeps the newest message clear of it.
+- The message form is docked at the bottom of the panel as a full-width bar on the desk with a hairline top rule, with no notebook margin, so it never looks like a sent message. The text box inside it is a white field. A 190 px scroll padding keeps the newest message clear of the bar.
 - Speak can be turned off with one flag: set `data-speak="off"` on the side panel's `<body>` in `sidepanel.html`. That hides the mic button and the voice note, and nothing else changes.
 - The mic button shows a microphone icon (`public/icons/mic.svg`, drawn with a CSS mask in the current text colour) and turns to the blue fill while recording (`aria-pressed="true"`).
 
