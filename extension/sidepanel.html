@@ -11,7 +11,11 @@
       <span class="wordmark">Carnet</span>
       <span class="where">On this computer</span>
     </header>
-    <main>
+    <nav class="panel-tabs" role="tablist" aria-label="Carnet">
+      <button type="button" role="tab" id="tab-check" class="panel-tab is-active" aria-selected="true" aria-controls="check-pane">Check a sentence</button>
+      <button type="button" role="tab" id="tab-chat" class="panel-tab" aria-selected="false" aria-controls="chat-pane">Talk about this page</button>
+    </nav>
+    <main id="check-pane" role="tabpanel" aria-labelledby="tab-check">
       <h1>Check your French</h1>
       <p class="lede">Noun gender, verb forms and être or avoir, checked on this computer against a French dictionary.</p>
       <div id="model-status" hidden></div>
@@ -25,8 +29,29 @@
         </div>
       </form>
       <div id="out"></div>
-      
       <p class="foot">Right-click French on any page and choose Check with Carnet.</p>
+    </main>
+    <main id="chat-pane" role="tabpanel" aria-labelledby="tab-chat" hidden>
+      <h1>Talk about this page</h1>
+      <p class="lede">Ask about the page's French, get quizzed on it, or practise talking about it. Chrome's built-in model answers on this computer. The French you write or say is checked against the dictionary.</p>
+      <div id="chat-status" hidden></div>
+      <div id="chat-page"></div>
+      <div class="actions chat-actions">
+        <button type="button" id="chat-reread" class="secondary">Read the page again</button>
+        <label class="chat-screen"><input type="checkbox" id="chat-screen" /> Include what's on screen</label>
+      </div>
+      <div class="actions chat-modes" id="chat-modes"></div>
+      <div id="chat-log" class="chat-log" aria-live="polite"></div>
+      <form id="chat-form" class="page-input chat-form">
+        <label for="chat-input" class="visually-hidden">Your message</label>
+        <textarea id="chat-input" rows="2" lang="fr" spellcheck="false" placeholder="Ask about the page, or write in French."></textarea>
+        <div class="actions">
+          <button type="submit" id="chat-send" class="primary" disabled>Send</button>
+          <button type="button" id="chat-mic" class="secondary" disabled>Speak</button>
+        </div>
+        <p id="chat-voice-note" class="muted chat-voice-note" hidden></p>
+      </form>
+      <p class="foot">Chat replies come from Chrome's on-device model and are not checked by the dictionary. Only your own French gets the dictionary cards.</p>
     </main>
     <script type="module" src="/src/sidepanel.ts"></script>
   </body>

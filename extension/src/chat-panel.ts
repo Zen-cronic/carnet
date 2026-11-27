@@ -1,0 +1,202 @@
+// The page chat in the side panel: state and wiring. Markup is in ui/chat-view.ts, decisions in chat/route.ts.
+import { ai } from "./firebase.ts";
+import { modelState } from "./model/check.ts";
+import { checkSentence } from "./model/shared.ts";
+import { createPageChat, type PageChat } from "./chat/session.ts";
+import { planTurn, MODES, type ChatMode } from "./chat/route.ts";
+import { voiceRoute, startRecording, transcribeWithModel, recognizeLocally, readAloud, localFrenchVoice, type VoiceRoute } from "./chat/voice.ts";
+import { PAGE_KEY, SCREEN_SETTING, isHandoff, readAndHandOff, type PageHandoff } from "./page/read.ts";
+import { availabilityView, errorMessage, resultView } from "./ui/view.ts";
+import { renderAvailability, renderResult } from "./ui/render.ts";
+import { micLabel, renderMessages, renderModes, renderPageHeader, type ChatMessage } from "./ui/chat-view.ts";
+
+/** Plain words for a chat turn that didn't finish. */
+export function chatErrorMessage(error: string): string {
+  if (/QuotaExceeded|too large|too long|exceed/i.test(error)) return "The page and this chat are too long for the on-device model. Select a shorter part of the page, then choose Talk about this page again.";
+  return errorMessage(error);
+}
+
+export function mountChat(onShow: () => void) {
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const el = {
+    status: $("chat-status"), page: $("chat-page"), modes: $("chat-modes"), log: $("chat-log"), form: $<HTMLFormElement>("chat-form"),
+    input: $<HTMLTextAreaElement>("chat-input"), send: $<HTMLButtonElement>("chat-send"), mic: $<HTMLButtonElement>("chat-mic"),
+    voiceNote: $("chat-voice-note"), reread: $<HTMLButtonElement>("chat-reread"), screen: $<HTMLInputElement>("chat-screen"),
+  };
+  let handoff: PageHandoff | null = null;
+  let mode: ChatMode = "ask";
+  let chat: PageChat | null = null;
+  let messages: ChatMessage[] = [];
+  let busy = false;
+  let ready = false;
+  let voice: { route: VoiceRoute; detail: string } = { route: "none", detail: "" };
+  let micState: "idle" | "recording" | "transcribing" | "off" = "off";
+  let stopRecording: (() => Promise<string>) | null = null;
+
+  const draw = () => {
+    el.page.innerHTML = renderPageHeader(handoff?.context ?? null, handoff?.error ?? null, !!handoff?.image);
+    el.modes.innerHTML = handoff?.context ? renderModes(mode) : "";
+    el.log.innerHTML = renderMessages(messages);
+    el.send.disabled = busy || !ready || !handoff?.context;
+    el.mic.disabled = busy || !ready || !handoff?.context || micState === "off" || micState === "transcribing";
+    el.mic.textContent = micLabel(micState);
+    el.mic.setAttribute("aria-pressed", String(micState === "recording"));
+    el.log.lastElementChild?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  };
+
+  const freshChat = () => {
+    chat = handoff?.context ? createPageChat(ai, handoff.context, mode, !!handoff.image) : null;
+  };
+
+  const say = (text: string, spoken: boolean) => run(text, spoken);
+
+  async function run(text: string, spoken = false) {
+    const t = text.trim();
+    if (!t || busy || !chat) return;
+    const plan = planTurn(t, mode);
+    busy = true;
+    messages.push({ kind: "user", text: t, spoken });
+    try {
+      if (plan.check) {
+        messages.push({ kind: "thinking", text: "Checking your French on this computer…" });
+        draw();
+        const r = await checkSentence(t);
+        messages.pop();
+        messages.push(r.ok
+          ? { kind: "check", html: renderResult(resultView(r.presentation, r.ms / 1000, r.retried)) }
+          : { kind: "note", text: `The check didn't finish: ${errorMessage(r.error)}` });
+      }
+      messages.push({ kind: "thinking", text: "Gemini Nano is reading the page on this computer…" });
+      draw();
+      // The screen picture goes with the first turn only; the chat keeps it in its history.
+      const firstTurn = !messages.some((m) => m.kind === "reply");
+      const reply = await chat.send(t, firstTurn && handoff?.image ? handoff.image : undefined);
+      messages.pop();
+      if (reply.inferenceSource !== "on_device") throw new Error("not available");
+      messages.push({ kind: "reply", text: reply.text, seconds: reply.ms / 1000, withImage: firstTurn && !!handoff?.image });
+    } catch (e) {
+      if (messages.at(-1)?.kind === "thinking") messages.pop();
+      messages.push({ kind: "note", text: chatErrorMessage(e instanceof Error ? `${e.name}: ${e.message}` : String(e)) });
+    } finally {
+      busy = false;
+      draw();
+    }
+  }
+
+  function load(h: PageHandoff) {
+    handoff = h;
+    mode = "ask";
+    messages = [];
+    freshChat();
+    onShow();
+    draw();
+    el.input.focus();
+  }
+
+  el.form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const t = el.input.value;
+    el.input.value = "";
+    void run(t);
+  });
+  el.input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); el.form.requestSubmit(); }
+  });
+  el.modes.addEventListener("click", (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-mode]");
+    if (!b || busy) return;
+    mode = b.dataset.mode as ChatMode;
+    messages.push({ kind: "note", text: `Now: ${MODES.find((m) => m.id === mode)!.label}.` });
+    freshChat();
+    const starter = MODES.find((m) => m.id === mode)!.starter;
+    if (starter) void run(starter); else draw();
+  });
+  el.log.addEventListener("click", (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-read]");
+    if (!b) return;
+    const m = messages[Number(b.dataset.read)];
+    if (m?.kind !== "reply") return;
+    if (!readAloud(m.text)) {
+      messages.push({ kind: "note", text: "No French voice is installed on this computer, so Carnet doesn't read aloud (it won't use a voice over the network)." });
+      draw();
+    }
+  });
+  el.reread.addEventListener("click", async () => {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    if (tab?.id === undefined) return;
+    el.reread.disabled = true;
+    const h = await readAndHandOff(tab.id, tab.windowId);
+    el.reread.disabled = false;
+    if (!h.context) { handoff = h; messages = []; chat = null; draw(); }
+  });
+  el.screen.addEventListener("change", () => {
+    void chrome.storage.local.set({ [SCREEN_SETTING]: el.screen.checked });
+    messages.push({ kind: "note", text: el.screen.checked
+      ? "Next time Carnet reads the page, the model also gets a picture of what's on screen. It stays on this computer."
+      : "Carnet will read the page's text only." });
+    draw();
+  });
+
+  // Voice: on-device only. A first use opens a tab that asks for the microphone (Chrome can't ask from the
+  // side panel); after that the side panel records directly.
+  el.mic.addEventListener("click", async () => {
+    if (micState === "recording" && stopRecording) {
+      micState = "transcribing";
+      draw();
+      try {
+        const text = await stopRecording();
+        stopRecording = null;
+        micState = "idle";
+        if (text) await say(text, true);
+        else { messages.push({ kind: "note", text: "Carnet didn't catch any words. Try again a little closer to the microphone." }); draw(); }
+      } catch (e) {
+        stopRecording = null;
+        micState = "idle";
+        messages.push({ kind: "note", text: `Voice didn't work: ${e instanceof Error ? e.message : String(e)}` });
+        draw();
+      }
+      return;
+    }
+    const perm = await navigator.permissions.query({ name: "microphone" as PermissionName }).catch(() => null);
+    if (perm?.state !== "granted") {
+      await chrome.tabs.create({ url: chrome.runtime.getURL("mic.html") });
+      messages.push({ kind: "note", text: "Allow the microphone in the tab that just opened, then press Speak again. Your voice is turned into text on this computer." });
+      draw();
+      return;
+    }
+    try {
+      if (voice.route === "model-audio") {
+        const rec = await startRecording();
+        stopRecording = async () => transcribeWithModel(await rec.stop());
+      } else if (voice.route === "local-recognition") {
+        const r = recognizeLocally();
+        stopRecording = async () => { r.stop(); return r.result; };
+      }
+      micState = "recording";
+    } catch (e) {
+      messages.push({ kind: "note", text: `The microphone didn't start: ${e instanceof Error ? e.message : String(e)}` });
+    }
+    draw();
+  });
+
+  // Start: model state, voice route, the screen setting, and any page already handed over.
+  void (async () => {
+    const state = await modelState();
+    ready = state === "available";
+    const v = availabilityView(state);
+    el.status.innerHTML = v ? renderAvailability(v) : "";
+    el.status.hidden = !v;
+    voice = await voiceRoute();
+    micState = voice.route === "none" ? "off" : "idle";
+    el.voiceNote.textContent = voice.route === "none" ? voice.detail : `Voice: ${voice.detail}. Nothing is sent anywhere.${localFrenchVoice() ? "" : " Read aloud needs a French voice installed on this computer."}`;
+    el.voiceNote.hidden = false;
+    el.screen.checked = (await chrome.storage.local.get(SCREEN_SETTING))[SCREEN_SETTING] === true;
+    const waiting = (await chrome.storage.session.get(PAGE_KEY))[PAGE_KEY];
+    if (isHandoff(waiting)) load(waiting); else draw();
+  })();
+
+  chrome.storage.onChanged.addListener((changes, area) => {
+    const next = changes[PAGE_KEY]?.newValue;
+    if (area === "session" && isHandoff(next)) load(next);
+  });
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Carnet: microphone</title>
+  </head>
+  <body class="mic-page">
+    <header class="bar">
+      <img src="/icons/icon-48.png" alt="" width="24" height="24" />
+      <span class="wordmark">Carnet</span>
+      <span class="where">On this computer</span>
+    </header>
+    <main>
+      <h1>Let Carnet hear you</h1>
+      <p class="lede">To talk about a page out loud, Carnet needs your microphone. Chrome's built-in model turns your French into text on this computer. Nothing is recorded to a file or sent anywhere.</p>
+      <button type="button" id="allow" class="primary">Allow the microphone</button>
+      <p id="mic-result" class="note" role="status"></p>
+    </main>
+    <script type="module" src="/src/mic.ts"></script>
+  </body>
+</html>

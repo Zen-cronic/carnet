@@ -164,3 +164,28 @@ mark.kept { background: var(--highlighter); color: var(--on-highlighter); border
 @media (prefers-reduced-motion: reduce) {
   .progress span { transition: none; }
 }
+
+/* Side panel switch and page chat (structure only; the look follows the rest of the panel) */
+.panel-tabs { display: flex; gap: 6px; padding: 10px 16px 0; }
+.panel-tab { flex: 1; background: transparent; color: var(--muted); border: 1.5px solid var(--ruling); padding: 8px 10px; font-size: 14px; }
+.panel-tab.is-active { color: var(--ink); border-color: var(--ink); }
+.popup-more { margin-top: 14px; }
+.popup-more button { flex: 1 1 auto; }
+.chat-page { padding: 12px 16px; margin-bottom: 10px; }
+.chat-page p { margin: 0 0 4px; }
+.chat-page-title { font: 800 18px/1.25 var(--display); }
+.chat-actions, .chat-modes { margin: 0 0 10px; align-items: center; }
+.chat-screen { font-size: 13px; color: var(--muted); display: inline-flex; gap: 6px; align-items: center; }
+.chat-mode { padding: 7px 12px; font-size: 14px; }
+.chat-mode.is-active { border-color: var(--ink); background: var(--page); }
+.chat-log { display: grid; gap: 10px; margin: 6px 0 12px; }
+.chat-msg p { margin: 0; }
+.chat-user { justify-self: end; max-width: 88%; background: var(--page); border: 1.5px solid var(--ruling); border-radius: 12px; padding: 8px 12px; font: 500 16px/1.4 var(--display); }
+.chat-reply { padding: 12px 14px; gap: 6px; }
+.chat-reply-text { font-size: 15px; white-space: pre-wrap; }
+.chat-meta { font-size: 12px; color: var(--muted); margin-top: 4px !important; }
+.chat-read { justify-self: start; padding: 5px 12px; font-size: 13px; }
+.chat-check .result { margin-top: 4px; }
+.chat-form textarea { font-size: 17px; }
+.chat-voice-note { font-size: 12px; margin: 8px 0 0; }
+.mic-page main { max-width: 520px; margin: 0 auto; }

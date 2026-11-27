@@ -17,6 +17,7 @@ export default defineConfig({
       input: {
         popup: resolve(here, "popup.html"),
         sidepanel: resolve(here, "sidepanel.html"),
+        mic: resolve(here, "mic.html"),
         background: resolve(here, "src/background.ts"),
       },
       output: {
