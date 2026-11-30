@@ -1,6 +1,6 @@
 # Facts behind the numbers
 
-Every number the README states, where its data lives, and how to recompute it. Rows marked **`npm test`** are recomputed from the recorded data by `npm test` (`eval/test/claims.test.ts`, `eval/test/sponsor-claims.test.ts`), which fails if the README and the data stop agreeing. The repo has no CI service, so run `npm test` yourself. The other rows are rerun with the scorer named in the row.
+Every number the README and `docs/technical.md` state, where its data lives, and how to recompute it. Rows marked **`npm test`** are recomputed from the recorded data by `npm test` (`eval/test/claims.test.ts`, `eval/test/sponsor-claims.test.ts`), which fails if the README and the data stop agreeing. The repo has no CI service, so run `npm test` yourself. The other rows are rerun with the scorer named in the row.
 
 A **grammar fact** is one of four claims a model makes about a word: a noun's gender, whether a verb takes être or avoir in the passé composé, a conjugated verb form, or a past participle's agreement. The dictionary checker (`ios/Carnet/AI/AnswerChecker.swift`) rules on each one the model lists with a correction; in the model's explanation sentences it rules only on gender and être-or-avoir claims about the words being changed. A word that isn't in the dictionary is marked "Not checked".
 
