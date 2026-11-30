@@ -2,7 +2,7 @@
   import FirebaseAILogic
   import SwiftUI
 
-  /// The pre-registered thinking-level check (eval/prereg/thinking-level-2026-11-21.md), started with
+  /// The pre-planned thinking-level check (eval/plans/thinking-level-2026-11-21.md), started with
   /// `-runThinkingCheck R` (R rounds, default 3). Each round asks for one weekly plan per level, the levels
   /// in a rotated order (round 1: default, LOW, MEDIUM; round 2: LOW, MEDIUM, default; ...), through the
   /// same `WeeklyPlanner`, ladder, timeouts and `PlanGate` as "Plan my week". Then one listening-scene

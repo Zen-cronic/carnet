@@ -1,4 +1,4 @@
-// Scores a speaking-dictation export from the app (eval/prereg/speaking-2026-11-21.md).
+// Scores a speaking-dictation export from the app (eval/plans/speaking-2026-11-21.md).
 // Usage: node eval/scripts/score-speaking.ts <speaking-<time>.json> [--out result.json]
 import { readFileSync, writeFileSync } from "node:fs";
 import { scoreSpeaking, SPEAKING_BAR, type QuestionSet, type SpeakingRun } from "./speaking.ts";

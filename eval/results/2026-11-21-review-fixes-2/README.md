@@ -25,6 +25,6 @@ Median time per sentence: 3.5 s with tools off and 10.3 s with tools on (second 
 latency check fails with tools on, as in every run since 11-18. No sentence in either run produced a
 change the dictionary turned down (the export's `shown.upheld` is empty throughout).
 
-The recorded referee answers for the 10 pre-registered challenge cases (orders A, B and C in
+The recorded referee answers for the 10 pre-planned challenge cases (orders A, B and C in
 `2026-11-21-var-latency`, and `2026-11-20-var-challenge`) were replayed offline through `ReviewGate`
 on the branch head: the outcome and settled words are the same for 10 of 10 cases in each recording.

@@ -2,7 +2,7 @@
 
 The check's rules were changed on 2026-11-23 to put back five kinds of change the model makes to correct French (a swap between two words the dictionary doesn't list, a tense the sentence doesn't call for, an added word that isn't a small grammar word, "the" added before a number, and "en" rewritten as "dans" or "sur" with an article), and the verb list grew from 416 to 1,008 verbs. Those fixes were written while looking at the 80 sentences of `../2026-11-23-heldout80-iphone/`, so those are in-sample now: on replay they show no card.
 
-To measure the fixed rules on French they hadn't seen, a new set of 80 correct everyday sentences was written and published before any code changed (suite `research/kcx3-2026-11-23/PREREG-RULES2.md`), the rules were frozen and pushed, and the set ran once on the iPhone 17 Pro: Apple's on-device model, no tools, then the dictionary checker and the check screen.
+To measure the fixed rules on French they hadn't seen, a new set of 80 correct everyday sentences was written and published before any code changed, the rules were frozen and pushed, and the set ran once on the iPhone 17 Pro: Apple's on-device model, no tools, then the dictionary checker and the check screen.
 
 | Measure | Result |
 |---|---|

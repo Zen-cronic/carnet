@@ -1,4 +1,4 @@
-# Pre-registration: does a cloud review of a challenged correction get the call right? (2026-11-20)
+# Plan: does a cloud review of a challenged correction get the call right? (2026-11-20)
 
 Written and committed before any code for the review exists and before any run.
 

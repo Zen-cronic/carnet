@@ -27,7 +27,7 @@ model answer that calls *salle* masculine, labelled "Prepared example, not a liv
 goes through the real dictionary check on the phone. An iPhone's model may answer differently.
 
 Step 3 (Challenge) is also a prepared call, labelled the same way: *viens* changed to *venez*, the
-pre-registered challenge case w5 (`eval/challenge/cases.json`), the kind of person mix-up the
+pre-planned challenge case w5 (`eval/challenge/cases.json`), the kind of person mix-up the
 on-device model made in the accuracy test (sentence s17). The cloud review it starts is live.
 
 ## Kill test with onboarding and "Try it" in the build

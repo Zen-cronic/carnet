@@ -1,5 +1,5 @@
 {
-  "about": "Ten challenge cases for the cloud review of one on-device correction. Each case is a correction card as the on-device check could show it (the call), written by hand so the test isolates the review step. Five calls are wrong (expected: overturned, with the words in expected.right), five are right (expected: stands). Daily-life sentences only. See eval/prereg/var-challenge-2026-11-20.md.",
+  "about": "Ten challenge cases for the cloud review of one on-device correction. Each case is a correction card as the on-device check could show it (the call), written by hand so the test isolates the review step. Five calls are wrong (expected: overturned, with the words in expected.right), five are right (expected: stands). Daily-life sentences only. See eval/plans/var-challenge-2026-11-20.md.",
   "cases": [
     {
       "id": "w1",

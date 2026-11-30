@@ -18,4 +18,4 @@ Sentences with a card: 5 of 80 (6 cards)
 
 Wrong grammar facts shown: 0
 
-For comparison: Chrome's built-in model, same rules and sentences (K-CX2): 3 of 80. iPhone, 2026-11-22, 75 other everyday sentences: 0 of 75. K-CX2's bar for this measure was 2 or fewer of 80.
+For comparison: Chrome's built-in model, same rules and sentences: 3 of 80. iPhone, 2026-11-22, 75 other everyday sentences: 0 of 75. The earlier bar for this measure was 2 or fewer of 80.

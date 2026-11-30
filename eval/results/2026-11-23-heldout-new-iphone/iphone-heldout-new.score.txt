@@ -1,6 +1,6 @@
 80 new correct everyday sentences (r01-r80), iPhone 17 Pro, 2026-11-23 19:02-19:07 EST
-Preregistered before the rules were changed: suite research/kcx3-2026-11-23/PREREG-RULES2.md (sha256 of the set eeabb5fe...b8102cae)
-  That sha256 is of the preregistered file: the same 80 sentences, each with its id r01-r80. heldout-new-sentences.json here holds them in the same order without ids (sha256 a337ec29...f1389b80).
+Set written before the rules were changed (sha256 of the set eeabb5fe...b8102cae, the same 80 sentences, each with its id r01-r80).
+  heldout-new-sentences.json here holds them in the same order without ids (sha256 a337ec29...f1389b80).
 Build: Debug of fix/check-gaps-2 ab5bb83 (rules frozen and pushed before the run), -tryIt -tryItHunt 3
 Route: on-device only, no tools, greedy decoding, dictionary checker, check screen
 One run, no repair, no sentence removed. The phone stayed connected; the run logged 80 of 80 and wrote one export.
@@ -21,4 +21,4 @@ Sentences with a card: 6 of 80 (6 cards). Screen as shown (CheckPresentationTest
 Wrong grammar facts shown: 0 (the one fact shown, "amie is feminine", agrees with the dictionary; the change it backs is wrong)
 None of the six is one of the gaps fixed in this build (unlisted word swaps, unasked tense changes, added words, an article before a number, "en" rewritten).
 
-For comparison: 2026-11-23 before these rules, iPhone, another 80 sentences: 5 of 80 (those 80 are now in-sample and show 0 on replay). K-CX2's bar for this measure was 2 or fewer of 80.
+For comparison: 2026-11-23 before these rules, iPhone, another 80 sentences: 5 of 80 (those 80 are now in-sample and show 0 on replay). The earlier bar for this measure was 2 or fewer of 80.

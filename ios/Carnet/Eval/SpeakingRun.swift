@@ -2,7 +2,7 @@
   import AVFoundation
   import SwiftUI
 
-  /// The pre-registered dictation measurement (eval/prereg/speaking-2026-11-21.md), started with
+  /// The pre-planned dictation measurement (eval/plans/speaking-2026-11-21.md), started with
   /// `-runSpeakingTest`. Reads `Documents/speaking/cases.json` (a copy of eval/speaking/questions.json)
   /// and `Documents/speaking/audio/<voice>/<id>.wav`, feeds each clip to each on-device engine in
   /// 100 ms buffers at real-time pace (as a microphone would), and writes `Documents/speaking-<time>.json`

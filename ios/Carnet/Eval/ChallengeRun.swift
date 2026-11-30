@@ -1,12 +1,12 @@
 #if DEBUG
   import SwiftUI
 
-  /// The pre-registered challenge test (eval/prereg/var-challenge-2026-11-20.md), started from the command
+  /// The pre-planned challenge test (eval/plans/var-challenge-2026-11-20.md), started from the command
   /// line with `-runChallengeTest`. Reads `Documents/challenge-cases.json` (a copy of
   /// eval/challenge/cases.json), sends each case through the same `CallReviewer` the Challenge button uses,
   /// one at a time, and writes `Documents/challenge-<time>.json` for `npm run eval:score-challenge`.
   ///
-  /// With `-reviewOrder A,B,C` (eval/prereg/var-latency-2026-11-21.md) it runs every case through each
+  /// With `-reviewOrder A,B,C` (eval/plans/var-latency-2026-11-21.md) it runs every case through each
   /// order in turn, waits a minute between orders, and writes `Documents/challenge-<order>-<time>.json`.
   enum ChallengeRun {
     static var isRequested: Bool { ProcessInfo.processInfo.arguments.contains("-runChallengeTest") }

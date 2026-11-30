@@ -1,10 +1,10 @@
-# Pre-registration: a faster challenge review that is just as accurate (2026-11-21)
+# Plan: a faster challenge review that is just as accurate (2026-11-21)
 
 Written and committed before any code for the new model orders exists and before any run.
 
 ## Why
 
-The challenge review passed its pre-registered test on 2026-11-20 (`eval/prereg/var-challenge-2026-11-20.md`, results in `eval/results/2026-11-20-var-challenge/`): 4 of 5 wrong calls overturned, 5 of 5 right calls upheld, 0 wrong grammar facts shown. But the median challenge took **32.1 s**, and the worst took 127 s. `gemini-4-hydrogen` hit its 60 s timeout six times and answered HTTP 429 four times before `gemini-3.5-flash-lite` answered. A learner waiting half a minute for a review will not tap Challenge twice.
+The challenge review passed its pre-planned test on 2026-11-20 (`eval/plans/var-challenge-2026-11-20.md`, results in `eval/results/2026-11-20-var-challenge/`): 4 of 5 wrong calls overturned, 5 of 5 right calls upheld, 0 wrong grammar facts shown. But the median challenge took **32.1 s**, and the worst took 127 s. `gemini-4-hydrogen` hit its 60 s timeout six times and answered HTTP 429 four times before `gemini-3.5-flash-lite` answered. A learner waiting half a minute for a review will not tap Challenge twice.
 
 The question: does a different model order keep the review's accuracy and bring the median down to 12 s or less?
 

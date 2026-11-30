@@ -1,6 +1,6 @@
 # Weekly plan: does it stick to the learner's notebook? (2026-11-20)
 
-**Verdict: PASS.** Pre-registered in `eval/prereg/weekly-plan-2026-11-20.md` (commit eafb714) before any real call to the planner. This is the one scored launch, on that commit's build.
+**Verdict: PASS.** Planned in advance in `eval/plans/weekly-plan-2026-11-20.md` (commit eafb714) before any real call to the planner. This is the one scored launch, on that commit's build.
 
 | Bar | Result |
 |---|---|

@@ -42,7 +42,7 @@ enum CloudModelConfig {
   static let defaultSceneModel = "gemini-4-hydrogen"
   static let defaultCheckCloudModel = "gemini-3.5-flash-lite"
   static let defaultReviewModel = "gemini-4-hydrogen"
-  /// The level the app uses when Remote Config has no value (eval/prereg/thinking-level-2026-11-21.md).
+  /// The level the app uses when Remote Config has no value (eval/plans/thinking-level-2026-11-21.md).
   static let defaultThinkingLevel: HydrogenThinking = .modelDefault
 
   static var defaults: [String: NSObject] {

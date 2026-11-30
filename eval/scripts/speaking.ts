@@ -1,4 +1,4 @@
-// Scores a speaking-dictation run (eval/prereg/speaking-2026-11-21.md) against eval/speaking/questions.json.
+// Scores a speaking-dictation run (eval/plans/speaking-2026-11-21.md) against eval/speaking/questions.json.
 
 export interface Question {
   id: string;
@@ -71,7 +71,7 @@ export function wordEdits(ref: string[], hyp: string[]): number {
   return prev[hyp.length];
 }
 
-/** Whether the question form survived in the transcript (pre-registered markers). */
+/** Whether the question form survived in the transcript (pre-planned markers). */
 export function formPreserved(q: Question, transcript: string): boolean {
   if (q.form === "intonation_yesno") return transcript.includes("?");
   const marker = normalize(q.marker);
@@ -101,7 +101,7 @@ export interface PartScore {
 }
 
 export function scorePart(set: QuestionSet, part: SpeakingRunPart): PartScore {
-  // An engine that failed on every clip never ran here (pre-registration: "not measurable"), it didn't score 0.
+  // An engine that failed on every clip never ran here (plan: "not measurable"), it didn't score 0.
   const allFailed = part.clips.length > 0 && part.clips.every((c) => c.error);
   if (part.unavailable || part.clips.length === 0 || allFailed) {
     const why = part.unavailable ?? (allFailed ? `every clip failed: ${part.clips[0].error!.slice(0, 80)}` : "no clips");

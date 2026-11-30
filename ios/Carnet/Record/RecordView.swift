@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The dictionary record: what the dictionary did on this iPhone, counted in code from what the check
-/// screen showed, and the pre-registered test results shipped with the app. No model writes any of it.
+/// screen showed, and the pre-planned test results shipped with the app. No model writes any of it.
 struct RecordView: View {
   @State private var record = ProofRecord.shared
   @State private var ledger = MistakeLedger.shared
@@ -156,7 +156,7 @@ struct RecordView: View {
   }
 }
 
-/// The measured section: the pre-registered tests, with the date and how each was measured.
+/// The measured section: the pre-planned tests, with the date and how each was measured.
 struct MeasuredSection: View {
   let results: MeasuredResults
 

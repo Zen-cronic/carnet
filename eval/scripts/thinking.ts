@@ -1,5 +1,5 @@
-// Scores the thinking-level check (eval/prereg/thinking-level-2026-11-21.md): one thinkingcheck export and
-// the three plancheck exports it names. The decision rule below is the pre-registered one.
+// Scores the thinking-level check (eval/plans/thinking-level-2026-11-21.md): one thinkingcheck export and
+// the three plancheck exports it names. The decision rule below is the pre-planned one.
 import { scoreRun, notebook, type PlanCheckFile } from "./plan.ts";
 
 export const HYDROGEN = "gemini-4-hydrogen";
@@ -111,7 +111,7 @@ export interface Decision {
   candidates: Level[];
 }
 
-/// The pre-registered rule. LOW or MEDIUM replaces the default only when it answers more often (or as often
+/// The pre-planned rule. LOW or MEDIUM replaces the default only when it answers more often (or as often
 /// and clearly faster) with every plan bar holding and a scene draft as good; otherwise the key stays "".
 export function decide(scores: LevelScore[]): Decision {
   const all = scores.reduce((a, s) => a + s.hydrogenAttempts, 0);

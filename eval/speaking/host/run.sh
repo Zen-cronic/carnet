@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds and runs the dictation measurement on this Mac (eval/prereg/speaking-2026-11-21.md, amendment 1).
+# Builds and runs the dictation measurement on this Mac (eval/plans/speaking-2026-11-21.md, amendment 1).
 # Usage: sh eval/speaking/host/run.sh <output folder> [build folder]
 set -eu
 here="$(cd "$(dirname "$0")" && pwd)"

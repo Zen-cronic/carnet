@@ -1,5 +1,5 @@
-// Compares the three challenge-review orders (eval/prereg/var-latency-2026-11-21.md) and applies the
-// pre-registered decision rule: a variant replaces the baseline only if it keeps the accuracy bars and
+// Compares the three challenge-review orders (eval/plans/var-latency-2026-11-21.md) and applies the
+// pre-planned decision rule: a variant replaces the baseline only if it keeps the accuracy bars and
 // brings the median to 12 s or less.
 import { scoreChallenge, CHALLENGE_BAR, type ChallengeCaseSet, type ChallengeRun } from "./challenge.ts";
 import { median } from "./lib.ts";
@@ -80,7 +80,7 @@ export interface Decision {
   why: string;
 }
 
-/** The pre-registered rule. `baseline` is A; `candidates` are B and C, in that order (B wins a full tie). */
+/** The pre-planned rule. `baseline` is A; `candidates` are B and C, in that order (B wins a full tie). */
 export function decide(baseline: OrderScore, candidates: OrderScore[]): Decision {
   const passing = candidates.filter((c) => c.pass);
   if (passing.length === 0) {

@@ -282,7 +282,7 @@ struct CallReviewTests {
     #expect(CallReviewer.Plan(.newestWithRetry, newest: "gemini-4-hydrogen").models == ["gemini-4-hydrogen", fast])
   }
 
-  // Review orders (eval/prereg/var-latency-2026-11-21.md), with a model scripted per name
+  // Review orders (eval/plans/var-latency-2026-11-21.md), with a model scripted per name
 
   final class ModelScript: RefereeCalling, @unchecked Sendable {
     enum Reply {
@@ -344,8 +344,8 @@ struct CallReviewTests {
     return CallReviewer(referee: script, clock: NoSleep(), plan: plan)
   }
 
-  @Test func theOrdersAreTheOnesPreRegistered() {
-    // C won the pre-registered latency test (eval/results/2026-11-21-var-latency/).
+  @Test func theOrdersAreTheOnesFixedBeforeTheRun() {
+    // C won the pre-planned latency test (eval/results/2026-11-21-var-latency/).
     #expect(CallReviewer.defaultOrder == .fastFirst)
     #expect(CallReviewer.Order.allCases.map(\.rawValue) == ["A", "B", "C"])
     let a = CallReviewer.Plan(.newestWithRetry)

@@ -1,4 +1,4 @@
-// Scores the three challenge-review orders from one session and applies the pre-registered decision.
+// Scores the three challenge-review orders from one session and applies the pre-planned decision.
 // Usage: node eval/scripts/score-latency.ts <A export> <B export> <C export> [--cases eval/challenge/cases.json] [--out result.json]
 import { readFileSync, writeFileSync } from "node:fs";
 import { decide, eastern, scoreOrder, LATENCY_BAR, type LatencyRun } from "./latency.ts";

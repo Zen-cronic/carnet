@@ -1,4 +1,4 @@
-# Pre-registration: does a past-mistakes tool make on-device tool calls worth keeping? (2026-11-18)
+# Plan: does a past-mistakes tool make on-device tool calls worth keeping? (2026-11-18)
 
 Written and committed before any run of the variants below.
 

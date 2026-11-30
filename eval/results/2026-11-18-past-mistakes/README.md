@@ -1,6 +1,6 @@
 # Do on-device tool calls pay for themselves? The past-mistakes tool (2026-11-18)
 
-Pre-registered in `eval/prereg/past-mistakes-2026-11-18.md` (variants, keep rule, seed history) before any of these runs.
+Planned in advance in `eval/plans/past-mistakes-2026-11-18.md` (variants, keep rule, seed history) before any of these runs.
 
 **Decision: drop tool calls.** Neither tool variant passes the keep rule. The default check is now the on-device model with no tools, followed by the dictionary checker (`SentenceChecker.Tools.default`). The dictionary tools stay available behind a flag (`SentenceChecker.Tools.explain`) for a "show me why" path. The past-mistakes tool stays in the code for this eval and is not used by the app.
 
@@ -46,4 +46,4 @@ Files: `simulator-killtest-2026-11-19T03-51-30Z.json` (Simulator export, all thr
 
 - It shows that, for Apple's on-device model, putting a list of past mistakes in context makes the sentence check worse. The model does not keep "this learner's history" apart from "this sentence".
 - It does not show that a learner's history is useless. It may still help where code, not the model, uses it: ranking which mistakes to drill, or a review screen ("you wrote *a resté* last week too"). That was not tested here.
-- One seed history and one prompt wording, each fixed before the run. A different wording might copy less; per the pre-registration it was not tuned after seeing results.
+- One seed history and one prompt wording, each fixed before the run. A different wording might copy less; per the plan it was not tuned after seeing results.

@@ -1,8 +1,8 @@
 import Network
 import SwiftUI
 
-/// Whether the Challenge button ships. The pre-registered challenge test decides it
-/// (eval/prereg/var-challenge-2026-11-20.md); Debug builds can force it with `-challenge on|off`.
+/// Whether the Challenge button ships. The pre-planned challenge test decides it
+/// (eval/plans/var-challenge-2026-11-20.md); Debug builds can force it with `-challenge on|off`.
 enum ChallengeFeature {
   static let shipped = true
 

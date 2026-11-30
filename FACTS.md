@@ -47,10 +47,10 @@ The extension's page chat (talking about a web page) has no measured number. The
 |---|---|---|---|
 | Dictionary tools on the device catch no more and are slower | 19 of 25 either way; 6.6 s against 3.4 s | `eval/results/iphone17pro-2026-11-18-checked/` | `npm run eval:score` |
 | Past mistakes given to the model make it worse | 12 of 25 against 19; 9 false alarms against 1 | `eval/results/2026-11-18-past-mistakes/` | `npm run eval:score -- --on past_mistakes` |
-| "Why?" without tools | 0 wrong facts shown, 4 visible dictionary overrides, 1.9 s median | `eval/prereg/why-tools-off-2026-11-22.md`, `eval/results/2026-11-22-why-tools-off/` | `npm run eval:score-why` |
+| "Why?" without tools | 0 wrong facts shown, 4 visible dictionary overrides, 1.9 s median | `eval/plans/why-tools-off-2026-11-22.md`, `eval/results/2026-11-22-why-tools-off/` | `npm run eval:score-why` |
 | Challenge review order | 5 of 5 wrong corrections reversed, 5 of 5 right corrections kept, 0 wrong facts, 0.9 s median | `eval/results/2026-11-21-var-latency/` | `npm run eval:score-challenge` |
 | Weekly plan check | 13 of 13 focuses from the notebook, 0 wrong facts shown | `eval/results/2026-11-20-weekly-plan/` | `npm run eval:score-plan` |
-| Speech engine choice | `SpeechTranscriber` fr-CA, picked by its word error rate in a measurement planned in advance | `eval/prereg/speaking-2026-11-21.md`, `eval/results/2026-11-21-speaking/` | `npm run eval:score-speaking` |
+| Speech engine choice | `SpeechTranscriber` fr-CA, picked by its word error rate in a measurement planned in advance | `eval/plans/speaking-2026-11-21.md`, `eval/results/2026-11-21-speaking/` | `npm run eval:score-speaking` |
 
 ## What `gemini-4-hydrogen` did
 

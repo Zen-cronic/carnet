@@ -33,7 +33,7 @@ test("words match without case, apostrophe style or edge punctuation", () => {
   assert.ok(!sameWords("une heure", "l'heure"));
 });
 
-test("scoring follows the pre-registered bar", () => {
+test("scoring follows the pre-planned bar", () => {
   const perfect: ChallengeResult[] = set.cases.map((c) => ({
     id: c.id,
     outcome: c.expected.outcome,

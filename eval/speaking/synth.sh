@@ -1,6 +1,6 @@
 #!/bin/sh
 # Synthesises eval/speaking/questions.json with macOS `say` into 16 kHz 16-bit mono WAV files
-# (eval/prereg/speaking-2026-11-21.md). Usage: sh eval/speaking/synth.sh
+# (eval/plans/speaking-2026-11-21.md). Usage: sh eval/speaking/synth.sh
 set -eu
 cd "$(dirname "$0")"
 for pair in "Amélie:amelie" "Thomas:thomas"; do

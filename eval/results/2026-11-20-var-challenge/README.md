@@ -1,6 +1,6 @@
 # Challenge review: the cloud referee on 10 corrections (2026-11-20)
 
-**Verdict: PASS.** Pre-registered in `eval/prereg/var-challenge-2026-11-20.md` (commit 8f9cd34) before any review code existed. The scorer was committed next (39d6e4b) and the feature after it (de35f08). This run used that frozen code.
+**Verdict: PASS.** Planned in advance in `eval/plans/var-challenge-2026-11-20.md` (commit 8f9cd34) before any review code existed. The scorer was committed next (39d6e4b) and the feature after it (de35f08). This run used that frozen code.
 
 | Bar | Result |
 |---|---|
@@ -35,7 +35,7 @@ No right call was overturned. One wrong call came back Inconclusive (w4, below).
 
 ## What happened
 
-- **w4: the dictionary gate held back a broken answer.** The fallback model got the verdict right (overturned) but wrote its accents in a broken style: correction "sommes all'es", facts "'etre" and the agreement "all'es". The dictionary has no form "all'es", so it removed that fact. Rule 2 then made the review Inconclusive, and the card's call stayed as it was. Without the gate, the screen would have said "Call overturned" with a misspelt correction. Under the pre-registered rules this counts as a miss for the bar, not a wrong fact.
+- **w4: the dictionary gate held back a broken answer.** The fallback model got the verdict right (overturned) but wrote its accents in a broken style: correction "sommes all'es", facts "'etre" and the agreement "all'es". The dictionary has no form "all'es", so it removed that fact. Rule 2 then made the review Inconclusive, and the card's call stayed as it was. Without the gate, the screen would have said "Call overturned" with a misspelt correction. Under the pre-planned rules this counts as a miss for the bar, not a wrong fact.
 - **Some facts are hidden when the deciding word is outside the change.** On w1, hydrogen's fact was "mer is feminine", which is right. *mer* is not one of the change's words or the two words after it, so the existing "Why?" rule hid it. The overturn stands because it puts the learner's own words back. The referee's prose sits behind "What the referee wrote (not checked)". w2 had no grammar fact to give (à l'heure means on time).
 - **The newest model was often unavailable.** gemini-4-hydrogen timed out at 60 s six times and returned HTTP 429 (rate or quota limit on the free tier) four times. It answered 4 of the 10 cases and gemini-3.5-flash-lite answered 6. The fallback is why every case got an answer, and it is also why the median is 32.1 s and the worst case is 127 s (two 60 s timeouts plus a 4 s backoff).
 - **The gate's activity:** 1 cloud fact removed (w4), 0 corrected. Every fact shown was one the dictionary confirmed.
@@ -47,7 +47,7 @@ The first launch at 19:34 EST was cut off after 6 cases by the 600 s cap on the 
 ## Known limits
 
 - The cases are hand-built cards, so they test the review step, not how often the on-device check makes each call.
-- Latency is dominated by the hydrogen timeouts. A shorter per-attempt timeout, or flash-lite first for reviews, would cut the median. Changing either needs a new pre-registration.
+- Latency is dominated by the hydrogen timeouts. A shorter per-attempt timeout, or flash-lite first for reviews, would cut the median. Changing either needs a new plan.
 - The offline queue lives in memory: a challenge waiting for signal is lost if the app is closed. A queue that survives a restart waits for the Firestore ledger (C2).
 - One run on the Simulator. Cloud answers at temperature 0 can still vary from run to run.
 
@@ -73,4 +73,4 @@ In `docs/design/screens/`, captured with a clean status bar on the same Simulato
 - `challenge-overturned-light.png` / `-dark.png`: case w3 loaded as the on-device call with `-challengeFixture w3` (a hand-built call, as in the test); the cloud review is real.
 - `challenge-waiting-light.png`: the same fixture with `-simulateOffline`.
 
-During the screen runs gemini-4-hydrogen kept answering HTTP 429, so every review on the screens came from gemini-3.5-flash-lite, and the source line says so. In one of them flash-lite wrote its explanation in French, although the prompt asks for English. That prose is shown only beside a fact the dictionary confirmed. The prompt is frozen by the pre-registration, so it is unchanged. After the scored run, the overturned sheet's layout was fixed in bde7f6a (view code only; the gate, prompt and ladder are as tested).
+During the screen runs gemini-4-hydrogen kept answering HTTP 429, so every review on the screens came from gemini-3.5-flash-lite, and the source line says so. In one of them flash-lite wrote its explanation in French, although the prompt asks for English. That prose is shown only beside a fact the dictionary confirmed. The prompt is frozen by the plan, so it is unchanged. After the scored run, the overturned sheet's layout was fixed in bde7f6a (view code only; the gate, prompt and ladder are as tested).

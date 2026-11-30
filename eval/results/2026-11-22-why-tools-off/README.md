@@ -1,6 +1,6 @@
 # "Why?" with the plain on-device model, no dictionary tools (2026-11-22)
 
-Pre-registered in `eval/prereg/why-tools-off-2026-11-22.md` (bar, sentences and scorer committed before the first run).
+Planned in advance in `eval/plans/why-tools-off-2026-11-22.md` (bar, sentences and scorer committed before the first run).
 
 **Result: PASS.** With the app's new default (no tool calls, then the dictionary checker), "Why?" showed **0 wrong grammar facts** on 44 cards from 59 everyday sentences, and the dictionary **visibly overruled the model on 4 cards** (d06, e04, h01, h06: an être verb the model said takes avoir). With the dictionary tools on, the same cards showed 0 overrides and took 3 to 3.5 times as long.
 
@@ -29,7 +29,7 @@ The 2026-11-19 columns are the iPhone files of `../2026-11-19-why-hunt/`, rescor
 
 - **Caught vs. not caught.** Every wrong fact the model stated that was not caught is a verb "form" whose value is the infinitive (*rentrer*, *partir*, *acheter*): the checker leaves a form it can't place as unverified, and the sheet only shows a form the change writes. None of them reached the screen. With tools the model states more of these (it copies the infinitive the tool was called with).
 - **Held-back text.** No wrong gender or auxiliary claim was left in an explanation held back behind "The model's unchecked words" or "What the model wrote".
-- **Decision (pre-registered rule): keep the no-tools default.** 0 wrong facts shown on both sets, and no more failed explanations than B (0 and 0).
+- **Decision (pre-planned rule): keep the no-tools default.** 0 wrong facts shown on both sets, and no more failed explanations than B (0 and 0).
 
 ## The overrides, for filming (0:39 beat)
 

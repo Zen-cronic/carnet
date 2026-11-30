@@ -1,6 +1,6 @@
 # Faster challenge review: three model orders on the same 10 cases (2026-11-21)
 
-**Decision: C, flash-lite first, becomes the default.** Pre-registered in `eval/prereg/var-latency-2026-11-21.md` (commit 5cdc4f1) before any code for the new orders existed. The scorer was committed next (dab8c1f) and the orders after it (e64deee). This run used that frozen code.
+**Decision: C, flash-lite first, becomes the default.** Planned in advance in `eval/plans/var-latency-2026-11-21.md` (commit 5cdc4f1) before any code for the new orders existed. The scorer was committed next (dab8c1f) and the orders after it (e64deee). This run used that frozen code.
 
 | Order | Overturned (≥ 4/5) | Upheld (≥ 4/5) | Wrong facts shown (0) | Median (≤ 12 s) | p90 | Answered by | Cases that asked 2 models | Ran (EST) |
 |---|---|---|---|---|---|---|---|---|
@@ -8,7 +8,7 @@
 | **B** hydrogen 20 s, no retry, then flash-lite | 4/5 | 5/5 | 0 | 1.1 s | 1.6 s | flash-lite 10 | 10 | 11:26 to 11:26 |
 | **C** flash-lite, hydrogen only if needed | **5/5** | **5/5** | **0** | **0.9 s** | **1.0 s** | flash-lite 10 | 0 | 11:27 to 11:27 |
 
-All three passed every bar. Under the pre-registered rule the lower median wins, so C is adopted (B also passed, at 1.1 s). Scored with `node eval/scripts/score-latency.ts` (`latency.score.txt`, `latency.score.json`) and, per order, the unchanged `npm run eval:score-challenge` (`challenge-<order>.score.txt` / `.json`). All on Saturday 2026-11-21, one app launch, 60 s pause between orders.
+All three passed every bar. Under the pre-planned rule the lower median wins, so C is adopted (B also passed, at 1.1 s). Scored with `node eval/scripts/score-latency.ts` (`latency.score.txt`, `latency.score.json`) and, per order, the unchanged `npm run eval:score-challenge` (`challenge-<order>.score.txt` / `.json`). All on Saturday 2026-11-21, one app launch, 60 s pause between orders.
 
 ## Setup
 

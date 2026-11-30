@@ -53,7 +53,7 @@ struct CallReviewer: Sendable {
   /// The fast cloud model, set by Remote Config (`fast_model`); defaults to gemini-3.5-flash-lite.
   static var fast: String { CloudModelConfig.fastModel }
 
-  /// Which models a review asks, in what order (eval/prereg/var-latency-2026-11-21.md).
+  /// Which models a review asks, in what order (eval/plans/var-latency-2026-11-21.md).
   enum Order: String, CaseIterable, Sendable {
     /// The newest model with a 60 s timeout and one retry when it is busy, then the fast model (as the
     /// listening pack does).
@@ -65,7 +65,7 @@ struct CallReviewer: Sendable {
     case fastFirst = "C"
   }
 
-  /// The order the app uses: C, chosen by the pre-registered test on 2026-11-21
+  /// The order the app uses: C, chosen by the pre-planned test on 2026-11-21
   /// (eval/results/2026-11-21-var-latency/): same accuracy, median 0.9 s against 9.3 s for A.
   static let defaultOrder: Order = .fastFirst
 

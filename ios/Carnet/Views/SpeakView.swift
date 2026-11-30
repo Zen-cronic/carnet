@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Which speech model the Speak tab's microphone uses, picked by the pre-registered measurement
-/// (eval/prereg/speaking-2026-11-21.md; results in eval/results/2026-11-21-speaking/): SpeechTranscriber
+/// Which speech model the Speak tab's microphone uses, picked by the pre-planned measurement
+/// (eval/plans/speaking-2026-11-21.md; results in eval/results/2026-11-21-speaking/): SpeechTranscriber
 /// and DictationTranscriber both passed on the Mac; the rule takes the lower word error rate (0.0% vs 3.1%).
 enum SpeakingConfig {
   static let engine: SpeechEngineKind = .transcriber

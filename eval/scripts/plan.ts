@@ -1,4 +1,4 @@
-// Scoring for the weekly-plan check (eval/prereg/weekly-plan-2026-11-20.md).
+// Scoring for the weekly-plan check (eval/plans/weekly-plan-2026-11-20.md).
 // Everything is recomputed here from the exported notebook and the lexicon; nothing is taken from the
 // app's own summary or checks.
 import { checkFact, ensureLexicon, median, norm, textFacts, type ModelFact } from "./lib.ts";

@@ -1,8 +1,8 @@
 # Thinking level for `gemini-4-hydrogen`: default against LOW and MEDIUM (2026-11-21)
 
-**Decision: inconclusive. The key `hydrogen_thinking_level` stays "" (the model's default, HIGH), and the app's behaviour does not change.** Pre-registered in `eval/prereg/thinking-level-2026-11-21.md` (commit db7af29) with the scorer and its decision rule, before the runner existed. The runner and the Remote Config plumbing came in the next commit (f521c45); this is the one scored launch, on that build.
+**Decision: inconclusive. The key `hydrogen_thinking_level` stays "" (the model's default, HIGH), and the app's behaviour does not change.** Planned in advance in `eval/plans/thinking-level-2026-11-21.md` (commit db7af29) with the scorer and its decision rule, before the runner existed. The runner and the Remote Config plumbing came in the next commit (f521c45); this is the one scored launch, on that build.
 
-All 12 calls to `gemini-4-hydrogen` returned HTTP 429, at every level. Rule 1 of the pre-registration makes a run with 429 on half or more of the hydrogen calls inconclusive. The server's message names the limit:
+All 12 calls to `gemini-4-hydrogen` returned HTTP 429, at every level. Rule 1 of the plan makes a run with 429 on half or more of the hydrogen calls inconclusive. The server's message names the limit:
 
 > Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier.
 
@@ -29,7 +29,7 @@ HTTP 429 share of hydrogen calls: 100% (inconclusive at 50% or more). Scored wit
 - **The fallback path holds at every level.** All 9 plans were written by `gemini-3.5-flash-lite` after hydrogen's 429, each in 2.9 to 4.2 s, and every plan passed the plan check: only rules from the notebook, 0 wrong grammar facts shown, every count matching the notebook. The thinking setting is sent only to hydrogen, so flash-lite's requests were identical at all three levels.
 - **The daily cap is the bigger constraint.** At 20 hydrogen requests a day for the whole project, hydrogen can write at most a handful of plans a day for everyone using the app. The app already treats hydrogen as best-effort: the plan and scene ladders fall back to flash-lite, and the Challenge review asks flash-lite first (order C, decided this morning). Nothing here argues for moving the review back to hydrogen first (order A or B).
 
-## Repeat allowed by the pre-registration
+## Repeat allowed by the plan
 
 One repeat launch after the next daily quota reset (midnight Pacific = 03:00 EST), recorded as a second run in this folder, not a replacement. It costs 12 of the day's 20 hydrogen requests, so it should run before anything else uses hydrogen that day (pack generation, filming a hydrogen-written plan):
 

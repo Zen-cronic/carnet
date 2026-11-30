@@ -28,7 +28,7 @@ test("word edits count substitutions, insertions and deletions", () => {
   assert.equal(wordEdits(["a", "b"], ["a", "b", "d", "e"]), 2);
 });
 
-test("question forms follow the pre-registered markers", () => {
+test("question forms follow the pre-planned markers", () => {
   const q = (id: string) => set.questions.find((x) => x.id === id)!;
   assert.ok(formPreserved(q("q06"), "avez vous des places libres samedi soir"));
   assert.ok(!formPreserved(q("q06"), "vous avez des places libres samedi soir ?"));

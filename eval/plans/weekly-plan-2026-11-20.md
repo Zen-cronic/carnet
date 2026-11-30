@@ -1,4 +1,4 @@
-# Pre-registration: does the weekly plan stick to the learner's notebook? (2026-11-20)
+# Plan: does the weekly plan stick to the learner's notebook? (2026-11-20)
 
 Written and committed on 2026-11-20 at about 23:10 EST, after the plan code and before any real call to the planner. No plan has been requested from a cloud model yet.
 
@@ -41,7 +41,7 @@ All four, on the plan as shown:
 
 Also reported, not part of the bar: which model answered each run, retries and fallbacks, focus count per run (3 to 5 wanted), how often the raw model named a rule outside the notebook or cited a wrong count before the checks, every change code made (facts corrected, reasons rewritten, practice left out, links dropped), and practice sentences the scorer's own article check would flag.
 
-**If the bar fails:** a miss on (a), (b) or (c) puts "Plan my week" behind a Debug launch flag until a fix passes a new pre-registered run, and the README says so. A miss on (d) alone ships, with the median stated in the README; changing the timeouts or the ladder needs a new pre-registration.
+**If the bar fails:** a miss on (a), (b) or (c) puts "Plan my week" behind a Debug launch flag until a fix passes a new pre-planned run, and the README says so. A miss on (d) alone ships, with the median stated in the README; changing the timeouts or the ladder needs a new plan.
 
 ## The on-device numbers must not move
 

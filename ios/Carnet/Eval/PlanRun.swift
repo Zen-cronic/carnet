@@ -1,7 +1,7 @@
 #if DEBUG
   import SwiftUI
 
-  /// The pre-registered plan check (eval/prereg/weekly-plan-2026-11-20.md), started from the command line
+  /// The pre-planned plan check (eval/plans/weekly-plan-2026-11-20.md), started from the command line
   /// with `-runPlanCheck N` (default 3). The notebook is the Debug seed (`LedgerSeed`, 25 daily-life
   /// mistakes, the same entries `-seedLedger` writes), held in memory so the runs touch no account. Each run
   /// goes through the same `WeeklyPlanner` the "Plan my week" button uses, one after another, and the app

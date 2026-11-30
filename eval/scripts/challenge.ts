@@ -1,4 +1,4 @@
-// Scores a challenge-review run (eval/prereg/var-challenge-2026-11-20.md) against eval/challenge/cases.json.
+// Scores a challenge-review run (eval/plans/var-challenge-2026-11-20.md) against eval/challenge/cases.json.
 import { checkFact, median, norm, textFacts, type ModelFact } from "./lib.ts";
 
 export interface ChallengeCase {

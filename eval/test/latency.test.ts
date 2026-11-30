@@ -56,7 +56,7 @@ test("cases that asked two models are counted", () => {
   assert.deepEqual(s.modelMix, { "gemini-4-hydrogen": 3, "gemini-3.5-flash-lite": 7 });
 });
 
-test("the decision follows the pre-registered rule", () => {
+test("the decision follows the pre-planned rule", () => {
   const slow = fast.map((x) => x + 20000);
   const a = scoreOrder(set, run("A", slow), "A");
   const b = scoreOrder(set, run("B", fast.map((x) => x + 500)), "B");

@@ -1,4 +1,4 @@
-# Pre-registration: does a lower thinking level get `gemini-4-hydrogen` to answer? (2026-11-21)
+# Plan: does a lower thinking level get `gemini-4-hydrogen` to answer? (2026-11-21)
 
 Written and committed on Saturday 2026-11-21 at about 11:40 EST, with the scorer and its decision rule (`eval/scripts/thinking.ts`, `eval/test/thinking.test.ts`), before the runner is built and before any call that sets a thinking level.
 
@@ -51,7 +51,7 @@ Only calls to `gemini-4-hydrogen` get a thinking setting. Every other request, i
 - A crash, an export bug, or a request the server rejects on every level for a reason in our code (an HTTP 400 on the thinking field, for example) may be fixed and the launch repeated; that is recorded, with every file kept. An HTTP 400 at one level only is a result for that level (the model doesn't accept it).
 - A cloud capacity failure (429, 5xx, timeouts) is a result, not a reason to rerun (except rule 1).
 - Results go to `eval/results/2026-11-21-thinking-level/` with the decision, whichever way it goes.
-- Not tested here: the challenge review. Its order was decided this morning by its own pre-registered test (`eval/prereg/var-latency-2026-11-21.md`) and is not changed by this run. If a level wins, the result notes whether hydrogen at that level would make order A or C worth a new test.
+- Not tested here: the challenge review. Its order was decided this morning by its own pre-planned test (`eval/plans/var-latency-2026-11-21.md`) and is not changed by this run. If a level wins, the result notes whether hydrogen at that level would make order A or C worth a new test.
 
 ## The on-device numbers must not move
 

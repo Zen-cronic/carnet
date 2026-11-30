@@ -1,4 +1,4 @@
-# Pre-registration: "Why?" with the plain on-device model, no dictionary tools (2026-11-22)
+# Plan: "Why?" with the plain on-device model, no dictionary tools (2026-11-22)
 
 Written and committed on Sunday 2026-11-22 at about 13:30 EST, with the runner and scorer (`eval/scripts/why-run.ts`, `eval/scripts/why.ts`, `eval/scripts/score-why.ts`, `eval/test/why.test.ts`), before any "Why?" run on this branch.
 

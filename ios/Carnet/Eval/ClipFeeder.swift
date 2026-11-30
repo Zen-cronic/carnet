@@ -3,7 +3,7 @@
   import Foundation
 
   /// Feeds a recorded clip to an on-device speech engine the way a microphone would, for the dictation
-  /// measurement (eval/prereg/speaking-2026-11-21.md). Shared by the app's `-runSpeakingTest` and the
+  /// measurement (eval/plans/speaking-2026-11-21.md). Shared by the app's `-runSpeakingTest` and the
   /// Mac tool in eval/speaking/host/.
   enum ClipFeeder {
     static let chunkSeconds = 0.1

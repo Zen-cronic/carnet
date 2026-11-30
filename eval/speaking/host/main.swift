@@ -1,4 +1,4 @@
-// The dictation measurement on the Mac (eval/prereg/speaking-2026-11-21.md, amendment 1).
+// The dictation measurement on the Mac (eval/plans/speaking-2026-11-21.md, amendment 1).
 // Same engines and clip feeder as the app; built and run by eval/speaking/host/run.sh.
 import AVFoundation
 import Foundation

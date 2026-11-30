@@ -1,6 +1,6 @@
 import Foundation
 
-/// The pre-registered test results, read from the score files in `eval/results/` that ship inside the
+/// The pre-planned test results, read from the score files in `eval/results/` that ship inside the
 /// app (no network). Every number on the record's "measured" section comes from these files; the
 /// screen adds only plain words around them.
 struct MeasuredResults: Equatable, Sendable {
@@ -19,7 +19,7 @@ struct MeasuredResults: Equatable, Sendable {
     static let sentences = Source(folder: "eval/results/2026-11-21-review-fixes-2", file: "killtest-2026-11-21T17-20-11Z.json.score.json")
     /// The same test on an iPhone 17 Pro (run A of the past-mistakes test, no tools).
     static let sentencesPhone = Source(folder: "eval/results/2026-11-18-past-mistakes", file: "iphone-past_mistakes.score.json")
-    /// The first Challenge test: 10 pre-registered calls, the newest model first.
+    /// The first Challenge test: 10 pre-planned calls, the newest model first.
     static let challenge = Source(folder: "eval/results/2026-11-20-var-challenge", file: "challenge.score.json")
     /// The same 10 calls in three model orders; the app uses the one adopted.
     static let challengeOrders = Source(folder: "eval/results/2026-11-21-var-latency", file: "latency.score.json")
@@ -59,7 +59,7 @@ struct MeasuredResults: Equatable, Sendable {
 
   struct ChallengeTest: Equatable, Sendable {
     var date: String
-    /// Of the 10 pre-registered calls, the ones the phone got wrong and right.
+    /// Of the 10 pre-planned calls, the ones the phone got wrong and right.
     var wrongCalls: Int
     var rightCalls: Int
     var overturned: Int

@@ -1,6 +1,6 @@
 # Dictation measurement, 2026-11-21
 
-Pre-registration: `eval/prereg/speaking-2026-11-21.md` (commit 3031156), amendment 1 (commit e804b18, written before the Mac run). Scored with `npm run eval:score-speaking -- <file>`.
+Plan: `eval/plans/speaking-2026-11-21.md` (commit 3031156), amendment 1 (commit e804b18, written before the Mac run). Scored with `npm run eval:score-speaking -- <file>`.
 
 ## Where each engine could run
 
@@ -26,7 +26,7 @@ The Simulator can't run any of Apple's on-device speech models, so no accuracy n
 
 Per-clip transcripts: `mac/score.json`.
 
-## Decision (the pre-registered rule)
+## Decision (the pre-planned rule)
 
 Both iOS 26 engines pass all three bars in fr-CA on the primary voice. The rule takes the lower WER, so the Speak tab's microphone uses **`SpeechTranscriber`, fr-CA, on-device**.
 
