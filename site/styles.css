@@ -8,7 +8,7 @@
 }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --desk: #EFEFEF;
   --page: #FFFFFF;
   --ink: #0D0D0D;
@@ -33,7 +33,7 @@
   --radius: 14px;
 }
 
-@media (prefers-color-scheme: dark) {
+@media not all {
   :root {
     --desk: #121212;
     --page: #1F1F1F;
@@ -166,7 +166,7 @@ h3 { font-weight: 760; font-size: clamp(26px, 2.6vw, 34px); letter-spacing: -0.0
 .phone img { border-radius: 39px; width: 100%; aspect-ratio: 600 / 1304; object-fit: cover; }
 .phone.small { width: min(100%, 270px); border-radius: 42px; padding: 8px; }
 .phone.small img { border-radius: 34px; }
-@media (prefers-color-scheme: dark) { .phone { box-shadow: 0 0 0 1px var(--ruling); } }
+@media not all { .phone { box-shadow: 0 0 0 1px var(--ruling); } }
 
 /* Sections */
 section { scroll-margin-top: 12px; }
