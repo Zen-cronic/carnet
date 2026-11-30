@@ -1,6 +1,6 @@
 # Carnet
 
-French writing practice that never shows you a gender or verb rule the dictionary contradicts, even offline.
+French exam practice for TCF Canada, TEF and the DELF: write, listen, read and speak on your iPhone or in Chrome. AI fixes your French, and a dictionary checks every rule first.
 
 **[Website](https://build-hybrid-ai-2026.web.app/)** | **[iPhone app on TestFlight](https://testflight.apple.com/join/BXrdGrGA)** | **[Chrome extension](https://github.com/Zen-cronic/carnet/releases/tag/chrome-extension-v0.1.0)**
 
