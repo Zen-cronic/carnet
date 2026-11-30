@@ -51,11 +51,31 @@ export type CheckAttempt =
   | { ok: true; raw: CheckResult; inferenceSource: string | null; retried: boolean; ms: number }
   | { ok: false; error: string; ms: number };
 
+/** The language options for the check: French and English, unless only the French-only fallback can run now.
+ * A model that still has to be downloaded gets the measured pair, not the fallback. */
+export async function checkLanguages(lm: BuiltIn): Promise<typeof LANGUAGES | typeof LANGUAGES_FALLBACK> {
+  const primary = await lm.availability(LANGUAGES);
+  if (primary === "available") return LANGUAGES;
+  if ((await lm.availability(LANGUAGES_FALLBACK)) === "available") return LANGUAGES_FALLBACK;
+  return primary === "downloadable" || primary === "downloading" ? LANGUAGES : LANGUAGES_FALLBACK;
+}
+
 /** Builds the two models the measured run used. `onProgress` reports a model download (0 to 1). */
 export async function createChecker(ai: AI, onProgress?: (p: number) => void, lm: BuiltIn | undefined = builtIn()): Promise<Checker> {
   if (!lm) throw new Error("No LanguageModel in this browser");
-  let languages: typeof LANGUAGES | typeof LANGUAGES_FALLBACK = LANGUAGES;
-  if ((await lm.availability(LANGUAGES)) !== "available") languages = LANGUAGES_FALLBACK;
+  const languages = await checkLanguages(lm);
+  const base = { ...languages, initialPrompts: [{ role: "system", content: [{ type: "text", value: INSTRUCTIONS }] }] };
+  const make = (g: boolean): GenerativeModel => getGenerativeModel(ai, {
+    mode: InferenceMode.ONLY_ON_DEVICE,
+    onDeviceParams: {
+      createOptions: { ...base, ...(g ? GREEDY : {}) } as unknown as LanguageModelCreateOptions,
+      promptOptions: { responseConstraint: CHECK_RESULT_SCHEMA },
+    },
+  });
+  const retry = make(false); // The iPhone retries once with seeded sampling; Chrome has no seed, so default sampling.
+  // Download first, with progress. A create() while the model is still downloadable would start the download
+  // itself and report nothing until it ends.
+  await retry.initializeDeviceModel((p) => onProgress?.(p));
   // Sampling pre-flight: a session is created and destroyed, nothing is prompted.
   let greedy: boolean;
   try {
@@ -65,17 +85,7 @@ export async function createChecker(ai: AI, onProgress?: (p: number) => void, lm
   } catch {
     greedy = false;
   }
-  const base = { ...languages, initialPrompts: [{ role: "system", content: [{ type: "text", value: INSTRUCTIONS }] }] };
-  const make = (g: boolean): GenerativeModel => getGenerativeModel(ai, {
-    mode: InferenceMode.ONLY_ON_DEVICE,
-    onDeviceParams: {
-      createOptions: { ...base, ...(g ? GREEDY : {}) } as unknown as LanguageModelCreateOptions,
-      promptOptions: { responseConstraint: CHECK_RESULT_SCHEMA },
-    },
-  });
   const first = make(greedy);
-  const retry = make(false); // The iPhone retries once with seeded sampling; Chrome has no seed, so default sampling.
-  await first.initializeDeviceModel((p) => onProgress?.(p));
   return {
     greedy,
     languages,
