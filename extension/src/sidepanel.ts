@@ -19,20 +19,26 @@ tabs.chat.addEventListener("click", () => show("chat"));
 mountChat(() => show("chat"));
 
 const page = grab();
-const app = await mount(page);
+const mounted = mount(page);
 
+// The same right-click can arrive twice (the storage event and the start-up read); take it once.
+let taken: number | null = null;
 async function take(p: PendingCheck) {
+  if (p.at === taken) return;
+  taken = p.at;
+  const app = await mounted;
   await chrome.storage.session.remove(PENDING_KEY);
   show("check");
   page.input.value = p.text;
   await app.check(p.text, p.from ?? "the page");
 }
 
-// A right-click made before this panel finished loading is waiting in session storage.
-const waiting = (await chrome.storage.session.get(PENDING_KEY))[PENDING_KEY];
-if (isPending(waiting)) await take(waiting);
-
+// Listen before the start-up read, so a right-click made while the first check runs isn't missed.
 chrome.storage.onChanged.addListener((changes, area) => {
   const next = changes[PENDING_KEY]?.newValue;
   if (area === "session" && isPending(next)) void take(next);
 });
+
+// A right-click made before this panel finished loading is waiting in session storage.
+const waiting = (await chrome.storage.session.get(PENDING_KEY))[PENDING_KEY];
+if (isPending(waiting)) await take(waiting);
