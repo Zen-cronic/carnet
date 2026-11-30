@@ -118,9 +118,7 @@ A few everyday objects, drawn in code like the mascot (`ios/Carnet/Design/Props.
 - The result fades in over 0.2 s (ease-out).
 - There is no zoom, parallax or staggered fade.
 
-## Patterns studied
-
-Before drawing anything we looked at shipped iOS apps for language practice, writing feedback and mascots. Patterns kept:
+## Patterns kept
 
 - The learner's original sentence shown next to the corrected one, rather than a corrected sentence alone.
 - One card per correction, each with a short rule.

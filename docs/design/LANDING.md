@@ -21,17 +21,6 @@ A French learner preparing for TCF Canada, TEF Canada or the DELF, and anyone se
 
 Only marks that explain the product move, once, when they come into view: the red strike draws through the wrong words (0.45 s) and the fix appears (0.2 s), the highlighter sweeps behind "salle is feminine" (0.6 s), the red bar for the model's 3 wrong facts grows from its baseline (0.9 s), and the mascot hops once as in the app. Easing is `cubic-bezier(.16, 1, .3, 1)`. With Reduce Motion on, or without JavaScript, everything is shown in its finished state. There is no zoom, parallax or fade-up on sections.
 
-## Patterns studied
-
-Real product sites in four groups, looked at in a browser at 1440 wide on 2026-11-21:
-
-| Kind of site | What we took | What we left |
-|---|---|---|
-| A character-led iPhone app | One neutral grey ground for the whole page, the character on the first screen, short heavy two-line headings, real phones beside each heading, one dark pill button | Its rounded face, its background graphic, its colours |
-| A consumer hardware product | Very large heavy statements, one clear focal object per section | Its photography, its colour bands and its yellow |
-| A business data product | A head-to-head comparison of counts as the proof, a strike through the old way that draws on scroll | Its dark theme, its yellow-green, its glows |
-| Two language-learning apps | The mascot acting out each section, a footer built as a solid block with a large wordmark and link columns, a questions list that opens in place | Their green and blue, their illustration style |
-
 ## Copy rules kept
 
 Plain words, no coined labels, no semicolons or middle dots in visible text, no zero-padded numbers, no arrow glyphs on links, daily-life French examples only, and every claim matches `README.md`.
