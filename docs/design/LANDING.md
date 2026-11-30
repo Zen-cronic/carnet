@@ -36,11 +36,10 @@ Real product sites in four groups, looked at in a browser at 1440 wide on 2026-1
 
 Plain words, no coined labels, no semicolons or middle dots in visible text, no zero-padded numbers, no arrow glyphs on links, daily-life French examples only, and every claim matches `README.md`.
 
-## Placeholders for the owner
+## Links and the tagline
 
-- The TestFlight link: every "Get it on TestFlight" button points to `#get`, carries `data-placeholder="testflight"` and shows a quiet "Link coming" tag. Set the real URL and remove the tag.
-- The GitHub link: the "Source code on GitHub" button and the footer links carry `data-placeholder="github"`. The test-result buttons already point at the repository's `eval/results/` folders and work once it is public.
-- The maker's note: the "From the maker" card holds `[PLACEHOLDER — the maker's own words]`.
+- Every "Get it on TestFlight" button points to the public TestFlight invite, the Chrome buttons to the extension's GitHub release, and the source links to the repository.
+- The hero line lives in one element, `<h1 id="tagline">`, so it can be changed in one edit.
 
 ## Preview and deploy
 
@@ -48,6 +47,6 @@ Plain words, no coined labels, no semicolons or middle dots in visible text, no 
 python3 -m http.server 5317 --bind 127.0.0.1 --directory site
 ```
 
-`firebase.json` has a `hosting` block that serves `site/` (screenshots and tools are left out). It has not been deployed. To publish: `npx firebase deploy --only hosting --project <your-project>`.
+`firebase.json` has a `hosting` block that serves `site/` (screenshots and tools are left out). It is live at https://build-hybrid-ai-2026.web.app/. To publish again: `npx firebase-tools deploy --only hosting --project build-hybrid-ai-2026`.
 
 Screenshots of the page at 1440 and 390 wide, light and dark, are in `site/screens/`.

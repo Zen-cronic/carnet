@@ -387,3 +387,14 @@ section { scroll-margin-top: 12px; }
 /* Plain white card, no margin rule (the rule is kept for marked pages only) */
 .card { background: var(--page); border-radius: var(--radius); padding: 28px 24px; }
 @media (min-width: 760px) { .card { padding: 44px; } }
+
+/* Chrome extension */
+.chrome-sheet { display: grid; gap: 22px; }
+@media (min-width: 760px) { .chrome-sheet { padding: 44px; } }
+.chrome-sheet .section-head { margin-bottom: 0; }
+.chrome-sheet > p { margin: 0; font-size: 17px; max-width: 46em; }
+.chrome-figures { margin-top: 4px; }
+@media (min-width: 760px) {
+  .chrome-figures { grid-template-columns: repeat(3, 1fr); }
+  .chrome-figures .figure:nth-child(2) { padding-left: 24px; border-left: 1px solid var(--ruling); }
+}

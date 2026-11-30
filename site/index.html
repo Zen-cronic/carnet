@@ -26,11 +26,11 @@
         <a href="#how">How it works</a>
         <a href="#proof">Test results</a>
         <a href="#app">The app</a>
+        <a href="#chrome">Chrome</a>
         <a href="#stored">What's stored</a>
         <a href="#faq">Questions</a>
       </nav>
-      <!-- PLACEHOLDER: TestFlight link. Replace href="#get" with the public TestFlight URL. -->
-      <a class="btn btn-primary btn-small" href="#get" data-placeholder="testflight">Get it on TestFlight</a>
+      <a class="btn btn-primary btn-small" href="https://testflight.apple.com/join/BXrdGrGA">Get it on TestFlight</a>
     </div>
   </header>
 
@@ -39,15 +39,14 @@
     <section class="hero" id="top">
       <div class="wrap">
         <p class="eyebrow">French practice for TCF Canada, TEF Canada and the DELF</p>
-        <h1><span class="line">Write in French.</span><span class="line">Get the rules checked.</span></h1>
+        <h1 id="tagline"><span class="line">Write in French.</span><span class="line">Get the rules checked.</span></h1>
         <div class="hero-sub">
           <p class="lead">Carnet marks your French like a teacher, right on your iPhone and even with no signal. A French dictionary checks every gender and verb rule before you see it, so the rules it shows you match the dictionary.</p>
-          <!-- PLACEHOLDER: TestFlight link -->
-          <a class="btn btn-primary" href="#get" data-placeholder="testflight">Get it on TestFlight <span class="soon">Link coming</span></a>
+          <a class="btn btn-primary" href="https://testflight.apple.com/join/BXrdGrGA">Get it on TestFlight</a>
         </div>
         <div class="hero-page sheet draw" data-reveal>
-          <p class="marked" lang="fr">Hier, <span class="wrong">j'ai</span> <span class="fix">je suis</span> entré dans la salle de classe.</p>
-          <p class="reason"><strong>entrer takes être in the passé composé.</strong> Matches the French dictionary.</p>
+          <p class="marked" lang="fr">J'ai acheté <span class="wrong">une</span> <span class="fix">un</span> beurre au marché.</p>
+          <p class="reason"><strong>beurre is masculine.</strong> Matches the French dictionary.</p>
           <img class="hero-mascot hop" data-reveal src="assets/mascot/spotted.svg" alt="" width="260" height="288">
         </div>
       </div>
@@ -59,7 +58,7 @@
         <div>
           <div class="section-head" style="margin-bottom:36px">
             <h2 id="trust-title">Your words were right.</h2>
-            <p class="lead">An AI model can be wrong about grammar too. Here it wanted to change <span lang="fr">la salle</span> to <span lang="fr">le salle</span>. The French dictionary on the phone says <span lang="fr">salle</span> is feminine, so Carnet kept your sentence and showed you why.</p>
+            <p class="lead">An AI model can be wrong about grammar too. In this prepared example, labelled as one in the app, the model wanted to change <span lang="fr">la salle</span> to <span lang="fr">le salle</span>. The French dictionary on the phone says <span lang="fr">salle</span> is feminine, so Carnet kept your sentence and showed you why.</p>
           </div>
           <div class="sheet trust-sheet sweep" data-reveal>
             <p class="marked" lang="fr">Après le cours, je range la salle.</p>
@@ -162,8 +161,8 @@
           <div class="proof-links">
             <p>Challenging a correction was tested the same way. On 10 cases, 5 of 5 wrong corrections were overturned and 5 of 5 right ones were kept, with 0 wrong facts shown.</p>
             <div class="link-row">
-              <a class="btn btn-secondary btn-small" href="https://github.com/Zen-cronic/carnet/tree/main/eval/results/2026-11-18-past-mistakes">Accuracy results</a>
-              <a class="btn btn-secondary btn-small" href="https://github.com/Zen-cronic/carnet/tree/main/eval/results/iphone17pro-2026-11-18-checked">iPhone 17 Pro run</a>
+              <a class="btn btn-secondary btn-small" href="https://github.com/Zen-cronic/carnet/tree/main/eval/results/2026-11-22-guards-cx1">Accuracy results</a>
+              <a class="btn btn-secondary btn-small" href="https://github.com/Zen-cronic/carnet/blob/main/FACTS.md">Every number and its data</a>
               <a class="btn btn-secondary btn-small" href="https://github.com/Zen-cronic/carnet/tree/main/eval/results/2026-11-21-var-latency">Challenge results</a>
             </div>
           </div>
@@ -184,16 +183,10 @@
       <article class="feature callout">
         <div class="wrap feature-grid">
           <div class="copy">
-            <h3>Write a sentence. See it marked in blue ink.</h3>
-            <p>Type or dictate French. Each mistake is struck through in blue ink with the fix beside it, and each card says the rule in a few words. Tap Why? for the reason, or Challenge if you think Carnet got it wrong.</p>
+            <h3>Think a fix is wrong? Challenge it.</h3>
+            <p>Type French, or use the iPhone keyboard's dictation. Each mistake is struck through in blue ink with the fix beside it, and each card says the rule in a few words. Tap Why? for the reason. If you think a fix is wrong, tap Challenge: a cloud model reviews that one change, and it can withdraw the correction only with a fact the French dictionary confirms.</p>
           </div>
           <div class="visual">
-            <figure class="zoom">
-                  <picture>
-                    <source srcset="assets/screens/crop-fix-dark.webp" media="(prefers-color-scheme: dark)">
-                    <img src="assets/screens/crop-fix-light.webp" width="900" height="746" loading="lazy" alt="Close-up of a checked sentence, Je pense que tu as pris la bus ce matin: la is struck through in blue with le beside it, and the card below says bus is masculine, looked up in the French dictionary.">
-                  </picture>
-                </figure>
             <figure class="phone">
               <picture>
                 <source srcset="assets/screens/challenge-dark.webp" media="(prefers-color-scheme: dark)">
@@ -285,6 +278,29 @@
       </article>
     </section>
 
+    <!-- Chrome -->
+    <section class="section" id="chrome" aria-labelledby="chrome-title">
+      <div class="wrap">
+        <div class="card chrome-sheet">
+          <div class="section-head">
+            <h2 id="chrome-title">The same check in Chrome.</h2>
+            <p class="lead">Carnet also runs as a Chrome extension. Type a French sentence in its popup, or select French on any web page, right-click and choose Check with Carnet. Chrome's built-in model, Gemini Nano, corrects it on your computer through Firebase AI Logic, and the same French dictionary checks every gender and verb rule before you see it. Nothing you type is sent anywhere.</p>
+          </div>
+          <p>You can also open a chat about the page you're reading: ask what a word or sentence means, have it quiz you, or practise writing about it in French. The French you type is checked the same way. The chat's own replies come from the model and say they aren't checked by the dictionary.</p>
+          <div class="figures chrome-figures">
+            <div class="figure"><div class="num">23<small>of 25</small></div><p class="label">planted mistakes caught</p></div>
+            <div class="figure"><div class="num">0</div><p class="label">wrong grammar facts shown. <span>The model stated 4 on its own.</span></p></div>
+            <div class="figure"><div class="num">2.6<small>s</small></div><p class="label">per sentence, median, <span>Chrome 158 on a MacBook</span></p></div>
+          </div>
+          <p class="muted">Needs desktop Chrome 138 or later with its built-in model. Download the zip from GitHub, unzip it, open chrome://extensions, turn on Developer mode and choose Load unpacked. You type your French: voice input is off in Chrome.</p>
+          <div class="link-row">
+            <a class="btn btn-primary btn-small" href="https://github.com/Zen-cronic/carnet/releases/tag/chrome-extension-v0.1.0">Get the Chrome extension</a>
+            <a class="btn btn-secondary btn-small" href="https://github.com/Zen-cronic/carnet#in-chrome">How it works in Chrome</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- What's stored -->
     <section class="section" id="stored" aria-labelledby="stored-title">
       <div class="wrap">
@@ -326,13 +342,15 @@
           <h2 id="built-title">Built with Firebase.</h2>
           <dl class="built">
             <div><dt>Firebase AI Logic, hybrid</dt><dd>Runs the everyday check on Apple's on-device model, and the weekly plan, reviews and listening packs on Gemini in the cloud.</dd></div>
+            <div><dt>Firebase AI Logic in Chrome</dt><dd>The Web SDK runs the same check on Chrome's built-in model, Gemini Nano, on your computer.</dd></div>
             <div><dt>Apple Foundation Models</dt><dd>Checks and explains your French on the phone, offline.</dd></div>
             <div><dt>Gemini</dt><dd>Plans your week, reviews a challenged correction, and writes and voices the listening scenes.</dd></div>
             <div><dt>Cloud Firestore</dt><dd>Keeps your mistake notebook, offline first, locked to its owner by security rules.</dd></div>
             <div><dt>Firebase Authentication</dt><dd>An anonymous account per install, so there is nothing to sign up for.</dd></div>
-            <div><dt>Firebase App Check</dt><dd>Checks that each request to a model comes from the Carnet app.</dd></div>
+            <div><dt>Firebase App Check</dt><dd>Every cloud model request carries an App Check token, so the project can require that requests come from the Carnet app.</dd></div>
             <div><dt>Firebase Remote Config</dt><dd>Swaps the cloud models without an app update.</dd></div>
             <div><dt>Firebase Performance Monitoring</dt><dd>Times every AI call, on the phone and in the cloud, side by side.</dd></div>
+            <div><dt>Firebase Hosting</dt><dd>Serves this page.</dd></div>
           </dl>
         </div>
       </div>
@@ -362,6 +380,10 @@
             <p class="answer">Carnet needs iOS 26. On an iPhone with Apple Intelligence turned on, your sentences are checked on the phone. On other iPhones the same check runs on Gemini in the cloud, and the result says where it ran.</p>
           </details>
           <details>
+            <summary>Does it work in Chrome?<span class="sign" aria-hidden="true"></span></summary>
+            <p class="answer">The sentence check does, as an extension for desktop Chrome 138 or later, on Chrome's built-in model with the same dictionary checker. It runs only on your computer, with no cloud fallback. Speaking practice and the listening scenes are on the iPhone only.</p>
+          </details>
+          <details>
             <summary>Who writes the listening scenes?<span class="sign" aria-hidden="true"></span></summary>
             <p class="answer">Gemini writes them and a Gemini voice reads them in Canadian French. Code reviews each draft before it's saved: it drops a quoted line that isn't in the scene, a question with a bad answer key, and repeated choices.</p>
           </details>
@@ -374,19 +396,13 @@
       <div class="wrap closing">
         <div class="get">
           <h2 id="get-title">Try Carnet.</h2>
-          <p>For iPhone on iOS 26, through Apple's TestFlight beta.</p>
+          <p>For iPhone on iOS 26, through Apple's TestFlight beta. For Chrome on a computer, as an extension you load from GitHub.</p>
           <div class="row">
-            <!-- PLACEHOLDER: TestFlight link -->
-            <a class="btn btn-primary" href="#get" data-placeholder="testflight">Get it on TestFlight <span class="soon">Link coming</span></a>
-            <!-- PLACEHOLDER: GitHub link, the repository is still private -->
-            <a class="btn btn-secondary" href="#get" data-placeholder="github">Source code<span class="long"> on GitHub</span> <span class="soon">Link coming</span></a>
+            <a class="btn btn-primary" href="https://testflight.apple.com/join/BXrdGrGA">Get it on TestFlight</a>
+            <a class="btn btn-secondary" href="https://github.com/Zen-cronic/carnet/releases/tag/chrome-extension-v0.1.0">Chrome extension</a>
+            <a class="btn btn-secondary" href="https://github.com/Zen-cronic/carnet">Source code<span class="long"> on GitHub</span></a>
           </div>
         </div>
-        <aside class="maker" aria-label="From the maker">
-          <p class="maker-label">From the maker</p>
-          <!-- PLACEHOLDER: the maker's own words. Replace the line below. -->
-          <p class="maker-text">[PLACEHOLDER — the maker's own words]</p>
-        </aside>
       </div>
     </section>
   </main>
@@ -396,9 +412,8 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="wordmark" href="#top"><img src="assets/mascot/idle.svg" alt="" width="30" height="34">Carnet</a>
-          <p>Write in French. Get the rules checked. Practice for TCF Canada, TEF Canada and the DELF.</p>
-          <!-- PLACEHOLDER: TestFlight link -->
-          <a class="btn btn-primary btn-small" href="#get" data-placeholder="testflight">Get it on TestFlight <span class="soon">Link coming</span></a>
+          <p>French practice for TCF Canada, TEF Canada and the DELF, on iPhone and in Chrome.</p>
+          <a class="btn btn-primary btn-small" href="https://testflight.apple.com/join/BXrdGrGA">Get it on TestFlight</a>
         </div>
         <div class="footer-cols">
           <div>
@@ -408,6 +423,7 @@
               <li><a href="#app">Speak</a></li>
               <li><a href="#app">Listen</a></li>
               <li><a href="#app">My mistakes</a></li>
+              <li><a href="#chrome">Chrome extension</a></li>
             </ul>
           </div>
           <div>
@@ -422,9 +438,9 @@
           <div>
             <h2>Developers</h2>
             <ul>
-              <li><a href="#get" data-placeholder="github">Source code</a></li>
+              <li><a href="https://github.com/Zen-cronic/carnet">Source code</a></li>
               <li><a href="#built">Built with Firebase</a></li>
-              <li><a href="#get" data-placeholder="github">Licence: Apache-2.0</a></li>
+              <li><a href="https://github.com/Zen-cronic/carnet/blob/main/LICENSE">Licence: Apache-2.0</a></li>
             </ul>
           </div>
         </div>
