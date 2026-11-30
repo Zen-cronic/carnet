@@ -42,3 +42,4 @@ ui-debug.log
 .idea/
 test-results/
 playwright-report/
+.firebase/
