@@ -335,6 +335,8 @@ struct MistakeCard: View {
           // Sends this one correction to a cloud model for review; its answer passes the dictionary too.
           ChallengeButton(card: card)
         }
+        // The outlined pills sit 4 pt past the text edge, so their labels read as aligned with the text above.
+        .padding(.leading, -4)
       }
     }
     .accessibilityIdentifier("mistakeCard")
