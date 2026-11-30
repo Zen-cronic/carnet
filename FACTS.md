@@ -39,7 +39,7 @@ One run on 2026-11-26: Chrome 158 on a MacBook, Chrome's built-in model through 
 | Median time per sentence | 2.6 s | same run | **`npm test`** |
 | The TypeScript checker gives the Swift checker's screens | 1,737 of 1,737 recorded answers, and 100 of 100 answers of this run | `extension/oracle/` | `npm test` in `extension/` (replay); `npm run oracle` in `extension/` rebuilds the Swift side |
 
-The extension's page chat (talking about a web page) has no measured number. These numbers cover the sentence check only, which the chat also runs on the French you write or say in it.
+The extension's page chat (talking about a web page) has no measured number. These numbers cover the sentence check only, which the chat also runs on the French you write in it.
 
 ## Measured choices
 
