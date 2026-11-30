@@ -37,8 +37,13 @@ export async function readTab(tabId: number, windowId: number | null, withScreen
     const context = pageContext(res.result);
     let image: PageHandoff["image"] = null;
     if (withScreen && windowId !== null) {
-      const url = await chrome.tabs.captureVisibleTab(windowId, { format: "jpeg", quality: 70 });
-      image = { mimeType: "image/jpeg", data: url.slice(url.indexOf(",") + 1) };
+      // The picture is optional: if Chrome won't capture the tab (its rate limit, a capture error), the text read stays.
+      try {
+        const url = await chrome.tabs.captureVisibleTab(windowId, { format: "jpeg", quality: 70 });
+        image = { mimeType: "image/jpeg", data: url.slice(url.indexOf(",") + 1) };
+      } catch {
+        image = null;
+      }
     }
     return { tabId, at, context, image, error: context ? null : "This page has no text Carnet can read. Select the French you want to talk about." };
   } catch (e) {
