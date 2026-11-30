@@ -166,7 +166,7 @@ struct PlanningPanel: View {
         .foregroundStyle(Theme.muted)
         .fixedSize(horizontal: false, vertical: true)
       ProgressView()
-        .tint(Theme.ink)
+        .tint(Theme.pen)
         .frame(maxWidth: .infinity)
         .padding(.top, 8)
     }
@@ -219,7 +219,7 @@ struct PlanResult: View {
         Label {
           Text(line).fixedSize(horizontal: false, vertical: true)
         } icon: {
-          Image(systemName: "checkmark").fontWeight(.bold)
+          LimeTick()
         }
         .labelStyle(TightLabelStyle())
         .font(.footnote)

@@ -154,7 +154,7 @@ struct SceneView: View {
           .accessibilityIdentifier("playButton")
           VStack(alignment: .leading, spacing: 4) {
             ProgressView(value: player.progress)
-              .tint(Theme.ink)
+              .tint(Theme.pen)
             Text("\(Self.clock(player.currentTime)) / \(Self.clock(scene.audio?.seconds ?? player.duration))")
               .font(.caption.monospacedDigit())
               .foregroundStyle(Theme.muted)

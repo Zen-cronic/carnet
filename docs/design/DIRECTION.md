@@ -6,7 +6,7 @@ This is the blue-ink direction, picked on 2026-11-22 from three alternative dire
 
 ## The signature detail
 
-**Blue ink.** French pupils write in blue ink, and Carnet marks your sentence the same way. Your wrong words are struck through in blue and the fix is written in blue right next to them. The page that quotes your sentence has a neutral margin line set in from the left edge and one faint rule under each line of your sentence, spaced from the font's own line height so the words sit on the lines at every text size. The Listen scene and each Listen question keep the margin. Blue only ever marks what was wrong: the margin, the main button and the selected tab are ink, and ticks for checked facts and right answers are ink. The mascot is a drop of the same blue ink. Future screens (the weekly plan, reading) reuse the page, the margin line and the blue strike.
+**Blue ink.** French pupils write in blue ink, and Carnet marks your sentence the same way. Your wrong words are struck through in blue and the fix is written in blue right next to them. The page that quotes your sentence has a neutral margin line set in from the left edge and one faint rule under each line of your sentence, spaced from the font's own line height so the words sit on the lines at every text size. The Listen scene and each Listen question keep the margin. Since 2026-11-30 the app uses both brand colours, as the Chrome extension does: blue for corrections and for what to do next (the header band, the main button, the "things to fix" banner, chips and the selected tab), lime for the dictionary (its ticks sit on a lime disc, and "nothing to fix" sits on a lime banner). The margin stays a neutral line. The mascot is a drop of the same blue ink. Future screens (the weekly plan, reading) reuse the page, the margin line and the blue strike.
 
 ## Mascot
 
@@ -56,20 +56,23 @@ Neutral base and one loud signature colour (blue ink, only for what was wrong), 
 | page | #FFFFFF | #1F1F1F | cards (notebook pages) |
 | ink | #0D0D0D | #F4F4F4 | text, including the learner's own words |
 | muted | #5C5C5C | #A8A8A8 | secondary text |
-| pen (signature) | #1A4BDB | #4F8BFF | strike lines, corrections, a wrong answer's cross |
-| action | #0D0D0D | #F4F4F4 | primary button fill (ink), so blue stays for corrections |
-| onAction | #FFFFFF | #0D0D0D | text on the button |
+| pen (signature) | #1A4BDB | #4F8BFF | strike lines, corrections, a wrong answer's cross, chips (Why?, Challenge), outlined buttons, uppercase section labels, counts in My mistakes, the selected tab |
+| fill | #1A4BDB | #2F62F0 | blue surfaces with white text: the header band, the main button, the "things to fix" banner, the "Correction upheld" banner |
+| onFill | #FFFFFF | #FFFFFF | text on the blue fill |
+| action / onAction | fill / onFill | fill / onFill | primary button (blue fill, white text) |
 | disabled | #DEDEDE | #383838 | a button that can't run yet (neutral grey) |
-| highlighter | #CFF24A | #CFF24A | only the dictionary's overrules: "Corrected by dictionary", "Your words were right", the count on the dictionary record |
+| highlighter | #CFF24A | #CFF24A | the dictionary's colour: "Corrected by dictionary", "Your words were right", the disc behind each dictionary tick, the "nothing to fix" banner, the "Correction overturned" banner, the Dictionary record card |
 | onHighlighter | #0D0D0D | #0D0D0D | text on the highlighter |
 | ruling | #E2E2E2 | #333333 | the rules under the quoted sentence, lines between rows |
 | margin | ink at 30% | ink at 30% | the page margin line |
 
 Mascot colours: the drop #1A4BDB (dark #2F62F0) with an ink #111111 outline, white eyes, a black fountain pen with a #D9D9D9 steel nib, the lime #CFF24A highlighter only in the highlighting state, and a "!" in the drop's blue (#4F8BFF on the dark desk). In dark mode a #F2F2F2 edge runs around the figure. The shortlisted moose uses fur #D6D6D6 and nose #8A8A8A.
 
-Contrast (WCAG 2.x, computed). Light: ink on desk 16.9, ink on page 19.4, muted on page 6.7, muted on desk 5.8, blue on page 6.8, white on the ink button 19.4, ink on lime 15.2, muted on the disabled grey 5.0. Dark: ink on page 15.0, muted on page 6.9, muted on desk 7.9, blue on page 5.1, ink on the light button 17.0, ink on lime 15.2, muted on the disabled grey 4.9. Every text pair passes 4.5 to 1 in both modes, so small blue text is allowed in dark mode too. The blues sit at hue 220 to 226, a true blue rather than indigo, and the dark-mode blue is saturated rather than pale so it doesn't read as periwinkle.
+Contrast for the blue fill and lime surfaces (2026-11-30, computed): white on the blue fill 6.8 (dark 5.1), blue ink on the desk 5.9 (dark 5.8), blue ink on the page 6.8 (dark 5.1), ink on lime 15.2, the blue band against the desk 5.9 (dark 3.7, a 3 to 1 component edge).
 
-**Why this palette.** A neutral grey desk and white pages, one loud colour that means one thing (what was wrong), and a lime highlighter that appears only when the dictionary overrules the model. The blue is the blue ink French pupils write with, the ruled page is a Seyès exercise book, and the lime is a highlighter. There are no gradients, no purple or indigo, and no tinted "tasteful" neutrals. A single blue on neutral can read as a stock app theme, so blue is kept off the buttons, the tab bar and the margin, and stays on the corrections and the mascot, beside a heavy newspaper grotesque.
+Contrast (WCAG 2.x, computed, before the blue fill). Light: ink on desk 16.9, ink on page 19.4, muted on page 6.7, muted on desk 5.8, blue on page 6.8, white on the ink button 19.4, ink on lime 15.2, muted on the disabled grey 5.0. Dark: ink on page 15.0, muted on page 6.9, muted on desk 7.9, blue on page 5.1, ink on the light button 17.0, ink on lime 15.2, muted on the disabled grey 4.9. Every text pair passes 4.5 to 1 in both modes, so small blue text is allowed in dark mode too. The blues sit at hue 220 to 226, a true blue rather than indigo, and the dark-mode blue is saturated rather than pale so it doesn't read as periwinkle.
+
+**Why this palette.** A neutral grey desk and white pages, one loud colour that means one thing (what was wrong), and a lime highlighter that appears only when the dictionary overrules the model. The blue is the blue ink French pupils write with, the ruled page is a Seyès exercise book, and the lime is a highlighter. There are no gradients, no purple or indigo, and no tinted "tasteful" neutrals. A single blue on neutral can read as a stock app theme, so blue never works alone: it is paired with the icon's lime, each with its own meaning, beside a heavy newspaper grotesque.
 
 ### Accepted exceptions
 
@@ -101,7 +104,7 @@ A few everyday objects, drawn in code like the mascot (`ios/Carnet/Design/Props.
 - Each change gets a plain card. Its reason ("bus is masculine") is the largest text on the card, and under it, on the same left edge, a small line says what the dictionary found: "Matches the French dictionary", "Looked up in the French dictionary", or, on the highlighter, "Corrected by dictionary. The model said feminine." The card doesn't repeat the strike-and-replace already marked in the sentence: the fact names its word. Only a card with no fact, when there are several changes, carries a small strike-and-replace to name its change. The explain sheet uses the same fact style, and drops the model's meaning when it only repeats the lesson's.
 - The model's own prose is not shown under a checked fact. A card with no fact the dictionary can check shows it under "What the model wrote (not checked)". Why? opens the longer explanation, with the model's words marked the same way.
 - Content always clears the floating tab bar (`Theme.tabBarClearance` under every scroll view). My mistakes, the dictionary record and the weekly plan open from the header and hide the tab bar while they are open, like a standard iOS detail page, so it never covers their closing notes.
-- Every tap target is at least 44 pt tall. The small outlined actions (Why?, Challenge, Explain this line, Another role-play, My mistakes) share one chip style: a compact outline in ink at 60%, with the tap area extended to 44 pt.
+- Every tap target is at least 44 pt tall. The small outlined actions (Why?, Challenge, Explain this line, Another role-play, My mistakes) share one chip style: a compact outline in blue ink (white on the header band), with the tap area extended to 44 pt.
 - Text follows Dynamic Type up to the largest accessibility size. At the accessibility sizes, side-by-side layouts stack: the header puts the wordmark on its own row (and stops growing at the first accessibility size, since it is pinned), the header mascot steps aside so the intro gets the full width, the Why? and Challenge buttons stack, the question-form tally stacks, and Why? and Challenge open full height. A change ("la garage le garage") is always one line of text that wraps like a sentence, never two side-by-side columns.
 - Ticks for checked facts and right answers are ink. Blue marks only what was wrong. A Listen answer is marked like a teacher would: an ink tick on the right answer, a blue line and cross through a wrong pick, no boxes once answered.
 - Only buttons have outlines or fills. Status lines ("Ready offline") are plain labels with an icon. The highlighter fill is used only for a fact the dictionary corrected.

@@ -81,7 +81,7 @@ struct ListenView: View {
         }
       }
     }
-    .tint(Theme.ink)
+    .tint(Theme.pen)
     .task {
       library.load()
       #if DEBUG

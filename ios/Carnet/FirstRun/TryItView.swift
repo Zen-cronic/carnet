@@ -29,7 +29,7 @@ struct TryItView: View {
               .id("top")
             Text("Step \(step.number) of \(TryItStep.allCases.count)")
               .font(.caption.weight(.bold))
-              .foregroundStyle(Theme.muted)
+              .foregroundStyle(Theme.pen)
               .textCase(.uppercase)
             Text(step.title)
               .displayFont(30)
@@ -78,7 +78,7 @@ struct TryItView: View {
         }
       }
     }
-    .tint(Theme.ink)
+    .tint(Theme.pen)
     // The tour's challenges, listening answers and explained lines stay out of the notebook and the record.
     .environment(\.notesToNotebook, false)
     .task {
@@ -382,7 +382,7 @@ struct FrenchCard: View {
         if let caption {
           Text(caption)
             .font(.caption.weight(.bold))
-            .foregroundStyle(Theme.muted)
+            .foregroundStyle(Theme.pen)
             .textCase(.uppercase)
         }
         Text(french)

@@ -11,29 +11,41 @@ struct ResultView: View {
   var prepared = false
   @State private var showDetails = false
   @Environment(\.dynamicTypeSize) private var typeSize
+  @Environment(\.colorScheme) private var colorScheme
 
   private var p: CheckPresentation { answer.presentation }
+  /// White on the blue banner, ink on the lime one (both modes).
+  private var bannerText: Color { p.isClean ? Theme.onHighlighter : Theme.onFill }
 
   var body: some View {
     VStack(alignment: .leading, spacing: 14) {
-      // The headline and the mascot share a row; the source line runs the full width under them.
-      HStack(alignment: .bottom, spacing: 12) {
-        Text(p.isClean ? (p.upheld.isEmpty ? "Nothing flagged" : "Nothing to fix") : (p.cards.count == 1 ? "1 thing to fix" : "\(p.cards.count) things to fix"))
-          .displayFont(34)
-          .foregroundStyle(Theme.ink)
-          .fixedSize(horizontal: false, vertical: true)
-          .accessibilityAddTraits(.isHeader)
-          .padding(.bottom, 4)
-        Spacer(minLength: 0)
-        if !p.isClean || !p.upheld.isEmpty, !typeSize.isAccessibilitySize {
-          Mascot(mood: mood)
-            .frame(width: 76)
-            .padding(.top, -12)
+      // The headline and the mascot share a row; the source line runs the full width under them. Both sit
+      // on a banner, as in the Chrome extension: blue with white text when there is something to fix,
+      // lime with ink text when there is nothing to fix.
+      VStack(alignment: .leading, spacing: 8) {
+        HStack(alignment: .bottom, spacing: 12) {
+          Text(p.isClean ? (p.upheld.isEmpty ? "Nothing flagged" : "Nothing to fix") : (p.cards.count == 1 ? "1 thing to fix" : "\(p.cards.count) things to fix"))
+            .displayFont(34)
+            .foregroundStyle(bannerText)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityAddTraits(.isHeader)
+            .padding(.bottom, 4)
+          Spacer(minLength: 0)
+          if !p.isClean || !p.upheld.isEmpty, !typeSize.isAccessibilitySize {
+            Mascot(mood: mood)
+              .frame(width: 76)
+              .padding(.top, -12)
+              // On the blue banner the drop takes its light edge, so it stands out from the blue.
+              .environment(\.colorScheme, p.isClean ? colorScheme : .dark)
+          }
         }
+        SourceLine(answer: answer, prepared: prepared, color: bannerText)
       }
+      .padding(.horizontal, 16)
+      .padding(.top, 16)
+      .padding(.bottom, 14)
+      .background(p.isClean ? Theme.highlighter : Theme.fill, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
       .padding(.top, 14)
-      SourceLine(answer: answer, prepared: prepared)
-        .padding(.top, -6)
       NotebookPage {
         VStack(alignment: .leading, spacing: 14) {
           MarkedSentence(runs: p.runs)
@@ -124,6 +136,8 @@ struct ResultView: View {
 struct SourceLine: View {
   let answer: CheckedAnswer
   var prepared = false
+  /// The text colour: secondary grey on the desk, or the banner's own text colour.
+  var color: Color = Theme.muted
 
   private var text: String { Self.text(for: answer, prepared: prepared) }
 
@@ -148,7 +162,7 @@ struct SourceLine: View {
     }
     // Where the answer came from is metadata under the headline: footnote size, secondary grey.
     .font(.footnote.weight(.semibold))
-    .foregroundStyle(Theme.muted)
+    .foregroundStyle(color)
     .accessibilityElement(children: .combine)
     .accessibilityIdentifier("modelBadge")
   }
@@ -422,6 +436,11 @@ struct FactRow: View {
         Image(systemName: icon)
           .fontWeight(.bold)
           .foregroundStyle(iconColor)
+          // A dictionary tick sits on a lime disc, as in the Chrome extension.
+          .background {
+            if fact.status.hasTick { Circle().fill(Theme.highlighter).frame(width: 20, height: 20) }
+          }
+          .padding(.horizontal, fact.status.hasTick ? 3 : 0)
       }
       .labelStyle(TightLabelStyle())
       // The dictionary's verdict is the proof on the card, so it is footnote size, not caption.
@@ -444,6 +463,7 @@ struct FactRow: View {
     switch fact.status {
     case .removed: Theme.pen
     case .unchecked: Theme.muted
+    case .checked, .fromDictionary: Theme.onHighlighter
     default: Theme.ink
     }
   }
@@ -467,4 +487,9 @@ struct TightLabelStyle: LabelStyle {
       configuration.title
     }
   }
+}
+
+extension CheckPresentation.FactLine.Status {
+  /// The dictionary agreed or supplied the fact: its tick sits on a lime disc.
+  var hasTick: Bool { self == .checked || self == .fromDictionary }
 }

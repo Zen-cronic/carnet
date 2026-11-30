@@ -137,7 +137,7 @@ struct MistakesView: View {
         Spacer(minLength: 8)
         Text(Self.times(total))
           .font(.subheadline.weight(.semibold))
-          .foregroundStyle(Theme.muted)
+          .foregroundStyle(Theme.pen)
       }
       .padding(.top, 6)
       NotebookPage(margin: false) {
@@ -246,7 +246,11 @@ struct MistakeRow: View {
           Label {
             Text(entry.fact).fixedSize(horizontal: false, vertical: true)
           } icon: {
+            // The dictionary's tick on a lime disc, as on a result card.
             Image(systemName: "checkmark").fontWeight(.bold)
+              .foregroundStyle(Theme.onHighlighter)
+              .background { Circle().fill(Theme.highlighter).frame(width: 21, height: 21) }
+              .padding(.horizontal, 3)
           }
           .labelStyle(TightLabelStyle())
           .font(.subheadline.weight(.semibold))
@@ -267,7 +271,7 @@ struct MistakeRow: View {
       VStack(spacing: 0) {
         Text("\(entry.count)")
           .displayFont(26, relativeTo: .title2)
-          .foregroundStyle(Theme.ink)
+          .foregroundStyle(Theme.pen)
         Text(entry.count == 1 ? "time" : "times")
           .font(.caption2.weight(.semibold))
           .foregroundStyle(Theme.muted)

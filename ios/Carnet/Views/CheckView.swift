@@ -123,7 +123,7 @@ struct CheckView: View {
       }
       .task { await debugAutoplay() }
     }
-    .tint(Theme.ink)
+    .tint(Theme.pen)
     #if DEBUG
       .overlay {
         if ProcessInfo.processInfo.arguments.contains("-mascotSheet") { MascotSheet() }
@@ -476,6 +476,11 @@ struct CarnetHeader: View {
       }
     }
     .frame(minHeight: 36)
+    // A blue band, as in the Chrome extension: white wordmark and white chips on the blue fill.
+    .padding(.leading, 16)
+    .padding(.trailing, 12)
+    .padding(.vertical, 6)
+    .background(Theme.fill, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
     .padding(.top, 6)
     .dynamicTypeSize(...DynamicTypeSize.accessibility1)
   }
@@ -486,7 +491,7 @@ struct CarnetHeader: View {
   private var wordmark: some View {
     Text("Carnet")
       .displayFont(22, relativeTo: .headline)
-      .foregroundStyle(Theme.ink)
+      .foregroundStyle(Theme.onFill)
       .lineLimit(1)
       .fixedSize()
       .accessibilityAddTraits(.isHeader)
@@ -503,7 +508,7 @@ struct CarnetHeader: View {
         Label("My mistakes", systemImage: "book.closed")
           .fixedSize()
       }
-      .buttonStyle(ChipButtonStyle(font: .footnote.weight(.bold)))
+      .buttonStyle(ChipButtonStyle(font: .footnote.weight(.bold), onFill: true))
       .accessibilityIdentifier("myMistakesButton")
     }
     OfflineReadyChip(availability: $availability, forceUnavailable: forceUnavailable)
@@ -520,7 +525,8 @@ struct OfflineReadyChip: View {
     let ready = availability == "available" && !forceUnavailable
     Label(ready ? "Ready offline" : "Not ready offline", systemImage: ready ? "airplane" : "moon.zzz")
       .font(.caption.weight(.bold))
-      .foregroundStyle(ready ? Theme.ink : Theme.muted)
+      // White on the header band in both states (the icon and the words tell them apart): 6.8 to 1, dark 5.1.
+      .foregroundStyle(Theme.onFill)
       .fixedSize()
       .accessibilityIdentifier("offlineReadyChip")
       // Restarts whenever readiness flips, so polling resumes if the model stops being available.
@@ -620,10 +626,10 @@ struct OutlinePillStyle: ButtonStyle {
   func makeBody(configuration: Configuration) -> some View {
     configuration.label
       .font(.subheadline.weight(.semibold))
-      .foregroundStyle(Theme.ink)
+      .foregroundStyle(Theme.pen)
       .frame(maxWidth: .infinity, minHeight: 44)
       .background(Theme.page.opacity(configuration.isPressed ? 0.6 : 1), in: Capsule())
-      // Ink at 60%, so the outline keeps 3 to 1 against the desk (45% measured 2.8 to 1).
-      .overlay(Capsule().strokeBorder(Theme.ink.opacity(0.6), lineWidth: 1))
+      // Blue ink outline, the secondary partner of the blue main button.
+      .overlay(Capsule().strokeBorder(Theme.pen, lineWidth: 1.5))
   }
 }

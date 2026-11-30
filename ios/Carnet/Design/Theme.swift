@@ -3,8 +3,9 @@ import SwiftUI
 import UIKit
 
 /// Carnet's colours and type. The world is a French school notebook: grey desk, white page, the blue
-/// ink French pupils write in as the one loud colour (it marks only what was wrong), and a lime
-/// highlighter for what the dictionary changed.
+/// ink French pupils write in as the loud colour (corrections, the header band, the main button and the
+/// "things to fix" banner), and lime from the app icon for the dictionary (its ticks, what it changed,
+/// and the "nothing to fix" banner). The same two colours as the Chrome extension.
 enum Theme {
   private static func dynamic(_ light: UInt32, _ dark: UInt32) -> Color {
     Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: dark) : UIColor(hex: light) })
@@ -18,18 +19,20 @@ enum Theme {
   static let muted = dynamic(0x5C5C5C, 0xA8A8A8)
   /// Thin neutral lines between rows on a page, and page ruling.
   static let ruling = dynamic(0xE2E2E2, 0x333333)
-  /// Blue ink: struck words and corrections. The one loud colour, and it only ever marks what was
-  /// wrong. 6.8 to 1 on the page in light mode, 5.1 to 1 in dark mode (a saturated blue, not a pale
+  /// Blue ink: struck words, corrections, chips, section labels and the selected tab. 6.8 to 1 on the page in light mode, 5.1 to 1 in dark mode (a saturated blue, not a pale
   /// one), so small blue text passes in both.
   static let pen = dynamic(0x1A4BDB, 0x4F8BFF)
-  /// Highlighter: only where the dictionary overruled the model.
+  /// Lime highlighter: where the dictionary overruled the model, its ticks, and the "nothing to fix" banner.
   static let highlighter = Color(UIColor(hex: 0xCFF24A))
   /// Text on the highlighter stays black in both modes (15.2 to 1).
   static let onHighlighter = Color(UIColor(hex: 0x0D0D0D))
-  /// Primary action fill: ink, so blue stays for corrections. White text on it is 19.4 to 1 in light
-  /// mode, and ink text on the light pill 17 to 1 in dark mode.
-  static let action = dynamic(0x0D0D0D, 0xF4F4F4)
-  static let onAction = dynamic(0xFFFFFF, 0x0D0D0D)
+  /// Blue surfaces with white text, as in the Chrome extension: the header band, the main button and
+  /// the "things to fix" banner. White on it is 6.8 to 1 in light mode and 5.1 to 1 in dark mode.
+  static let fill = dynamic(0x1A4BDB, 0x2F62F0)
+  static let onFill = Color(UIColor(hex: 0xFFFFFF))
+  /// Primary action fill: the blue fill, with white text in both modes.
+  static let action = fill
+  static let onAction = onFill
   /// A button that can't run yet: neutral grey. Muted text on it is 5.0 to 1 (light) and 4.9 to 1 (dark).
   static let disabled = dynamic(0xDEDEDE, 0x383838)
   /// Room under the last item of every scroll view, on top of the floating tab bar's own safe area.
@@ -116,18 +119,21 @@ extension UIColor {
 
 /// A small outlined action on a card or in the header: Why?, Challenge, Explain this line, Another,
 /// My mistakes. The outline stays compact, and the tap area is at least 44 pt tall, Apple's minimum.
-/// The outline is ink at 60%, which keeps at least 3 to 1 against the page and the desk in both modes.
+/// Blue ink text and outline (6.8 to 1 on the page in light mode, 5.1 to 1 in dark mode).
 struct ChipButtonStyle: ButtonStyle {
   var font: Font = .subheadline.weight(.semibold)
+  /// On the blue header band the chip is white; everywhere else it is blue ink on the page.
+  var onFill = false
 
   func makeBody(configuration: Configuration) -> some View {
+    let color = onFill ? Theme.onFill : Theme.pen
     configuration.label
       .font(font)
-      .foregroundStyle(Theme.ink)
+      .foregroundStyle(color)
       .padding(.horizontal, 12)
       .padding(.vertical, 7)
-      .background(configuration.isPressed ? Theme.ruling : .clear, in: Capsule())
-      .overlay(Capsule().strokeBorder(Theme.ink.opacity(0.6), lineWidth: 1))
+      .background(configuration.isPressed ? (onFill ? Theme.onFill.opacity(0.2) : Theme.ruling) : .clear, in: Capsule())
+      .overlay(Capsule().strokeBorder(color.opacity(onFill ? 0.75 : 0.85), lineWidth: onFill ? 1 : 1.25))
       .frame(minHeight: 44)
       .contentShape(Rectangle())
   }
@@ -219,5 +225,16 @@ extension View {
   /// Rules the lines under display text set with the same size, weight and style.
   func baselineRuling(_ size: CGFloat, weight: CGFloat, relativeTo style: Font.TextStyle, lineSpacing: CGFloat = 0) -> some View {
     modifier(BaselineRuling(size: size, weight: weight, style: style, lineSpacing: lineSpacing))
+  }
+}
+
+/// The dictionary's tick on a lime disc, as in the Chrome extension: where the dictionary agreed.
+struct LimeTick: View {
+  var body: some View {
+    Image(systemName: "checkmark")
+      .fontWeight(.bold)
+      .foregroundStyle(Theme.onHighlighter)
+      .background { Circle().fill(Theme.highlighter).frame(width: 20, height: 20) }
+      .padding(.horizontal, 3)
   }
 }

@@ -67,7 +67,7 @@ struct FirstRunCover: View {
         }
       }
     }
-    .tint(Theme.ink)
+    .tint(Theme.pen)
   }
 }
 

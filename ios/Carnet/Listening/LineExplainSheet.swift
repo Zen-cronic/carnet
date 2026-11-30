@@ -50,7 +50,7 @@ struct LineExplainSheet: View {
       .navigationTitle("Explain this line")
       .navigationBarTitleDisplayMode(.inline)
     }
-    .tint(Theme.ink)
+    .tint(Theme.pen)
     .task { await run() }
   }
 
@@ -235,7 +235,7 @@ struct DictionaryChip: View {
     Label {
       Text(text).foregroundStyle(chip == .correctedByDictionary ? Theme.onHighlighter : Theme.ink)
     } icon: {
-      Image(systemName: icon).foregroundStyle(color)
+      if chip == .checked { LimeTick() } else { Image(systemName: icon).foregroundStyle(color) }
     }
       .font(.subheadline.weight(.heavy))
       .padding(.horizontal, chip == .correctedByDictionary ? 8 : 0)

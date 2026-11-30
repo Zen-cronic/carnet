@@ -59,8 +59,8 @@ struct MainTabs: View {
       Tab("Speak", systemImage: "mic", value: "speak") { SpeakView() }
       Tab("Listen", systemImage: "headphones", value: "listen") { ListenView() }
     }
-    // The selected tab is ink: blue stays for the corrections.
-    .tint(Theme.ink)
+    // The selected tab is blue ink, like the header band and the main button.
+    .tint(Theme.pen)
     // The floating tab bar shrinks while the page scrolls down, so it doesn't sit over what is being read.
     .tabBarMinimizeBehavior(.onScrollDown)
     // Onboarding once, and "Try it" from the Write tab or the last welcome screen.

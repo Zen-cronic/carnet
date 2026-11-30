@@ -144,7 +144,7 @@ struct SpeakView: View {
       .task { await refreshMic() }
       .task { await debugAutoplay() }
     }
-    .tint(Theme.ink)
+    .tint(Theme.pen)
     // Leaving the Speak tab cancels a recording in progress, so the microphone never stays on behind another tab.
     .onDisappear { mic.cancel() }
   }
@@ -432,7 +432,7 @@ struct ScenarioCard: View {
         HStack(alignment: .firstTextBaseline) {
           Text("Role-play")
             .font(.caption.weight(.bold))
-            .foregroundStyle(Theme.muted)
+            .foregroundStyle(Theme.pen)
             .textCase(.uppercase)
           Spacer(minLength: 0)
           if canChange {
@@ -659,7 +659,7 @@ struct SpokenFeedback: View {
           Text("Your questions")
             .id("questions")
             .font(.caption.weight(.bold))
-            .foregroundStyle(Theme.muted)
+            .foregroundStyle(Theme.pen)
             .textCase(.uppercase)
           ForEach(Array(r.questions.enumerated()), id: \.offset) { i, q in
             QuestionRow(number: i + 1, question: q, off: check.offRegister.contains(q))
@@ -668,7 +668,7 @@ struct SpokenFeedback: View {
             VStack(alignment: .leading, spacing: 6) {
               Text("Not counted as questions")
                 .font(.caption.weight(.bold))
-                .foregroundStyle(Theme.muted)
+                .foregroundStyle(Theme.pen)
                 .textCase(.uppercase)
               ForEach(Array(r.statements.enumerated()), id: \.offset) { _, s in
                 Text(s)
@@ -731,7 +731,7 @@ struct MeasureLine: View {
     VStack(alignment: .leading, spacing: 3) {
       Text(title)
         .font(.caption.weight(.bold))
-        .foregroundStyle(Theme.muted)
+        .foregroundStyle(Theme.pen)
         .textCase(.uppercase)
       HStack(alignment: .firstTextBaseline, spacing: 6) {
         if let mark {

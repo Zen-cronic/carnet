@@ -183,7 +183,7 @@ struct WhySheet: View {
       .navigationTitle("Why?")
       .navigationBarTitleDisplayMode(.inline)
     }
-    .tint(Theme.ink)
+    .tint(Theme.pen)
     .task {
       await model.run(card: card, context: context)
       #if DEBUG

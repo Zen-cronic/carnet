@@ -63,7 +63,7 @@ struct PackDetailView: View {
         VStack(alignment: .leading, spacing: 4) {
           Text("Details")
             .font(.caption.weight(.bold))
-            .foregroundStyle(Theme.muted)
+            .foregroundStyle(Theme.pen)
             .textCase(.uppercase)
           if let voiceName {
             Text("Voice: \(ListeningPack.voiceLabel(name: voiceName, languageCode: pack.voice.languageCode))\(pack.voice.usedLocaleFallback ? " (Canadian French was unavailable)" : "")")

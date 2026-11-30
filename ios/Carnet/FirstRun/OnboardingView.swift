@@ -77,7 +77,7 @@ struct OnboardingView: View {
     HStack(spacing: 10) {
       Text("Carnet")
         .displayFont(22, relativeTo: .headline)
-        .foregroundStyle(Theme.ink)
+        .foregroundStyle(Theme.onFill)
         .lineLimit(1)
         .fixedSize()
         .accessibilityAddTraits(.isHeader)
@@ -90,13 +90,19 @@ struct OnboardingView: View {
           onFinish(false)
         }
         .font(.subheadline.weight(.semibold))
-        .foregroundStyle(Theme.ink)
+        .foregroundStyle(Theme.onFill)
+        .frame(minHeight: 36)
         .accessibilityIdentifier("onboardingSkip")
       } else {
         Color.clear.frame(width: 34, height: 1)
       }
     }
-    .padding(.horizontal, 20)
+    // The blue band, as on the tabs' header.
+    .padding(.leading, 16)
+    .padding(.trailing, 14)
+    .padding(.vertical, 6)
+    .background(Theme.fill, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+    .padding(.horizontal, 16)
     .padding(.top, 6)
     .padding(.bottom, 8)
     .background(Theme.desk)
@@ -286,7 +292,7 @@ private struct RedPenSnippet: View {
           Text("bus is masculine")
             .displayFont(20, weight: 800, relativeTo: .headline)
             .foregroundStyle(Theme.ink)
-          Label("Matches the French dictionary", systemImage: "checkmark")
+          Label { Text("Matches the French dictionary") } icon: { LimeTick() }
             .labelStyle(TightLabelStyle())
             .font(.footnote)
             .foregroundStyle(Theme.muted)
@@ -359,7 +365,7 @@ private struct SectionCaption: View {
   var body: some View {
     Text(text)
       .font(.caption.weight(.bold))
-      .foregroundStyle(Theme.muted)
+      .foregroundStyle(Theme.pen)
       .textCase(.uppercase)
   }
 }
@@ -447,7 +453,7 @@ private struct PageDots: View {
     HStack(spacing: 6) {
       ForEach(0 ..< count, id: \.self) { i in
         Capsule()
-          .fill(i == current ? Theme.ink : Theme.ink.opacity(0.2))
+          .fill(i == current ? Theme.onFill : Theme.onFill.opacity(0.55))
           .frame(width: i == current ? 18 : 7, height: 7)
       }
     }
@@ -518,7 +524,7 @@ struct DetailsSheet: View {
         ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
       }
     }
-    .tint(Theme.ink)
+    .tint(Theme.pen)
   }
 
   @ViewBuilder private func content(_ section: Section) -> some View {

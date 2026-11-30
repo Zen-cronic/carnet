@@ -464,21 +464,22 @@ struct RecordLink: View {
         VStack(alignment: .leading, spacing: 3) {
           Text("Dictionary record")
             .displayFont(18, weight: 850, relativeTo: .headline)
-            .foregroundStyle(Theme.ink)
+            .foregroundStyle(Theme.onHighlighter)
           Text(summary)
             .font(.footnote)
-            .foregroundStyle(Theme.muted)
+            .foregroundStyle(Theme.onHighlighter)
             .multilineTextAlignment(.leading)
             .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         Image(systemName: "chevron.right")
           .font(.footnote.weight(.bold))
-          .foregroundStyle(Theme.muted)
+          .foregroundStyle(Theme.onHighlighter)
       }
       .padding(.horizontal, 18)
       .padding(.vertical, 14)
-      .background(Theme.page, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+      // Lime, the dictionary's own colour: this is what the dictionary caught.
+      .background(Theme.highlighter, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
       // A paperclip holding the top of the page.
       .overlay(alignment: .topTrailing) {
         if !typeSize.isAccessibilitySize {

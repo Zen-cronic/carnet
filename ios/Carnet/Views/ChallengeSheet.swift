@@ -310,7 +310,7 @@ struct ChallengeSheet: View {
       .navigationTitle(ReviewCopy.sheetTitle)
       .navigationBarTitleDisplayMode(.inline)
     }
-    .tint(Theme.ink)
+    .tint(Theme.pen)
     #if DEBUG
       .task(id: phaseKey) {
         // `-challengeShot name` saves Documents/name.png once the review is on screen.
@@ -396,7 +396,7 @@ private struct CallLine: View {
     VStack(alignment: .leading, spacing: 4) {
       Text(heading)
         .font(.caption.weight(.bold))
-        .foregroundStyle(Theme.muted)
+        .foregroundStyle(Theme.pen)
         .textCase(.uppercase)
       ChangeText(wrong: wrong, right: right, size: 24, relativeTo: .title3, wrongKept: restored, rightWithdrawn: overturned)
     }
@@ -411,6 +411,20 @@ struct ReviewVerdictView: View {
   let result: ReviewResult
 
   private var d: ReviewDecision { result.decision }
+  private var bannerFill: Color {
+    switch d.outcome {
+    case .stands: Theme.fill
+    case .overturned: Theme.highlighter
+    case .inconclusive: .clear
+    }
+  }
+  private var bannerText: Color {
+    switch d.outcome {
+    case .stands: Theme.onFill
+    case .overturned: Theme.onHighlighter
+    case .inconclusive: Theme.ink
+    }
+  }
 
   var body: some View {
     VStack(alignment: .leading, spacing: 14) {
@@ -424,19 +438,23 @@ struct ReviewVerdictView: View {
               }
               // 26 pt keeps "Correction overturned" and its icon on one line on a 6.3 inch iPhone.
               .displayFont(26, relativeTo: .title2)
-              // Ink for every outcome: blue marks only what was wrong, and an overturned correction is the learner's win.
-              .foregroundStyle(Theme.ink)
+              .foregroundStyle(bannerText)
               .accessibilityIdentifier("challengeOutcome")
               Text(ReviewCopy.body(d))
                 .font(.callout)
-                .foregroundStyle(Theme.ink)
+                .foregroundStyle(bannerText)
                 .fixedSize(horizontal: false, vertical: true)
           }
+          // The outcome on a banner, like a result's headline: blue when the correction stands, lime when
+          // the learner's words win, plain when the review couldn't tell.
+          .padding(d.outcome == .inconclusive ? 0 : 12)
+          .frame(maxWidth: .infinity, alignment: .leading)
+          .background(bannerFill, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
           if d.outcome == .overturned {
             VStack(alignment: .leading, spacing: 4) {
               Text(d.learnersWords ? "Your words" : ReviewCopy.reviewHeading)
                 .font(.caption.weight(.bold))
-                .foregroundStyle(Theme.muted)
+                .foregroundStyle(Theme.pen)
                 .textCase(.uppercase)
               Text(d.settled.isEmpty ? "remove" : d.settled)
                 .displayFont(24, weight: 850, relativeTo: .title3)
