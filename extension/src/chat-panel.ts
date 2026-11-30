@@ -48,8 +48,12 @@ export function mountChat(onShow: () => void) {
     el.log.lastElementChild?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   };
 
+  /** Whether the current chat has been sent the screen picture (each new chat, after a mode change too, needs it once). */
+  let imageSent = false;
+
   const freshChat = () => {
     chat = handoff?.context ? createPageChat(ai, handoff.context, mode, !!handoff.image) : null;
+    imageSent = false;
   };
 
   async function run(text: string, spoken = false) {
@@ -61,30 +65,38 @@ export function mountChat(onShow: () => void) {
     // with the old chat and are not shown in the new one.
     const log = messages;
     const current = () => log === messages;
+    // A note can be added while the model works (the screen setting, Read aloud), so the placeholder is taken out
+    // by identity, never by position.
+    let placeholder: ChatMessage | null = null;
+    const think = (text: string) => { placeholder = { kind: "thinking", text }; log.push(placeholder); draw(); };
+    const unthink = () => {
+      const i = placeholder ? log.lastIndexOf(placeholder) : -1;
+      if (i >= 0) log.splice(i, 1);
+      placeholder = null;
+    };
     log.push({ kind: "user", text: t, spoken });
     try {
       if (plan.check) {
-        log.push({ kind: "thinking", text: "Checking your French on this computer…" });
-        draw();
+        think("Checking your French on this computer…");
         const r = await checkSentence(t);
         if (!current()) return;
-        log.pop();
+        unthink();
         log.push(r.ok
           ? { kind: "check", html: renderResult(resultView(r.presentation, r.ms / 1000, r.retried)) }
           : { kind: "note", text: `The check didn't finish: ${errorMessage(r.error)}` });
       }
-      log.push({ kind: "thinking", text: "Gemini Nano is reading the page on this computer…" });
-      draw();
-      // The screen picture goes with the first turn only; the chat keeps it in its history.
-      const firstTurn = !log.some((m) => m.kind === "reply");
-      const reply = await chat.send(t, firstTurn && handoff?.image ? handoff.image : undefined);
+      think("Gemini Nano is reading the page on this computer…");
+      // The screen picture goes with this chat's first turn that gets through; the chat keeps it in its history.
+      const image = !imageSent && handoff?.image ? handoff.image : undefined;
+      const reply = await chat.send(t, image);
       if (!current()) return;
-      log.pop();
+      unthink();
+      if (image) imageSent = true;
       if (reply.inferenceSource !== "on_device") throw new Error("not available");
-      log.push({ kind: "reply", text: reply.text, seconds: reply.ms / 1000, withImage: firstTurn && !!handoff?.image });
+      log.push({ kind: "reply", text: reply.text, seconds: reply.ms / 1000, withImage: !!image });
     } catch (e) {
       if (!current()) return;
-      if (log.at(-1)?.kind === "thinking") log.pop();
+      unthink();
       log.push({ kind: "note", text: chatErrorMessage(e instanceof Error ? `${e.name}: ${e.message}` : String(e)) });
     } finally {
       busy = false;
@@ -235,19 +247,23 @@ export function mountChat(onShow: () => void) {
     draw();
   });
 
-  // Start: model state, voice route, the screen setting, and any page already handed over.
+  // Start: model state, the screen setting, any page already handed over, then the voice route. The page comes
+  // before voice, which can wait up to 3 s for the computer's voices. Each step ends with a draw: the page may
+  // already have arrived through the storage event, and then load() skips it and draws nothing.
   void (async () => {
     const state = await modelState();
     ready = state === "available";
     const v = availabilityView(state);
     el.status.innerHTML = v ? renderAvailability(v) : "";
     el.status.hidden = !v;
+    el.screen.checked = (await chrome.storage.local.get(SCREEN_SETTING))[SCREEN_SETTING] === true;
+    const waiting = (await chrome.storage.session.get(PAGE_KEY))[PAGE_KEY];
+    if (isHandoff(waiting)) load(waiting);
+    draw();
     voice = await voiceRoute();
     localVoice = !!localFrenchVoice(await voicesReady());
     showVoice();
-    el.screen.checked = (await chrome.storage.local.get(SCREEN_SETTING))[SCREEN_SETTING] === true;
-    const waiting = (await chrome.storage.session.get(PAGE_KEY))[PAGE_KEY];
-    if (isHandoff(waiting)) load(waiting); else draw();
+    draw();
   })();
 
   chrome.storage.onChanged.addListener((changes, area) => {
