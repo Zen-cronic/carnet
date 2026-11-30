@@ -2,7 +2,7 @@
 
 French exam practice for TCF Canada, TEF and the DELF: write, listen, read and speak on your iPhone or in Chrome. AI fixes your French, and a dictionary checks every rule first.
 
-**[Website](https://build-hybrid-ai-2026.web.app/)** | **[iPhone app on TestFlight](https://testflight.apple.com/join/BXrdGrGA)** | **[Chrome extension](https://github.com/Zen-cronic/carnet/releases/tag/chrome-extension-v0.1.0)**
+**[Demo video](https://youtu.be/AJJLr5fJb44)** | **[Website](https://build-hybrid-ai-2026.web.app/)** | **[iPhone app on TestFlight](https://testflight.apple.com/join/BXrdGrGA)** | **[Chrome extension](https://github.com/Zen-cronic/carnet/releases/tag/chrome-extension-v0.1.0)**
 
 **The AI said *arriver* takes *avoir*. The dictionary said *être*.** Apple's on-device model corrects your French on the iPhone, with or without a signal, and a French dictionary inside the app checks the grammar rules it states before you see them. When they disagree, the dictionary wins, and the screen says so: "arriver takes être in the passé composé. Corrected by dictionary. The model said avoir." (*Le bus a arrivé à la gare à huit heures.*, `eval/results/2026-11-22-why-tools-off/`).
 
