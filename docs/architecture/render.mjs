@@ -1,4 +1,4 @@
-// Renders docs/architecture/architecture.html to the PNG sizes the README, Devpost
+// Renders docs/architecture/architecture.html to the PNG sizes the README, the gallery
 // and the video use. Needs Playwright with a Chromium build:
 //   npm i --no-save playwright && npx playwright install chromium
 //   node docs/architecture/render.mjs
