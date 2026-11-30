@@ -16,6 +16,30 @@ The same check also runs in Chrome, as an extension, on Chrome's built-in model 
 
 Every number in this README, its data and how to recompute it: [FACTS.md](FACTS.md). The headline above is recomputed from the recorded iPhone run by `npm test`.
 
+## Gallery
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/gallery/01-thumbnail.png" alt="A live check on the iPhone: la bus struck through, and its rule looked up in a French dictionary before you see it."><br>A live check on the iPhone: la bus struck through, and its rule looked up in a French dictionary before you see it.</td>
+    <td width="50%" valign="top"><img src="docs/gallery/02-try-it.png" alt="Try it in 60 seconds: five one-tap steps. Each says what ran on the iPhone and what ran in the cloud."><br>Try it in 60 seconds: five one-tap steps. Each says what ran on the iPhone and what ran in the cloud.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/gallery/03-words-right.png" alt="Prepared example, labelled in the app: the model called salle masculine, the dictionary turned the change down."><br>Prepared example, labelled in the app: the model called salle masculine, the dictionary turned the change down.</td>
+    <td width="50%" valign="top"><img src="docs/gallery/04-challenge.png" alt="Live cloud reviews: a prepared wrong correction reversed, a right one kept. In a fixed 10-case test: 5 of 5 reversed, 5 of 5 kept."><br>Live cloud reviews: a prepared wrong correction reversed, a right one kept. In a fixed 10-case test: 5 of 5 reversed, 5 of 5 kept.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/gallery/05-speak.png" alt="TCF speaking task 2: say or type your questions. Code counts them, their forms and tu or vous; grammar is checked on the phone."><br>TCF speaking task 2: say or type your questions. Code counts them, their forms and tu or vous; grammar is checked on the phone.</td>
+    <td width="50%" valign="top"><img src="docs/gallery/06-listen.png" alt="Scenes written by gemini-4-hydrogen and voiced in Canadian French by Gemini TTS; they play and are graded on the phone, no signal needed."><br>Scenes written by gemini-4-hydrogen and voiced in Canadian French by Gemini TTS; they play and are graded on the phone, no signal needed.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/gallery/07-record.png" alt="The dictionary record (prepared example counts) beside the 20-sentence test, where Apple's model alone stated 3 wrong grammar facts."><br>The dictionary record (prepared example counts) beside the 20-sentence test, where Apple's model alone stated 3 wrong grammar facts.</td>
+    <td width="50%" valign="top"><img src="docs/gallery/08-plan.png" alt="My mistakes (a prepared example notebook) and Plan my week: Gemini plans from a summary built in code, and code checks the plan."><br>My mistakes (a prepared example notebook) and Plan my week: Gemini plans from a summary built in code, and code checks the plan.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/gallery/09-onboarding.png" alt="Pick TCF Canada, TEF Canada or the DELF and a level, then see what works with no signal and what needs one."><br>Pick TCF Canada, TEF Canada or the DELF and a level, then see what works with no signal and what needs one.</td>
+  </tr>
+</table>
+
 ## How the work is split: inference mode per feature
 
 Each feature has a chosen Firebase AI Logic inference mode. Your own writing stays on the phone when it can; jobs that need a month of data, audio or a large model go to the cloud. The grammar facts any model states, on the phone or in the cloud, go through the same dictionary checker (`ios/Carnet/AI/AnswerChecker.swift`) before they are shown, with the limits above.
