@@ -48,6 +48,7 @@ const FRENCH_WORDS = new Set([
   "mes", "son", "sa", "ses", "leur", "très", "mais", "ou", "où", "à", "été", "être", "avoir", "fait", "plus", "on",
   "y", "en", "ne", "se", "par", "comme", "aussi", "bien", "chez", "quand", "c'est", "j'ai", "était", "oui", "non",
   "merci", "bonjour", "salut", "moi", "toi", "lui", "parce", "pourquoi", "comment", "beaucoup", "peu", "aime", "suis",
+  "te", "ton", "ta", "tes", "nos", "vos", "notre", "votre",
 ]);
 
 /** Whether a text reads as French: its share of common French words, accents and elisions. Short texts
@@ -58,11 +59,12 @@ export function looksFrench(text: string): boolean {
   if (words.length === 0) return false;
   let score = 0;
   for (const w of words) {
-    if (FRENCH_WORDS.has(w)) score += 1;
+    // "me" is a French pronoun too ("il me parle"); here it counts for French, not against it.
+    if (FRENCH_WORDS.has(w) || w === "me") score += 1;
     else if (/^(?:[cdjlmnst]|qu)'/.test(w)) score += 1;
     else if (/[àâçéèêëîïôûùœ]/.test(w)) score += 0.7;
   }
-  const english = (t.match(/\b(the|is|are|what|does|why|how|this|that|mean|means|word|of|to|and|in|it|you|can|please|me)\b/g) ?? []).length;
+  const english = (t.match(/\b(the|is|are|what|does|why|how|this|that|mean|means|word|of|to|and|in|it|you|can|please)\b/g) ?? []).length;
   const share = (score - english) / words.length;
   return words.length < 4 ? share >= 0.5 : share >= 0.3;
 }
