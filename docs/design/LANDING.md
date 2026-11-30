@@ -4,7 +4,7 @@ The website in `site/` uses the app's notebook look from `DIRECTION.md`. It is p
 
 ## Who it is for and what it has to do
 
-A French learner preparing for TCF Canada, TEF Canada or the DELF, and a judge seeing Carnet for the first time. In the first screen they should understand three things: you write French on your iPhone, each mistake is marked like a teacher would, and every gender and verb rule it shows you is checked against a French dictionary first, even offline. The page also says plainly that a mistake can still slip through (19 of 25 caught in the test).
+A French learner preparing for TCF Canada, TEF Canada or the DELF, and anyone seeing Carnet for the first time. In the first screen they should understand three things: you write French on your iPhone, each mistake is marked like a teacher would, and every gender and verb rule it shows you is checked against a French dictionary first, even offline. The page also says plainly that a mistake can still slip through (19 of 25 caught in the test).
 
 ## Look
 

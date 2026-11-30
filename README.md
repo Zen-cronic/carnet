@@ -2,6 +2,8 @@
 
 French writing practice that never shows you a gender or verb rule the dictionary contradicts, even offline.
 
+**[Website](https://build-hybrid-ai-2026.web.app/)** | **[iPhone app on TestFlight](https://testflight.apple.com/join/BXrdGrGA)** | **[Chrome extension](https://github.com/Zen-cronic/carnet/releases/tag/chrome-extension-v0.1.0)**
+
 **The AI said *arriver* takes *avoir*. The dictionary said *être*.** Apple's on-device model corrects your French on the iPhone, with or without a signal, and a French dictionary inside the app checks the grammar rules the model states before you see them. When they disagree, the dictionary wins, and the screen says so: "arriver takes être in the passé composé. Corrected by dictionary. The model said avoir." (*Le bus a arrivé à la gare à huit heures.*, `eval/results/2026-11-22-why-tools-off/`).
 
 **0 wrong grammar facts shown on 20 test sentences, where Apple's on-device model on its own stated 3. 19 of 25 planted errors caught, 3.3 s median per sentence, on an iPhone 17 Pro with no network call. The model answered 19 of the 20 sentences: 1 call failed (s18, one of the 3 correct sentences, a decoding failure after one retry)** ([accuracy test fixed in advance](#proof-table); a Debug build installed from Xcode on 2026-11-22, `eval/results/2026-11-22-guards-cx1/`).
@@ -78,7 +80,7 @@ Every answer says in plain words where it ran and which model produced it ("Fixe
 | firebase-remote-config | Firebase Remote Config | Every cloud model name (the weekly plan, the listening scenes, the check's cloud model, the Challenge review, the fast model behind each fallback and the speech model), `gemini-4-hydrogen`'s thinking level, the cloud-check button and the limited-use App Check token switch can change without an app update | `ios/Carnet/Setup/CloudModelConfig.swift`, `remoteconfig.template.json` | Firebase console, Remote Config |
 | firebase-performance-monitoring | Firebase Performance Monitoring custom trace `hybrid_inference` on every AI call, tagged `feature`, `inference_source` (on_device, in_cloud, failed), `model`, `route`, `fallback` | Shows on-device and cloud latency per feature side by side; Firebase AI monitoring sees only the cloud calls | `ios/Carnet/Setup/AITrace.swift` | Firebase console, Performance, Custom traces |
 
-Not used, on purpose: Analytics and Crashlytics (nothing a learner sees would change), Cloud Storage and Hosting (no files to store, no web app). Cloud Functions and every model that needs the Blaze plan are out: the project runs on the free Spark plan with billing off.
+Not used, on purpose: Analytics and Crashlytics (nothing a learner sees would change), and Cloud Storage (no files to store). Firebase Hosting serves only the website in `site/`, which uses no Firebase SDK. Cloud Functions and every model that needs the Blaze plan are out: the project runs on the free Spark plan with billing off.
 
 ## In Chrome
 
