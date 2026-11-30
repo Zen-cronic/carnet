@@ -1,4 +1,4 @@
-// Renders docs/architecture/architecture.html to the PNG sizes the README, the large still
+// Renders docs/architecture/architecture.html to the PNG sizes the README, Devpost
 // and the video use. Needs Playwright with a Chromium build:
 //   npm i --no-save playwright && npx playwright install chromium
 //   node docs/architecture/render.mjs
@@ -34,7 +34,7 @@ for (const [name, w, h] of sizes) await shoot(source, path.join(docs, name), w, 
 
 if (process.env.STEPS_DIR) {
   fs.mkdirSync(process.env.STEPS_DIR, { recursive: true });
-  for (let n = 1; n <= 8; n++) {
+  for (let n = 1; n <= 4; n++) {
     await shoot(`${source}?step=${n}`, path.join(process.env.STEPS_DIR, `architecture-step-${n}.png`), 1920, 1080);
   }
 }
